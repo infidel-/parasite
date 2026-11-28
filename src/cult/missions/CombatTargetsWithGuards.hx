@@ -55,8 +55,8 @@ class CombatTargetsWithGuards extends Combat
   function initRival(rivalCultID: Int)
     {
       this.rivalCultID = rivalCultID;
-      name = N('Rival Strike');
-      note = N('Kill the marked cultists of the rival.');
+      name = N('Marked Heretics');
+      note = N('Kill the marked heretics.');
       var pool = game.getRivalCultByID(rivalCultID).members.slice(1);
       pool.sort(function(a, b) return Std.random(3) - 1);
       if (pool.length > RIVAL_TARGETS)

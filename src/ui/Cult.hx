@@ -165,14 +165,14 @@ class Cult extends UIWindow
 
       // base
       if (cult.base != null)
-        buf.add('<div class="cult-line"><span class="cult-k">' + T('Base') + '</span> ' +
+        buf.add('<div class="cult-line"><span class="cult-k">' + T('Sanctum Carnis') + '</span> ' +
           cult.base.statusText() + '</div>');
 
       // rival cults
       var rivals = game.getRivalCults();
       if (rivals.length > 0)
         {
-          buf.add('<div class="cult-line"><span class="cult-k">' + T('Rival cults') + '</span></div>');
+          buf.add('<div class="cult-line"><span class="cult-k">' + T('Haereses') + '</span></div>');
           for (rival in rivals)
             buf.add('<div class="cult-line cult-rival">' + Loc.tr(rival.name) + ' ' +
               Const.smallgray(rival.state == CULT_STATE_DEAD ?

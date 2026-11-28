@@ -181,6 +181,8 @@ class MetamorphosisPhaseII extends Ordeal
       cult.base = new CultBase(game, game.area.id, spot.x, spot.y);
       RivalCult.generate(game, RIVAL_COMBAT);
       RivalCult.generate(game, RIVAL_NON_COMBAT);
+      game.profile.addPediaArticle('cultBase');
+      game.profile.addPediaArticle('cultRivals');
       // the heart tears up once the last vision is endured (at once from `cu meta 2`, which skips the
       // stages), and the base's message waits for it to stand
       var birth = function() {

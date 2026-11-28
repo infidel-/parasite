@@ -137,7 +137,7 @@ class CultBase extends _SaveObject
       // wiped rivals are replaced after a while
       turnRivalReplacements();
       if (!income.isEmpty())
-        game.logsg(T('Base income: {income}.', { income: income.text() }));
+        game.logsg(T('Sanctum income: {income}.', { income: income.text() }));
     }
 
 // counts down the replacement of each wiped rival and creates one of the same tactic when it runs out
@@ -152,7 +152,7 @@ class CultBase extends _SaveObject
           if (rival.replaceTimer > 0)
             continue;
           RivalCult.generate(game, rival.rivalTactic);
-          game.logsg(T('Another cult rises in the city.'));
+          game.logsg(T('Another haeresis rises in the city.'));
         }
     }
 
@@ -237,7 +237,7 @@ class CultBase extends _SaveObject
         cultID = pickAttackingRival();
       startDefense(new BaseDefense(game, cultID));
       game.message({
-        text: T('Heretics close on Cor Nefandum. Defend the base before the timer expires.'),
+        text: T('Heretics close on Cor Nefandum. Defend the Sanctum before the timer expires.'),
         col: 'alert'
       });
     }
@@ -283,7 +283,7 @@ class CultBase extends _SaveObject
       var cost = CultBaseConst.buildCost(type);
       if (!resources.canAfford(cost))
         {
-          game.actionFailed(T('Not enough base resources.'));
+          game.actionFailed(T('Not enough flesh, blood or bone.'));
           return false;
         }
       resources.spend(cost);
@@ -308,7 +308,7 @@ class CultBase extends _SaveObject
       var organ = getOrganAt(cursorX, cursorY);
       if (organ == null)
         {
-          game.actionFailed(T('No base organ at cursor.'));
+          game.actionFailed(T('No organ at cursor.'));
           return false;
         }
       var reason = validateUpgrade(organ);
@@ -337,7 +337,7 @@ class CultBase extends _SaveObject
       if (organ.level >= CultBaseConst.info(organ.type).maxLevel)
         return T('This organ cannot grow further.');
       if (!resources.canAfford(organ.upgradeCost()))
-        return T('Not enough base resources.');
+        return T('Not enough flesh, blood or bone.');
       return '';
     }
 
@@ -348,7 +348,7 @@ class CultBase extends _SaveObject
           !organ.broken)
         return T('This organ is whole.');
       if (!resources.canAfford(organ.repairCost()))
-        return T('Not enough base resources.');
+        return T('Not enough flesh, blood or bone.');
       return '';
     }
 
@@ -360,7 +360,7 @@ class CultBase extends _SaveObject
       if (custodes.length >= custosCap())
         return T('Custodes capacity reached.');
       if (!resources.canAfford(CultBaseConst.custosCost))
-        return T('Not enough base resources.');
+        return T('Not enough flesh, blood or bone.');
       if (!area().isWalkable(x, y) ||
           area().hasAI(x, y))
         return T('Custos needs a free tile.');
@@ -373,7 +373,7 @@ class CultBase extends _SaveObject
       var organ = getOrganAt(cursorX, cursorY);
       if (organ == null)
         {
-          game.actionFailed(T('No base organ at cursor.'));
+          game.actionFailed(T('No organ at cursor.'));
           return false;
         }
       var reason = validateRepair(organ);
@@ -513,6 +513,7 @@ class CultBase extends _SaveObject
       custodes.push(data);
       game.area.addAI(ai);
       game.log(T('A new Custos takes shape.'));
+      game.profile.addPediaArticle('cultCustodes');
       game.updateHUD();
       game.scene.draw();
       return true;
@@ -604,7 +605,7 @@ class CultBase extends _SaveObject
 // returns base status text for cult window
   public function statusText(): String
     {
-      return T('Level 2 base at area {area}', { area: areaID }) +
+      return T('Level 2, area {area}', { area: areaID }) +
         '<br/>' + T('Flesh {flesh}, Blood {blood}, Bone {bone} / {cap}', {
           flesh: resources.flesh,
           blood: resources.blood,
@@ -619,7 +620,7 @@ class CultBase extends _SaveObject
           pressure: attackPressure,
         }) +
         (activeDefenseMissionID >= 0 ?
-          '<br/>' + Const.col('alert', T('Base defense timer: {timer}', { timer: activeDefenseTimer })) :
+          '<br/>' + Const.col('alert', T('Sanctum defense timer: {timer}', { timer: activeDefenseTimer })) :
           '') +
         '<br/>' + readinessText();
     }
@@ -667,7 +668,7 @@ class CultBase extends _SaveObject
             return T('Porta Costarum must replace a ribwall.');
         }
       else if (getOrganAt(x, y) != null)
-        return T('Tile already holds a base organ.');
+        return T('Tile already holds an organ.');
 
       var area = area();
       var fp = CultBaseConst.footprint(type, x, y);

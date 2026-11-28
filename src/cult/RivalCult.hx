@@ -170,7 +170,7 @@ class RivalCult extends Cult
         return;
       player.base.addPressure(tuning.pressure, id);
       if (rivalTactic == RIVAL_COMBAT)
-        game.logsg(T('{cult} drives heathens toward the base.', { cult: Loc.tr(name) }));
+        game.logsg(T('{cult} drives heathens toward the Sanctum.', { cult: Loc.tr(name) }));
       else
         game.logsg(T('{cult} spreads indirect pressure.', { cult: Loc.tr(name) }));
     }

@@ -26,11 +26,11 @@ class RivalAttack extends Ordeal
   public override function init()
     {
       super.init();
-      name = N('Attack Rival Base');
+      name = N('Raze the False Altar');
       type = ORDEAL_COMMUNAL;
       actions = 0;
       rivalCultID = -1;
-      note = N('Destroy the rival sanctum and kill its defenders.');
+      note = N('Destroy the false altar and kill its defenders.');
     }
 
 // get custom name for display
@@ -53,7 +53,7 @@ class RivalAttack extends Ordeal
           actions.push({
             id: 'rivalAttack',
             type: ACTION_CULT,
-            name: T('Attack {cult}', { cult: Loc.tr(rival.name) }),
+            name: T('Raze {cult}', { cult: Loc.tr(rival.name) }),
             energy: 0,
             obj: { rivalCultID: rival.id }
           });

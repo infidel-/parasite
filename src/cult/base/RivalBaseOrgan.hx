@@ -39,7 +39,7 @@ class RivalBaseOrgan extends _SaveObject
     {
       id = 0;
       type = RIVAL_SANCTUM;
-      name = N('rival sanctum');
+      name = N('false altar');
       areaID = -1;
       x = 0;
       y = 0;

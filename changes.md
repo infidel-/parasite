@@ -21,13 +21,14 @@
 - cult: a fallen rival cult is replaced by a new one after a while
 - cult: Cadaverum can drain a stored body into blood
 - cult: Cor Nefandum rises out of the floor when the base is born
+- cult: Cull the Heretics sends members against a haeresis's people in the city
 - cult: custodes have their own slam and bite, Firmus is tougher, and they heal while the player stays in the base
 - cult: each rival cult acts on its own and slowly recruits
 - cult: Nidus Murium can focus its rats on flesh, blood or bone
 - cult: non-combat rival cults raise heresies against the player's cult
 - cult: Reap the Unwary costs money or two powers, and needs a working Cadaverum to finish
-- cult: Rival Strike sends members against a rival cult's people in the city
 - cult: the Metamorphosis ordeals are open again
+- cult: the base is now the Sanctum Carnis and the rival cults are the haereses
 - cult: the first metamorphosis sends a follower for the Necronomicon in the university library, past a librarian's elder sign
 - cult: the second metamorphosis is a three-stage ritual with a vision at each stage
 - game: a parasite reborn after its final habitat shock leaves its host behind
@@ -37,6 +38,7 @@
 - ui: [beta] German translation
 - ui: Forma has its own build screen
 - ui: occasio hints fade out and its image shimmers smoothly instead of in steps
+- ui: pedia articles on the Sanctum Carnis, custodes and the haereses
 - ui: the end screen and main menu link the Steam reviews and discussions
 
 ### Fixes

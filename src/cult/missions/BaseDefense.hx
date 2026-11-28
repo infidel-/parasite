@@ -26,7 +26,7 @@ class BaseDefense extends Mission
     {
       super.init();
       type = MISSION_COMBAT;
-      name = N('Base Defense');
+      name = N('Sanctum Defense');
       note = N('Defeat all attackers before Cor Nefandum falls.');
       targetIDs = [];
       spawned = false;
@@ -119,9 +119,9 @@ class BaseDefense extends Mission
         }
       var rival = game.getCultByID(cultID);
       if (rival != null)
-        game.logsg(T('{cult} attackers enter the base.', { cult: rival.customName() }));
+        game.logsg(T('{cult} attackers enter the Sanctum.', { cult: rival.customName() }));
       else
-        game.logsg(T('Attackers enter the base.'));
+        game.logsg(T('Attackers enter the Sanctum.'));
     }
 
 // spawns one rival cultist or generic fallback attacker

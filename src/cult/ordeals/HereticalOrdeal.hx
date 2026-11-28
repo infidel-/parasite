@@ -25,7 +25,7 @@ class HereticalOrdeal extends ProfaneOrdeal
     'media' => [
       {
         name: N('Whispering Campaign'),
-        note: N('Anonymous feeds trade photographs of your initiates leaving the same doors. A rival cult hands out the captions.'),
+        note: N('Anonymous feeds trade photographs of your initiates leaving the same doors. A haeresis hands out the captions.'),
         success: N('The feeds go quiet. Some accounts never post again.'),
         fail: N('The story spreads. Strangers watch the doors your people use.'),
       },
@@ -39,27 +39,27 @@ class HereticalOrdeal extends ProfaneOrdeal
     'lawfare' => [
       {
         name: N('Writ of Heresy'),
-        note: N('A rival cult files petitions against your front companies, one filing for each of your names.'),
+        note: N('A haeresis files petitions against your front companies, one filing for each of your names.'),
         success: N('The petitions are withdrawn and the clerk who filed them forgets the case.'),
         fail: N('The court freezes your accounts and your people spend their days in corridors.'),
       },
       {
         name: N('Sworn Affidavit'),
-        note: N('Sworn statements place your initiates at scenes they never visited. The rival lawyers keep the originals.'),
-        success: N('The affidavits are discredited. The rival lawyers are reassigned to cases elsewhere.'),
+        note: N('Sworn statements place your initiates at scenes they never visited. The heretics\' lawyers keep the originals.'),
+        success: N('The affidavits are discredited. The heretics\' lawyers are reassigned to cases elsewhere.'),
         fail: N('The statements stand. Doors that opened for you close.'),
       },
     ],
     'corporate' => [
       {
         name: N('Hostile Acquisition'),
-        note: N('A rival cult buys the debts of your suppliers and calls them in on the same morning.'),
+        note: N('A haeresis buys the debts of your suppliers and calls them in on the same morning.'),
         success: N('The debts are bought back and your suppliers owe you more than before.'),
-        fail: N('The suppliers fold. Shipments for the base are lost in the shuffle.'),
+        fail: N('The suppliers fold. Shipments for the Sanctum are lost in the shuffle.'),
       },
       {
         name: N('Quiet Sabotage'),
-        note: N('Orders go missing, invoices come back wrong, and a rival cult has a hand in every clerical error.'),
+        note: N('Orders go missing, invoices come back wrong, and a haeresis has a hand in every clerical error.'),
         success: N('The saboteurs are found among the clerks, and the errors stop.'),
         fail: N('The errors pile up and the money you are owed goes missing.'),
       },
@@ -67,14 +67,14 @@ class HereticalOrdeal extends ProfaneOrdeal
     'political' => [
       {
         name: N('Hearing in Closed Session'),
-        note: N('A council committee meets behind closed doors to discuss your cult. A rival cult wrote the agenda.'),
+        note: N('A council committee meets behind closed doors to discuss your cult. A haeresis wrote the agenda.'),
         success: N('The committee adjourns without a vote. Its chairman takes a long holiday.'),
-        fail: N('The committee finds against you. Police officers begin asking about the base.'),
+        fail: N('The committee finds against you. Police officers begin asking about the Sanctum.'),
       },
       {
         name: N('Whip Count'),
-        note: N('A rival cult counts the votes it owns and the votes it can buy. All of them are meant for you.'),
-        success: N('The votes drift away. The rival cult is out of favours.'),
+        note: N('A haeresis counts the votes it owns and the votes it can buy. All of them are meant for you.'),
+        success: N('The votes drift away. The haeresis is out of favours.'),
         fail: N('The vote goes through and every official in the city knows your name.'),
       },
     ],

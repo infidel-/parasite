@@ -3063,7 +3063,7 @@
    "where": "CultBaseConst.info"
   },
   {
-   "s": "The heart of the base.",
+   "s": "The heart of the Sanctum.",
    "kind": "N",
    "loc": [
     "src/const/CultBaseConst.hx"
@@ -13057,6 +13057,15 @@
    "where": "PediaConst.builtinContents"
   },
   {
+   "s": "<p>Once Metamorphosis takes the cult into its second form, these limits rise to 15 members in all, five of them at level 2 and two at level 3.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
    "s": "<p>Members exist in different states that affect their availability. Free members contribute power to the cult and can be assigned to new ordeals. Locked members are currently participating in an active ordeal and cannot be used elsewhere. Blocked members are temporarily unavailable due to effects - they appear as \"in recessu\" in the cult window. Various temporary effects can modify cult behavior: blocking trade, reducing income, preventing new ordeals, or locking specific members.</p>",
    "kind": "T",
    "loc": [
@@ -13187,6 +13196,33 @@
    "where": "PediaConst.builtinContents"
   },
   {
+   "s": "<p><span class=window-cult-ordeals-title>Metamorphosis, Phase I</span> and <span class=window-cult-ordeals-title>Metamorphosis, Phase II</span> use your level 3 member to take the cult into its second form and grow its Sanctum.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
+   "s": "<p><span class=window-cult-ordeals-title>Reap the Unwary</span> sends two level 1 members to gather 4 bodies for the Cadaverum of the Sanctum. Costs 100,000 money or 2 power in each of two types. See the Sanctum Carnis article.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
+   "s": "<p><span class=window-cult-ordeals-title>Unmask the Heretics</span>, <span class=window-cult-ordeals-title>Cull the Heretics</span> and <span class=window-cult-ordeals-title>Raze the False Altar</span> are the ordeals against the haereses. Unmasking needs 2 members and costs 2 power of one type or 40,000 money, a cull needs 2 members, and razing needs no members, only the raid itself. See the Haereses article.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
    "s": "<p>To complete any ordeal, you must spend the required resources by using the \"Wield\" actions in the ordeal menu. Each assigned member allows one action per cult turn. You can also annul an ordeal to cancel it, though this counts as failure.</p>",
    "kind": "T",
    "loc": [
@@ -13253,6 +13289,15 @@
   },
   {
    "s": "<p>Both the resource requirements and the mission must be completed to succeed. If the target dies during a persuade mission, or if the timer expires, the ordeal fails. Success removes the ordeal and its negative effects, while failure adds a new burden to the cult.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
+   "s": "<p>Once the cult has its Sanctum, two more kinds of profane ordeal appear. <span class=window-cult-ordeals-title>Defend Cor Nefandum</span> begins when heretics or a Group team attack the Sanctum (see the Sanctum Carnis article). Heresies are raised by the haereses and do not count toward the limit above, and any one payment or the mission ends them (see the Haereses article).</p>",
    "kind": "T",
    "loc": [
     "src/const/PediaConst.hx"
@@ -13376,6 +13421,186 @@
   },
   {
    "s": "<p>Commanding is strongest when paired with targeting. Select or confirm a target first, then direct the squad to focus it down while you reposition. Remember that movement is blocked while the command menu is open, so issue orders deliberately and exit back to normal control.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
+   "s": "Sanctum Carnis",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx",
+    "src/ui/Cult.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents",
+   "field": "name"
+  },
+  {
+   "s": "<p>When Metamorphosis is complete, the cult grows its <span class=cult>Sanctum Carnis</span> in the habitat where the ritual was channelled. At its centre beats <span class=cult>Cor Nefandum</span>, the Forbidden Heart. If the heart is destroyed, all is lost. A stronger heart lets the Sanctum hoard more, but it also draws more attention.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents",
+   "field": "text"
+  },
+  {
+   "s": "<p>The Sanctum is shaped through Forma, opened with the F key while you stand in its habitat, though not while it is under attack. In Forma you pick an organ or a custos, turn it, and grow it on free floor. Picking an organ that is already there opens its tend menu: upgrade, repair, and whatever else that organ can do.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
+   "s": "<p>The Sanctum feeds on flesh, blood and bone, a stock of its own apart from cult power. Every cult turn its growth organs add to it: <span class=window-cult-ordeals-title>Quadrum</span> grows flesh, the rats of <span class=window-cult-ordeals-title>Nidus Murium</span> bring a little of everything and more of whatever they are set to focus on, <span class=window-cult-ordeals-title>Fractor</span> grinds stored bodies into bone, and <span class=window-cult-ordeals-title>Cumulus</span> rots them into flesh. Higher levels yield more, and whatever does not fit in the stockpile is lost.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
+   "s": "<p>Bodies are kept in <span class=window-cult-ordeals-title>Cadaverum</span>, which can also drain one for blood at once. They come from the Reap the Unwary ordeal and from the dead left behind when you defend the Sanctum or raze a false altar.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
+   "s": "<p>Four organs defend the Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> is a wall of ribs that blocks movement and sight. <span class=window-cult-ordeals-title>Porta Costarum</span> grows over a wall: your own walk through, while foes who step in are bitten and bleed. <span class=window-cult-ordeals-title>Turris Spinarum</span> fires down the line it faces and can be turned from its tend menu. <span class=window-cult-ordeals-title>Tardans</span> is a pool of grasping hands that slows foes down. Gates and pools wear down a little every time they bite.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
+   "s": "<p>The Sanctum draws heretics. Pressure on it builds every cult turn, faster with a stronger heart, and the haereses add their own. When it boils over, the profane ordeal <span class=window-cult-ordeals-title>Defend Cor Nefandum</span> begins: attackers enter the Sanctum and make for the heart, cutting down any defender they see and tearing through the organs in their way. Kill them all before the timer runs out, or the heart is destroyed. A Group team that would ambush you attacks the Sanctum the same way.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
+   "s": "<p>An organ brought to zero health is broken and does nothing until it is repaired, from its tend menu or by standing next to it. A repair costs a fraction of the organ's price, and an upgrade mends it as well.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
+   "s": "<p>The Forma ledger tracks how close the Sanctum is to becoming the <span class=cult>Corpus Basilica</span>: a stronger heart, more and higher organs, defenses, body storage, a Caldarium, and attacks survived.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
+   "s": "Custodes",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx",
+    "src/ui/hud/FormaHud.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents",
+   "field": "name"
+  },
+  {
+   "s": "<p>Custodes are guardians of flesh grown in the Sanctum. They need a working <span class=window-cult-ordeals-title>Caldarium</span>, and every level of it supports more of them. In Forma, pick a custos and place it on a free tile, which becomes its post.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents",
+   "field": "text"
+  },
+  {
+   "s": "<p><span class=window-cult-ordeals-title>Firmus</span> is a sturdy guard that slams its foes and takes a beating. <span class=window-cult-ordeals-title>Mordax</span> is a savage one with a vicious bite: it hits harder but falls sooner.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
+   "s": "<p>Custodes do not follow you. They hold their posts, attack any intruder they see, and rush to the heart when it is wounded. The parasite cannot attach to them. They heal slowly between attacks, but a custos that dies is gone for good.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
+   "s": "Haereses",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx",
+    "src/ui/Cult.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents",
+   "field": "name"
+  },
+  {
+   "s": "<p>Cultus Carnis is not the only faith in the city. When Cor Nefandum is born, multiple <span class=cult>haereses</span> rise against it, some work through violence and some through subtler means. Every so often each of them grows and moves against the Sanctum: a violent haeresis drives heathens at it, while a subtle one raises heresies against the cult or adds to the pressure. The attackers that come for the Sanctum are mostly the haeresis's own members, so every heretic you kill is one fewer at your gates.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents",
+   "field": "text"
+  },
+  {
+   "s": "<p><span class=window-cult-ordeals-title>Unmask the Heretics</span> reveals more about a haeresis each time it succeeds. The first success lets you cull its members, and the third finds its false altar. The cult window shows how much you have learnt about each haeresis.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
+   "s": "<p><span class=window-cult-ordeals-title>Cull the Heretics</span> marks members of a haeresis in the city. Killing them removes them for good and eases the pressure on the Sanctum.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
+   "s": "<p><span class=window-cult-ordeals-title>Raze the False Altar</span> sends you into the sewers under the haeresis's lair. Destroy the altar and kill every defender to wipe the haeresis out and carry its spoils back to the Sanctum. A haeresis also falls when its leader dies. Sooner or later, another of the same kind rises in its place.</p>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
+   "s": "<p>Subtle haereses raise heresies against the cult: profane ordeals shaped by the haeresis's strongest power, which do not count toward the usual limit. Any one of three things ends a heresy: spending power, spending money, or killing the heretics it marks. If it fails, the cult suffers a burden and the haeresis turns on the Sanctum.</p>",
    "kind": "T",
    "loc": [
     "src/const/PediaConst.hx"
@@ -15343,7 +15568,7 @@
    "field": "log"
   },
   {
-   "s": "{cult} drives heathens toward the base.",
+   "s": "{cult} drives heathens toward the Sanctum.",
    "kind": "T",
    "loc": [
     "src/cult/RivalCult.hx"
@@ -15417,7 +15642,7 @@
    "field": "logsg"
   },
   {
-   "s": "Base income: {income}.",
+   "s": "Sanctum income: {income}.",
    "kind": "T",
    "loc": [
     "src/cult/base/CultBase.hx"
@@ -15429,7 +15654,7 @@
    "field": "logsg"
   },
   {
-   "s": "Another cult rises in the city.",
+   "s": "Another haeresis rises in the city.",
    "kind": "T",
    "loc": [
     "src/cult/base/CultBase.hx"
@@ -15439,7 +15664,7 @@
    "field": "logsg"
   },
   {
-   "s": "Heretics close on Cor Nefandum. Defend the base before the timer expires.",
+   "s": "Heretics close on Cor Nefandum. Defend the Sanctum before the timer expires.",
    "kind": "T",
    "loc": [
     "src/cult/base/CultBase.hx"
@@ -15449,7 +15674,7 @@
    "field": "text"
   },
   {
-   "s": "Not enough base resources.",
+   "s": "Not enough flesh, blood or bone.",
    "kind": "T",
    "loc": [
     "src/cult/base/CultBase.hx",
@@ -15472,7 +15697,7 @@
    "field": "log"
   },
   {
-   "s": "No base organ at cursor.",
+   "s": "No organ at cursor.",
    "kind": "T",
    "loc": [
     "src/cult/base/CultBase.hx"
@@ -15600,7 +15825,7 @@
    "field": "log"
   },
   {
-   "s": "Level 2 base at area {area}",
+   "s": "Level 2, area {area}",
    "kind": "T",
    "loc": [
     "src/cult/base/CultBase.hx"
@@ -15640,7 +15865,7 @@
    "where": "CultBase.statusText"
   },
   {
-   "s": "Base defense timer: {timer}",
+   "s": "Sanctum defense timer: {timer}",
    "kind": "T",
    "loc": [
     "src/cult/base/CultBase.hx"
@@ -15669,7 +15894,7 @@
    "where": "CultBase.validateBuild"
   },
   {
-   "s": "Tile already holds a base organ.",
+   "s": "Tile already holds an organ.",
    "kind": "T",
    "loc": [
     "src/cult/base/CultBase.hx"
@@ -15855,7 +16080,7 @@
    "where": "CultBaseResources.text"
   },
   {
-   "s": "rival sanctum",
+   "s": "false altar",
    "kind": "N",
    "loc": [
     "src/cult/base/RivalBaseOrgan.hx",
@@ -21037,7 +21262,7 @@
    "field": "log"
   },
   {
-   "s": "Base Defense",
+   "s": "Sanctum Defense",
    "kind": "N",
    "loc": [
     "src/cult/missions/BaseDefense.hx"
@@ -21057,7 +21282,7 @@
    "field": "note"
   },
   {
-   "s": "{cult} attackers enter the base.",
+   "s": "{cult} attackers enter the Sanctum.",
    "kind": "T",
    "loc": [
     "src/cult/missions/BaseDefense.hx"
@@ -21069,7 +21294,7 @@
    "field": "logsg"
   },
   {
-   "s": "Attackers enter the base.",
+   "s": "Attackers enter the Sanctum.",
    "kind": "T",
    "loc": [
     "src/cult/missions/BaseDefense.hx"
@@ -21237,7 +21462,7 @@
    "field": "job"
   },
   {
-   "s": "Rival Strike",
+   "s": "Marked Heretics",
    "kind": "N",
    "loc": [
     "src/cult/missions/CombatTargetsWithGuards.hx"
@@ -21247,7 +21472,7 @@
    "field": "name"
   },
   {
-   "s": "Kill the marked cultists of the rival.",
+   "s": "Kill the marked heretics.",
    "kind": "N",
    "loc": [
     "src/cult/missions/CombatTargetsWithGuards.hx"
@@ -21381,7 +21606,7 @@
    "field": "note"
   },
   {
-   "s": "Rival Base",
+   "s": "False Altar",
    "kind": "N",
    "loc": [
     "src/cult/missions/RivalBase.hx"
@@ -21391,7 +21616,7 @@
    "field": "name"
   },
   {
-   "s": "Destroy the rival sanctum and kill its defenders.",
+   "s": "Destroy the false altar and kill its defenders.",
    "kind": "N",
    "loc": [
     "src/cult/missions/RivalBase.hx",
@@ -21402,7 +21627,7 @@
    "field": "note"
   },
   {
-   "s": "The sanctum shudders.",
+   "s": "The false altar shudders.",
    "kind": "T",
    "loc": [
     "src/cult/missions/RivalBase.hx"
@@ -21412,7 +21637,7 @@
    "field": "log"
   },
   {
-   "s": "The rival sanctum collapses.",
+   "s": "The false altar collapses.",
    "kind": "T",
    "loc": [
     "src/cult/missions/RivalBase.hx"
@@ -21422,7 +21647,7 @@
    "field": "log"
   },
   {
-   "s": "The raid brings {loot} to the base.",
+   "s": "The raid brings {loot} to the Sanctum.",
    "kind": "T",
    "loc": [
     "src/cult/missions/RivalBase.hx"
@@ -21434,7 +21659,7 @@
    "field": "logsg"
   },
   {
-   "s": "Base Defense (Group)",
+   "s": "Sanctum Defense (Group)",
    "kind": "N",
    "loc": [
     "src/cult/missions/TeamBaseDefense.hx"
@@ -21454,7 +21679,7 @@
    "field": "note"
   },
   {
-   "s": "The team breaches the base.",
+   "s": "The team breaches the Sanctum.",
    "kind": "T",
    "loc": [
     "src/cult/missions/TeamBaseDefense.hx"
@@ -21645,7 +21870,7 @@
    "field": "name"
   },
   {
-   "s": "Anonymous feeds trade photographs of your initiates leaving the same doors. A rival cult hands out the captions.",
+   "s": "Anonymous feeds trade photographs of your initiates leaving the same doors. A haeresis hands out the captions.",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/HereticalOrdeal.hx"
@@ -21725,7 +21950,7 @@
    "field": "name"
   },
   {
-   "s": "A rival cult files petitions against your front companies, one filing for each of your names.",
+   "s": "A haeresis files petitions against your front companies, one filing for each of your names.",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/HereticalOrdeal.hx"
@@ -21765,7 +21990,7 @@
    "field": "name"
   },
   {
-   "s": "Sworn statements place your initiates at scenes they never visited. The rival lawyers keep the originals.",
+   "s": "Sworn statements place your initiates at scenes they never visited. The heretics' lawyers keep the originals.",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/HereticalOrdeal.hx"
@@ -21775,7 +22000,7 @@
    "field": "note"
   },
   {
-   "s": "The affidavits are discredited. The rival lawyers are reassigned to cases elsewhere.",
+   "s": "The affidavits are discredited. The heretics' lawyers are reassigned to cases elsewhere.",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/HereticalOrdeal.hx"
@@ -21805,7 +22030,7 @@
    "field": "name"
   },
   {
-   "s": "A rival cult buys the debts of your suppliers and calls them in on the same morning.",
+   "s": "A haeresis buys the debts of your suppliers and calls them in on the same morning.",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/HereticalOrdeal.hx"
@@ -21825,7 +22050,7 @@
    "field": "success"
   },
   {
-   "s": "The suppliers fold. Shipments for the base are lost in the shuffle.",
+   "s": "The suppliers fold. Shipments for the Sanctum are lost in the shuffle.",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/HereticalOrdeal.hx"
@@ -21845,7 +22070,7 @@
    "field": "name"
   },
   {
-   "s": "Orders go missing, invoices come back wrong, and a rival cult has a hand in every clerical error.",
+   "s": "Orders go missing, invoices come back wrong, and a haeresis has a hand in every clerical error.",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/HereticalOrdeal.hx"
@@ -21885,7 +22110,7 @@
    "field": "name"
   },
   {
-   "s": "A council committee meets behind closed doors to discuss your cult. A rival cult wrote the agenda.",
+   "s": "A council committee meets behind closed doors to discuss your cult. A haeresis wrote the agenda.",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/HereticalOrdeal.hx"
@@ -21905,7 +22130,7 @@
    "field": "success"
   },
   {
-   "s": "The committee finds against you. Police officers begin asking about the base.",
+   "s": "The committee finds against you. Police officers begin asking about the Sanctum.",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/HereticalOrdeal.hx"
@@ -21925,7 +22150,7 @@
    "field": "name"
   },
   {
-   "s": "A rival cult counts the votes it owns and the votes it can buy. All of them are meant for you.",
+   "s": "A haeresis counts the votes it owns and the votes it can buy. All of them are meant for you.",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/HereticalOrdeal.hx"
@@ -21935,7 +22160,7 @@
    "field": "note"
   },
   {
-   "s": "The votes drift away. The rival cult is out of favours.",
+   "s": "The votes drift away. The haeresis is out of favours.",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/HereticalOrdeal.hx"
@@ -22338,7 +22563,7 @@
    "field": "name"
   },
   {
-   "s": "Attack Rival Base",
+   "s": "Raze the False Altar",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/RivalAttack.hx"
@@ -22348,7 +22573,7 @@
    "field": "name"
   },
   {
-   "s": "Attack {cult}",
+   "s": "Raze {cult}",
    "kind": "T",
    "loc": [
     "src/cult/ordeals/RivalAttack.hx"
@@ -22360,7 +22585,7 @@
    "field": "name"
   },
   {
-   "s": "Research Rival Cult",
+   "s": "Unmask the Heretics",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/RivalResearch.hx"
@@ -22370,7 +22595,7 @@
    "field": "name"
   },
   {
-   "s": "Find names, habits, and finally the rival base.",
+   "s": "Find names, habits, and finally the false altar.",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/RivalResearch.hx"
@@ -22393,7 +22618,7 @@
    "field": "log"
   },
   {
-   "s": "Research {cult}",
+   "s": "Unmask {cult}",
    "kind": "T",
    "loc": [
     "src/cult/ordeals/RivalResearch.hx"
@@ -22405,7 +22630,7 @@
    "field": "name"
   },
   {
-   "s": "Strike Rival Cult",
+   "s": "Cull the Heretics",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/RivalStrike.hx"
@@ -22415,7 +22640,7 @@
    "field": "name"
   },
   {
-   "s": "Kill marked members of the rival in the city.",
+   "s": "Kill the marked heretics in the city.",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/RivalStrike.hx"
@@ -22425,7 +22650,7 @@
    "field": "note"
   },
   {
-   "s": "Strike {cult}",
+   "s": "Cull {cult}",
    "kind": "T",
    "loc": [
     "src/cult/ordeals/RivalStrike.hx"
@@ -27404,7 +27629,7 @@
    "field": "log"
   },
   {
-   "s": "The team closes on Cor Nefandum. Defend the base before the timer expires.",
+   "s": "The team closes on Cor Nefandum. Defend the Sanctum before the timer expires.",
    "kind": "T",
    "loc": [
     "src/game/Team.hx"
@@ -28887,7 +29112,7 @@
    ],
    "vars": [],
    "where": "Necronomicon.action",
-   "field": "log"
+   "field": "narrative"
   },
   {
    "s": "nutrients",
@@ -30244,10 +30469,11 @@
    "field": "spawnMessage"
   },
   {
-   "s": "base organ",
+   "s": "organ",
    "kind": "N",
    "loc": [
-    "src/objects/base/BaseOrganObject.hx"
+    "src/objects/base/BaseOrganObject.hx",
+    "src/ui/hud/FormaHud.hx"
    ],
    "vars": [],
    "where": "BaseOrganObject.init",
@@ -32236,24 +32462,6 @@
    ],
    "vars": [],
    "where": "Cult.updateStats"
-  },
-  {
-   "s": "Base",
-   "kind": "T",
-   "loc": [
-    "src/ui/Cult.hx"
-   ],
-   "vars": [],
-   "where": "Cult.updateSummary"
-  },
-  {
-   "s": "Rival cults",
-   "kind": "T",
-   "loc": [
-    "src/ui/Cult.hx"
-   ],
-   "vars": [],
-   "where": "Cult.updateSummary"
   },
   {
    "s": "[revealed {n}/3, destroyed]",
@@ -35247,15 +35455,6 @@
    "where": "FormaHud.renderLedger"
   },
   {
-   "s": "Custodes",
-   "kind": "T",
-   "loc": [
-    "src/ui/hud/FormaHud.hx"
-   ],
-   "vars": [],
-   "where": "FormaHud.renderLedger"
-  },
-  {
    "s": "Pressure",
    "kind": "T",
    "loc": [
@@ -35398,15 +35597,6 @@
   },
   {
    "s": "move",
-   "kind": "T",
-   "loc": [
-    "src/ui/hud/FormaHud.hx"
-   ],
-   "vars": [],
-   "where": "FormaHud.renderKeys"
-  },
-  {
-   "s": "organ",
    "kind": "T",
    "loc": [
     "src/ui/hud/FormaHud.hx"

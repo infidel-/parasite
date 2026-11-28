@@ -723,7 +723,7 @@ class FormaHud
       var reason = base.validateBuild(base.selectedType, base.cursorX, base.cursorY);
       if (reason == '' &&
           !base.resources.canAfford(CultBaseConst.buildCost(base.selectedType)))
-        reason = T('Not enough base resources.');
+        reason = T('Not enough flesh, blood or bone.');
       return { act: BUILD, reason: reason, organ: null };
     }
 
@@ -789,7 +789,7 @@ class FormaHud
           var cost = CultBaseConst.buildCost(RIBGATE);
           if (reason == '' &&
               !base.resources.canAfford(cost))
-            reason = T('Not enough base resources.');
+            reason = T('Not enough flesh, blood or bone.');
           ret.push({
             label: T('Grow {organ}', { organ: Loc.tr(CultBaseConst.name(RIBGATE)) }),
             cost: cost,

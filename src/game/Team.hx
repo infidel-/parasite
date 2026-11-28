@@ -100,7 +100,7 @@ class Team extends FSM<_TeamState, _TeamFlag>
 
       base.startDefense(new TeamBaseDefense(game));
       game.message({
-        text: T('The team closes on Cor Nefandum. Defend the base before the timer expires.'),
+        text: T('The team closes on Cor Nefandum. Defend the Sanctum before the timer expires.'),
         col: 'alert'
       });
       return true;

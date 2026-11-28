@@ -40,8 +40,8 @@ class RivalBase extends Mission
     {
       super.init();
       type = MISSION_COMBAT;
-      name = N('Rival Base');
-      note = N('Destroy the rival sanctum and kill its defenders.');
+      name = N('False Altar');
+      note = N('Destroy the false altar and kill its defenders.');
       rivalCultID = -1;
       spawned = false;
       organs = [];
@@ -396,7 +396,7 @@ class RivalBase extends Mission
   function spawnSanctumGroup(x: Int, y: Int): RivalBaseOrgan
     {
       var icon = getSanctumIcon();
-      var organ = new RivalBaseOrgan(RIVAL_SANCTUM, N('rival sanctum'),
+      var organ = new RivalBaseOrgan(RIVAL_SANCTUM, N('false altar'),
         game.area.id, x, y, SANCTUM_W, SANCTUM_H, SANCTUM_HEALTH, icon);
       organs.push(organ);
 
@@ -435,13 +435,13 @@ class RivalBase extends Mission
       if (organ.health > 0)
         {
           refreshOrganObjects(organ);
-          game.log(T('The sanctum shudders.'));
+          game.log(T('The false altar shudders.'));
           return;
         }
       organ.health = 0;
       organ.destroyed = true;
       refreshOrganObjects(organ);
-      game.log(T('The rival sanctum collapses.'));
+      game.log(T('The false altar collapses.'));
     }
 
 // refreshes visible object parts linked to rival organ
@@ -472,7 +472,7 @@ class RivalBase extends Mission
       var base = game.cults[0].base;
       var loot = new CultBaseResources(CultConst.RIVAL_LOOT, CultConst.RIVAL_LOOT, CultConst.RIVAL_LOOT);
       base.resources.add(loot, base.stockpileCap());
-      game.logsg(T('The raid brings {loot} to the base.', { loot: loot.text() }));
+      game.logsg(T('The raid brings {loot} to the Sanctum.', { loot: loot.text() }));
 
       // every body in the mission area is the raid's
       BaseDefenseLogic.loadBodiesIntoStorage(game, 0);

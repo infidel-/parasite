@@ -18,9 +18,9 @@ Started by the player from the cult window. Random member picks prefer the given
 | Metamorphosis, Phase I | 1 member, level 3 (cult level 1 with exactly one level 3 member) | none; the Necronomicon mission: take the book from the university library's archive, past the librarian's elder sign, and leave the library with it |
 | Metamorphosis, Phase II | 1 member, level 3 (after Phase I, cult level 1 with no base, player in a habitat) | none; the player channels three ritual stages from the cult window, each in the habitat where the ordeal began and each closed by a vision (a rival cult, the Corpus Basilica, the Heart's birth); the third creates Cor Nefandum and two rival cults |
 | Reap the Unwary | 2 members, exactly level 1 (needs Cor Nefandum with a working body storage organ) | 2 random types among media/lawfare/corporate/political/money: 2 power each for non-money types<br>Money: 100000 if money type is picked |
-| Research Rival Cult | 2 random members, level 1 (one per active rival not yet fully revealed; 3 successes reveal its base) | 1 random type among media/lawfare/corporate/political/money: 2 power<br>Money: 40000 if money type is picked |
-| Strike Rival Cult | 2 random members, level 1 (one per rival revealed at least once that has members besides its leader, one strike per rival at a time) | none; completes through the strike mission (up to 3 of the rival's members, never its leader, marked in a city area). Success: they leave the roster, pressure -5. Failure: 15% chance the rival recruits a level 1 member |
-| Attack Rival Base | 0 (one per fully revealed rival with a known base) | none; completes through the rival base mission |
+| Unmask the Heretics | 2 random members, level 1 (one per active haeresis not yet fully unmasked; 3 successes reveal its false altar) | 1 random type among media/lawfare/corporate/political/money: 2 power<br>Money: 40000 if money type is picked |
+| Cull the Heretics | 2 random members, level 1 (one per rival revealed at least once that has members besides its leader, one strike per rival at a time) | none; completes through the Marked Heretics mission (up to 3 of the rival's members, never its leader, marked in a city area). Success: they leave the roster, pressure -5. Failure: 15% chance the rival recruits a level 1 member |
+| Raze the False Altar | 0 (one per fully unmasked haeresis with a known false altar) | none; completes through the False Altar mission |
 
 ## Profane Ordeals
 
@@ -78,11 +78,11 @@ Price tier: 15 power and 60000 money if the cult has a level 3 member, else 10 a
 | Hostile Acquisition, Quiet Sabotage (corporate) | 0 required (2 random level 1 members assigned) | corporate power 5/10/15 or money 20000/40000/60000, or the strike mission |
 | Hearing in Closed Session, Whip Count (political) | 0 required (2 random level 1 members assigned) | political power 5/10/15 or money 20000/40000/60000, or the strike mission |
 
-## Base Defense Ordeals
+## Sanctum Defense Ordeals
 
 Profane ordeals forced by an attack on Cor Nefandum. Each runs a 12-turn timer; if it expires, the heart organ is destroyed.
 
 | Ordeal Name | Required Members | Power Requirements |
 | --- | --- | --- |
-| Defend Cor Nefandum | 0 (a rival cult's attack pressure reaches 30) | none; completes through the base defense mission |
-| Defend Cor Nefandum (The Group) | 0 (a Group team attacks the base) | none; completes through the team base defense mission |
+| Defend Cor Nefandum | 0 (a rival cult's attack pressure reaches 30) | none; completes through the Sanctum Defense mission |
+| Defend Cor Nefandum (The Group) | 0 (a Group team attacks the base) | none; completes through the Sanctum Defense (Group) mission |

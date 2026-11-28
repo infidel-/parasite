@@ -29,7 +29,7 @@ class BaseOrganObject extends AreaObject
     {
       super.init();
       type = 'base_organ';
-      name = N('base organ');
+      name = N('organ');
       isStatic = true;
       basePartIndex = 0;
       imageName = CultBaseConst.IMAGE_NAME;

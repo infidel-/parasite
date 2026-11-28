@@ -32,7 +32,7 @@ class RivalBaseOrganObject extends AreaObject
     {
       super.init();
       type = 'rival_base_organ';
-      name = N('rival sanctum');
+      name = N('false altar');
       isStatic = true;
       missionID = -1;
       organID = -1;

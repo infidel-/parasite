@@ -91,7 +91,7 @@ class CultBaseConst
         {
           case COR_NEFANDUM:
             return text(meta(type, N('Cor Nefandum'), 0, 0, 0, 2, 2, 4, false, false),
-              N('The heart of the base.'));
+              N('The heart of the Sanctum.'));
           case RIBWALL:
             return text(meta(type, N('Murus Costarum'), 0, 0, 3, 1, 1, 3, true, false),
               N('A wall of ribs. Blocks the way and the view. Counts as a defense.'),

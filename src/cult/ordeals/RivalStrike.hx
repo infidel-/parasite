@@ -31,11 +31,11 @@ class RivalStrike extends Ordeal
   public override function init()
     {
       super.init();
-      name = N('Strike Rival Cult');
+      name = N('Cull the Heretics');
       type = ORDEAL_COMMUNAL;
       requiredMembers = 2;
       rivalCultID = -1;
-      note = N('Kill marked members of the rival in the city.');
+      note = N('Kill the marked heretics in the city.');
     }
 
 // get custom name for display
@@ -66,7 +66,7 @@ class RivalStrike extends Ordeal
           actions.push({
             id: 'rivalStrike',
             type: ACTION_CULT,
-            name: T('Strike {cult}', { cult: Loc.tr(rival.name) }),
+            name: T('Cull {cult}', { cult: Loc.tr(rival.name) }),
             energy: 0,
             obj: { rivalCultID: rival.id }
           });
