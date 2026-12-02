@@ -83,8 +83,8 @@ class Console
               // XXX chat|ch<stage>
               if (arr[0].length >= 2 && arr[0].substr(0, 2) == 'ch')
                 chatCommand(arr);
-              // XXX cult|cu commands
-              else if (arr[0] == 'cu' || arr[0] == 'cult')
+              // XXX cult commands
+              else if (arr[0] == 'cult')
                 cultConsole.run(cmd);
             }
         }

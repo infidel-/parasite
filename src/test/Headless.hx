@@ -27,7 +27,7 @@ class Headless
   // with every mod in parasite/dev on (tools/test.mjs lists them)
   static var NEW_GAMES = [ 'new', 'sandbox', 'mods' ];
   // a cult made by console on the s1 host: no preset starts one
-  static inline var CULT_START = 's1+cu_start+cu_members+cu_gr';
+  static inline var CULT_START = 's1+cult_stage_level1+cult_give_resources';
   // steps without a turn passing before a run counts as stuck
   static inline var STUCK = 300;
   // exit codes the runner reads: a known failure (tests/known.json) is reported but not counted

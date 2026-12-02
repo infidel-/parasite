@@ -28,131 +28,65 @@ class Cult
 // handles cult command routing
   public function run(cmd: String): Bool
     {
-      if (cmd.length < 2)
-        return false;
-      
       var arr = cmd.split(' ');
-      
-      // cu/cult - list sub-commands
-      if (arr[0] == 'cu' || arr[0] == 'cult')
+      if (arr[0] != 'cult')
+        return false;
+
+      // cult - list sub-commands
+      if (arr.length == 1)
         {
-          if (arr.length == 1)
-            {
-              log('Cult commands:');
-              log('cult stage [stage] [cult-name] - set the cult up at a stage, the earlier stages first (no stage: list them)');
-              log('cu/cult start - start the cult with the current human host as its leader');
-              log('cu/cult members - add 3-5 randomly generated followers');
-              log('cu/cult gr - give +10 all resources and +100k money');
-              log('cu/cult br [amount] - give base resources (default +100)');
-              log('cu/cult def [cultID] - add rival base defense ordeal');
-              log('cu/cult tdef - add team base defense ordeal');
-              log('cu/cult t - call cult turn');
-              log('cu/cult u1 - upgrade random level 1 follower to level 2');
-              log('cu/cult r [power] - recruit follower (default combat)');
-              log('cu/cult po [power] [idx] - add profane ordeal');
-              log('cu/cult meta [phase] - 1: mark Metamorphosis Phase I complete, 2: grow the base in the current habitat, skipping the Phase II ritual stages');
-              log('cu/cult occasio - open a random occasio choice window (no cult needed)');
-              return true;
-            }
-          
-          // cult stage - build a cult stage
-          if (arr[1] == 'stage')
-            {
-              stage.run(arr);
-              return true;
-            }
-
-          // cu/cult start - start the cult
-          if (arr[1] == 'start')
-            {
-              startCult();
-              return true;
-            }
-
-          // cu/cult members - add random followers
-          if (arr[1] == 'members')
-            {
-              addRandomFollowers();
-              return true;
-            }
-
-          // cu/cult gr - give resources
-          if (arr[1] == 'gr')
-            {
-              giveResources();
-              return true;
-            }
-
-          // cu/cult br - give base resources
-          if (arr[1] == 'br')
-            {
-              giveBaseResources(arr);
-              return true;
-            }
-
-          // cu/cult def - add base defense ordeal
-          if (arr[1] == 'def')
-            {
-              var rival = getBaseDefenseRival(arr);
-              if (rival != null)
-                addBaseDefenseOrdeal(rival);
-              return true;
-            }
-
-          // cu/cult tdef - add team base defense ordeal
-          if (arr[1] == 'tdef')
-            {
-              addTeamBaseDefenseOrdeal();
-              return true;
-            }
-          
-          // cu/cult t - advance cult turn
-          if (arr[1] == 't')
-            {
-              advanceTurn();
-              return true;
-            }
-
-          // cu/cult u1 - upgrade random level 1 member
-          if (arr[1] == 'u1')
-            {
-              upgradeRandomLevelOne();
-              return true;
-            }
-
-          // cu/cult r - recruit follower
-          if (arr[1] == 'r')
-            {
-              recruitFollower(arr);
-              return true;
-            }
-          
-          // cu/cult po - add profane ordeal
-          if (arr[1] == 'po')
-            {
-              addProfaneOrdeal(arr);
-              return true;
-            }
-
-          // cu/cult meta - metamorphosis shortcuts
-          if (arr[1] == 'meta')
-            {
-              metamorphosis(arr);
-              return true;
-            }
-
-          // cu/cult occasio - open a random occasio choice window for testing
-          if (arr[1] == 'occasio' || arr[1] == 'occ')
-            {
-              showRandomOccasio();
-              return true;
-            }
-
-          log('Unknown cult command: ' + arr[1]);
+          log('Cult commands:');
+          log('cult stage [stage] [cult-name] - set the cult up at a stage, the earlier stages first (no stage: list them)');
+          log('cult give resources - give +10 all resources and +100k money');
+          log('cult give base-resources [amount] - give base resources (default +100)');
+          log('cult turn - call cult turn');
+          log('cult u1 - upgrade random level 1 follower to level 2');
+          log('cult recruit [power] - recruit follower (default combat)');
+          log('cult profane-ordeal [power] [idx] - add profane ordeal (no power: list powers, no idx: list its ordeals)');
+          log('cult occasio - open a random occasio choice window (no cult needed)');
           return true;
         }
-      
-      return false;
+
+      switch (arr[1])
+        {
+          // cult stage - build a cult stage
+          case 'stage':
+            stage.run(arr);
+
+          // cult give - give resources or base resources
+          case 'give':
+            if (arr.length >= 3 &&
+                arr[2] == 'resources')
+              giveResources();
+            else if (arr.length >= 3 &&
+                arr[2] == 'base-resources')
+              giveBaseResources(arr);
+            else log('Usage: cult give resources|base-resources [amount]');
+
+          // cult turn - advance cult turn
+          case 'turn':
+            advanceTurn();
+
+          // cult u1 - upgrade random level 1 member
+          case 'u1':
+            upgradeRandomLevelOne();
+
+          // cult recruit - recruit follower
+          case 'recruit':
+            recruitFollower(arr);
+
+          // cult profane-ordeal - add profane ordeal
+          case 'profane-ordeal':
+            addProfaneOrdeal(arr);
+
+          // cult occasio - open a random occasio choice window for testing
+          case 'occasio', 'occ':
+            showRandomOccasio();
+
+          default:
+            log('Unknown cult command: ' + arr[1]);
+        }
+      return true;
     }
 
 // start the cult with the current host as its leader
@@ -181,14 +115,14 @@ class Cult
 
 // add 3-5 randomly generated followers to the cult.
 // RecruitFollower builds a properly-jobbed AIData per power type (a bare CivilianAI would keep
-// job 'undefined' and be rejected), so reuse it as the generator like `cu r` does. the ordeal is
+// job 'undefined' and be rejected), so reuse it as the generator like `cult recruit` does. the ordeal is
 // discarded and never enters cult.ordeals.list, so it locks no members (see Cult.getFreeMembers)
   public function addRandomFollowers()
     {
       var cult = game.cults[0];
       if (cult.state != CULT_STATE_ACTIVE)
         {
-          log('No active cult. Use cu start first.');
+          log('No active cult. Use cult stage level1 first.');
           return;
         }
 
@@ -279,12 +213,12 @@ class Cult
         }
 
       var amount = 100;
-      if (arr.length >= 3)
+      if (arr.length >= 4)
         {
-          var parsed = Std.parseInt(arr[2]);
+          var parsed = Std.parseInt(arr[3]);
           if (parsed == null)
             {
-              log('Invalid base resource amount: ' + arr[2]);
+              log('Invalid base resource amount: ' + arr[3]);
               return;
             }
           amount = parsed;
@@ -326,44 +260,6 @@ class Cult
       return true;
     }
 
-// marks metamorphosis phase I complete, or gives the phase II ritual's result at once in the current habitat
-  function metamorphosis(arr: Array<String>)
-    {
-      var cult = game.cults[0];
-      if (cult.state != CULT_STATE_ACTIVE)
-        {
-          log('Cult is not active.');
-          return;
-        }
-      if (arr.length < 3 ||
-          (arr[2] != '1' && arr[2] != '2'))
-        {
-          log('Usage: cu meta [1|2]');
-          return;
-        }
-      if (arr[2] == '1')
-        {
-          cult.metamorphosisPhaseIComplete = true;
-          log('Metamorphosis Phase I marked complete.');
-          return;
-        }
-      if (cult.base != null)
-        {
-          log('Cult already has a base.');
-          return;
-        }
-      if (game.location != LOCATION_AREA ||
-          !game.area.isHabitat)
-        {
-          log('The ritual must finish in a habitat.');
-          return;
-        }
-      // skips the ritual's stages and visions straight to its result
-      var o = new MetamorphosisPhaseII(game);
-      cult.ordeals.list.push(o);
-      o.success();
-    }
-
 // adds a team base defense ordeal; false when the cult has no base, one is running or the team refuses
   public function addTeamBaseDefenseOrdeal(): Bool
     {
@@ -391,36 +287,6 @@ class Cult
       game.updateHUD();
       log('Added team base defense ordeal.');
       return true;
-    }
-
-// returns rival cult for console-spawned base defense
-  function getBaseDefenseRival(arr: Array<String>): cult.Cult
-    {
-      if (arr.length >= 3)
-        {
-          var cultID = Std.parseInt(arr[2]);
-          if (cultID == null)
-            {
-              log('Invalid rival cult ID.');
-              return null;
-            }
-          var rival = game.getRivalCultByID(cultID);
-          if (rival == null ||
-              rival.state != CULT_STATE_ACTIVE)
-            {
-              log('No active rival cult with ID ' + cultID + '.');
-              return null;
-            }
-          return rival;
-        }
-
-      var rivals = game.getRivalCults(true);
-      if (rivals.length == 0)
-        {
-          log('No active rival cult found.');
-          return null;
-        }
-      return rivals[Std.random(rivals.length)];
     }
 
 // call next cult turn

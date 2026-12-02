@@ -12,7 +12,8 @@ states, broken invariants and saves that do not survive a load.
 
 Arguments are `--suite all|smoke|fuzz|compat|roundtrip|continue|loc|tutorial|timeline|endgame|cult|scenario`, `--start new,s1,save/<file>`
 (a start is `new`, `sandbox`, `mods`, a preset or a fixture, then console commands chained with `+`,
-`_` for a space: `s1+cu_start+cu_members`),
+`_` for a space: `s1+cult_stage_level1`, `new+cult_stage_level2-rival-attack`; `cult stage` runs whatever earlier
+stage is missing, so one command reaches any cult state),
 `--seed N`, `--count N`, `--steps N`, and for the tutorial `--goal GOAL_X` (default
 `SCENARIO_ALIEN_FIND_SHIP`, quick `GOAL_TRAVEL_EVENT`) and `--reach GOAL=N,...` (`kind:GOAL=N`
 counts that kind's runs alone, as `timeline:PROGRESS_TIMELINE=1`), `--save-at GOAL`
@@ -168,7 +169,7 @@ to the end of the game:
   changed none of the three; getting it out alive is the guarded-area problem of the lab runs.
 
 **The cult policy** (`cult:<start>:<seed>:<steps>`) plays from a cult made by console on the `s1`
-host (`s1+cu_start+cu_members+cu_gr`, no preset starts one) and from three cult fixtures (the cult
+host (`s1+cult_stage_level1+cult_give_resources`, no preset starts one) and from three cult fixtures (the cult
 base, the rival base, cult8):
 - **The window.** Each action is tried once a turn. It funds a running ordeal first (`spend.*`).
   On odd seeds it then starts a new one through Initiate and its submenus. Even seeds leave the

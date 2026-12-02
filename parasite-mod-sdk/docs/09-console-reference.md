@@ -105,21 +105,35 @@ alone lists them in-game.
 | `ch3`   | ch1 + host max affinity and consent                   |
 | `ch4`   | active chat target gets full consent (needs a target) |
 
-## Cult subcommands (`cu`/`cult <sub>`, debug)
+## Cult subcommands (`cult <sub>`, debug)
 
-All cult subcommands act on the first player cult (`game.cults[0]`); they print
-`No cult found.` if none exists. `cu`/`cult` alone lists them in-game.
+All cult subcommands act on the player cult (`game.cults[0]`). `cult` alone lists them in-game.
 
 | Command            | Effect                                                             |
 |--------------------|--------------------------------------------------------------------|
-| `cu gr`            | give +10 to all cult resources and +100k money                     |
-| `cu br [amount]`   | give base resources — +flesh/blood/bone (default 100)              |
-| `cu def [cultID]`  | add a rival base-defense ordeal (random active rival if no ID)     |
-| `cu tdef`          | add a team base-defense ordeal                                     |
-| `cu t`             | advance one cult turn                                              |
-| `cu u1`            | upgrade a random free level-1 follower to level 2                  |
-| `cu r [power]`     | recruit a follower — power is `combat`/`media`/`lawfare`/`corporate`/`political` (default `combat`) |
-| `cu po [power] [idx]` | add a profane ordeal — `po` lists powers, `po <power>` lists that power's ordeals, `po <power> <idx>` adds one |
+| `cult stage [stage] [cult-name]` | set the cult up at a stage, running whatever earlier stage is missing first; `cult stage` alone lists the stages |
+| `cult give resources` | give +10 to all cult resources and +100k money                  |
+| `cult give base-resources [amount]` | give base resources — +flesh/blood/bone (default 100) |
+| `cult turn`        | advance one cult turn                                              |
+| `cult u1`          | upgrade a random free level-1 follower to level 2                  |
+| `cult recruit [power]` | recruit a follower — power is `combat`/`media`/`lawfare`/`corporate`/`political` (default `combat`) |
+| `cult profane-ordeal [power] [idx]` | add a profane ordeal — no power lists the powers, no idx lists that power's ordeals |
+| `cult occasio`     | open a random occasio choice window (no cult needed)               |
+
+The stages, in chain order:
+
+| Stage | State |
+|-------|-------|
+| `level1` | the cult started (a human host made first if needed), with its first followers |
+| `level1-max` | level1 + a full roster at the level caps, the best BazaarNet gear and weapon skills |
+| `level1-library` | level1 + Metamorphosis Phase I started, standing on the library in region mode |
+| `level1-ritual` | level1 + Phase I done, standing in a microhabitat ready for Phase II |
+| `level2` | Phase II done: Cor Nefandum and the rival cults, standing in the base |
+| `level2-rival [cult-name]` | level2 + a rival cult added (the named one or a random one) |
+| `level2-defense` | level2 + a base defense against a random rival |
+| `level2-team-defense` | level2 + a base defense against the group team |
+| `level2-rival-attack [cult-name]` | level2 + Raze the False Altar on the named or a random rival, standing on its base in region mode |
+| `level2-max` | level2 + a full roster at the level caps, random BazaarNet gear and weapon skills |
 
 ## Useful checks while developing a mod
 

@@ -24,15 +24,15 @@ class Scenarios
 {
   public static var list: Map<String, _Scenario> = [
     'ovum-leader' => {
-      start: 's2+cu_start',
+      start: 's2+cult_stage_level1',
       run: ovumLeader,
     },
     'ovum-member' => {
-      start: 's2+cu_start+cu_members',
+      start: 's2+cult_stage_level1',
       run: ovumMember,
     },
     'expiry-member' => {
-      start: 's2+cu_start+cu_members',
+      start: 's2+cult_stage_level1',
       run: expiryMember,
     },
     'npc-reenter' => {
@@ -48,11 +48,11 @@ class Scenarios
       run: regionLoadOrgan,
     },
     'defense-leader-dies' => {
-      start: BASE + '+cu_tdef',
+      start: BASE + '+cult_stage_level2-team-defense',
       run: defenseLeaderDies,
     },
     'defense-wave-gone' => {
-      start: BASE + '+cu_tdef',
+      start: BASE + '+cult_stage_level2-team-defense',
       run: defenseWaveGone,
     },
     'base-leave-custos' => {
@@ -60,23 +60,23 @@ class Scenarios
       run: baseLeaveCustos,
     },
     'base-build' => {
-      start: BASE + '+cu_br_200',
+      start: BASE + '+cult_give_base-resources_200',
       run: baseBuild,
     },
     'base-tend' => {
-      start: BASE + '+cu_br_300',
+      start: BASE + '+cult_give_base-resources_300',
       run: baseTend,
     },
     'base-custos' => {
-      start: BASE + '+cu_br_200',
+      start: BASE + '+cult_give_base-resources_200',
       run: baseCustos,
     },
     'defense-rival' => {
-      start: BASE + '+cu_br_100+cu_def',
+      start: BASE + '+cult_give_base-resources_100+cult_stage_level2-defense',
       run: defenseRival,
     },
     'defense-timeout' => {
-      start: BASE + '+cu_def',
+      start: BASE + '+cult_stage_level2-defense',
       run: defenseTimeout,
     },
     'ambush-base-turn' => {
@@ -84,7 +84,7 @@ class Scenarios
       run: ambushBaseTurn,
     },
     'base-economy' => {
-      start: BASE + '+cu_br_50',
+      start: BASE + '+cult_give_base-resources_50',
       run: baseEconomy,
     },
     'rival-lifecycle' => {
@@ -96,11 +96,11 @@ class Scenarios
       run: rivalRaid,
     },
     'heretical-ordeal' => {
-      start: BASE + '+cu_members',
+      start: BASE + RECRUITS,
       run: hereticalOrdeal,
     },
     'rival-strike' => {
-      start: BASE + '+cu_members',
+      start: BASE + RECRUITS,
       run: rivalStrike,
     },
     'npc-discovered' => {
@@ -108,23 +108,23 @@ class Scenarios
       run: npcDiscovered,
     },
     'summon-organs' => {
-      start: 's1+cu_start+cu_members',
+      start: 's1+cult_stage_level1',
       run: summonOrgans,
     },
     'phase2-outside' => {
-      start: 's2+cu_start',
+      start: 's2+cult_stage_level1',
       run: phase2Outside,
     },
     'phase2-ritual' => {
-      start: 's22+cu_start',
+      start: 's22+cult_stage_level1',
       run: phase2Ritual,
     },
     'phase1-library' => {
-      start: 's2+cu_start+cu_members',
+      start: 's2+cult_stage_level1',
       run: phase1Library,
     },
     'phase1-held' => {
-      start: 's2+cu_start+cu_members',
+      start: 's2+cult_stage_level1',
       run: phase1Held,
     },
     'ambush-base' => {
@@ -140,11 +140,11 @@ class Scenarios
       run: despawnTarget,
     },
     'kill-target' => {
-      start: 's1+cu_start+cu_members',
+      start: 's1+cult_stage_level1',
       run: killTarget,
     },
     'ordeal-member-dies' => {
-      start: 's2+cu_start+cu_members',
+      start: 's2+cult_stage_level1',
       run: ordealMemberDies,
     },
     'region-effects' => {
@@ -162,6 +162,8 @@ class Scenarios
   ];
   // the fixture with a cult base, standing in its habitat
   static inline var BASE = 'save/habitat-cult-base-t108-v0.21.json.gz';
+  // four more recruits for the scenarios that lock several members at once
+  static inline var RECRUITS = '+cult_recruit+cult_recruit+cult_recruit+cult_recruit';
   // the in-memory save slot the load scenarios use (Headless keeps 5 and 93-94)
   static inline var SLOT = 95;
 
@@ -278,7 +280,7 @@ class Scenarios
       var base = c.base;
       if (base == null ||
           base.activeDefenseMissionID < 0)
-        return [ 'cu tdef started no team base defense' ];
+        return [ 'cult stage level2-team-defense started no team base defense' ];
       var host = game.player.host;
       var rec = (host != null ? c.getMemberByID(host.id) : null);
       if (rec == null)
@@ -307,7 +309,7 @@ class Scenarios
       var base = game.cults[0].base;
       if (base == null ||
           base.activeDefenseMissionID < 0)
-        return [ 'cu tdef started no team base defense' ];
+        return [ 'cult stage level2-team-defense started no team base defense' ];
       var area = game.area;
       if (area.id != base.areaID)
         return [ 'the fixture does not stand in the base habitat' ];
@@ -1067,9 +1069,9 @@ class Scenarios
           ordeal = cast o;
       if (base == null ||
           ordeal == null)
-        return [ 'cu def started no base defense' ];
+        return [ 'cult stage level2-defense started no base defense' ];
       if (ordeal.cultID < 0)
-        return [ 'cu def named no rival cult' ];
+        return [ 'cult stage level2-defense named no rival cult' ];
       var m: cult.missions.BaseDefense = cast ordeal.missions[0];
       var errs = [];
       // the console's resource cheat ignores the stockpile cap
@@ -1702,7 +1704,7 @@ class Scenarios
       var base = game.cults[0].base;
       if (base == null ||
           base.activeDefenseMissionID < 0)
-        return [ 'cu def started no base defense' ];
+        return [ 'cult stage level2-defense started no base defense' ];
       // no attacker comes: the ordeal's own timer is the only clock
       var errs = [];
       var ordeal: cult.Ordeal = null;
@@ -1889,7 +1891,7 @@ class Scenarios
             break;
           }
       if (m == null)
-        return [ 'cu members added no follower' ];
+        return [ 'cult stage level1 added no follower' ];
       var loc = game.area.findEmptyLocationNear(game.playerArea.x, game.playerArea.y, 3);
       var ai = game.area.spawnAI(m.type, loc.x, loc.y, false);
       ai.updateData(m, 'on spawn');

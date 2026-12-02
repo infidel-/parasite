@@ -178,7 +178,7 @@ class ConsoleCompletion
             { lit: 'watcher', next: [ { slot: '[level]' } ] },
             { lit: 'clear' },
           ] });
-          // cult sub-commands (shared by the cu/cult aliases)
+          // cult sub-commands
           // the rival names as literals, so the hint lists them
           var rivalNames = function(): Array<CompNode> return [
             for (id in const.CultConst.infos.keys()) { lit: id } ];
@@ -188,21 +188,17 @@ class ConsoleCompletion
               { lit: s.id, next: rivalNames() } : { lit: s.id });
           var cultSubs: Array<CompNode> = [
             { lit: 'stage', next: stages },
-            { lit: 'start' },
-            { lit: 'members' },
-            { lit: 'gr' },
-            { lit: 'br', next: [ { slot: '[amount]' } ] },
-            { lit: 'def', next: [ { slot: '[cultID]' } ] },
-            { lit: 'tdef' },
-            { lit: 't' },
+            { lit: 'give', next: [
+              { lit: 'resources' },
+              { lit: 'base-resources', next: [ { slot: '[amount]' } ] },
+            ] },
+            { lit: 'turn' },
             { lit: 'u1' },
-            { lit: 'r', next: [ { slot: '[power]' } ] },
-            { lit: 'po', next: [ { slot: '[power]', next: [ { slot: '[idx]' } ] } ] },
-            { lit: 'meta', next: [ { slot: '[phase]' } ] },
+            { lit: 'recruit', next: [ { slot: '[power]' } ] },
+            { lit: 'profane-ordeal', next: [ { slot: '[power]', next: [ { slot: '[idx]' } ] } ] },
             { lit: 'occasio' },
           ];
           rootChildren.push({ lit: 'cult', next: cultSubs });
-          rootChildren.push({ lit: 'cu', next: cultSubs });
           // finish <lose|alien|cult> - show game-over window
           rootChildren.push({ lit: 'finish', next: [
             { lit: 'lose' },
