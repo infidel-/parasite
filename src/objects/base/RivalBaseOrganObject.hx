@@ -17,6 +17,8 @@ class RivalBaseOrganObject extends AreaObject
   public var organID: Int;
   public var basePartIndex: Int;
   public var destroyed: Bool;
+  public var organType: _RivalBaseOrganType; // copied off the organ, so the 3D key outlives the mission
+  public var rivalInfoID: String;            // the haeresis's info id, copied for the same reason
 
   public function new(g: Game, vaid: Int, vx: Int, vy: Int, missionID: Int,
       organID: Int, ?basePartIndex: Int = 0)
@@ -41,6 +43,8 @@ class RivalBaseOrganObject extends AreaObject
       organID = -1;
       basePartIndex = 0;
       destroyed = false;
+      organType = null;
+      rivalInfoID = null;
       imageName = CultBaseConst.IMAGE_NAME;
       syncOrganImage();
     }
@@ -55,6 +59,8 @@ class RivalBaseOrganObject extends AreaObject
       if (organ != null)
         {
           destroyed = organ.destroyed;
+          organType = organ.type;
+          rivalInfoID = game.getRivalCultByID(getMission().rivalCultID).rivalInfoID;
           icon = organ.icon;
           if (isDestroyed())
             imageName = CultBaseConst.DESTROYED_IMAGE_NAME;
@@ -77,14 +83,14 @@ class RivalBaseOrganObject extends AreaObject
     }
 
 // the 3D prop key: an altar's per rival info (its other parts draw nothing), a ward's and a snare's
-// shared, `_broken` once destroyed
+// shared, `_broken` once destroyed. read off the copied fields only, so a lair whose raid has ended
+// (leader dead, raid won or lost) keeps its props and never falls back to the 2D sprite
   public override function getModelKey(): String
     {
-      var organ = getOrgan();
-      if (organ == null)
+      if (organType == null)
         return type;
       var broken = (isDestroyed() ? '_broken' : '');
-      switch (organ.type)
+      switch (organType)
         {
           case RIVAL_WARD:
             return 'cult_rival_ward' + broken;
@@ -94,8 +100,7 @@ class RivalBaseOrganObject extends AreaObject
         }
       if (basePartIndex != 0)
         return 'cult_rival_part';
-      var rival = game.getRivalCultByID(getMission().rivalCultID);
-      return 'cult_rival_' + rival.rivalInfoID + broken;
+      return 'cult_rival_' + rivalInfoID + broken;
     }
 
 // rival base organs are known mission targets

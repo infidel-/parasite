@@ -227,7 +227,9 @@ ones that call it.
   round the altar and 2 snares on the entry path (`spawnDefenses`): 1×1 `RIVAL_WARD`/`RIVAL_TRAP` organs
   through `RivalBaseOrganObject`, whose `turn` shoots / `frob` slimes the player's side (player
   cultists, custodes, the host) at `CultConst.RIVAL_DEFENSE_LEVEL` on the base organs' tables. They
-  never count toward the win (`sanctumDown` reads the altar only).
+  never count toward the win (`sanctumDown` reads the altar only). Invariant: a lair object's 3D key is
+  self-contained (`organType`/`rivalInfoID` copied on spawn), so the props outlive the raid (leader death,
+  win, loss) and never fall back to the 2D sprite; the objects themselves stay, inert.
 - Scenarios: `rival-lifecycle`, `rival-raid`, `heretical-ordeal`, `rival-strike`.
 
 **Timeline**: `scenario/Timeline.hx`, `Event.hx`, `Location.hx`, `NPC.hx`, `Scenario*.hx`

@@ -21,6 +21,10 @@ Known open work, deferred on purpose. Remove an entry when it is done.
 
 ## Cult
 
+- **A dead leader wipes the ordeals without failing them.** `Cult.destroy` (`src/cult/Cult.hx`) sets
+  `ordeals.list = []`, so no `onFail` hook runs (a RivalBase raid's failed-raid recruit roll, any ordeal's
+  cleanup). The lair props survive it since their 3D key is self-contained; anything else that reads its
+  mission back from the ordeal list goes orphan the same way.
 - **A custos can't be crafted on a Porta Costarum from Forma.** With a custos picked, Enter or a click on
   a gate opens the tend menu (an organ is there), though `validateCustos` allows the tile. A tend row
   "Craft <custos> here" or a modifier would cover it.
