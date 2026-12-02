@@ -2,7 +2,10 @@
 package objects.base;
 
 import ai.AI;
+import ai.CommonLogic;
 import const.CultBaseConst;
+import const.CultConst;
+import effects.Slime;
 import cult.base.RivalBaseOrgan;
 import cult.missions.RivalBase;
 import game.Game;
@@ -191,10 +194,99 @@ class RivalBaseOrganObject extends AreaObject
         }
     }
 
-// can actors walk through this object tile?
+// a ward shoots the nearest of the player's side down its four lines, once a turn
+  public override function turn()
+    {
+      var organ = getOrgan();
+      if (organ == null ||
+          organ.destroyed ||
+          organ.type != RIVAL_WARD)
+        return;
+      var target: AI = null;
+      var best = 999;
+      for (dir in [ { dx: 0, dy: -1 }, { dx: 1, dy: 0 }, { dx: 0, dy: 1 }, { dx: -1, dy: 0 } ])
+        {
+          var tx = x + dir.dx;
+          var ty = y + dir.dy;
+          var dist = 1;
+          while (dist < best &&
+              game.area.canSeeThrough(tx, ty))
+            {
+              var ai = game.area.getAI(tx, ty);
+              if (isRivalFoe(ai))
+                {
+                  target = ai;
+                  best = dist;
+                  break;
+                }
+              tx += dir.dx;
+              ty += dir.dy;
+              dist++;
+            }
+        }
+      if (target == null)
+        return;
+      var dmg = CultBaseConst.turretDamage(CultConst.RIVAL_DEFENSE_LEVEL);
+      var weapon: WeaponInfo = {
+        isRanged: true,
+        skill: SKILL_ATTACK,
+        minDamage: dmg.min,
+        maxDamage: dmg.max,
+        textMiss: T('{attacker:The} tries to shoot a thorn at {target:the}, but misses.'),
+        textMissYou: T('{attacker:The} tries to shoot a thorn at you, but misses.'),
+        textHit: T('{attacker:The} shoots a thorn at {target:the} for {damage} damage.'),
+        textHitYou: T('{attacker:The} shoots a thorn at you for {damage} damage.'),
+        type: WEAPON_KINETIC,
+        projectile: 'needle',
+        canConceal: false,
+        sound: {
+          file: 'action-paralysis-spit',
+          radius: 8,
+          alertness: 12,
+        },
+      };
+      CommonLogic.logicAttack(
+        Attacker.fromObject(game, this, weapon, 100, true), {
+          game: game,
+          type: TARGET_AI,
+          ai: target
+        });
+    }
+
+// a snare slimes the player's side stepping on it and wears down
+  public override function frob(isPlayer: Bool, ai: AI): Int
+    {
+      var organ = getOrgan();
+      if (organ != null &&
+          !organ.destroyed &&
+          organ.type == RIVAL_TRAP &&
+          isRivalFoe(ai))
+        {
+          ai.onEffect(new Slime(game, CultBaseConst.trapSlime(CultConst.RIVAL_DEFENSE_LEVEL)));
+          onDamage(1, ai);
+        }
+      return 1;
+    }
+
+// returns whether an AI is on the player's side: a player cultist, a custos or the host
+  function isRivalFoe(ai: AI): Bool
+    {
+      return (
+        ai != null &&
+        ai.state != AI_STATE_DEAD &&
+        ai.state != AI_STATE_PRESERVED &&
+        (ai.isPlayerCultist() ||
+         ai.isCustos ||
+         ai.isPlayerHost())
+      );
+    }
+
+// can actors walk through this object tile? (a snare can be crossed)
   public override function isWalkable(): Bool
     {
-      return false;
+      var organ = getOrgan();
+      return (organ != null &&
+        organ.type == RIVAL_TRAP);
     }
 
 // can this object be attacked by player-side actors?

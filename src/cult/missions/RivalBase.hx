@@ -3,6 +3,7 @@ package cult.missions;
 
 import ai.AI;
 import ai.AIData;
+import const.CultBaseConst;
 import const.CultConst;
 import cult.base.CultBaseResources;
 import cult.base.RivalBaseOrgan;
@@ -73,6 +74,7 @@ class RivalBase extends Mission
             return;
           spawned = true;
           spawnSanctumGroup(loc.x, loc.y);
+          spawnDefenses(loc.x, loc.y);
           spawnGarrison(loc.x + 1, loc.y + 1);
         }
 
@@ -86,13 +88,91 @@ class RivalBase extends Mission
         success();
     }
 
-// returns whether every sanctum organ is destroyed
+// returns whether every sanctum organ is destroyed (wards and snares do not count)
   function sanctumDown(): Bool
     {
       for (organ in organs)
-        if (!organ.destroyed)
+        if (organ.type == RIVAL_SANCTUM &&
+            !organ.destroyed)
           return false;
       return true;
+    }
+
+// lays the lair's defenses: wards around the altar (one, plus one per four members, up to three) and
+// snares on the way in from the raid's entry
+  function spawnDefenses(altarX: Int, altarY: Int)
+    {
+      // snares along the path from the entry to the altar, at 40% and 70% of the way
+      var near = game.area.findEmptyLocationNear(altarX - 1, altarY + 1, 2);
+      var path = (near != null ?
+        game.area.getPath(game.playerArea.x, game.playerArea.y, near.x, near.y) : null);
+      if (path != null)
+        for (i in 0...CultConst.RIVAL_TRAPS)
+          {
+            var node = path[Std.int(path.length * (0.4 + 0.3 * i))];
+            if (canPlaceDefenseAt(node.x, node.y))
+              spawnDefense(RIVAL_TRAP, node.x, node.y);
+          }
+
+      // wards 2-4 tiles off the altar's centre, never touching each other
+      var size = game.getRivalCultByID(rivalCultID).members.length;
+      var count = Std.int(Math.min(3, 1 + size / 4));
+      var spots = [];
+      for (dy in -4...6)
+        for (dx in -4...6)
+          {
+            var x = altarX + dx;
+            var y = altarY + dy;
+            var d2 = (2 * dx - 1) * (2 * dx - 1) + (2 * dy - 1) * (2 * dy - 1);
+            if (d2 >= 16 &&
+                d2 <= 64 &&
+                canPlaceDefenseAt(x, y))
+              spots.push({
+                x: x,
+                y: y,
+              });
+          }
+      spots.sort(function(a, b) return Std.random(3) - 1);
+      var placed = [];
+      for (spot in spots)
+        {
+          if (placed.length >= count)
+            break;
+          var touches = false;
+          for (p in placed)
+            if (Math.abs(p.x - spot.x) <= 1 &&
+                Math.abs(p.y - spot.y) <= 1)
+              touches = true;
+          if (touches)
+            continue;
+          placed.push(spot);
+          spawnDefense(RIVAL_WARD, spot.x, spot.y);
+        }
+    }
+
+// checks whether a ward or snare can stand on a tile
+  function canPlaceDefenseAt(x: Int, y: Int): Bool
+    {
+      return (
+        game.area.isWalkable(x, y) &&
+        !game.area.hasObjectAt(x, y) &&
+        game.area.getAI(x, y) == null &&
+        (game.playerArea.x != x ||
+         game.playerArea.y != y)
+      );
+    }
+
+// spawns one 1x1 ward or snare organ and its object
+  function spawnDefense(type: _RivalBaseOrganType, x: Int, y: Int): RivalBaseOrgan
+    {
+      var ward = (type == RIVAL_WARD);
+      var organ = new RivalBaseOrgan(type, (ward ? N('heretic ward') : N('heretic snare')),
+        game.area.id, x, y, 1, 1,
+        CultBaseConst.maxHealth((ward ? SPINE_TURRET : BLOOD_TRAP), CultConst.RIVAL_DEFENSE_LEVEL),
+        CultBaseConst.icon(ward ? SPINE_TURRET : BLOOD_TRAP));
+      organs.push(organ);
+      new RivalBaseOrganObject(game, game.area.id, x, y, id, organ.id, 0);
+      return organ;
     }
 
 // spawns the leader at the altar and the garrison around it; a combat rival holds the rest of its
@@ -501,6 +581,19 @@ class RivalBase extends Mission
       if (organ.destroyed)
         return;
       organ.health -= damage;
+      if (organ.type != RIVAL_SANCTUM)
+        {
+          if (organ.health > 0)
+            return;
+          organ.health = 0;
+          organ.destroyed = true;
+          refreshOrganObjects(organ);
+          if (organ.type == RIVAL_WARD)
+            game.log(T('The heretic ward crumbles.'));
+          else
+            game.log(T('The heretic snare dries up.'));
+          return;
+        }
       if (organ.health > 0)
         {
           refreshOrganObjects(organ);

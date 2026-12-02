@@ -1429,6 +1429,73 @@ class Scenarios
             if (game.area.getAIByID(ai.id) != null)
               game.area.removeAI(ai);
         }
+
+      // a ward shoots the player's side down its lines and spares the rival's; a snare slimes only the
+      // player's side and wears down
+      var rival = cult.RivalCult.generate(game, RIVAL_COMBAT);
+      var mission = new cult.missions.RivalBase(game, rival.id, game.area.id);
+      mission.areaID = game.area.id;
+      // the objects find their organs through the player cult's ordeals
+      var holder = new cult.Ordeal(game);
+      holder.init();
+      holder.missions.push(mission);
+      game.cults[0].ordeals.list.push(holder);
+      var line: _Point = null;
+      for (y in 0...game.area.height)
+        for (x in 0...game.area.width - 3)
+          if (line == null &&
+              base.canUseCursorTile(x, y) &&
+              @:privateAccess mission.canPlaceDefenseAt(x, y) &&
+              @:privateAccess mission.canPlaceDefenseAt(x + 1, y) &&
+              @:privateAccess mission.canPlaceDefenseAt(x + 2, y) &&
+              game.area.canSeeThrough(x + 1, y))
+            line = { x: x, y: y };
+      var ward = @:privateAccess mission.spawnDefense(RIVAL_WARD, line.x, line.y);
+      var friend = game.area.spawnAI('thug', line.x + 2, line.y, false);
+      friend.setCult(rival);
+      friend.maxHealth = 1000;
+      friend.health = 1000;
+      game.area.addAI(friend);
+      var wardObj: objects.base.RivalBaseOrganObject = cast game.area.getObjectsAt(line.x, line.y).first();
+      var hp = friend.health;
+      for (i in 0...10)
+        wardObj.turn();
+      if (friend.health != hp)
+        errs.push('a heretic ward shot its own cult\'s cultist');
+      // a custos stands in for the player's side: a bare player cultist is no member to lose
+      friend.isCultist = false;
+      friend.isCustos = true;
+      for (i in 0...10)
+        wardObj.turn();
+      if (friend.health >= hp)
+        errs.push('a heretic ward never hit the player\'s side in its line in 10 turns');
+      game.area.removeAI(friend);
+
+      var snare = @:privateAccess mission.spawnDefense(RIVAL_TRAP, line.x + 2, line.y);
+      var snareObj: objects.base.RivalBaseOrganObject = null;
+      for (o in game.area.getObjectsAt(line.x + 2, line.y))
+        if (o.type == 'rival_base_organ')
+          snareObj = cast o;
+      if (!snareObj.isWalkable())
+        errs.push('a heretic snare blocks the way');
+      var foe = game.area.spawnAI('thug', line.x + 1, line.y, false);
+      foe.setCult(rival);
+      game.area.addAI(foe);
+      snareObj.frob(false, foe);
+      if (foe.effects.has(EFFECT_SLIME) ||
+          snare.health != snare.maxHealth)
+        errs.push('a heretic snare caught its own cult\'s cultist');
+      foe.isCultist = false;
+      foe.isCustos = true;
+      snareObj.frob(false, foe);
+      if (!foe.effects.has(EFFECT_SLIME) ||
+          snare.health != snare.maxHealth - 1)
+        errs.push('a heretic snare did not catch the player\'s side: slime ' + foe.effects.has(EFFECT_SLIME) +
+          ', health ' + snare.health + '/' + snare.maxHealth);
+      game.area.removeAI(foe);
+      for (o in [ wardObj, snareObj ])
+        game.area.removeObject(o);
+      game.cults[0].ordeals.list.remove(holder);
       return errs;
     }
 

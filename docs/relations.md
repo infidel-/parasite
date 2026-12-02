@@ -222,7 +222,11 @@ ones that call it.
   to 6 (combat: 4, the next 6 held in `reserveIDs` and sent in two waves at 2/3 and 1/3 altar health,
   `sendWaves`), all armed by `BaseDefense.equipByLevel`. Altar health 20 + 5 per member, cap 80. A leader
   killed mid-raid wipes the rival through `Cult.destroy` (its defenders drop out); the altar's fall then
-  wins the raid and `onSuccess` pays it without a second `wipe`.
+  wins the raid and `onSuccess` pays it without a second `wipe`. The lair also lays 1-3 heretic wards
+  round the altar and 2 snares on the entry path (`spawnDefenses`): 1×1 `RIVAL_WARD`/`RIVAL_TRAP` organs
+  through `RivalBaseOrganObject`, whose `turn` shoots / `frob` slimes the player's side (player
+  cultists, custodes, the host) at `CultConst.RIVAL_DEFENSE_LEVEL` on the base organs' tables. They
+  never count toward the win (`sanctumDown` reads the altar only).
 - Scenarios: `rival-lifecycle`, `rival-raid`, `heretical-ordeal`, `rival-strike`.
 
 **Timeline**: `scenario/Timeline.hx`, `Event.hx`, `Location.hx`, `NPC.hx`, `Scenario*.hx`

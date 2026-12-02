@@ -44,6 +44,10 @@ class CultConst
   public static inline var RIVAL_GARRISON_COMBAT = 4;
   // roster members a combat rival holds back for its two reinforcement waves
   public static inline var RIVAL_RESERVE = 6;
+  // base organ level a lair's wards and snares use for their damage, slime and health
+  public static inline var RIVAL_DEFENSE_LEVEL = 2;
+  // snares laid on the way to the false altar
+  public static inline var RIVAL_TRAPS = 2;
   // flesh, blood and bone each that wiping out a rival base brings to the player's base
   public static inline var RIVAL_LOOT = 15;
   // percent chance a failed mission against a rival gives it one level 1 member
