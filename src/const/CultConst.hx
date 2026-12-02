@@ -54,7 +54,7 @@ class CultConst
   public static inline var RIVAL_FAIL_RECRUIT_PCT = 15;
 
   public static inline var RIVAL_CULTUS_FERRI = 'cultusFerri';
-  public static inline var RIVAL_CHOIR_BELOW = 'choirBelow';
+  public static inline var RIVAL_MANIPULATORS = 'manipulators';
   public static inline var RIVAL_PHARAONIC_SLUMBER = 'pharaonicSlumber';
   public static inline var RIVAL_BLOODED_MASK = 'bloodedMask';
 
@@ -67,10 +67,10 @@ class CultConst
       memberTemplate: 'combat',
       tactic: RIVAL_COMBAT,
     },
-    RIVAL_CHOIR_BELOW => {
-      id: RIVAL_CHOIR_BELOW,
-      name: N('The Choir Below'),
-      note: 'A rival cult built around hidden rites and resonant doctrine.',
+    RIVAL_MANIPULATORS => {
+      id: RIVAL_MANIPULATORS,
+      name: N('Manipulators'),
+      note: 'Powerful magicians who want to enslave humanity. Wealthy magicians use mind magic, memetics, advertising, corporations and political influence to turn all people into obedient subjects.',
       sanctumIcon: { row: 4, col: 4 },
       memberTemplate: 'occult',
       tactic: RIVAL_NON_COMBAT,
