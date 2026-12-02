@@ -459,3 +459,31 @@ The false altar raid (`cult.missions.RivalBase`) drew its 2x2 altar, wards and s
 
 Verdict: landed. Live in a sewer raid: 95 dc at 60 fps with the altar, three wards, two snares and the
 lair in view; a destroyed ward swaps to `cult_rival_ward_broken`. The daubs read weakly behind the altar.
+
+## Haeresis lairs second pass: altar lights, gold motes, crown sparkle, running violet trim, lit snares and wards
+
+- **2D husks**: a raid that ends (leader host killed → `Cult.destroy` empties the ordeal list, or a win or
+  loss) took the mission with it, `getModelKey` fell back to `rival_base_organ`, and every lair object
+  drew its atlas sprite under the stale prop batch: the through-wall hatch showed as green dots over the
+  props and hover hit-tested the sprite. The key now reads `organType`/`rivalInfoID` copied onto the
+  object at spawn, so the props outlive the mission and never show a sprite.
+- **Altar light**: `rivalProp(.., light)`, one colour per haeresis (teal, gold, olive-gold, red), mul 2,
+  y 0.6 h inside the silhouette, a slow 0.25 breath. One of the two `PROP_LIGHT.pool` slots; it also warms
+  the candle clusters, which stay glow quads (a candle light would be a third slot, ~0.32 ms per frame).
+- **Gold motes**: `fly` on the Manipulators row, 6 untrailed motes at 0.09 h. `PropFX` drew flies at the
+  object's CELL; it now takes `ObjModels.standsAt` as the core did, or a 2x2's motes circle part 0.
+- **Snare / ward**: `shine` keyed off the built atlases in LINEAR. Snare GREEN 1.6..2.4 (slime 2..5.6,
+  42% of it); base 0.12 went a flat green disc, 0.02 keeps the slime's detail and still reads in the dark.
+  Ward AMBER 2.3..3.5 keys only the ember slits (0.45%, mean sRGB 185,50,16); cream bone tops out ~2.0,
+  so 1.5 lit the bone too. The slits are a few texels: base 1.5 at glow 4 to bloom at all.
+- **Lamp motion** (`PropLamp.run*`, `sparkle*`, `PropGlow`): two terms added on top of a family's beat,
+  emitted only when a row uses one (key `M`), so every older lamp program is byte-identical. RUN: a band
+  per wavelength along a local axis, `fract(dot(pos, dir) / (span * len) - t * speed)`, narrow smooth crest;
+  a diagonal axis runs along a rectangular trim's front and sides at once. SPARKLE: one point per cell of a
+  3D grid at a hashed spot, lit in `pct` of its time buckets on a sine bell (the tar glints, in 3D). The
+  Manipulators emissive map is two markers: crown ffc000 (gold tris within 0.18 of the probe hit) and the
+  violet plinth band a000ff (bright-violet albedo under y -0.6), selected by a script into a `--tris` file
+  for `tools/emissive.py` (bleed 0), strength 0.35.
+
+Verdict: landed. Raid room 60 fps, 89-95 dc, 244k tris; the band visibly travels round the plinth. The
+crown hangs under the arch, so the near-overhead follow camera shows little of its sparkle.

@@ -386,7 +386,20 @@ typedef PropLamp = {
   ?full:Float,     // the texel VALUE at which this family counts as wholly lit; under it the glow
                    // scales with value, i.e. with how much of a minified texel is lamp. set it to
                    // the marker's own flat value on a sparse map, where a mip's bleed lands on
-                   // bare hull. absent is hue-only, for art too fine to survive the weighting
+                   // bare hull. absent is hue-only, for art too fine to survive the weighting  // the MOTION terms, both optional and both added on top of the beat. a row that uses neither emits
+  // none of their code, so its program is byte-identical to a lamp row that predates them
+  ?run:Float,          // a bright band TRAVELLING along the family: its speed in wavelengths per BASE_MS
+                       // (signed, the sign is the direction). absent = no band
+  ?runLen:Float,       // the band's wavelength, as a fraction of the prop's height
+  ?runPeak:Float,      // the band's brightness on top of the beat, in the family's own `color * glow`
+  ?runDir:Array<Float>, // [x, y, z] in the glb's own frame, normalised in the shader: the axis the band
+                        // runs along. a diagonal runs along a rectangular trim's front AND its sides
+  ?sparkle:Float,      // twinkling points scattered over the family: a point's peak, in `color * glow`.
+                       // absent = no sparkle
+  ?sparkleCell:Float,  // a point per CELL of a 3D grid this size, as a fraction of the prop's height;
+                       // only cells the surface crosses show, so it is the spacing of the points
+  ?sparklePct:Float,   // 0..1, the share of cells lit at any moment
+  ?sparkleRate:Float,  // one flash's life in BASE_MS units, inverted: flashes per BASE_MS
 };
 
 // every lamp family on one prop, plus the one threshold that tells them apart
@@ -1348,13 +1361,15 @@ class ObjModels
     turret(),
     // the haereses' false altars, one per rival info (objects.base.RivalBaseOrganObject). keyed
     // `cult_` so withRuins gives each its broken twin
-    rivalProp('cult_rival_cultusFerri', RenderConfig.MODELS.cultRivalCultusFerri, 5.8, true),
-    rivalProp('cult_rival_manipulators', RenderConfig.MODELS.cultRivalManipulators, 5.8, true),
-    rivalProp('cult_rival_pharaonicSlumber', RenderConfig.MODELS.cultRivalPharaonicSlumber, 5.4, true),
-    rivalProp('cult_rival_bloodedMask', RenderConfig.MODELS.cultRivalBloodedMask, 5.4, true),
+    // each altar lights its lair in its haeresis's colour: iron teal, gold, olive-gold, blood red
+    rivalProp('cult_rival_cultusFerri', RenderConfig.MODELS.cultRivalCultusFerri, 5.8, true, altarLight(0x3ad6c4)),
+    manipulatorsAltar(),
+    rivalProp('cult_rival_pharaonicSlumber', RenderConfig.MODELS.cultRivalPharaonicSlumber, 5.4, true,
+      altarLight(0xc9b04a)),
+    rivalProp('cult_rival_bloodedMask', RenderConfig.MODELS.cultRivalBloodedMask, 5.4, true, altarLight(0xff2a2a)),
     // the lair's wards and snares, shared by every haeresis
-    rivalProp('cult_rival_ward', RenderConfig.MODELS.cultRivalWard, 3.0, false),
-    rivalProp('cult_rival_trap', RenderConfig.MODELS.cultRivalSnare, 0.9, false),
+    rivalWard(),
+    rivalSnare(),
     {
       keys: [
         'cult_cor_nefandum_part',
@@ -1967,7 +1982,7 @@ class ObjModels
 
 // a haeresis's lair prop off its Meshy glb: FRONTAL like the organs, cast metal and stone, so it holds
 // still and takes no wet sheen. a 2x2 one (`big`, the false altar) is centred on its footprint
-  static function rivalProp(key:String, path:String, h:Float, big:Bool):ObjModel
+  static function rivalProp(key:String, path:String, h:Float, big:Bool, ?light:PropLight):ObjModel
     {
       return {
         keys: [ key ],
@@ -1975,7 +1990,7 @@ class ObjModels
         h: h,
         sink: 0.0,
         yaw: FRONTAL,
-        light: null,
+        light: light,
         anim: null,
         pulse: null,
         curl: null,
@@ -1989,6 +2004,138 @@ class ObjModels
         off: (big ? [ 2.0, 2.0 ] : null),
         noCast: true,
       };
+    }
+
+// a false altar's light: its haeresis's colour, hung inside the silhouette so the sigil, the candles
+// and the altar's own front take it, on a slow breath
+  static function altarLight(color:Int):PropLight
+    {
+      return {
+        color: color,
+        mul: 2.0,
+        y: 0.6,
+        pulse: 0.25,
+        pulseRate: 0.05,
+      };
+    }
+
+// the Manipulators' altar: its gold light and gold motes drifting round the brass arch
+  static function manipulatorsAltar():ObjModel
+    {
+      var m = rivalProp('cult_rival_manipulators', RenderConfig.MODELS.cultRivalManipulators, 5.8, true,
+        altarLight(0xffbe3c));
+      m.fly = {
+        tex: RenderConfig.TEXTURES.fxFirefly,
+        perLevel: 6,
+        y: 0.65,
+        yVar: 0.2,
+        r: 0.4,
+        rVar: 0.15,
+        tilt: 0.35,
+        size: 0.09,
+        color: 0xffd060,
+        glow: 3.0,
+        alpha: 0.9,
+        rate: 0.12,
+        rateVar: 0.5,
+        bob: 0.08,
+        twinkle: 0.85,
+        trail: 0,
+        trailGap: 0.0,
+        trailSize: 1.0,
+      };
+      // two families off its emissive map (art/models.json): the crown sparkles white-gold, and light
+      // runs round the violet band between the plinth's two steps
+      m.lamps = {
+        list: [
+          {
+            hue: 0xffc000,
+            color: 0xfff0c0,
+            glow: 3.0,
+            base: 0.0,
+            pulse: 0.0,
+            pulseRate: 0.0,
+            phase: 0.0,
+            sparkle: 1.6,
+            sparkleCell: 0.012,
+            sparklePct: 0.25,
+            sparkleRate: 0.5,
+          },
+          {
+            hue: 0xa000ff,
+            color: 0xc070ff,
+            glow: 2.5,
+            base: 0.15,
+            pulse: 0.3,
+            pulseRate: 0.05,
+            phase: 0.4,
+            run: 0.03,
+            runLen: 0.3,
+            runPeak: 2.0,
+            runDir: [ 1.0, 0.0, 1.0 ],
+          },
+        ],
+        tol: 0.5, // gold and violet sit far apart
+      };
+      return m;
+    }
+
+// a lair's ward: its ember eye-slits burn and breathe, so a ward reads as armed in the dark.
+// AMBER (g / b) measured in LINEAR off the built atlas: the slits' orange sits over 2.5 (0.45% of
+// it, mean sRGB 185,50,16); the cream bone patches top out ~2.0 and the iron and the blood red ~1,
+// so 2.3..3.5 keys the slits alone
+  static function rivalWard():ObjModel
+    {
+      var m = rivalProp('cult_rival_ward', RenderConfig.MODELS.cultRivalWard, 3.0, false);
+      m.shine = {
+        key: AMBER,
+        keyLo: 2.3,
+        keyHi: 3.5,
+        color: 0xff6a1a,
+        glow: 4.0,
+        base: 1.5, // the slits are a few texels: they need a high floor to bloom at all
+        motes: 2,
+        mote: 2.0,
+        moteR: 0.12,
+        r: 0.3,
+        rTop: 0.8,
+        yLo: 0.2,
+        rise: 0.02,
+        spin: 0.05,
+        front: 1.2,
+        pulse: 0.45,
+        pulseRate: 0.09,
+      };
+      return m;
+    }
+
+// a lair's snare: its green slime glows and crawls, so it reads in the dark. GREEN (g / max(r, b))
+// measured in LINEAR off the built atlas: the slime runs 2..5.6 (42% of it), the hooks, the rust and
+// the blood under 1, so 1.6..2.4 keys the slime alone. a flat piece (0.52 tall, 1.9 across in the
+// glb), so the motes circle wide and low across the pool instead of climbing
+  static function rivalSnare():ObjModel
+    {
+      var m = rivalProp('cult_rival_trap', RenderConfig.MODELS.cultRivalSnare, 0.9, false);
+      m.shine = {
+        key: GREEN,
+        keyLo: 1.6,
+        keyHi: 2.4,
+        color: 0x5cff5a,
+        glow: 2.0,
+        base: 0.02, // 42% of the surface: any more and the pool goes a flat green disc
+        motes: 4,
+        mote: 1.4,
+        moteR: 0.35,
+        r: 1.3,
+        rTop: 0.6,
+        yLo: 0.0,
+        rise: 0.015,
+        spin: 0.05,
+        front: Math.PI,
+        pulse: 0.35,
+        pulseRate: 0.07,
+      };
+      return m;
     }
 
 // the cult heartbeat's rate in radians per BASE_MS: 4 s a beat (2 PI / (4000 / 150)). one constant for

@@ -140,6 +140,8 @@ class PropGlow
       var hasS = (s != null);
       var hasE = (e != null);
       var hasL = (l != null && l.list.length > 0);
+      // any lamp family that runs a band or sparkles: only then is the motion code emitted
+      var hasM = (hasL && Lambda.exists(l.list, function(row) return row.run != null || row.sparkle != null));
       var hasT = (t != null);
       var hasO = (m.light != null && m.light.skipSelf == true);
       var hasF = (f != null);
@@ -154,6 +156,9 @@ class PropGlow
       var lampCol = [];
       var lampBeat = [];
       var lampFull = [];
+      var lampRun = [];
+      var lampDir = [];
+      var lampSpark = [];
       if (hasL)
         for (row in l.list)
           {
@@ -175,6 +180,17 @@ class PropGlow
             lampBeat.push(new Vector4(row.base, row.pulse, row.pulseRate, row.phase));
             // absent is hue-only: a floor this low puts every texel past the 0.004 gate at 1
             lampFull.push(row.full != null ? row.full : 1e-4);
+            // the motion terms, zeroed where absent: a zero peak adds nothing. the run length and the
+            // sparkle cell are floored away from 0 because both divide
+            lampRun.push(new Vector4(row.run != null ? row.run : 0.0,
+              row.runLen != null ? Math.max(row.runLen, 1e-3) : 1.0,
+              row.run != null && row.runPeak != null ? row.runPeak : 0.0, 0.0));
+            var d = (row.runDir != null ? row.runDir : [ 1.0, 0.0, 0.0 ]);
+            lampDir.push(new Vector3(d[0], d[1], d[2]).normalize());
+            lampSpark.push(new Vector4(row.sparkleCell != null ? Math.max(row.sparkleCell, 1e-3) : 1.0,
+              row.sparklePct != null ? row.sparklePct : 0.0,
+              row.sparkle != null ? row.sparkle : 0.0,
+              row.sparkleRate != null ? row.sparkleRate : 0.0));
           }
       // the eye tables, resolved to LOCAL units once here rather than per fragment. `eyeC` is centre +
       // radius, `eyeF` the unit direction the eye faces (which is what the near-hemisphere clip and
@@ -270,6 +286,9 @@ class PropGlow
         lampCol: { value: lampCol },
         lampBeat: { value: lampBeat },
         lampFull: { value: lampFull },
+        lampRun: { value: lampRun },
+        lampDir: { value: lampDir },
+        lampSpark: { value: lampSpark },
         // clamped away from 0 because it is a smoothstep WIDTH, like the two eye terms above
         lampTol: { value: hasL ? Math.max(l.tol, 1e-3) : 1.0 },
         // the tar's BOX frame (PropHole), floored away from 0 because it divides: a flat floor piece
@@ -349,7 +368,11 @@ class PropGlow
           'uniform vec3 propLampCol[ ' + l.list.length + ' ];\n' +
           'uniform vec4 propLampBeat[ ' + l.list.length + ' ];\n' +
           'uniform float propLampFull[ ' + l.list.length + ' ];\n' +
-          'uniform float propLampTol;\n' : '') +
+          'uniform float propLampTol;\n' +
+          (hasM ?
+            'uniform vec4 propLampRun[ ' + l.list.length + ' ];\n' +
+            'uniform vec3 propLampDir[ ' + l.list.length + ' ];\n' +
+            'uniform vec4 propLampSpark[ ' + l.list.length + ' ];\n' : '') : '') +
         (hasT ?
           'uniform vec3 propTarMin;\n' +
           'uniform vec3 propTarSize;\n' +
@@ -684,8 +707,32 @@ class PropGlow
         // breath rides on, so a family at pulse 0 is simply a lamp that is on
         '    float lt = 0.5 + 0.5 * sin( propGlowTime * lb.z +\n' +
         '      ( lb.w + vGlowPh ) * 6.2832 );\n' +
-        '    totalEmissiveRadiance += propLampCol[ i ] * lw * lb.x *\n' +
-        '      ( 1.0 - lb.y + lb.y * lt );\n' +
+        '    float lm = lb.x * ( 1.0 - lb.y + lb.y * lt );\n' +
+        (!hasM ? '' :
+          // the RUN: a band per wavelength along the family's axis, sliding at its speed, a narrow
+          // smooth crest over a dark trough so it reads as light travelling and not as a stripe
+          '    vec4 lr = propLampRun[ i ];\n' +
+          '    float rq = fract( dot( vGlowPos, propLampDir[ i ] ) / ( propGlowSpan * lr.y ) -\n' +
+          '      propGlowTime * lr.x + vGlowPh );\n' +
+          '    float rb = smoothstep( 0.6, 1.0, 1.0 - abs( rq * 2.0 - 1.0 ) );\n' +
+          '    lm += lr.z * rb * rb;\n' +
+          // the SPARKLE: one point per cell of a 3D grid in the glb's frame, at a hashed spot inside
+          // it, lit for one flash in sparklePct of its time buckets and swelling and fading on a sine
+          // bell over the bucket so it never pops (the tar glints' bucket idiom, in 3D). the point
+          // stays inside its own cell, so no neighbourhood loop. mod keeps the hash inputs small
+          '    vec4 ls = propLampSpark[ i ];\n' +
+          '    vec3 sp = vGlowPos / ( propGlowSpan * ls.x );\n' +
+          '    vec3 sc = floor( sp );\n' +
+          '    float sh = propGlowHash( mod( sc.x, 64.0 ) * 12.9898 + mod( sc.y, 64.0 ) * 78.233 +\n' +
+          '      mod( sc.z, 64.0 ) * 37.719 + vGlowPh );\n' +
+          '    float st = propGlowTime * ls.w + sh;\n' +
+          '    float son = step( propGlowHash( mod( floor( st ), 128.0 ) * 0.7123 + sh * 41.3 ), ls.y );\n' +
+          '    vec3 so = 0.3 + 0.4 * vec3( propGlowHash( sh * 17.17 ), propGlowHash( sh * 31.31 + 2.0 ),\n' +
+          '      propGlowHash( sh * 5.53 + 7.0 ) );\n' +
+          '    float se = sin( 3.14159 * fract( st ) );\n' +
+          '    float sd = max( 0.0, 1.0 - length( fract( sp ) - so ) / 0.3 );\n' +
+          '    lm += ls.z * son * se * se * sd * sd;\n') +
+        '    totalEmissiveRadiance += propLampCol[ i ] * lw * lm;\n' +
         '  }\n' +
         '  }\n' +
         '  }\n' +
@@ -890,6 +937,12 @@ class PropGlow
               shader.uniforms.propLampBeat = u.lampBeat;
               shader.uniforms.propLampFull = u.lampFull;
               shader.uniforms.propLampTol = u.lampTol;
+              if (hasM)
+                {
+                  shader.uniforms.propLampRun = u.lampRun;
+                  shader.uniforms.propLampDir = u.lampDir;
+                  shader.uniforms.propLampSpark = u.lampSpark;
+                }
             }
           if (hasT)
             {
@@ -987,6 +1040,8 @@ class PropGlow
           // a row with no lamps appends nothing, so every key already warmed is byte-identical to
           // what it was before this column existed and nothing recompiles
           (hasL ? 'L' + l.list.length : '') +
+          // the motion terms are emitted conditionally, so a row with them is a different source
+          (hasM ? 'M' : '') +
           // the tar's two table counts, for the same reason: both are literal loop bounds
           (hasT ? 'T' + t.pools.length + 'h' + t.holes.length : '') +
           (hasO ? 'O' : '') +
