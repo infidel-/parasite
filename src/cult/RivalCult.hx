@@ -16,8 +16,6 @@ class RivalCult extends Cult
   public var rivalBaseAreaID: Int;
   // cult turns until this rival's next strategic turn
   public var strategicTimer: Int;
-  // wiped rival: cult turns until a rival of its tactic takes its place (0: none pending)
-  public var replaceTimer: Int;
 
 // create rival cult
   public function new(g: Game)
@@ -35,7 +33,6 @@ class RivalCult extends Cult
       rivalRevealedLevel = 0;
       rivalBaseAreaID = -1;
       strategicTimer = CultConst.RIVAL_TURN_PERIOD;
-      replaceTimer = 0;
     }
 
 // called after rival cult load or creation
@@ -131,17 +128,16 @@ class RivalCult extends Cult
       recalc();
     }
 
-// wipes the rival out: members gone, state dead, a replacement scheduled (the player's raid ended its base)
+// wipes the rival out: members gone, state dead (the player's raid ended its base)
   public function wipe()
     {
       destroy();
     }
 
-// a destroyed rival stays listed as destroyed, and a rival of its tactic replaces it in a while
+// a destroyed rival stays listed as destroyed for good
   override function onWiped()
     {
       game.log(T('{cult} is destroyed.', { cult: this }));
-      replaceTimer = CultConst.RIVAL_REPLACE_TURNS + Std.random(CultConst.RIVAL_REPLACE_SPREAD);
     }
 
 // runs one rival turn: a strategic turn every RIVAL_TURN_PERIOD cult turns

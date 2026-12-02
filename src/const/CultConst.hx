@@ -35,9 +35,6 @@ class CultConst
 {
   // cult turns between two strategic turns of one rival
   public static inline var RIVAL_TURN_PERIOD = 10;
-  // cult turns after a wipe before a rival of the same tactic replaces it: a base value and a random spread
-  public static inline var RIVAL_REPLACE_TURNS = 30;
-  public static inline var RIVAL_REPLACE_SPREAD = 20;
   // flesh, blood and bone each that wiping out a rival base brings to the player's base
   public static inline var RIVAL_LOOT = 15;
   // percent chance a failed mission against a rival gives it one level 1 member

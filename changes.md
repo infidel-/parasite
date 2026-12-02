@@ -18,7 +18,6 @@
 - cult: base defenses grow to level 3; turrets hit harder and can be turned, gates make foes bleed, Tardans slows
 - cult: base walls and gates block line of sight
 - cult: base walls and gates can run north-south as well as east-west
-- cult: a fallen rival cult is replaced by a new one after a while
 - cult: Cadaverum can drain a stored body into blood
 - cult: Cor Nefandum rises out of the floor when the base is born
 - cult: Cull the Heretics sends members against a haeresis's people in the city

@@ -134,26 +134,8 @@ class CultBase extends _SaveObject
       // increase pressure
       addPressure(1 + getHeartUpgradeCount());
 
-      // wiped rivals are replaced after a while
-      turnRivalReplacements();
       if (!income.isEmpty())
         game.logsg(T('Sanctum income: {income}.', { income: income.text() }));
-    }
-
-// counts down the replacement of each wiped rival and creates one of the same tactic when it runs out
-  function turnRivalReplacements()
-    {
-      for (rival in game.getRivalCults())
-        {
-          if (rival.state != CULT_STATE_DEAD ||
-              rival.replaceTimer <= 0)
-            continue;
-          rival.replaceTimer--;
-          if (rival.replaceTimer > 0)
-            continue;
-          RivalCult.generate(game, rival.rivalTactic);
-          game.logsg(T('Another haeresis rises in the city.'));
-        }
     }
 
 // returns one turn of organ income and the stored bodies it draws, mutating nothing

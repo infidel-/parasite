@@ -189,7 +189,7 @@ ones that call it.
   exists; the final team after the director's death does the same.
 - Defense organs (Murus, Porta, Turris, Tardans) have 3 levels; a working Murus or Porta blocks sight.
   Custodes heal +1 per cult turn (live in the base, records elsewhere, none during a defense) and never
-  target the host. Rivals reach it through `CultBase.turnRivalReplacements` (a dead rival's replacement).
+  target the host.
 - Saved fields added with no compat shim (the base was unreachable before): organ `focus`,
   `defenseFirstBodyID`; Forma's cursor state and `income` are `_ignoredFields`.
 - Each base action has ONE refusal function returning its reason ('' = OK): `validateBuild`,
@@ -211,13 +211,13 @@ ones that call it.
   `defense-timeout`, `ambush-base-turn`.
 
 **Rival cults**: `cult/RivalCult.hx`, `RivalAttack`/`RivalResearch` ordeals, `RivalBase` mission
-- Owns template, tactic, revealed level, base area id, `strategicTimer`, `replaceTimer` (S, inside
+- Owns template, tactic, revealed level, base area id, `strategicTimer` (S, inside
   `game.cults`). Built by `RivalCult.generate(game, tactic)` from the `CultConst.tunings` table.
 - `RivalCult.turn`: each rival has its own strategic turn every 10 cult turns: a chance to recruit one
   level 1 member (`recruitMember`), then, when the player cult is active with a base, a combat rival
   adds +10 pressure and a non-combat one raises a `HereticalOrdeal` (+5 pressure at once when none can
-  be raised). A wiped rival stays listed as dead (`onWiped`) and `CultBase.turnRivalReplacements`
-  generates one of its tactic 30-49 cult turns later. Pedia: none.
+  be raised). A wiped rival stays listed as dead (`onWiped`) for good: nothing replaces it, and once
+  every rival is dead the base's pressure attacks come from the generic thugs. Pedia: `cultRivals`.
 - Scenarios: `rival-lifecycle`, `heretical-ordeal`, `rival-strike`.
 
 **Timeline**: `scenario/Timeline.hx`, `Event.hx`, `Location.hx`, `NPC.hx`, `Scenario*.hx`
@@ -390,7 +390,7 @@ stale until they expire.
 | entry | `Cult.onDeath` of `members[0]` | `RivalCult.wipe` → `destroy` (the same path) |
 | state → DEAD | ✓ | ✓ |
 | members, effects, ordeals wiped | ✓ (no fail/success hooks run) | ✓ same |
-| removed from `game.cults` | the player cult never; a rival no: `RivalCult.onWiped` keeps the dead husk and sets `replaceTimer` | same |
+| removed from `game.cults` | the player cult never; a rival no: `RivalCult.onWiped` keeps the dead husk (never replaced) | same |
 | flags cleared in `game.area` and habitats | ✓ | ✓ same |
 | `player.host` flag on the region map | ✗ SAFE: members only die on screen, so the host is in the cleared area or is the one dying | ✗ same |
 | base defense | ✓ the defense id is cleared with the ordeals; a team in TEAM_BASE_DEFENSE calls the attack off on its turn (`Team.turn`; G3, fixed) | n/a |

@@ -1285,13 +1285,12 @@ class Scenarios
       if (spare.members.length > spare.maxSize())
         errs.push('failed raids grew the rival past its cap');
 
-      // a rival whose leader dies is wiped the same way: kept as a dead husk, a replacement pending
+      // a rival whose leader dies is wiped the same way: kept as a dead husk
       spare.onDeath(spare.members[0]);
       if (spare.state != CULT_STATE_DEAD ||
           game.cults.indexOf(spare) < 0 ||
-          spare.members.length != 0 ||
-          spare.replaceTimer < const.CultConst.RIVAL_REPLACE_TURNS)
-        errs.push('the rival whose leader died is ' + spare.state + ', replace timer ' + spare.replaceTimer);
+          spare.members.length != 0)
+        errs.push('the rival whose leader died is ' + spare.state + ' with ' + spare.members.length + ' members');
 
       // the raid on the combat rival: Cadaverum for the bodies, a sanctum down, a defender still alive
       var spot = freeSpot(game, base, BODY_STORAGE);
@@ -1329,8 +1328,6 @@ class Scenarios
       if (rival.state != CULT_STATE_DEAD ||
           rival.members.length != 0)
         errs.push('the wiped rival is ' + rival.state + ' with ' + rival.members.length + ' members');
-      if (rival.replaceTimer < const.CultConst.RIVAL_REPLACE_TURNS)
-        errs.push('no replacement scheduled: ' + rival.replaceTimer);
       var cap = base.stockpileCap();
       var loot = const.CultConst.RIVAL_LOOT;
       if (base.resources.flesh != Std.int(Math.min(cap, resources.flesh + loot)) ||
@@ -1343,15 +1340,20 @@ class Scenarios
         if (o.type == 'body')
           errs.push('a stored body is still on the floor');
 
-      // the replacement: one more live rival, made when the timer runs out
+      // a wiped rival is never replaced: 60 cult turns later no new rival has risen
       var alive = game.getRivalCults(true).length;
-      rival.replaceTimer = 1;
-      @:privateAccess base.turnRivalReplacements();
-      if (game.getRivalCults(true).length != alive + 1)
-        errs.push('the wiped rival was not replaced: ' + alive + ' live rivals, ' +
+      var cults = game.cults.length;
+      var pressure = base.attackPressure;
+      for (i in 0...60)
+        {
+          base.turn();
+          base.attackPressure = 0;
+        }
+      base.attackPressure = pressure;
+      if (game.getRivalCults(true).length != alive ||
+          game.cults.length != cults)
+        errs.push('a rival rose after the wipe: ' + alive + ' live rivals, ' +
           game.getRivalCults(true).length + ' after');
-      if (rival.replaceTimer != 0)
-        errs.push('the replacement timer was not spent');
       return errs;
     }
 
