@@ -1573,7 +1573,7 @@ class Bot
         if (c.state == CULT_STATE_ACTIVE &&
             c.members.length == 0)
           list.push('cult ' + c.id + ' is active with no members');
-      // every haeresis names a rival info the game still has (RivalCult.initPost maps the retired ones)
+      // every haeresis names a rival info the game still has
       for (r in game.getRivalCults())
         if (const.CultConst.info(r.rivalInfoID) == null)
           list.push('rival cult ' + r.id + ' has unknown info ' + r.rivalInfoID);

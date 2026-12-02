@@ -503,7 +503,7 @@ body).
 | mission ids start at 1, so 0 is never a mission | `CultBase.initPost` reads a defense id of 0 as none | `Mission._maxID`, `Game.restartPre` | no |
 | every cultist in the area has a record in a live cult | `AreaGame.removeAI` and `Cult.onRemoveAI` don't null-check | `Cult.destroy` clears flags in the area | yes |
 | an ACTIVE cult has ≥ 1 member, the leader first | `Cult.onDeath` reads `members[0]` | `Cult.addLeader`, `Cult.destroy` | yes |
-| every haeresis's `rivalInfoID` names an entry of `CultConst.infos` | `RivalBase` (altar icon), `RivalBaseOrganObject.getModelKey`, `RivalLairDetail` read `CultConst.info(...)` unguarded | `RivalCult.generate`; `RivalCult.initPost` maps a retired id on load (`choirBelow` → `manipulators`) | yes |
+| every haeresis's `rivalInfoID` names an entry of `CultConst.infos` | `RivalBase` (altar icon), `RivalBaseOrganObject.getModelKey`, `RivalLairDetail` read `CultConst.info(...)` unguarded | `RivalCult.generate` (rivals were unreachable in 1.1, so no save holds a retired id) | yes |
 | a base defense id points at a live mission | `CultBase.addPressure`, `Team.spawnBaseDefenseOrdeal` skip while one runs | the defense missions' `onSuccess` | yes |
 | custodes records and the base area's custos AIs match | `CultBase.onEnterArea` respawns from the records | `CultBase.onRemoveAI`, `CultBase.onEnterArea` | yes |
 | base organ records and the base area's `base_organ` object parts match, footprints never overlap, one heart | Forma's `getOrganAt`, `refreshOrganObject`, organ damage through its object | `CultBase.createOrganObject`, `removeRibwallAt`, `syncOrganObjects` on load, `validateBuild` | yes |

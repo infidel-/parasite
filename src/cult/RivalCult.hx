@@ -43,12 +43,6 @@ class RivalCult extends Cult
         rivalInfoID = '';
       if (rivalTemplate == null)
         rivalTemplate = '';
-      // The Choir Below (saves up to 1.1) was replaced by the Manipulators, same tactic and template
-      if (rivalInfoID == 'choirBelow')
-        {
-          rivalInfoID = CultConst.RIVAL_MANIPULATORS;
-          name = CultConst.info(rivalInfoID).name;
-        }
     }
 
 // creates a rival of the tactic from its tuning table (a random roster, its first strategic turn staggered)

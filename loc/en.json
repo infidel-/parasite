@@ -13591,7 +13591,7 @@
    "where": "PediaConst.builtinContents"
   },
   {
-   "s": "<p><span class=window-cult-ordeals-title>Raze the False Altar</span> sends you into the sewers under the haeresis's lair. Destroy the altar and kill every defender to wipe the haeresis out and carry its spoils back to the Sanctum. A haeresis also falls when its leader dies. Once fallen, a haeresis is gone for good.</p>",
+   "s": "<p><span class=window-cult-ordeals-title>Raze the False Altar</span> sends you into the sewers under the haeresis's lair. The lair is guarded and has to be cleansed: destroy the altar and kill every defender to wipe the haeresis out and carry its spoils back to the Sanctum. A haeresis also falls when its leader dies. Once fallen, a haeresis is gone for good.</p>",
    "kind": "T",
    "loc": [
     "src/const/PediaConst.hx"
