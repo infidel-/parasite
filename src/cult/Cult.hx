@@ -267,7 +267,7 @@ class Cult extends _SaveObject
       clearCultistsInHabitats();
     }
 
-// a non-player cult was destroyed: it leaves the game (RivalCult keeps a husk and schedules a replacement)
+// a non-player cult was destroyed: it leaves the game (RivalCult keeps a husk)
   function onWiped()
     {
       game.cults.remove(this);

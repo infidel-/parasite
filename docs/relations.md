@@ -218,7 +218,12 @@ ones that call it.
   adds +10 pressure and a non-combat one raises a `HereticalOrdeal` (+5 pressure at once when none can
   be raised). A wiped rival stays listed as dead (`onWiped`) for good: nothing replaces it, and once
   every rival is dead the base's pressure attacks come from the generic thugs. Pedia: `cultRivals`.
-- Scenarios: `rival-lifecycle`, `heretical-ordeal`, `rival-strike`.
+- `RivalBase` (Raze): the leader always defends the altar (gun, vest), the garrison is the roster up
+  to 6 (combat: 4, the next 6 held in `reserveIDs` and sent in two waves at 2/3 and 1/3 altar health,
+  `sendWaves`), all armed by `BaseDefense.equipByLevel`. Altar health 20 + 5 per member, cap 80. A leader
+  killed mid-raid wipes the rival through `Cult.destroy` (its defenders drop out); the altar's fall then
+  wins the raid and `onSuccess` pays it without a second `wipe`.
+- Scenarios: `rival-lifecycle`, `rival-raid`, `heretical-ordeal`, `rival-strike`.
 
 **Timeline**: `scenario/Timeline.hx`, `Event.hx`, `Location.hx`, `NPC.hx`, `Scenario*.hx`
 - Owns events, locations, names, variables (S; maps rebuilt on load). At `game.timeline`.
@@ -394,6 +399,7 @@ stale until they expire.
 | flags cleared in `game.area` and habitats | ✓ | ✓ same |
 | `player.host` flag on the region map | ✗ SAFE: members only die on screen, so the host is in the cleared area or is the one dying | ✗ same |
 | base defense | ✓ the defense id is cleared with the ordeals; a team in TEAM_BASE_DEFENSE calls the attack off on its turn (`Team.turn`; G3, fixed) | n/a |
+| a running Raze raid | ✓ the leader is a defender now: its death wipes the rival mid-raid, the rest drop their flags, the altar alone decides the win and `RivalBase.onSuccess` skips the wipe | the raid's own win |
 | ordeals pointing at the rival (`RivalAttack`, `HereticalOrdeal`, `RivalStrike` in the PLAYER cult) | kept: a heresy's mission wins when entered, the others find no live rival | same |
 
 The `MetamorphosisPhaseII` channel action refuses outside a habitat, or in a habitat other than the

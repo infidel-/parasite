@@ -23,6 +23,7 @@
 - cult: Cull the Heretics sends members against a haeresis's people in the city
 - cult: custodes have their own slam and bite, Firmus is tougher, and they heal while the player stays in the base
 - cult: each rival cult acts on its own and slowly recruits
+- cult: false altar raids scale with the haeresis, its leader guards the altar, fighting cults reinforce
 - cult: Nidus Murium can focus its rats on flesh, blood or bone
 - cult: non-combat rival cults raise heresies against the player's cult
 - cult: Reap the Unwary costs money or two powers, and needs a working Cadaverum to finish

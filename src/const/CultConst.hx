@@ -35,6 +35,15 @@ class CultConst
 {
   // cult turns between two strategic turns of one rival
   public static inline var RIVAL_TURN_PERIOD = 10;
+  // false altar health: a base, plus per roster member at the raid's start, up to a cap
+  public static inline var RIVAL_ALTAR_HEALTH = 20;
+  public static inline var RIVAL_ALTAR_HEALTH_PER_MEMBER = 5;
+  public static inline var RIVAL_ALTAR_HEALTH_MAX = 80;
+  // roster members guarding the false altar besides the leader: a non-combat rival, and a combat one
+  public static inline var RIVAL_GARRISON = 6;
+  public static inline var RIVAL_GARRISON_COMBAT = 4;
+  // roster members a combat rival holds back for its two reinforcement waves
+  public static inline var RIVAL_RESERVE = 6;
   // flesh, blood and bone each that wiping out a rival base brings to the player's base
   public static inline var RIVAL_LOOT = 15;
   // percent chance a failed mission against a rival gives it one level 1 member

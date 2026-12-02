@@ -15,11 +15,14 @@ class RivalBase extends Mission
 {
   public static inline var SANCTUM_W = 2;
   public static inline var SANCTUM_H = 2;
-  public static inline var SANCTUM_HEALTH = 30;
 
   public var rivalCultID: Int;
   public var spawned: Bool;
   public var organs: Array<RivalBaseOrgan>;
+  // roster member IDs held back for the reinforcement waves (combat rivals only)
+  public var reserveIDs: Array<Int>;
+  // reinforcement waves sent so far
+  public var wavesSent: Int;
 
   public function new(g: Game, rivalCultID: Int, markerAreaID: Int)
     {
@@ -45,6 +48,8 @@ class RivalBase extends Mission
       rivalCultID = -1;
       spawned = false;
       organs = [];
+      reserveIDs = [];
+      wavesSent = 0;
     }
 
 // spawn sanctum and update defender hostility
@@ -68,16 +73,7 @@ class RivalBase extends Mission
             return;
           spawned = true;
           spawnSanctumGroup(loc.x, loc.y);
-          var guardX = loc.x + 1;
-          var guardY = loc.y + 1;
-          var defenders = rivalDefenders();
-          for (data in defenders)
-            {
-              var spawn = game.area.findEmptyLocationNear(guardX, guardY, 5);
-              if (spawn == null)
-                continue;
-              spawnRivalDefender(data, spawn.x, spawn.y, guardX, guardY);
-            }
+          spawnGarrison(loc.x + 1, loc.y + 1);
         }
 
       updateDefenderEnemies();
@@ -99,29 +95,99 @@ class RivalBase extends Mission
       return true;
     }
 
-// returns rival cultists available to guard this base
-  function rivalDefenders(): Array<AIData>
+// spawns the leader at the altar and the garrison around it; a combat rival holds the rest of its
+// roster back for the reinforcement waves
+  function spawnGarrison(guardX: Int, guardY: Int)
     {
-      var rival = game.getCultByID(rivalCultID);
-      var members = [];
-      for (i in 0...rival.members.length)
-        if (i > 0 ||
-            rival.members.length == 1)
-          members.push(rival.members[i]);
-      members.sort(function(a, b) return Std.random(3) - 1);
-      if (members.length > 4)
-        members.resize(4);
-      return members;
+      var rival = game.getRivalCultByID(rivalCultID);
+      var garrison = rival.members.slice(1);
+      garrison.sort(function(a, b) return Std.random(3) - 1);
+      var combat = (rival.rivalTactic == RIVAL_COMBAT);
+      var size = (combat ? CultConst.RIVAL_GARRISON_COMBAT : CultConst.RIVAL_GARRISON);
+      if (combat)
+        for (data in garrison.slice(size, size + CultConst.RIVAL_RESERVE))
+          reserveIDs.push(data.id);
+      if (garrison.length > size)
+        garrison.resize(size);
+
+      // the leader stands by the altar with the best gear
+      var spot = game.area.findEmptyLocationNear(guardX, guardY, 2);
+      if (spot != null)
+        spawnRivalDefender(rival.members[0], spot.x, spot.y, guardX, guardY, 3);
+      for (data in garrison)
+        {
+          var spawn = game.area.findEmptyLocationNear(guardX, guardY, 5);
+          if (spawn == null)
+            continue;
+          spawnRivalDefender(data, spawn.x, spawn.y, guardX, guardY,
+            game.jobs.getJobInfo(data.job).level);
+        }
     }
 
-// spawns one cultist defender near the sanctum
+// sends the reinforcement waves the altar's damage has earned: one at 2/3 health, the other at 1/3,
+// half the reserve each, in from the sewer exit farthest from the altar
+  function sendWaves(organ: RivalBaseOrgan)
+    {
+      var rival = game.getRivalCultByID(rivalCultID);
+      if (rival.state != CULT_STATE_ACTIVE)
+        return;
+      while (wavesSent < 2 &&
+          organ.health * 3 <= organ.maxHealth * (2 - wavesSent))
+        {
+          wavesSent++;
+          var count = (wavesSent == 1 ? Std.int((reserveIDs.length + 1) / 2) : reserveIDs.length);
+          var ids = reserveIDs.splice(0, count);
+          var exit = farthestExit(organ);
+          var sent = 0;
+          for (id in ids)
+            {
+              var data = rival.getMemberByID(id);
+              if (data == null)
+                continue;
+              var spawn = game.area.findEmptyLocationNear(exit.x, exit.y, 4);
+              if (spawn == null)
+                continue;
+              var ai = spawnRivalDefender(data, spawn.x, spawn.y, organ.x + 1, organ.y + 1,
+                game.jobs.getJobInfo(data.job).level);
+              ai.setState(AI_STATE_ALERT);
+              sent++;
+            }
+          if (sent > 0)
+            game.log(T('{cult} reinforcements pour into the lair.', { cult: rival.customName() }));
+        }
+    }
+
+// returns the sewer exit farthest from the organ (the organ itself when the lair has none)
+  function farthestExit(organ: RivalBaseOrgan): { x: Int, y: Int }
+    {
+      var ret = {
+        x: organ.x,
+        y: organ.y,
+      };
+      var best = -1;
+      for (o in game.area.getObjects())
+        {
+          if (o.type != 'sewer_exit')
+            continue;
+          var d2 = (o.x - organ.x) * (o.x - organ.x) + (o.y - organ.y) * (o.y - organ.y);
+          if (d2 <= best)
+            continue;
+          best = d2;
+          ret.x = o.x;
+          ret.y = o.y;
+        }
+      return ret;
+    }
+
+// spawns one cultist defender guarding the sanctum, armed by its level
   function spawnRivalDefender(data: AIData, x: Int, y: Int,
-      guardX: Int, guardY: Int): AI
+      guardX: Int, guardY: Int, level: Int): AI
     {
       var rival = game.getCultByID(rivalCultID);
       var ai = game.area.spawnAI(data.type, x, y, false);
       ai.updateData(data, 'on rival base spawn');
       ai.setCult(rival);
+      BaseDefense.equipByLevel(ai, level);
       ai.isAggressive = true;
       ai.isRelentless = true;
       ai.isGuard = true;
@@ -396,8 +462,11 @@ class RivalBase extends Mission
   function spawnSanctumGroup(x: Int, y: Int): RivalBaseOrgan
     {
       var icon = getSanctumIcon();
+      var size = game.getRivalCultByID(rivalCultID).members.length;
+      var health = Std.int(Math.min(CultConst.RIVAL_ALTAR_HEALTH_MAX,
+        CultConst.RIVAL_ALTAR_HEALTH + CultConst.RIVAL_ALTAR_HEALTH_PER_MEMBER * size));
       var organ = new RivalBaseOrgan(RIVAL_SANCTUM, N('false altar'),
-        game.area.id, x, y, SANCTUM_W, SANCTUM_H, SANCTUM_HEALTH, icon);
+        game.area.id, x, y, SANCTUM_W, SANCTUM_H, health, icon);
       organs.push(organ);
 
       for (dy in 0...SANCTUM_H)
@@ -436,12 +505,14 @@ class RivalBase extends Mission
         {
           refreshOrganObjects(organ);
           game.log(T('The false altar shudders.'));
+          sendWaves(organ);
           return;
         }
       organ.health = 0;
       organ.destroyed = true;
       refreshOrganObjects(organ);
       game.log(T('The false altar collapses.'));
+      sendWaves(organ);
     }
 
 // refreshes visible object parts linked to rival organ
@@ -465,10 +536,13 @@ class RivalBase extends Mission
           }
     }
 
-// wipes the rival out and pays the raid: base resources and the raid's bodies into Cadaverum
+// wipes the rival out (unless its leader already died in the raid) and pays the raid: base resources and
+// the raid's bodies into Cadaverum
   public override function onSuccess()
     {
-      game.getRivalCultByID(rivalCultID).wipe();
+      var rival = game.getRivalCultByID(rivalCultID);
+      if (rival.state != CULT_STATE_DEAD)
+        rival.wipe();
       var base = game.cults[0].base;
       var loot = new CultBaseResources(CultConst.RIVAL_LOOT, CultConst.RIVAL_LOOT, CultConst.RIVAL_LOOT);
       base.resources.add(loot, base.stockpileCap());

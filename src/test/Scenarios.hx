@@ -91,6 +91,10 @@ class Scenarios
       start: BASE,
       run: rivalLifecycle,
     },
+    'rival-raid' => {
+      start: BASE,
+      run: rivalRaid,
+    },
     'heretical-ordeal' => {
       start: BASE + '+cu_members',
       run: hereticalOrdeal,
@@ -1354,6 +1358,77 @@ class Scenarios
           game.cults.length != cults)
         errs.push('a rival rose after the wipe: ' + alive + ' live rivals, ' +
           game.getRivalCults(true).length + ' after');
+      return errs;
+    }
+
+// the false altar raid: a garrison sized by tactic with the leader at the altar, altar health by roster,
+// waves only from a combat rival, and a raid won after the leader's death pays without a second wipe
+  static function rivalRaid(game: Game, bot: Bot): Array<String>
+    {
+      var errs = [];
+      var base = game.cults[0].base;
+      for (tactic in [ _RivalCultTactic.RIVAL_NON_COMBAT, _RivalCultTactic.RIVAL_COMBAT ])
+        {
+          var rival = cult.RivalCult.generate(game, tactic);
+          for (i in 0...20)
+            rival.recruitMember();
+          var size = rival.members.length;
+          var mission = new cult.missions.RivalBase(game, rival.id, game.area.id);
+          mission.areaID = game.area.id;
+          mission.spawned = true;
+          var tile = freeTile(game, base);
+          var altar = @:privateAccess mission.spawnSanctumGroup(tile.x, tile.y);
+          var health = Std.int(Math.min(const.CultConst.RIVAL_ALTAR_HEALTH_MAX,
+            const.CultConst.RIVAL_ALTAR_HEALTH + const.CultConst.RIVAL_ALTAR_HEALTH_PER_MEMBER * size));
+          if (altar.maxHealth != health)
+            errs.push(tactic + ': altar health ' + altar.maxHealth + ' for a roster of ' + size + ', not ' + health);
+          @:privateAccess mission.spawnGarrison(tile.x + 1, tile.y + 1);
+          var cap = (tactic == RIVAL_COMBAT ? const.CultConst.RIVAL_GARRISON_COMBAT : const.CultConst.RIVAL_GARRISON);
+          var want = 1 + Std.int(Math.min(size - 1, cap));
+          var defenders = @:privateAccess mission.rivalBaseDefenders();
+          if (defenders.length != want)
+            errs.push(tactic + ': ' + defenders.length + ' defenders for a roster of ' + size + ', not ' + want);
+          var leader = null;
+          for (ai in defenders)
+            if (ai.id == rival.members[0].id)
+              leader = ai;
+          if (leader == null)
+            errs.push(tactic + ': the leader does not defend the altar');
+          else if (leader.inventory.getCurrentRangedWeapon() == null)
+            errs.push(tactic + ': the leader has no gun');
+          var reserve = (tactic == RIVAL_COMBAT ?
+            Std.int(Math.max(0, Math.min(size - 1 - cap, const.CultConst.RIVAL_RESERVE))) : 0);
+          if (mission.reserveIDs.length != reserve)
+            errs.push(tactic + ': ' + mission.reserveIDs.length + ' held back, not ' + reserve);
+
+          // two thirds of the altar's health gone: the first wave (a combat rival only)
+          mission.damageOrgan(altar, altar.maxHealth - Std.int(altar.maxHealth * 2 / 3));
+          var spawned = @:privateAccess mission.rivalBaseDefenders();
+          var after = spawned.length;
+          var first = Std.int((reserve + 1) / 2);
+          if (after != want + first)
+            errs.push(tactic + ': ' + (after - want) + ' came in the first wave, not ' + first);
+
+          // the leader dies mid-raid: the rival falls, its defenders drop out, the altar's fall wins the raid
+          // and pays it without wiping the rival twice
+          if (tactic == RIVAL_COMBAT)
+            {
+              leader.die();
+              if (rival.state != CULT_STATE_DEAD)
+                errs.push('the leader died in the raid and the rival is ' + rival.state);
+              mission.damageOrgan(altar, altar.health);
+              var resources = base.resources.clone();
+              mission.turn();
+              if (!mission.isCompleted)
+                errs.push('the raid did not win with the leader dead and the altar down');
+              if (base.resources.flesh <= resources.flesh &&
+                  resources.flesh < base.stockpileCap())
+                errs.push('the raid won after the leader\'s death paid nothing');
+            }
+          for (ai in spawned)
+            if (game.area.getAIByID(ai.id) != null)
+              game.area.removeAI(ai);
+        }
       return errs;
     }
 

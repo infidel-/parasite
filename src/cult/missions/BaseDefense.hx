@@ -146,7 +146,7 @@ class BaseDefense extends Mission
 
 // arms a rival attacker by its member level: 1 a knife when it has no weapon, 2 a pistol and a one in four
 // kevlar vest, 3 a pistol and a vest
-  function equipByLevel(ai: AI, level: Int)
+  public static function equipByLevel(ai: AI, level: Int)
     {
       if (level <= 1)
         {
