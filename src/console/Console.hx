@@ -16,7 +16,7 @@ class Console
   var learnConsole: Learn;
   var infoConsole: Info;
   var debugConsole: Debug;
-  var stageConsole: Stage;
+  public var stageConsole: Stage;
   var cultConsole: Cult;
   var habitatConsole: HabitatConsole;
   var modsConsole: Mods;

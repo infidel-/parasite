@@ -11,14 +11,18 @@ import _CultEvent;
 
 class Cult
 {
+  // the cult power types a follower is recruited for
+  public static var powers = [ 'combat', 'media', 'lawfare', 'corporate', 'political' ];
   public var console: Console;
   var game: Game;
+  var stage: CultStage;
 
 // sets up cult command helper
   public function new(c: Console)
     {
       console = c;
       game = console.game;
+      stage = new CultStage(console, this);
     }
 
 // handles cult command routing
@@ -35,6 +39,7 @@ class Cult
           if (arr.length == 1)
             {
               log('Cult commands:');
+              log('cult stage [stage] [cult-name] - set the cult up at a stage, the earlier stages first (no stage: list them)');
               log('cu/cult start - start the cult with the current human host as its leader');
               log('cu/cult members - add 3-5 randomly generated followers');
               log('cu/cult gr - give +10 all resources and +100k money');
@@ -50,6 +55,13 @@ class Cult
               return true;
             }
           
+          // cult stage - build a cult stage
+          if (arr[1] == 'stage')
+            {
+              stage.run(arr);
+              return true;
+            }
+
           // cu/cult start - start the cult
           if (arr[1] == 'start')
             {
@@ -81,7 +93,9 @@ class Cult
           // cu/cult def - add base defense ordeal
           if (arr[1] == 'def')
             {
-              addBaseDefenseOrdeal(arr);
+              var rival = getBaseDefenseRival(arr);
+              if (rival != null)
+                addBaseDefenseOrdeal(rival);
               return true;
             }
 
@@ -144,7 +158,7 @@ class Cult
 // start the cult with the current host as its leader
 // NOTE: the player cult object always exists (Game.init creates it at cults[0]), so this
 // activates the existing inactive/dead one rather than making a new one
-  function startCult()
+  public function startCult()
     {
       var cult = game.cults[0];
       if (cult.state == CULT_STATE_ACTIVE)
@@ -169,7 +183,7 @@ class Cult
 // RecruitFollower builds a properly-jobbed AIData per power type (a bare CivilianAI would keep
 // job 'undefined' and be rejected), so reuse it as the generator like `cu r` does. the ordeal is
 // discarded and never enters cult.ordeals.list, so it locks no members (see Cult.getFreeMembers)
-  function addRandomFollowers()
+  public function addRandomFollowers()
     {
       var cult = game.cults[0];
       if (cult.state != CULT_STATE_ACTIVE)
@@ -178,13 +192,12 @@ class Cult
           return;
         }
 
-      var followerTypes = ['combat', 'media', 'lawfare', 'corporate', 'political'];
       var amount = 3 + Std.random(3);
       var added = 0;
       for (i in 0...amount)
         {
           var memberCount = cult.members.length;
-          var ordeal = new RecruitFollower(game, followerTypes[Std.random(followerTypes.length)]);
+          var ordeal = new RecruitFollower(game, powers[Std.random(powers.length)]);
           ordeal.onSuccess();
           if (cult.members.length > memberCount)
             added++;
@@ -207,14 +220,13 @@ class Cult
 
       // resolve power type or default
       var followerType = 'combat';
-      var followerTypes = ['combat', 'media', 'lawfare', 'corporate', 'political'];
       if (arr.length >= 3)
         {
           followerType = arr[2];
-          if (followerTypes.indexOf(followerType) == -1)
+          if (powers.indexOf(followerType) == -1)
             {
               log('Unknown power type: ' + followerType);
-              log('Available types: ' + followerTypes.join(', '));
+              log('Available types: ' + powers.join(', '));
               return;
             }
         }
@@ -286,31 +298,21 @@ class Cult
       log('Added +' + amount + ' flesh, blood, and bone to cult base.');
     }
 
-// add base defense ordeal to cult
-  function addBaseDefenseOrdeal(arr: Array<String>)
+// adds a base defense ordeal against a rival; false when the cult has no base or one is running
+  public function addBaseDefenseOrdeal(rival: cult.Cult): Bool
     {
-      if (game.cults.length == 0)
-        {
-          log('No cult found.');
-          return;
-        }
-
       var cult = game.cults[0];
       var base = cult.base;
       if (base == null)
         {
           log('Cult has no base.');
-          return;
+          return false;
         }
       if (base.activeDefenseMissionID >= 0)
         {
           log('Base defense already active.');
-          return;
+          return false;
         }
-
-      var rival = getBaseDefenseRival(arr);
-      if (rival == null)
-        return;
 
       var ordeal = new BaseDefense(game, rival.id);
       base.startDefense(ordeal);
@@ -321,6 +323,7 @@ class Cult
         text: 'Heretics close on Cor Nefandum. Defend the base before the timer expires.',
         col: 'alert'
       });
+      return true;
     }
 
 // marks metamorphosis phase I complete, or gives the phase II ritual's result at once in the current habitat
@@ -361,26 +364,20 @@ class Cult
       o.success();
     }
 
-// add team base defense ordeal to cult
-  function addTeamBaseDefenseOrdeal()
+// adds a team base defense ordeal; false when the cult has no base, one is running or the team refuses
+  public function addTeamBaseDefenseOrdeal(): Bool
     {
-      if (game.cults.length == 0)
-        {
-          log('No cult found.');
-          return;
-        }
-
       var cult = game.cults[0];
       var base = cult.base;
       if (base == null)
         {
           log('Cult has no base.');
-          return;
+          return false;
         }
       if (base.activeDefenseMissionID >= 0)
         {
           log('Base defense already active.');
-          return;
+          return false;
         }
 
       if (game.group.team == null)
@@ -388,11 +385,12 @@ class Cult
       if (!game.group.team.spawnBaseDefenseOrdeal())
         {
           log('Failed to add team base defense ordeal.');
-          return;
+          return false;
         }
 
       game.updateHUD();
       log('Added team base defense ordeal.');
+      return true;
     }
 
 // returns rival cult for console-spawned base defense
@@ -568,7 +566,7 @@ class Cult
     }
 
 // move player to ordeal mission marker spot when in region mode
-  function moveToOrdealMissionSpotInRegion(ordeal: GenericProfaneOrdeal)
+  public function moveToOrdealMissionSpotInRegion(ordeal: cult.Ordeal)
     {
       if (game.location != LOCATION_REGION ||
           ordeal == null ||

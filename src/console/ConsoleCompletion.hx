@@ -179,7 +179,15 @@ class ConsoleCompletion
             { lit: 'clear' },
           ] });
           // cult sub-commands (shared by the cu/cult aliases)
+          // the rival names as literals, so the hint lists them
+          var rivalNames = function(): Array<CompNode> return [
+            for (id in const.CultConst.infos.keys()) { lit: id } ];
+          var stages: Array<CompNode> = [];
+          for (s in CultStage.list)
+            stages.push(s.id == 'level2-rival' || s.id == 'level2-rival-attack' ?
+              { lit: s.id, next: rivalNames() } : { lit: s.id });
           var cultSubs: Array<CompNode> = [
+            { lit: 'stage', next: stages },
             { lit: 'start' },
             { lit: 'members' },
             { lit: 'gr' },

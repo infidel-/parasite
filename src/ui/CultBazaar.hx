@@ -220,7 +220,7 @@ class CultBazaar
         return options;
 
       var currentLevel = member.skills.getLevel(skillID);
-      var remaining = 70 - currentLevel;
+      var remaining = Bazaar.TRAINING_CAP - currentLevel;
       if (remaining <= 0)
         return options;
 
@@ -228,7 +228,7 @@ class CultBazaar
       for (tier in tiers)
         {
           var amount = tier;
-          if (currentLevel + amount > 70)
+          if (currentLevel + amount > Bazaar.TRAINING_CAP)
             amount = Std.int(Math.ceil(remaining));
           if (amount <= 0)
             continue;
@@ -355,14 +355,14 @@ class CultBazaar
 
       var skillID = args.weapon.info.weapon.skill;
       var currentLevel = member.skills.getLevel(skillID);
-      if (currentLevel >= 70)
+      if (currentLevel >= Bazaar.TRAINING_CAP)
         {
           game.actionFailed(T('This skill is already at the training cap.'));
           return;
         }
       var trainAmount: Float = option.amount;
-      if (currentLevel + trainAmount > 70)
-        trainAmount = 70 - currentLevel;
+      if (currentLevel + trainAmount > Bazaar.TRAINING_CAP)
+        trainAmount = Bazaar.TRAINING_CAP - currentLevel;
       if (trainAmount <= 0)
         {
           game.actionFailed(T('This skill is already at the training cap.'));
@@ -502,7 +502,7 @@ class CultBazaar
     }
 
 // removes current item from the specified slot
-  function removeSlotItem(member: AIData, slot: String)
+  public static function removeSlotItem(member: AIData, slot: String)
     {
       var inventory = member.inventory;
       if (slot == 'armor')
@@ -528,7 +528,7 @@ class CultBazaar
     }
 
 // rolls a random melee item id for bazaar
-  function pickRandomMeleeID(): String
+  public static function pickRandomMeleeID(): String
     {
       var total = 0;
       for (entry in Bazaar.bazaarRandomMelee)

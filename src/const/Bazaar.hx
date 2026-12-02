@@ -6,6 +6,9 @@ import haxe.ds.StringMap;
 
 class Bazaar
 {
+// the skill level weapon training stops at
+  public static inline var TRAINING_CAP = 70;
+
 // price for random melee weapon menu item
   public static var randomMeleePrice: Int = 2500;
 

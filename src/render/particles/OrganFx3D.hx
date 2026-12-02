@@ -21,7 +21,7 @@ class OrganFx3D extends Particle3D {
   static inline var REPAIR_T = 7.0;     // the rise back to full height
   static inline var KNIT_T = 4.0;       // the sinews reach the organ by
   static inline var UPGRADE_T = 6.0;    // the heartbeat swell
-  static inline var BIRTH_T = 9.0;      // the heart's rise out of the floor
+  public static inline var BIRTH_T = 9.0;      // the heart's rise out of the floor
   // shapes, as fractions of the prop or of a cell
   static inline var SHUDDER_AMP = 0.03; // shudder jitter, of a cell
   static inline var SPREAD = 0.08;      // how much wider a slumping organ spreads

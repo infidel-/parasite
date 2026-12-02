@@ -46,13 +46,13 @@ class RivalCult extends Cult
     }
 
 // creates a rival of the tactic from its tuning table (a random roster, its first strategic turn staggered)
-// and adds it to the game's cults
-  public static function generate(game: Game, tactic: _RivalCultTactic): RivalCult
+// and adds it to the game's cults. infoID picks the rival info (the console's), else a random free one
+  public static function generate(game: Game, tactic: _RivalCultTactic, ?infoID: String): RivalCult
     {
       var taken = [];
       for (other in game.getRivalCults())
         taken.push(other.rivalInfoID);
-      var info = CultConst.info(CultConst.randomRivalID(tactic, taken));
+      var info = CultConst.info(infoID != null ? infoID : CultConst.randomRivalID(tactic, taken));
       var tuning = CultConst.tunings.get(tactic);
       var rival = new RivalCult(game);
       rival.name = info.name;

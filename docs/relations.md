@@ -181,7 +181,7 @@ ones that call it.
 - Owns resources, storedBodies, organs, custodes, attackPressure, defense id and timer (S). At
   `game.cults[0].base`. Losing Cor Nefandum ends the game.
 - Created only by `MetamorphosisPhaseII` at its third ritual stage, in the habitat the ritual is
-  pinned to (console `cu meta 2` skips the stages, in the current habitat). Pedia: none.
+  pinned to (console `cult stage level2` skips the stages, in the current habitat or the first one). Pedia: none.
 - Attacks: `addPressure` (no `cultID`) picks a live rival weighted by `1 + combat power`, the generic
   thugs only when none lives; `startDefense` registers the ordeal, mission id, timer and
   `defenseFirstBodyID` (only bodies made since count). `BaseDefenseLogic` routes attackers to Cor Nefandum
@@ -212,7 +212,8 @@ ones that call it.
 
 **Rival cults**: `cult/RivalCult.hx`, `RivalAttack`/`RivalResearch` ordeals, `RivalBase` mission
 - Owns template, tactic, revealed level, base area id, `strategicTimer` (S, inside
-  `game.cults`). Built by `RivalCult.generate(game, tactic)` from the `CultConst.tunings` table.
+  `game.cults`). Built by `RivalCult.generate(game, tactic, ?infoID)` from the `CultConst.tunings` table
+  (the info id is the console's: `cult stage level2-rival`/`level2-rival-attack` name a rival).
 - `RivalCult.turn`: each rival has its own strategic turn every 10 cult turns: a chance to recruit one
   level 1 member (`recruitMember`), then, when the player cult is active with a base, a combat rival
   adds +10 pressure and a non-combat one raises a `HereticalOrdeal` (+5 pressure at once when none can
@@ -411,7 +412,7 @@ one the ritual is pinned to (its `areaID`), and keeps the ordeal (G11, fixed: `O
 removed it whatever `onSuccess` did). A stage counts when its animation ends
 (`GameScene.ritualFx`, at once with no 3D view), so a save mid-animation drops it. The third stage
 succeeds at once; its vision opens from `onSuccess`, and enduring it plays the heart's birth, after
-which the base message shows (`cu meta 2` skips straight to the birth). The heart takes the nearest
+which the base message shows (`cult stage level2` skips straight to the birth). The heart takes the nearest
 2x2 to the player with no object, AI or wall (`heartSpot`, the player's own cell allowed), not the
 player's cell blindly. The ritual is no
 `Mission`: one would make its habitat a mission area, locked and pausing the cult and Group, while
