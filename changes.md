@@ -84,6 +84,7 @@
 - ui: news of what became of a former host is translated
 - ui: Forma's Esc key label is translated
 - ui: one missing system font no longer stops the other fallback fonts from scaling
+- ui: ordeal names stand out again in the pedia's cult articles
 - ui: save slot labels show the area in the current language
 - ui: the language switch no longer promises an autosave in chat or a mission area
 - ui: the pedia no longer says a beaten habitat ambush still burns the habitat

@@ -9192,6 +9192,11 @@ select {
 .pedia-text b {
   color: #f4ead6;
 }
+/* ordeal and BazaarNet action names in the cult articles */
+.pedia-text .window-cult-ordeals-title {
+  color: var(--text-color-cult);
+  font-weight: bold;
+}
 .pedia-text .icon {
   font-style: normal;
 }
