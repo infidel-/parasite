@@ -3326,7 +3326,7 @@
    "field": "name"
   },
   {
-   "s": "The Choir Below",
+   "s": "Manipulators",
    "kind": "N",
    "loc": [
     "src/const/CultConst.hx"
@@ -13591,7 +13591,7 @@
    "where": "PediaConst.builtinContents"
   },
   {
-   "s": "<p><span class=window-cult-ordeals-title>Raze the False Altar</span> sends you into the sewers under the haeresis's lair. Destroy the altar and kill every defender to wipe the haeresis out and carry its spoils back to the Sanctum. A haeresis also falls when its leader dies. Sooner or later, another of the same kind rises in its place.</p>",
+   "s": "<p><span class=window-cult-ordeals-title>Raze the False Altar</span> sends you into the sewers under the haeresis's lair. Destroy the altar and kill every defender to wipe the haeresis out and carry its spoils back to the Sanctum. A haeresis also falls when its leader dies. Once fallen, a haeresis is gone for good.</p>",
    "kind": "T",
    "loc": [
     "src/const/PediaConst.hx"
@@ -15651,16 +15651,6 @@
     "income"
    ],
    "where": "CultBase.turn",
-   "field": "logsg"
-  },
-  {
-   "s": "Another haeresis rises in the city.",
-   "kind": "T",
-   "loc": [
-    "src/cult/base/CultBase.hx"
-   ],
-   "vars": [],
-   "where": "CultBase.turnRivalReplacements",
    "field": "logsg"
   },
   {
@@ -21625,6 +21615,56 @@
    "vars": [],
    "where": "RivalBase.init",
    "field": "note"
+  },
+  {
+   "s": "heretic ward",
+   "kind": "N",
+   "loc": [
+    "src/cult/missions/RivalBase.hx"
+   ],
+   "vars": [],
+   "where": "RivalBase.spawnDefense"
+  },
+  {
+   "s": "heretic snare",
+   "kind": "N",
+   "loc": [
+    "src/cult/missions/RivalBase.hx"
+   ],
+   "vars": [],
+   "where": "RivalBase.spawnDefense"
+  },
+  {
+   "s": "{cult} reinforcements pour into the lair.",
+   "kind": "T",
+   "loc": [
+    "src/cult/missions/RivalBase.hx"
+   ],
+   "vars": [
+    "cult"
+   ],
+   "where": "RivalBase.sendWaves",
+   "field": "log"
+  },
+  {
+   "s": "The heretic ward crumbles.",
+   "kind": "T",
+   "loc": [
+    "src/cult/missions/RivalBase.hx"
+   ],
+   "vars": [],
+   "where": "RivalBase.damageOrgan",
+   "field": "log"
+  },
+  {
+   "s": "The heretic snare dries up.",
+   "kind": "T",
+   "loc": [
+    "src/cult/missions/RivalBase.hx"
+   ],
+   "vars": [],
+   "where": "RivalBase.damageOrgan",
+   "field": "log"
   },
   {
    "s": "The false altar shudders.",
@@ -30522,6 +30562,58 @@
    ],
    "where": "RivalBaseOrganObject.updateActionList",
    "field": "name"
+  },
+  {
+   "s": "{attacker:The} tries to shoot a thorn at {target:the}, but misses.",
+   "kind": "T",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "vars": [
+    "attacker",
+    "target"
+   ],
+   "where": "RivalBaseOrganObject.turn",
+   "field": "textMiss"
+  },
+  {
+   "s": "{attacker:The} tries to shoot a thorn at you, but misses.",
+   "kind": "T",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "vars": [
+    "attacker"
+   ],
+   "where": "RivalBaseOrganObject.turn",
+   "field": "textMissYou"
+  },
+  {
+   "s": "{attacker:The} shoots a thorn at {target:the} for {damage} damage.",
+   "kind": "T",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "vars": [
+    "attacker",
+    "target",
+    "damage"
+   ],
+   "where": "RivalBaseOrganObject.turn",
+   "field": "textHit"
+  },
+  {
+   "s": "{attacker:The} shoots a thorn at you for {damage} damage.",
+   "kind": "T",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "vars": [
+    "attacker",
+    "damage"
+   ],
+   "where": "RivalBaseOrganObject.turn",
+   "field": "textHitYou"
   },
   {
    "s": "{attacker:The} tries to shoot a spine at {target:the}, but misses.",

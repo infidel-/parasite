@@ -30,6 +30,7 @@ class SewerArea implements Area3D
   var tactical = false;                  // tactical view up: the props draw their outline shells
   var sounds:SewerSounds;                // the sewers' beds, loops and one-shots; null in a habitat
   var cult:CultDetail;                   // the cult base's floor flesh and vessels (empty without a base)
+  var lair:RivalLairDetail;              // a haeresis lair's sigil, daubings and candles (empty outside a raid)
 
   public function new(game:Game, model:Sewer)
     {
@@ -80,6 +81,8 @@ class SewerArea implements Area3D
       // the cult base's flesh and vessels over the floor, derived from its organs
       cult = new CultDetail(scene, game, model);
       cult.rebuild();
+      lair = new RivalLairDetail(scene, game, model);
+      lair.rebuild();
       // the vision mask's texture and world->uv transform. the tunnel materials patched themselves as
       // the builders above made them; this only has to exist before the first sample.
       // the blocker predicate is isFloor and NOT area.canSeeThrough, which is object-aware and would
@@ -150,6 +153,8 @@ class SewerArea implements Area3D
       render.world.ObjModels.handOver(sceneRef, old, props);
       // an organ built or replaced: its detail grows in, nothing older moves
       cult.rebuild();
+      // a raid's altar spawned (or fell): the lair round it
+      lair.rebuild();
     }
 
 // every LAMP down here is a pooled fixture — a manhole shaft or a wall bracket — so their fake
@@ -175,6 +180,7 @@ class SewerArea implements Area3D
       render.world.PropShader.tick(opts.dtMs);
       render.world.PropGlow.tick(opts.dtMs);
       cult.syncCor(props);
+      lair.tick(opts.dtMs);
       // and the trickles' flow, above the gate for the same reason
       SewerWater.tick(opts.dtMs);
       // the exit ladders take their patches here rather than in ObjModels, which the city shares:

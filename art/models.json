@@ -4887,6 +4887,108 @@
       "last_converted": "2026-11-13T21:28:11Z",
       "last_sig": "n1/8000/1024/0.05/-/-/noMR/bc0.7,0.7,0.7,1/st0.6/rf0.3"
     },
+    "cult/rival-cultus-ferri": {
+      "src": "cult/cult-rival-cultus-ferri-meshy.glb",
+      "tris": 20000,
+      "tex": 1024,
+      "error": 0.05,
+      "dropMR": true,
+      "roughness": 0.6,
+      "baseColor": [
+        0.7,
+        0.7,
+        0.7,
+        1
+      ],
+      "note": "a haeresis's false altar (objects.base.RivalBaseOrganObject, RIVAL_SANCTUM, 2x2): Meshy 6 (meshy_image_to_3d, $0.80) off a sunburst edit_image of its 128px cult-base.png atlas cell redrawn at 1k on black (iron spire), then propstat --lift 72 (the cult/base-* organs' subject p50); the ref is archived beside the glb as -src.png. The cult/base-* family's cut (20,000 tris, tex 1024, baseColor 0.7, noMR) but no sat 0.6: an altar's colour is its haeresis's identity, not flesh to match the Sanctum's. roughness 0.6: metal and stone, not the organs' wet 0.3 highlight.",
+      "last_converted": "2026-12-02T10:40:17Z",
+      "last_sig": "n1/20000/1024/0.05/-/-/noMR/bc0.7,0.7,0.7,1/rf0.6"
+    },
+    "cult/rival-pharaonic-slumber": {
+      "src": "cult/cult-rival-pharaonic-slumber-meshy.glb",
+      "tris": 20000,
+      "tex": 1024,
+      "error": 0.05,
+      "dropMR": true,
+      "roughness": 0.6,
+      "baseColor": [
+        0.7,
+        0.7,
+        0.7,
+        1
+      ],
+      "note": "a haeresis's false altar (objects.base.RivalBaseOrganObject, RIVAL_SANCTUM, 2x2): Meshy 6 (meshy_image_to_3d, $0.80) off a sunburst edit_image of its 128px cult-base.png atlas cell redrawn at 1k on black (gold shrine), then propstat --lift 72 (the cult/base-* organs' subject p50); the ref is archived beside the glb as -src.png. The cult/base-* family's cut (20,000 tris, tex 1024, baseColor 0.7, noMR) but no sat 0.6: an altar's colour is its haeresis's identity, not flesh to match the Sanctum's. roughness 0.6: metal and stone, not the organs' wet 0.3 highlight.",
+      "last_converted": "2026-12-02T10:42:01Z",
+      "last_sig": "n1/20000/1024/0.05/-/-/noMR/bc0.7,0.7,0.7,1/rf0.6"
+    },
+    "cult/rival-blooded-mask": {
+      "src": "cult/cult-rival-blooded-mask-meshy.glb",
+      "tris": 20000,
+      "tex": 1024,
+      "error": 0.05,
+      "dropMR": true,
+      "roughness": 0.6,
+      "baseColor": [
+        0.7,
+        0.7,
+        0.7,
+        1
+      ],
+      "note": "a haeresis's false altar (objects.base.RivalBaseOrganObject, RIVAL_SANCTUM, 2x2): Meshy 6 (meshy_image_to_3d, $0.80) off a sunburst edit_image of its 128px cult-base.png atlas cell redrawn at 1k on black (skull-mask wall), then propstat --lift 72 (the cult/base-* organs' subject p50); the ref is archived beside the glb as -src.png. The cult/base-* family's cut (20,000 tris, tex 1024, baseColor 0.7, noMR) but no sat 0.6: an altar's colour is its haeresis's identity, not flesh to match the Sanctum's. roughness 0.6: metal and stone, not the organs' wet 0.3 highlight.",
+      "last_converted": "2026-12-02T10:44:19Z",
+      "last_sig": "n1/20000/1024/0.05/-/-/noMR/bc0.7,0.7,0.7,1/rf0.6"
+    },
+    "cult/rival-manipulators": {
+      "src": "cult/cult-rival-manipulators-meshy.glb",
+      "tris": 20000,
+      "tex": 1024,
+      "error": 0.05,
+      "dropMR": true,
+      "roughness": 0.6,
+      "baseColor": [
+        0.7,
+        0.7,
+        0.7,
+        1
+      ],
+      "note": "the Manipulators' false altar (replaced The Choir Below; gilded lectern, puppet-string hand, broadcast mic, crown on a brass arch): Meshy 6 ($0.80) off a sunburst generate_image on black, propstat --fit 80 then --lift 72; the rest as cult/rival-blooded-mask.",
+      "last_converted": "2026-12-02T11:50:19Z",
+      "last_sig": "n1/20000/1024/0.05/-/-/noMR/bc0.7,0.7,0.7,1/rf0.6"
+    },
+    "cult/rival-ward": {
+      "src": "cult/cult-rival-ward-meshy.glb",
+      "tris": 20000,
+      "tex": 1024,
+      "error": 0.05,
+      "dropMR": true,
+      "roughness": 0.6,
+      "baseColor": [
+        0.7,
+        0.7,
+        0.7,
+        1
+      ],
+      "note": "a haeresis lair's ward (objects.base.RivalBaseOrganObject, RIVAL_WARD, 1x1), shared by every haeresis: chained iron post, thorn barrel, ember eye-slit. Meshy 6 ($0.80) off a sunburst generate_image on black, propstat --lift 72. 20,000 tris: 12,000 split 2.0x (UNDECIMATABLE); the rest as cult/rival-blooded-mask.",
+      "last_converted": "2026-12-02T11:52:51Z",
+      "last_sig": "n1/20000/1024/0.05/-/-/noMR/bc0.7,0.7,0.7,1/rf0.6"
+    },
+    "cult/rival-snare": {
+      "src": "cult/cult-rival-snare-meshy.glb",
+      "tris": 20000,
+      "tex": 1024,
+      "error": 0.05,
+      "dropMR": true,
+      "roughness": 0.6,
+      "baseColor": [
+        0.7,
+        0.7,
+        0.7,
+        1
+      ],
+      "note": "a haeresis lair's snare (RIVAL_TRAP, 1x1, walkable), shared by every haeresis: tar pool ringed by hooks, nails and barbed wire. Meshy 6 ($0.80) off a sunburst generate_image on black, propstat --lift 72 twice (p50 71). 20,000 tris: 12,000 split 2.1x; the rest as cult/rival-blooded-mask.",
+      "last_converted": "2026-12-02T11:55:04Z",
+      "last_sig": "n1/20000/1024/0.05/-/-/noMR/bc0.7,0.7,0.7,1/rf0.6"
+    },
     "library/bookcase": {
       "src": "library/library-bookcase.glb",
       "tris": -1,

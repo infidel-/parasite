@@ -627,6 +627,11 @@ class RivalBase extends Mission
               obj.updateImage();
             area.recalcTile(o.x, o.y);
           }
+      // a destroyed organ changes its prop key to the ruin
+      if (organ.destroyed &&
+          game.scene != null &&
+          game.area == area)
+        game.scene.updateObjects3D();
     }
 
 // wipes the rival out (unless its leader already died in the raid) and pays the raid: base resources and

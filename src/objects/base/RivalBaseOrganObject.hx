@@ -76,6 +76,28 @@ class RivalBaseOrganObject extends AreaObject
       super.initPost(onLoad);
     }
 
+// the 3D prop key: an altar's per rival info (its other parts draw nothing), a ward's and a snare's
+// shared, `_broken` once destroyed
+  public override function getModelKey(): String
+    {
+      var organ = getOrgan();
+      if (organ == null)
+        return type;
+      var broken = (isDestroyed() ? '_broken' : '');
+      switch (organ.type)
+        {
+          case RIVAL_WARD:
+            return 'cult_rival_ward' + broken;
+          case RIVAL_TRAP:
+            return 'cult_rival_trap' + broken;
+          default:
+        }
+      if (basePartIndex != 0)
+        return 'cult_rival_part';
+      var rival = game.getRivalCultByID(getMission().rivalCultID);
+      return 'cult_rival_' + rival.rivalInfoID + broken;
+    }
+
 // rival base organs are known mission targets
   public override function known(): Bool
     {

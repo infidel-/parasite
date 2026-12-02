@@ -1169,6 +1169,14 @@ class RenderConfig {
     cultRibGate: 'models/cult/base-rib-gate.glb',          // the wall with a toothed door
     cultSpineTurret: 'models/cult/base-spine-turret.glb',  // bone dome with a ribbed barrel
     cultBloodTrap: 'models/cult/base-blood-trap.glb',      // blood puddle with grasping hands
+    // the haereses' false altars (objects.base.RivalBaseOrganObject, one per CultConst rival info),
+    // Meshy 6 off their 2D atlas cells redrawn at 1k
+    cultRivalCultusFerri: 'models/cult/rival-cultus-ferri.glb',           // spiked iron spire, teal eye
+    cultRivalManipulators: 'models/cult/rival-manipulators.glb',         // gilded lectern, puppet-string hand
+    cultRivalWard: 'models/cult/rival-ward.glb',                         // chained iron post, thorn barrel
+    cultRivalSnare: 'models/cult/rival-snare.glb',                       // tar pool ringed by hooks and wire
+    cultRivalPharaonicSlumber: 'models/cult/rival-pharaonic-slumber.glb', // olive-gold shrine, ankh and eye
+    cultRivalBloodedMask: 'models/cult/rival-blooded-mask.glb',           // skull-mask wall, bleeding slit
     // the alien ship of the crash-landing scenario, which goes through render.world.ObjModels for
     // the same reason the four organs above do: it has an objects.EventObject behind it, so it
     // carries the full solid / ghost / outline-hull set. supplied as a 584k-tri master and decimated

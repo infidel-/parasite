@@ -38,9 +38,14 @@ class LabFlames
   static var flameTex:Texture = null;
   static var glowTex:Texture = null;
 
-// the quads for every flame the interior planned
-  public static function build(scene:Scene, flames:Array<LabFlame>):LabFlameSet
+// the quads for every flame the interior planned, in the burner's blue unless a tip and a hot colour
+// are given (render.sewer.RivalLairDetail's candles burn orange)
+  public static function build(scene:Scene, flames:Array<LabFlame>, ?tip:Int, ?hot:Int):LabFlameSet
     {
+      if (tip == null)
+        tip = LabStyle.FLAME_TIP;
+      if (hot == null)
+        hot = LabStyle.FLAME_HOT;
       if (flameTex == null)
         {
           flameTex = Textures.loadTexture(RenderConfig.TEXTURES.flame, 'wall');
@@ -56,7 +61,7 @@ class LabFlames
         for (k in 0...3)
           {
             var m = new Mesh(new PlaneGeometry(1, 1), VisionMask.patch(new MeshBasicMaterial({
-              color: (k == 2 ? LabStyle.FLAME_HOT : LabStyle.FLAME_TIP),
+              color: (k == 2 ? hot : tip),
               alphaMap: (k == 0 ? glowTex : flameTex),
               transparent: true,
               depthWrite: false,

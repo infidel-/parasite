@@ -1346,9 +1346,19 @@ class ObjModels
     // ONE row for all four facings (one batch), the key carrying the direction (north, east,
     // south, west: objects.base.SpineTurret). the glb's barrel faces the camera, which is south
     turret(),
+    // the haereses' false altars, one per rival info (objects.base.RivalBaseOrganObject). keyed
+    // `cult_` so withRuins gives each its broken twin
+    rivalProp('cult_rival_cultusFerri', RenderConfig.MODELS.cultRivalCultusFerri, 5.8, true),
+    rivalProp('cult_rival_manipulators', RenderConfig.MODELS.cultRivalManipulators, 5.8, true),
+    rivalProp('cult_rival_pharaonicSlumber', RenderConfig.MODELS.cultRivalPharaonicSlumber, 5.4, true),
+    rivalProp('cult_rival_bloodedMask', RenderConfig.MODELS.cultRivalBloodedMask, 5.4, true),
+    // the lair's wards and snares, shared by every haeresis
+    rivalProp('cult_rival_ward', RenderConfig.MODELS.cultRivalWard, 3.0, false),
+    rivalProp('cult_rival_trap', RenderConfig.MODELS.cultRivalSnare, 0.9, false),
     {
       keys: [
         'cult_cor_nefandum_part',
+        'cult_rival_part',
         'cult_flesh_block_part',
         'cult_rat_nest_part',
         'cult_crusher_part',
@@ -1952,6 +1962,32 @@ class ObjModels
         off: (big ? [ 2.0, 2.0 ] : null),
         noCast: true, // the fake shadow would be the old sprite
         flesh: (glow > 0 ? flesh(glow, 0.55, 0.0) : null),
+      };
+    }
+
+// a haeresis's lair prop off its Meshy glb: FRONTAL like the organs, cast metal and stone, so it holds
+// still and takes no wet sheen. a 2x2 one (`big`, the false altar) is centred on its footprint
+  static function rivalProp(key:String, path:String, h:Float, big:Bool):ObjModel
+    {
+      return {
+        keys: [ key ],
+        path: path,
+        h: h,
+        sink: 0.0,
+        yaw: FRONTAL,
+        light: null,
+        anim: null,
+        pulse: null,
+        curl: null,
+        core: null,
+        fly: null,
+        shine: null,
+        eyes: null,
+        lamps: null,
+        arc: null,
+        tether: null,
+        off: (big ? [ 2.0, 2.0 ] : null),
+        noCast: true,
       };
     }
 

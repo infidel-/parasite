@@ -9159,6 +9159,39 @@
         "grid": 1,
         "cap": 0.12
       }
+    },
+    "decals/rival-sigils": {
+      "src": "decals/rival-sigils.png",
+      "class": "sprite",
+      "res": 1024,
+      "needs_alpha": true,
+      "note": "the haereses' floor sigils, one per rival info in a 2x2 (Cultus Ferri, Manipulators / Pharaonic Slumber, Blooded Mask), laid under the false altar by render.sewer.RivalLairDetail, which crops its cell at runtime (one label, one material). gpt-image-2.6-sunburst high, background transparent; the alpha carries a faint haze the material's alphaTest cuts. The Manipulators cell (top right) replaced The Choir Below's: a sunburst edit_image of the sheet with a top-right quadrant mask (patch.py mask 1024 1024 512,0,1024,512), background transparent, prompt 'Edit the image only inside the masked TOP-RIGHT quarter ... a large open hand seen palm-down, with five puppet strings hanging from its fingertips down to a small crown ... ring of short radiating broadcast arcs and small coin glyphs, in flaking tarnished gold and dull royal-purple paint ...' + style; the quadrant pasted whole over the old sheet and its alpha scaled by clip((maxRGB - 70) / 25) to cut the edit's haze.",
+      "prompt": "A 2x2 sheet of four ritual floor sigils, each one centred in its own quarter of the image with a wide empty gutter (at least 12% of the quarter) on every side, none touching another or the image edge. Each is painted crudely onto a stone sewer floor by a heretic cult and seen straight from above, perfectly flat, as a decal: worn, chipped, uneven paint with drips and gaps, roughly circular, filling most of its quarter.\nTOP-LEFT: an iron cult's sigil \u2014 a ring of thorns around a spiked cross of blades, with a small eye at its heart, in flaking rust-red and gunmetal grey paint.\nTOP-RIGHT: a cult of mind-magicians' sigil \u2014 a large open hand seen palm-down, with five puppet strings hanging from its fingertips down to a small crown, inside a ring of short radiating broadcast arcs and small coin glyphs, in flaking tarnished gold and dull royal-purple paint.\nBOTTOM-LEFT: a slumber cult's sigil \u2014 an eye of Horus inside a crescent moon, ringed by a band of small hieroglyph-like marks and stars, in dull ochre-gold and faded green paint.\nBOTTOM-RIGHT: a mask cult's sigil \u2014 a tall almond-shaped mask slit with a diamond eye, inside a ring of small screaming mask shapes, dripping, in dark dried-blood red and black paint.\nNo floor or background drawn, only the paint marks themselves. No text, no letters. STYLE \u2014 match style-flat.png: a flat-shaded stylized texture for a top-down moody-night roguelike. Matte flat colors, very dark and muted desaturated palette, low contrast, even flat ambient lighting, subtle fine film grain, simple clean shapes, minimal detail. ABSOLUTELY NO photorealism, no realistic or volumetric lighting, no glossy/specular reflections, no lens or camera effects, no soft photographic shadows or depth of field \u2014 it should look hand-painted and flat, like a 2D game tile.",
+      "last_converted": "2026-12-02T16:54:21",
+      "built_linear": 0.0668,
+      "built_srgb": 68.7
+    },
+    "decals/rival-daubs": {
+      "src": "decals/rival-daubs.png",
+      "class": "sprite",
+      "res": 1024,
+      "needs_alpha": true,
+      "note": "four crude cult daubings shared by every haeresis lair (staring eye, hand prints, glyph rows, pierced spiral), on the altar room's walls by render.sewer.RivalLairDetail, cell cropped at runtime. The first gen (sunburst high, transparent) came back with the wall painted in, 0% clear; this is an edit_image of it at background transparent with the prompt 'Keep the four paint daubings exactly as they are ... remove the flat wall colour behind them entirely ... No glow, no halo' + style: 83% clear. tools/textures.py --rename gave BOTH drops this name and the opaque one won; the cut was copied back from the session's tool-result file.",
+      "prompt": "A 2x2 sheet of four crude cult daubings painted on a sewer wall, each one centred in its own quarter of the image with a wide empty gutter (at least 12% of the quarter) on every side, none touching another or the image edge. Each is seen straight on and flat, as a decal: hand-smeared paint with runs and drips, uneven and worn.\nTOP-LEFT: a large staring eye drawn in a few thick strokes, with long drips running down from it.\nTOP-RIGHT: a cluster of bloody hand prints and finger smears, some dragged downward.\nBOTTOM-LEFT: three rows of crude unreadable occult glyphs and tally marks, like a mad chant written by hand.\nBOTTOM-RIGHT: a spiral pierced by a vertical line, with a ring of short radiating strokes around it.\nAll in dark dried-blood red and soot-black paint. No wall or background drawn, only the paint marks themselves. No readable text, no letters. STYLE \u2014 match style-flat.png: a flat-shaded stylized texture for a top-down moody-night roguelike. Matte flat colors, very dark and muted desaturated palette, low contrast, even flat ambient lighting, subtle fine film grain, simple clean shapes, minimal detail. ABSOLUTELY NO photorealism, no realistic or volumetric lighting, no glossy/specular reflections, no lens or camera effects, no soft photographic shadows or depth of field \u2014 it should look hand-painted and flat, like a 2D game tile.",
+      "last_converted": "2026-12-02T15:53:10",
+      "built_linear": 0.028,
+      "built_srgb": 41.1
+    },
+    "cult/rival-candle-wax": {
+      "src": "cult/rival-candle-wax.png",
+      "class": "tile",
+      "res": 256,
+      "needs_alpha": false,
+      "note": "the haeresis lair's candle stubs (render.sewer.RivalLairDetail), wrapped round a short cylinder. gpt-image-2.6-sunburst high; the API applied a near-opaque alpha (min 241) nobody asked for, dropped here by needs_alpha false.",
+      "prompt": "A seamless tiling texture of old ritual candle wax seen flat and straight on: dirty yellowed tallow with long vertical drips, runs and lumps of melted wax flowing downward, a few soot streaks. Fills the whole square edge to edge, no object outline, no background, tiles seamlessly on both axes. STYLE \u2014 match style-flat.png: a flat-shaded stylized texture for a top-down moody-night roguelike. Matte flat colors, very dark and muted desaturated palette, low contrast, even flat ambient lighting, subtle fine film grain, simple clean shapes, minimal detail. ABSOLUTELY NO photorealism, no realistic or volumetric lighting, no glossy/specular reflections, no lens or camera effects, no soft photographic shadows or depth of field \u2014 it should look hand-painted and flat, like a 2D game tile.",
+      "last_converted": "2026-12-02T15:55:10",
+      "built_linear": 0.1062,
+      "built_srgb": 84.5
     }
   }
 }

@@ -432,3 +432,30 @@ Follow-up: the open book's fore-edges wore the page lines 17 degrees off the edg
 board BEFORE the unwrap, and `buildlib.frame` gives a standing face world-up on v, so on a tilted strip
 the art turns with the tilt. Its leather and page-edge rects now carry the `edge` flag (rect[7]: longest
 edge on u); the fore-edge UVs came back axis-aligned (u along the 1.08 length, v across the 0.12).
+
+## Haeresis lairs: four Meshy false altars, shared ward and snare glbs, sigil + daubs + candles
+
+The false altar raid (`cult.missions.RivalBase`) drew its 2x2 altar, wards and snares as atlas sprites.
+- **Altars**: one Meshy 6 glb per rival info (Cultus Ferri, Manipulators, Pharaonic Slumber, Blooded Mask),
+  $0.80 each, off sunburst refs propstat-lifted to p50 72 (`--fit 80` where the drop touched the frame).
+  Three were edits of their 128 px `cult-base.png` cell; Manipulators (it replaced The Choir Below, whose
+  ref echoed Blooded Mask) is a fresh gen. The `cult/base-*` cut (20,000 tris, tex 1024, baseColor 0.7,
+  noMR) but no `sat` (the altar's colour is its haeresis) and roughness 0.6. Built split 1.67-1.80x,
+  chroma 22-99. `RivalBaseOrganObject.getModelKey` returns `cult_rival_<infoID>` for part 0 and
+  `cult_rival_part` (a `skip` row) for parts 1-3; the `cult_` prefix gets `withRuins` twins for free, and
+  `RivalBase.refreshOrganObjects` calls `updateObjects3D` on a kill so the ruin shows.
+- **Ward and snare**: one glb each, shared by every rival, keys `cult_rival_ward`/`cult_rival_trap`
+  (+ `_broken`), `ObjModels.rivalProp(.., big=false)`. **12,000 tris built split 2.0-2.1x (UNDECIMATABLE);
+  20,000 came back 1.82-1.86x**, the altars' band. The snare is 3.6x wider than tall: at h 1.4 it was 5.1
+  units across a 4-unit cell, h 0.9 puts it at 3.3.
+- **Lair** (`render.sewer.RivalLairDetail`, rebuilt with `SewerArea.refreshObjects`): the rival's floor
+  sigil (one cell of a transparent 2x2 sheet, cropped at runtime), four shared wall daubings on the
+  nearest north/west/east faces (`SewerDetail.face`, uvs pulled into a hashed cell), and four candle
+  clusters on the sigil's rim, one instanced cylinder draw plus `LabFlames` quads (now taking colours).
+- **Traps**: the sigil sheet's Manipulators cell was an `edit_image` with a quadrant mask; the edit came
+  back with a thick haze over the whole quadrant (alpha > 128 on 37% against the others' 16%). Pasting
+  the quadrant whole and scaling its alpha by `clip((maxRGB - 70) / 25)` brought it to 18% with a clean
+  border ring. `make adopt` gave two daub drops one name and the opaque one silently won.
+
+Verdict: landed. Live in a sewer raid: 95 dc at 60 fps with the altar, three wards, two snares and the
+lair in view; a destroyed ward swaps to `cult_rival_ward_broken`. The daubs read weakly behind the altar.
