@@ -1573,6 +1573,10 @@ class Bot
         if (c.state == CULT_STATE_ACTIVE &&
             c.members.length == 0)
           list.push('cult ' + c.id + ' is active with no members');
+      // every haeresis names a rival info the game still has (RivalCult.initPost maps the retired ones)
+      for (r in game.getRivalCults())
+        if (const.CultConst.info(r.rivalInfoID) == null)
+          list.push('rival cult ' + r.id + ' has unknown info ' + r.rivalInfoID);
       // an ordeal locks only live members: a member's death fails its ordeal (Ordeal.onDeath)
       var player = game.cults[0];
       for (o in player.ordeals.list)

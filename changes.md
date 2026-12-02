@@ -29,6 +29,7 @@
 - cult: Nidus Murium can focus its rats on flesh, blood or bone
 - cult: non-combat rival cults raise heresies against the player's cult
 - cult: Reap the Unwary costs money or two powers, and needs a working Cadaverum to finish
+- cult: the Manipulators replace The Choir Below among the haereses
 - cult: the Metamorphosis ordeals are open again
 - cult: the base is now the Sanctum Carnis and the rival cults are the haereses
 - cult: the first metamorphosis sends a follower for the Necronomicon in the university library, past a librarian's elder sign

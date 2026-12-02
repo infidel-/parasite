@@ -236,7 +236,7 @@ when it is cheap to assert, and the table's "asserted" column says which ones ar
 - the id counters (`RegionObject`, `AIData`, `AreaObject`, `NPC`, `Mission`, `CultBaseOrgan` `._maxID`) above every
   live id, cult rosters, custodes and every cult's missions included, and mission ids unique; a load
   restores them, and three of them it did not (fixed);
-- an active cult has members; an ordeal locks only live members; the base area exists; a base
+- an active cult has members; every haeresis names a rival info the game has; an ordeal locks only live members; the base area exists; a base
   defense id points at a live mission; in the base area, the custodes records and the custos AIs
   match;
 - base stock, stored bodies and pressure never negative, stock under the stockpile cap, stored bodies under the Cadaverum slots and custodes under the Cauldron slots (broken organs counted: they keep what they hold); every organ's health in 0..max and level in
