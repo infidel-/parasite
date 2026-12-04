@@ -293,6 +293,22 @@ class GameScene
             warmEl.classList.remove('off');
           view3d.warmKind(kind, function()
             {
+              // the game left for the region map under the cover or the warm (a console chain, an
+              // exit at once): the region branch drew the map, so start no view over it, or it runs
+              // there reading a host with no entity
+              if (game.location != LOCATION_AREA)
+                {
+                  _enter3D = false;
+                  view3d.stale = false;
+                  if (warmEl != null)
+                    warmEl.classList.add('off');
+                  fader.reveal(FADE_MS);
+                  game.ui.resumeQueue();
+                  return;
+                }
+              // or it came into another area meanwhile: build that one
+              _view3dArea = game.area.id;
+              kind = (game.area.isCave() ? 'cave' : game.area.info.type);
               if (kind == 'cave')
                 view3d.showCave(game.area);
               else if (game.area.info.type == 'wilderness')

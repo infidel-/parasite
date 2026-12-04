@@ -487,3 +487,31 @@ lair in view; a destroyed ward swaps to `cult_rival_ward_broken`. The daubs read
 
 Verdict: landed. Raid room 60 fps, 89-95 dc, 244k tris; the band visibly travels round the plinth. The
 crown hangs under the arch, so the near-overhead follow camera shows little of its sparkle.
+
+## A 3D view started over the region map
+
+Reported: a new game, `cult stage level2-rival-attack`, and the log filled with `null.__id__` from
+`Badges.xray` <- `drawPlayerXray` <- `Actors.update` <- `View.loop`, 60 a second until the game closed
+(log-2026-12-04: 1,500+ in 65 s, no earlier exception). Memory climbed with the log.
+
+Cause: `GameScene.draw3D` builds an area in three async steps (the fader cover, `View.warmKind`, and on a
+cold GL context `renderer.compileAsync` before `present()`). The live `cult stage` chain leaves each area
+on a timer (`AREA_PAUSE`). On a fresh launch the first habitat/base warm outlasts that pause, so the
+chain is back on the region map before the view runs. The region branch of `draw()` sees
+`!view3d.running` and draws the map. Then the warm callback calls `show*()` and `present()` sets
+`running`, so the loop ticks the actor layer over the region with `player.host.entity` nulled by
+`AreaGame.leave`. Nothing calls `draw()` again to hide it.
+
+Fix: the warm callback starts no view when `game.location != LOCATION_AREA` (it lifts the cover and the
+warm screen instead), and builds `game.area` when another area was entered meanwhile. `View.present`
+returns on the same test, for the compileAsync gap; GameScene's 5 s reveal backstop lifts the cover.
+
+Test: `test.Bot.checkArea` gained "host has no entity". New scenario `raid-leader-dies` (leader host dies
+in the raid, parasite drops out) — green, and it did not reproduce the bug: headless never presents a
+view, so the race cannot run there.
+
+Trap: the per-frame exception is the symptom, not the cause; a null guard in `Badges.xray` would have
+hidden a whole 3D scene rendering behind the region map.
+
+Verdict: landed. Headless quick cut green; the live race was not re-run (no CDP session to drive it).
+

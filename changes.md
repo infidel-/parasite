@@ -80,6 +80,7 @@
 - game: stepping off a host into a wall no longer crashes the next action
 - game: the corp mission target can be placed in any office, not only the left part of the area
 - mods: a mod weapon missing some of its attack texts no longer crashes the attack
+- render: leaving an area while it is still loading no longer jams the game with errors
 - ui: alien ship part names take the right article in log lines
 - ui: Ballistospores shows its paralysis time instead of a panic time
 - ui: German and French translation fixes

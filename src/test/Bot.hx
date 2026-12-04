@@ -1732,6 +1732,10 @@ class Bot
       if (p.state == PLR_STATE_HOST &&
           a.getAIByID(p.host.id) != p.host)
         list.push('host ' + p.host.id + ' is not in the area AI list');
+      // the renderer reads the host's entity every frame (render.actors.Badges.drawPlayerXray)
+      if (p.state == PLR_STATE_HOST &&
+          p.host.entity == null)
+        list.push('host ' + p.host.id + ' has no entity');
       if (p.state == PLR_STATE_ATTACHED &&
           (pa.attachHost == null ||
            !pa.attachHost.parasiteAttached))

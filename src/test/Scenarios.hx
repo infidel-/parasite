@@ -95,6 +95,10 @@ class Scenarios
       start: BASE,
       run: rivalRaid,
     },
+    'raid-leader-dies' => {
+      start: 'new+cult_stage_level2-rival-attack',
+      run: raidLeaderDies,
+    },
     'heretical-ordeal' => {
       start: BASE + RECRUITS,
       run: hereticalOrdeal,
@@ -1365,6 +1369,27 @@ class Scenarios
 
 // the false altar raid: a garrison sized by tactic with the leader at the altar, altar health by roster,
 // waves only from a combat rival, and a raid won after the leader's death pays without a second wipe
+// the cult leader the player rides dies inside a rival raid: the parasite drops out of it as from any
+// host, so the renderer never reads a host with no entity
+  static function raidLeaderDies(game: Game, bot: Bot): Array<String>
+    {
+      var c = game.cults[0];
+      var host = game.player.host;
+      if (host == null ||
+          c.members[0].id != host.id)
+        return [ 'cult stage level2-rival-attack left the player outside its leader' ];
+      if (!bot.pressAction('enterMissionArea'))
+        return [ 'no way into the raid area from the region map' ];
+      if (game.player.host != host ||
+          host.entity == null)
+        return [ 'the leader host came into the raid area with no entity' ];
+      host.onDamage(host.health);
+      if (game.player.state != PLR_STATE_PARASITE)
+        return [ 'the player is ' + game.player.state + ' after the leader host died in the raid' ];
+      bot.pressAction('skipTurn');
+      return [];
+    }
+
   static function rivalRaid(game: Game, bot: Bot): Array<String>
     {
       var errs = [];

@@ -877,6 +877,10 @@ void main() {
     // on-demand shader compile (see below); runs immediately on warm entries
     var present = function()
       {
+        // the cold warm below is async: a game that left for the region map meanwhile gets no view
+        // (GameScene's reveal backstop lifts the cover)
+        if (game.location != LOCATION_AREA)
+          return;
         exiting = false;   // cancel any in-flight outro from a prior area
         tactical = false;
         // a warm re-show of the same seed skips the rebuild above and reuses the actor layer, which
