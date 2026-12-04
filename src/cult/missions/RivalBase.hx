@@ -6,6 +6,7 @@ import ai.AIData;
 import const.CultBaseConst;
 import const.CultConst;
 import cult.base.CultBaseResources;
+import cult.base.OrganFxKind;
 import cult.base.RivalBaseOrgan;
 import cult.Mission;
 import game.Game;
@@ -604,6 +605,16 @@ class RivalBase extends Mission
       organ.health = 0;
       organ.destroyed = true;
       refreshOrganObjects(organ);
+      // it slumps into its ruin as the blow lands, the place quaking, and only then swaps to it
+      if (game.area.id == organ.areaID)
+        game.scene.propFx({
+          col: organ.x,
+          row: organ.y,
+          w: organ.width,
+          h: organ.height,
+          kind: COLLAPSE,
+          held: true,
+        });
       game.log(T('The false altar collapses.'));
       sendWaves(organ);
     }
@@ -627,8 +638,9 @@ class RivalBase extends Mission
               obj.updateImage();
             area.recalcTile(o.x, o.y);
           }
-      // a destroyed organ changes its prop key to the ruin
+      // a destroyed organ changes its prop key to the ruin (a false altar's own collapse fx swaps it)
       if (organ.destroyed &&
+          organ.type != RIVAL_SANCTUM &&
           game.scene != null &&
           game.area == area)
         game.scene.updateObjects3D();
@@ -648,6 +660,29 @@ class RivalBase extends Mission
 
       // every body in the mission area is the raid's
       BaseDefenseLogic.loadBodiesIntoStorage(game, 0);
+    }
+
+// a raid that ends greys its lair's wards and snares out (RivalBaseOrganObject.getModelKey)
+  public override function success()
+    {
+      super.success();
+      refreshLair();
+    }
+
+// same for a lost one
+  public override function fail()
+    {
+      super.fail();
+      refreshLair();
+    }
+
+// rebuilds the lair's props if it is on screen
+  function refreshLair()
+    {
+      if (game.scene != null &&
+          game.area != null &&
+          game.area.id == areaID)
+        game.scene.updateObjects3D();
     }
 
 // a failed raid may leave the rival a recruit stronger

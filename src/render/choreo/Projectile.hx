@@ -15,8 +15,8 @@ class Projectile {
       hit:Bool, bloodType:String):Bool
     {
       var P = RenderConfig.PROJECTILE;
-      // a missed needle flies past the target into a neighbour cell, like the 2D particle
-      if (type == 'needle' &&
+      // a missed needle (or ward thorn) flies past the target into a neighbour cell, like the 2D particle
+      if ((type == 'needle' || type == 'thorn') &&
           !hit)
         {
           tx += Const.roll(-1, 1);
@@ -25,6 +25,7 @@ class Projectile {
       var kind = switch (type)
         {
           case 'needle': P.needle;
+          case 'thorn': P.thorn;
           case 'blood': P.blood;
           default: P.spit;
         };
@@ -54,7 +55,7 @@ class Projectile {
           case 'acidSpit': 'acid';
           case 'slimeSpit': 'slime';
           case 'blood': bloodType;
-          case 'needle': (hit ? bloodType : null);
+          case 'needle' | 'thorn': (hit ? bloodType : null);
           default: null;
         };
       // faint goop glow on the in-flight blob (acid/slime only)
@@ -62,7 +63,7 @@ class Projectile {
         {
           case 'acidSpit': RenderConfig.BLOOD.acidGlow;
           case 'slimeSpit': RenderConfig.BLOOD.slimeGlow;
-          default: 0;
+          default: kind.glow;
         };
       // the impact beat: the usual hit shake on the struck AI (looked up at impact time — it may
       // have died/moved during the flight) + the splat burst/sound, mirroring the 2D splat chain.
@@ -97,6 +98,8 @@ class Projectile {
         drips: kind.drips,
         travelMs: kind.travelMs,
         arc: kind.arc,
+        delayMs: kind.delay * RenderConfig.BASE_MS / RenderConfig.ANIM_SPEED,
+        trail: kind.trail,
         onImpact: onImpact,
       });
       return true;

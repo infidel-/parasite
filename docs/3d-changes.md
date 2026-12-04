@@ -518,6 +518,8 @@ Verdict: landed. Headless quick cut green; the live race was not re-run (no CDP 
 
 ## Haeresis lairs third pass: snare water swirl, ward fake-light pulse, altar light above, violet trim dropped
 
+> swirl SUPERSEDED by Haeresis lairs fourth pass: footprint reticle, organ hit/collapse/fire fx, ember thorn, ward flash, snare ripple, spent twins
+
 What changed:
 - `PropShine` got two optional terms, each emitted only when set (program key suffixes `W`, `A`), so
   other shine rows compile byte-identical programs:
@@ -540,5 +542,36 @@ Trap: the first swirl (cell 0.12, one ridge, no patch mask) tiled the whole pool
 a bigger cell alone kept the maze. The patch mask is what makes filaments surface and sink like water.
 Live-tuning tip: shader uniforms ARE reachable from CDP via `view3d.renderer.properties.get(material)
 .uniforms`, no hook needed.
+
+Verdict: landed.
+
+## Haeresis lairs fourth pass: footprint reticle, organ hit/collapse/fire fx, ember thorn, ward flash, snare ripple, spent twins
+
+What changed:
+- Reticle: `Badges.paintTargetMarker` takes the object; a structure's marker centres on its target
+  centre and scales to `2 * (centerX - targetObject.x)` cells (2x2 altar = 2 cells).
+- `OrganFx3D` takes `OrganFxOpts` (col/row/w/h/kind/held/dir/onDone) and gains three kinds:
+  - `HIT`: 3 spark sprays fanned back at the attacker plus a 1-beat glow, both off the prop's TOP, and
+    a knock along the blow. Queued `held` by `onDamage`, released by the impact beat's
+    `Actors.releaseDamage` (melee now always calls it), like damage numbers.
+  - `COLLAPSE`: the DESTROY timeline without blood; quake + 5 ring sprays at give-way; the swap to the
+    `_broken` ruin waits for the fx's end (`refreshOrganObjects` skips the sanctum).
+  - `FIRE`: `PropGlow.flash` (one shared world-gated vec4, key suffix `X`) ramps the ward's texture to
+    `FLARE` over `CHARGE_T` 1.5 beats, then a muzzle burst + coloured `MuzzleLights` flash + kick.
+- Thorn: new `PROJECTILE.thorn` with `delay` (leaves at the flare's peak) and `trail`; a trailed kind
+  draws only a `streak` + `glowQuad` head, no atlas blob.
+- Ward faces its shot: `facing` (saved) picks `cult_rival_ward_<0..3>` rows with `turns`.
+- Snare: the swirl ridge is gone; `ripple` offsets the map UV by two sines (amp 0.0015) and re-gates the
+  key at both ends, so the water itself swims.
+- Spent: `withRuins` builds `_spent` twins (ruin material, no squash) for wards and snares, keyed when
+  the mission is null or complete; `success()`/`fail()` refresh the lair. Candles skip a dead altar.
+
+Measured (live): reticle 2x2 on the altar; hit glow at y = 1.05 h, quake fired once, keys flip to
+`_spent` on `success()`; snare frames differ in the pool only.
+
+Trap: the needle's paralysis-dart crop is pale grey dashes; under emissive 0.8 in a dark lair it read as
+dim brown smears at any scale. Second trap: a hit glow at 0.45-0.85 h sat inside the altar's bounds and
+the depth test ate it when the attacker stood north of it (camera south). Third: a 1-beat flash (150 ms)
+is shorter than CDP screenshot latency; verify at `ANIM_SPEED = 0.003`, not by eye at 1x.
 
 Verdict: landed.

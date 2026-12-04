@@ -54,7 +54,7 @@ class Particle
             createSplat('acid', scene, point, source);
           case 'slimeSpit':
             createSplat('slime', scene, point, source);
-          case 'needle':
+          case 'needle' | 'thorn':
             if (hit)
               createSplat(bloodType, scene, point, source);
           default:

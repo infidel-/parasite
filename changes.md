@@ -3,11 +3,13 @@
 ## 1.2
 
 ### Changes
+- art: a raided lair's wards and snares go grey, its candles out
 - art: broken cult base buildings slump into grey, dead ruins
 - art: cult base buildings animate when destroyed, repaired or upgraded
 - art: cult base buildings are now 3D
 - art: false altars and haeresis lairs are 3D
-- art: false altars glow in their haeresis's colour; snares swirl like lit water, wards pulse in the dark
+- art: false altars glow in their haeresis's colour; snares ripple, wards pulse in the dark
+- art: false altars spark when struck and collapse with a quake; wards flare, kick and turn to shoot ember thorns
 - art: the university library is 3D, with its own furniture, librarian and region mark
 - art: the cult base grows flesh and pulsing vessels across its habitat floor
 - art: a habitat turns a cult pink once its base starts
@@ -44,6 +46,7 @@
 - ui: Forma has its own build screen
 - ui: occasio hints fade out and its image shimmers smoothly instead of in steps
 - ui: pedia articles on the Sanctum Carnis, custodes and the haereses
+- ui: targeting a structure frames its whole footprint
 - ui: the end screen and main menu link the Steam reviews and discussions
 
 ### Fixes

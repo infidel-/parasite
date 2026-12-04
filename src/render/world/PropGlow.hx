@@ -63,6 +63,10 @@ class PropGlow
   // public so a material outside these patches can bind the SAME object and beat in step:
   // render.sewer.CultDetail's vessels carry the Cor's pulse out across the floor
   public static var uTime = { value: 0.0 };
+  // one flare on every PropShine.flash row's texture: world x, z, the radius round them an instance's
+  // origin must fall in, and the amount added to its glow. render.particles.OrganFx3D's FIRE drives it.
+  // ponytail: one slot, so two wards firing in the same beat share the later one's flare
+  public static var flash = { value: new Vector4() };
   // lub-dub: two gaussian kicks per 2 PI of phase, 1.0 and 0.55 tall, ~0 in between. shared with the
   // cult vessels for the same reason as uTime
   public static inline var BEAT_GLSL =
@@ -143,11 +147,12 @@ class PropGlow
       // any lamp family that runs a band or sparkles: only then is the motion code emitted
       var hasM = (hasL && Lambda.exists(l.list, function(row) return row.run != null || row.sparkle != null));
       var hasT = (t != null);
-      // the shine's two optional terms: a water swirl over the mask, and emission carried by the
-      // albedo (a fake light on the texture). each is emitted only when asked, so older rows stay
-      // byte-identical
-      var hasW = (hasS && s.swirl != null);
+      // the shine's three optional terms: a ripple warping the masked albedo like water, emission
+      // carried by the albedo (a fake light on the texture), and the shared flare. each is emitted only
+      // when asked, so older rows stay byte-identical
+      var hasW = (hasS && s.ripple != null);
       var hasA = (hasS && s.lit == true);
+      var hasX = (hasS && s.flash == true);
       var hasO = (m.light != null && m.light.skipSelf == true);
       var hasF = (f != null);
       // the lamp tables, resolved once here. a MARKER hue is normalised by its own max channel and
@@ -266,7 +271,7 @@ class PropGlow
         front: { value: hasS ? s.front : 0.0 },
         pulse: { value: hasS ? s.pulse : 0.0 },
         pulseRate: { value: hasS ? s.pulseRate : 0.0 },
-        swirl: { value: hasW ? new Vector3(s.swirl, s.swirlCell, s.swirlRate) : new Vector3() },
+        ripple: { value: hasW ? new Vector3(s.ripple, s.rippleCell, s.rippleRate) : new Vector3() },
         eyeC: { value: eyeC },
         eyeF: { value: eyeF },
         eyeG: { value: eyeG },
@@ -349,7 +354,8 @@ class PropGlow
           'uniform float propGlowFront;\n' +
           'uniform float propGlowPulse;\n' +
           'uniform float propGlowPulseRate;\n' +
-          (hasW ? 'uniform vec3 propGlowSwirl;\n' : '') : '') +
+          (hasW ? 'uniform vec3 propGlowRipple;\n' : '') +
+          (hasX ? 'varying float vGlowFl;\n' : '') : '') +
         (hasE ?
           // the eye table. sized by a LITERAL because GLSL wants a constant array bound, which is why
           // the count is in the program cache key below
@@ -491,6 +497,8 @@ class PropGlow
         // camera is atan2( localZ, localX ). atan2( x, z ) is the natural-looking spelling and it is
         // 90 degrees wrong — it put the whole sweep on the flank and the far side
         '  vGlowCam = atan( dot( gcd, gm[ 2 ].xyz ), dot( gcd, gm[ 0 ].xyz ) );\n' +
+        // the shared flare, gated on the INSTANCE's origin so only the ward that fires lights up
+        (hasX ? '  vGlowFl = propGlowFlash.w * step( distance( gm[ 3 ].xz, propGlowFlash.xy ), propGlowFlash.z );\n' : '') +
         // the prop's OWN light for PropLight.skipSelf, where render.particles.PropLights hangs it (over
         // the box's footprint centre, `y` of the height up) and in VIEW space, where three keeps
         // pointLights[ i ].position. a tenth of the height in world units is the match: a view matrix
@@ -513,6 +521,25 @@ class PropGlow
           case AMBER: 'diffuseColor.g / max( diffuseColor.b, 1e-4 )';
           case ALL: '1.0';
         };
+      // the RIPPLE: the masked albedo resampled through a slow two-wave offset over the glb's XZ (a floor
+      // piece), so the slime's own texture stretches and swims like water instead of a glow painted on
+      // it. x = offset in uv (the atlas is a mosaic of small charts, so it stays a few texels), y =
+      // wavelength as a fraction of the span, z = speed per BASE_MS. gated on the key at BOTH ends, so
+      // a texel never pulls in the rust or the next chart over
+      var ripple = !hasW ? '' :
+        '#ifdef USE_MAP\n' +
+        '  {\n' +
+        '  vec2 rq = vGlowPos.xz / ( propGlowSpan * propGlowRipple.y ) + vGlowPh * 17.0;\n' +
+        '  float rt = propGlowTime * propGlowRipple.z;\n' +
+        '  vec2 ro = propGlowRipple.x * vec2( sin( rq.y * 2.1 + rt ) + 0.5 * sin( rq.x * 3.7 - rt * 1.3 ),\n' +
+        '    cos( rq.x * 1.9 - rt * 0.9 ) + 0.5 * cos( rq.y * 3.3 + rt * 1.1 ) );\n' +
+        '  vec4 r0 = texture2D( map, vMapUv );\n' +
+        '  vec4 r1 = texture2D( map, vMapUv + ro );\n' +
+        '  float rm = smoothstep( propGlowKeyLo, propGlowKeyHi, ' + StringTools.replace(key, 'diffuseColor', 'r0') + ' ) *\n' +
+        '    smoothstep( propGlowKeyLo, propGlowKeyHi, ' + StringTools.replace(key, 'diffuseColor', 'r1') + ' );\n' +
+        '  diffuseColor *= mix( r0, r1, rm );\n' +
+        '  }\n' +
+        '#endif\n';
       var shine = !hasS ? '' :
         '  {\n' +
         '  float glowKey = ' + key + ';\n' +
@@ -557,18 +584,6 @@ class PropGlow
         '    float gd = distance( vGlowPos, gp ) / ( propGlowSpan * propGlowMoteR );\n' +
         '    glowSum += propGlowMote * gw * exp( - gd * gd * 6.0 );\n' +
         '  }\n' +
-        (!hasW ? '' :
-          // the SWIRL: two rounds of sine domain warp over the glb's XZ (a floor piece), ridged so
-          // thin bright filaments curl and drift over the mask like lit water. x = peak, y = cell
-          // as a fraction of the span, z = speed per BASE_MS. per-instance offset off vGlowPh
-          '  vec2 wq = vGlowPos.xz / ( propGlowSpan * propGlowSwirl.y ) + vGlowPh * 17.0;\n' +
-          '  float wt = propGlowTime * propGlowSwirl.z;\n' +
-          '  wq += 1.4 * vec2( sin( wq.y * 1.7 + wt ), cos( wq.x * 1.3 - wt * 0.8 ) );\n' +
-          '  wq += 0.7 * vec2( sin( wq.y * 2.3 - wt * 1.3 ), cos( wq.x * 2.1 + wt * 1.1 ) );\n' +
-          '  float wr = 1.0 - abs( sin( wq.x * 1.6 + wq.y * 1.2 + wt * 0.5 ) );\n' +
-          // a slow patch mask, so filaments surface and sink instead of tiling the whole pool
-          '  float wp = smoothstep( 0.0, 0.9, sin( wq.x * 0.45 - wq.y * 0.35 - wt * 0.6 ) );\n' +
-          '  glowSum += propGlowSwirl.x * pow( wr, 8.0 ) * wp;\n') +
         // the whole glow's own beat, base and motes TOGETHER — so the level crosses the bloom
         // threshold rather than wobbling on one side of it, which is the only version of this a
         // player can actually see. per-instance phase off vGlowPh, so two pods in one room never
@@ -576,6 +591,7 @@ class PropGlow
         // is what lets a row opt out without a second program
         '  glowSum *= 1.0 - propGlowPulse + propGlowPulse *\n' +
         '    ( 0.5 + 0.5 * sin( propGlowTime * propGlowPulseRate + vGlowPh * 6.2832 ) );\n' +
+        (hasX ? '  glowSum += vGlowFl;\n' : '') +
         '  totalEmissiveRadiance += propGlowColor * glowMask * glowSum' +
         // lit: the glow is a light ON the texture, so it carries the albedo instead of painting flat
         (hasA ? ' * diffuseColor.rgb' : '') + ';\n' +
@@ -951,7 +967,9 @@ class PropGlow
               shader.uniforms.propGlowPulse = u.pulse;
               shader.uniforms.propGlowPulseRate = u.pulseRate;
               if (hasW)
-                shader.uniforms.propGlowSwirl = u.swirl;
+                shader.uniforms.propGlowRipple = u.ripple;
+              if (hasX)
+                shader.uniforms.propGlowFlash = flash;
             }
           if (hasL)
             {
@@ -1018,6 +1036,7 @@ class PropGlow
             'varying float vGlowPh;\n' +
             'varying float vGlowCam;\n' +
             (hasT ? 'varying vec3 vTarO;\nvarying vec3 vTarV;\n' : '') +
+            (hasX ? 'uniform vec4 propGlowFlash;\nvarying float vGlowFl;\n' : '') +
             (hasO ?
               'uniform vec3 propGlowCentre;\nuniform float propGlowSpan;\nuniform float propOwnY;\n' +
               'varying vec3 vOwnC;\nvarying float vOwnR;\n' : '') +
@@ -1031,6 +1050,9 @@ class PropGlow
           if (hasO)
             shader.fragmentShader = StringTools.replace(shader.fragmentShader,
               '#include <lights_fragment_begin>', lights);
+          if (hasW)
+            shader.fragmentShader = StringTools.replace(shader.fragmentShader, '#include <map_fragment>',
+              ripple);
           if (hasT)
             shader.vertexShader = StringTools.replace(shader.vertexShader, '#include <project_vertex>',
               tarVert);
@@ -1060,6 +1082,7 @@ class PropGlow
           'propGlow' + (hasS ? Std.string(s.motes) + s.key : '') +
           (hasW ? 'W' : '') +
           (hasA ? 'A' : '') +
+          (hasX ? 'X' : '') +
           (hasE ? 'E' + e.list.length : '') +
           // the lamp COUNT and nothing else, for the reason the eye count is here: it is a literal
           // loop bound in the source above while every colour, depth, rate and phase is a uniform.

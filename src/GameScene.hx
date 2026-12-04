@@ -233,7 +233,23 @@ class GameScene
             onDone();
           return;
         }
-      view3d.organFx(organ, kind, onDone);
+      var info = const.CultBaseConst.info(organ.type);
+      view3d.organFx({
+        col: organ.x,
+        row: organ.y,
+        w: info.w,
+        h: info.h,
+        kind: kind,
+        onDone: onDone,
+      });
+    }
+
+// play a rival lair organ's hit/collapse/shot in the 3D view (render.particles.OrganFx3D); nothing headless.
+// a COLLAPSE rebuilds the props itself once its slump lands
+  public function propFx(o: cult.base.OrganFxOpts)
+    {
+      if (view3d.running)
+        view3d.organFx(o);
     }
 
 // play a Metamorphosis II ritual stage at a cell in the 3D view (render.particles.RitualFx3D), then

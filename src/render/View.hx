@@ -284,10 +284,10 @@ class View {
       firstFrame = cb;
     }
 
-// a cult base organ's destroy/repair/upgrade animation, on the actor layer's particles
-  public function organFx(organ:cult.base.CultBaseOrgan, kind:cult.base.OrganFxKind, onDone:Void -> Void):Void
+// an organ's animation (destroy/repair/upgrade, a rival organ's hit/collapse/shot), on the actor layer's particles
+  public function organFx(o:cult.base.OrganFxOpts):Void
     {
-      actors.organFx(organ, kind, onDone);
+      actors.organFx(o);
     }
 
 // a Metamorphosis II ritual stage at a cell, on the actor layer's particles

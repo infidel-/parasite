@@ -22,6 +22,7 @@ class Projectile3D extends Particle3D {
   var travelMs:Float;                                   // full flight time
   var arc:Float;                                        // sine lob peak above the flight line (cells); 0 = flat
   var onImpact:Void->Void;                              // impact beat (splat + sound); nullable
+  var trail:Int;                                        // ember streak colour behind the head (0 = none)
 
   var elapsed:Float = 0.0;
   var impacted:Bool = false;
@@ -38,6 +39,8 @@ class Projectile3D extends Particle3D {
       drips = o.drips;
       travelMs = o.travelMs;
       arc = o.arc;
+      trail = o.trail;
+      elapsed = -o.delayMs;
       onImpact = o.onImpact;
       var dx = ix - mx, dz = iz - mz;
       len = Math.sqrt(dx * dx + dz * dz);
@@ -78,6 +81,9 @@ class Projectile3D extends Particle3D {
     {
       var P = RenderConfig.PROJECTILE;
       var C = CityConfig.CELL;
+      // still waiting to leave (a ward's charge-up)
+      if (elapsed < 0)
+        return;
       var t = elapsed / travelMs;
       if (t > 1)
         t = 1;
@@ -112,6 +118,16 @@ class Projectile3D extends Particle3D {
             emissive: glow,
             emissiveInt: glowInt,
           });
+        }
+      // a trailed kind (ward thorn) is all light: an ember streak behind a glowing head, camera-facing
+      // like any loose spark, with no atlas blob (the dart crop read as dim grey dashes in the dark)
+      if (trail != 0)
+        {
+          var tl = Math.min(headDist, P.trailLen * C);
+          p.sparks.streak(mx + dxn * (headDist - tl / 2), lob(t), mz + dzn * (headDist - tl / 2),
+            dxn, 0, dzn, tl, P.trailWidth * C, trail, alpha * 0.9);
+          p.sparks.glowQuad(mx + dxn * headDist, lob(t), mz + dzn * headDist, scale * C, glow, alpha);
+          return;
         }
       // main blob on top of the trail
       g.paint({

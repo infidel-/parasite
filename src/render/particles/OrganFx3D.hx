@@ -3,16 +3,19 @@ package render.particles;
 import three.Three;
 import citygen.CityConfig;
 import game.Game;
-import cult.base.CultBaseOrgan;
 import cult.base.OrganFxKind;
+import cult.base.OrganFxOpts;
+import render.Actors;
 import render.RenderConfig;
 import render.world.ObjModels;
 import render.world.WorldCtx;
 
-// a cult base organ's destroy/repair/upgrade/birth animation. it poses the organ's own prop instance (every
-// batch standing on its anchor cell, solid, ghost and hull alike) each frame by scaling it about its
-// base, and paints its sparks round it. a DESTROY holds the intact model until the slump lands and
-// only then rebuilds the props, so the ruin swaps in at its own height (ObjModels.RUIN_SQUASH)
+// a cult base organ's destroy/repair/upgrade/birth animation, and a rival lair organ's hit, collapse and
+// shot. it poses the organ's own prop instance (every batch standing on its anchor cell, solid, ghost
+// and hull alike) each frame by scaling it about its base, and paints its sparks round it. a DESTROY
+// or COLLAPSE holds the intact model until the slump lands and only then rebuilds the props, so the
+// ruin swaps in at its own height (ObjModels.RUIN_SQUASH). a `held` one waits for the blow's impact
+// beat (Actors.releaseDamage), the way a damage number does
 class OrganFx3D extends Particle3D {
   // durations and beats, all in BASE_MS units
   static inline var DESTROY_T = 8.0;    // shudder, slump, settle
@@ -22,6 +25,10 @@ class OrganFx3D extends Particle3D {
   static inline var KNIT_T = 4.0;       // the sinews reach the organ by
   static inline var UPGRADE_T = 6.0;    // the heartbeat swell
   public static inline var BIRTH_T = 9.0;      // the heart's rise out of the floor
+  static inline var HIT_T = 2.0;        // a struck organ's shudder
+  public static inline var CHARGE_T = 1.5;     // a ward's flare before its thorn leaves (PROJECTILE.thorn.delay)
+  static inline var FIRE_T = 4.0;       // the whole shot: charge, kick, settle
+  static inline var KICK_T = 0.3;       // the kick back, then it eases home over the rest
   // shapes, as fractions of the prop or of a cell
   static inline var SHUDDER_AMP = 0.03; // shudder jitter, of a cell
   static inline var SPREAD = 0.08;      // how much wider a slumping organ spreads
@@ -32,13 +39,24 @@ class OrganFx3D extends Particle3D {
   static inline var SINEWS = 8;         // streaks knitting into a mended organ
   static inline var BLOOD_DROPS = 14;   // the burst a destroyed organ bleeds
   static inline var BIRTH_WIDTH = 0.3;  // a newborn heart's width as it breaks the floor, of its own
+  static inline var HIT_AMP = 0.04;     // a struck organ's knock along the blow, of a cell
+  static inline var HIT_BURSTS = 3;     // spark sprays fanned off the struck face
+  static inline var HIT_FLASH_T = 1.0;  // the impact glow over the struck side
+  static inline var KICK = 0.07;        // a ward's kick back off its shot, of a cell
+  static inline var FLARE = 1.2;        // a ward's texture flare at its peak (PropGlow.flash)
+  static inline var MUZZLE_Y = 0.62;    // the ward's eye-slit, of its height
+  static inline var MUZZLE_OUT = 0.22;  // and out from its axis, of a cell
+  static inline var CHIP_BURSTS = 5;    // spark sprays a collapsing altar throws
   // colours
   static inline var BLOOD_COL = 0x8c1c1c;
   static inline var SINEW_COL = 0xd04a78;
   static inline var CULT_COL = 0xe0609a;
+  static inline var CHIP_COL = 0xffc890; // chips off a struck organ that sheds no light of its own
+  static inline var EMBER_COL = 0xff8a3a; // a ward's muzzle flare
 
   var game:Game;
   var particles:Particles3D;            // where the destroy's blood burst goes
+  var actors:Actors;                    // its sparks and muzzle light
   var kind:OrganFxKind;
   var areaID:Int;
   var col:Int;                          // the anchor cell its prop stands on
@@ -51,49 +69,90 @@ class OrganFx3D extends Particle3D {
   var t:Float = 0.0;
   var dur:Float;
   var bled:Bool = false;
-  var held:Array<{ p:Models.InstancedProp, i:Int, base:Matrix4 }> = [];
+  var held:Bool;                        // waiting for the blow's impact beat
+  var holdLeft:Float;                   // how long it waits at most, BASE_MS units
+  var w:Int;                            // its footprint, cells
+  var d:Int;
+  var dirX:Float;                       // the blow's or the shot's direction, unit, world
+  var dirZ:Float;
+  var color:Int;                        // its chips: its own light's colour, or CHIP_COL
+  var posed:Array<{ p:Models.InstancedProp, i:Int, base:Matrix4 }> = [];
   var onDone:Void -> Void;              // runs when it ends, or null
 
-  public function new(game:Game, particles:Particles3D, organ:CultBaseOrgan, kind:OrganFxKind,
-      onDone:Void -> Void)
+  public function new(game:Game, actors:Actors, particles:Particles3D, o:OrganFxOpts)
     {
       super();
-      this.onDone = onDone;
+      onDone = o.onDone;
       this.game = game;
+      this.actors = actors;
       this.particles = particles;
-      this.kind = kind;
+      kind = o.kind;
+      held = (o.held == true);
+      holdLeft = RenderConfig.DAMAGE_NUMBER.wait;
       areaID = game.area.id;
-      col = organ.x;
-      row = organ.y;
-      var maxX = organ.x;
-      var maxY = organ.y;
-      for (pt in organ.footprint())
-        {
-          maxX = Std.int(Math.max(maxX, pt.x));
-          maxY = Std.int(Math.max(maxY, pt.y));
-        }
-      var w = CityConfig.cellToWorld((organ.x + maxX) / 2, (organ.y + maxY) / 2);
-      cx = w.x;
-      cz = w.z;
+      col = o.col;
+      row = o.row;
+      w = o.w;
+      d = o.h;
+      var c = CityConfig.cellToWorld(col + (w - 1) / 2, row + (d - 1) / 2);
+      cx = c.x;
+      cz = c.z;
       floor = WorldCtx.floorY(col, row);
-      big = maxX - organ.x + 1;
+      big = w;
       h = CityConfig.CELL;
+      var dl = Math.sqrt((o.dirX ?? 0.0) * (o.dirX ?? 0.0) + (o.dirY ?? 0.0) * (o.dirY ?? 0.0));
+      dirX = (dl > 0 ? o.dirX / dl : 0.0);
+      dirZ = (dl > 0 ? o.dirY / dl : 0.0);
+      color = CHIP_COL;
+      for (pl in ObjModels.placedAt(col, row))
+        {
+          h = pl.b.model.h;
+          if (pl.b.model.light != null)
+            color = pl.b.model.light.color;
+        }
       dur = switch (kind)
         {
-          case DESTROY: DESTROY_T;
+          case DESTROY | COLLAPSE: DESTROY_T;
           case REPAIR | MEND: REPAIR_T;
           case UPGRADE: UPGRADE_T;
           case BIRTH: BIRTH_T;
+          case HIT: HIT_T;
+          case FIRE: FIRE_T;
         };
       if (kind == BIRTH)
         game.scene.view3d.playQuake();
     }
 
+// a blow landed (Actors.releaseDamage): play if it is on one of its cells. true once it waits no more
+  public function release(c:Int, r:Int):Bool
+    {
+      if (c >= col &&
+          c < col + w &&
+          r >= row &&
+          r < row + d)
+        held = false;
+      return !held;
+    }
+
   override public function tick(dtMs:Float):Bool
     {
-      t += dtMs * RenderConfig.ANIM_SPEED / RenderConfig.BASE_MS;
-      if (t >= dur ||
-          game.area.id != areaID)
+      var step = dtMs * RenderConfig.ANIM_SPEED / RenderConfig.BASE_MS;
+      if (game.area.id != areaID)
+        return false;
+      if (held)
+        {
+          holdLeft -= step;
+          if (holdLeft > 0)
+            return true;
+          held = false;
+        }
+      // the blow lands: chips and sparks off the struck face, flung back toward the attacker
+      if (t == 0 &&
+          kind == HIT)
+        chips(HIT_BURSTS);
+      var was = t;
+      t += step;
+      if (t >= dur)
         return false;
       var sx = 1.0;
       var sy = 1.0;
@@ -102,7 +161,7 @@ class OrganFx3D extends Particle3D {
       switch (kind)
         {
           // shudder harder and harder, give way, sink a touch below the ruin's height and settle on it
-          case DESTROY:
+          case DESTROY | COLLAPSE:
             var rs = ObjModels.RUIN_SQUASH;
             if (t < SHUDDER_T)
               {
@@ -126,8 +185,38 @@ class OrganFx3D extends Particle3D {
                 t >= SHUDDER_T)
               {
                 bled = true;
-                var ic = Const.bloodIcon('red');
-                BloodDrop3D.burst(particles, game, col, row, 0, 0, ic.row, ic.col, BLOOD_DROPS);
+                // an organ bleeds; a false altar is stone and gold, and shakes the place as it goes
+                if (kind == DESTROY)
+                  {
+                    var ic = Const.bloodIcon('red');
+                    BloodDrop3D.burst(particles, game, col, row, 0, 0, ic.row, ic.col, BLOOD_DROPS);
+                  }
+                else
+                  {
+                    game.scene.view3d.playQuake();
+                    chips(CHIP_BURSTS);
+                  }
+              }
+          // knocked along the blow, dying away
+          case HIT:
+            var a = HIT_AMP * CityConfig.CELL * (1 - t / HIT_T) * Math.sin(t * 25.0);
+            jx = a * dirX;
+            jz = a * dirZ;
+          // the charge flares its texture; then it kicks back off the shot and eases home
+          case FIRE:
+            var fl = (t < CHARGE_T ? FLARE * (t / CHARGE_T) * (t / CHARGE_T) :
+              FLARE * Math.max(0.0, 1 - (t - CHARGE_T) / 1.0));
+            render.world.PropGlow.flash.value.set(cx, cz, CityConfig.CELL * 0.6, fl);
+            if (was < CHARGE_T &&
+                t >= CHARGE_T)
+              muzzle();
+            var u = t - CHARGE_T;
+            if (u > 0)
+              {
+                var k = KICK * CityConfig.CELL * (u < KICK_T ? u / KICK_T :
+                  Math.max(0.0, 1 - (u - KICK_T) / (FIRE_T - CHARGE_T - KICK_T)));
+                jx = -dirX * k;
+                jz = -dirZ * k;
               }
           // rise from the ruin's height past full and back (an ease-out-back)
           case REPAIR:
@@ -156,7 +245,7 @@ class OrganFx3D extends Particle3D {
       for (pl in ObjModels.placedAt(col, row))
         {
           // the ruin a rebuild put there early is already down: a destroy slumps the intact model only
-          if (kind == DESTROY &&
+          if ((kind == DESTROY || kind == COLLAPSE) &&
               pl.b.model.ruin == true)
             continue;
           h = pl.b.model.h;
@@ -187,12 +276,12 @@ class OrganFx3D extends Particle3D {
 // rebuild mid-fx hands over fresh batches, which are captured fresh)
   function baseOf(p:Models.InstancedProp, i:Int):Matrix4
     {
-      for (hd in held)
+      for (hd in posed)
         if (hd.p == p &&
             hd.i == i)
           return hd.base;
       var base = p.matrices[i].clone();
-      held.push({
+      posed.push({
         p: p,
         i: i,
         base: base,
@@ -200,18 +289,58 @@ class OrganFx3D extends Particle3D {
       return base;
     }
 
+// spark sprays off the organ: one off the struck face toward the attacker (n 1), or n round it
+  function chips(n:Int):Void
+    {
+      var cell = CityConfig.CELL;
+      // a hit fans its sprays back toward the attacker off the prop's top, a collapse rings them all round
+      var fan = (kind == HIT);
+      for (i in 0...n)
+        {
+          var a = (fan ? Math.atan2(-dirZ, -dirX) + (i - (n - 1) / 2) * 0.6 : i / n * Math.PI * 2);
+          var r = big * cell * 0.35;
+          actors.sparkBurst(cx + Math.cos(a) * r, floor + h * (fan ? 1.0 : 0.3), cz + Math.sin(a) * r,
+            Math.cos(a), Math.sin(a), i * 0.04, color);
+        }
+    }
+
+// a ward's shot leaves its slit: an ember flare out along the shot and a muzzle light on the floor
+  function muzzle():Void
+    {
+      var x = cx + dirX * MUZZLE_OUT * CityConfig.CELL;
+      var z = cz + dirZ * MUZZLE_OUT * CityConfig.CELL;
+      var y = floor + h * MUZZLE_Y;
+      actors.sparkBurst(x, y, z, dirX, dirZ, 0, EMBER_COL);
+      actors.muzzleFlash(x, y, z, EMBER_COL);
+    }
+
   override public function draw(paint:Paint3D):Void
     {
+      if (held)
+        return;
       var cell = CityConfig.CELL;
       switch (kind)
         {
-          // a dark red flash as it gives way
-          case DESTROY:
+          // a dark red flash as it gives way (a false altar's in its own light)
+          case DESTROY | COLLAPSE:
             var u = (t - SHUDDER_T + 1.0) / 3.0;
             if (u > 0 &&
                 u < 1)
-              paint.sparks.glowQuad(cx, floor + h * 0.4, cz, big * cell * 1.3, BLOOD_COL,
-                0.6 * Math.sin(Math.PI * u));
+              paint.sparks.glowQuad(cx, floor + h * 0.4, cz, big * cell * 1.3,
+                (kind == DESTROY ? BLOOD_COL : color), 0.6 * Math.sin(Math.PI * u));
+          // the muzzle's ember glow, frontal at the slit, for a beat after the shot
+          case FIRE:
+            var u = (t - CHARGE_T) / 1.0;
+            if (u > 0 &&
+                u < 1)
+              paint.sparks.glowQuad(cx + dirX * MUZZLE_OUT * cell, floor + h * MUZZLE_Y,
+                cz + dirZ * MUZZLE_OUT * cell, cell * 0.5, EMBER_COL, 0.8 * (1 - u));
+          // the impact glow over the struck side, high enough to clear the prop whichever way the
+          // camera looks at the blow, gone in a beat
+          case HIT:
+            if (t < HIT_FLASH_T)
+              paint.sparks.glowQuad(cx - dirX * big * cell * 0.2, floor + h * 1.05,
+                cz - dirZ * big * cell * 0.2, cell * 0.6, color, 0.9 * (1 - t / HIT_FLASH_T));
           // flesh-pink sinews spiralling in, then one soft glow where they met
           case REPAIR | MEND | BIRTH:
             var p = Math.min(1.0, t / KNIT_T);
@@ -248,9 +377,11 @@ class OrganFx3D extends Particle3D {
 // put every posed placement back, and land a destroy: the props rebuild with the ruin
   override public function onDeath():Void
     {
-      for (hd in held)
+      for (hd in posed)
         hd.p.matrices[hd.i].copy(hd.base);
-      if (kind == DESTROY &&
+      if (kind == FIRE)
+        render.world.PropGlow.flash.value.w = 0;
+      if ((kind == DESTROY || kind == COLLAPSE) &&
           game.area.id == areaID)
         game.scene.updateObjects3D();
       if (onDone != null)

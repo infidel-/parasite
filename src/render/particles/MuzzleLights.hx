@@ -29,7 +29,7 @@ class MuzzleLights {
     }
 
 // pulse a light at the muzzle: reuse an idle one, else evict the oldest (round-robin)
-  public function flash(x:Float, y:Float, z:Float):Void
+  public function flash(x:Float, y:Float, z:Float, ?color:Int):Void
     {
       if (lights.length == 0)
         return;
@@ -40,6 +40,7 @@ class MuzzleLights {
       if (idx < 0)
         { idx = next; next = (next + 1) % lights.length; }
       lights[idx].position.set(x, y, z);
+      lights[idx].color.setHex(color ?? RenderConfig.SHOT.lightColor);
       untyped lights[idx].intensity = RenderConfig.SHOT.lightIntensity;
       timers[idx] = RenderConfig.SHOT.lightMs;
     }

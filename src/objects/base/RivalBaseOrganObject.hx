@@ -6,6 +6,7 @@ import ai.CommonLogic;
 import const.CultBaseConst;
 import const.CultConst;
 import effects.Slime;
+import cult.base.OrganFxKind;
 import cult.base.RivalBaseOrgan;
 import cult.missions.RivalBase;
 import game.Game;
@@ -19,6 +20,7 @@ class RivalBaseOrganObject extends AreaObject
   public var destroyed: Bool;
   public var organType: _RivalBaseOrganType; // copied off the organ, so the 3D key outlives the mission
   public var rivalInfoID: String;            // the haeresis's info id, copied for the same reason
+  public var facing: Int;                    // a ward's: the way it last shot, 0..3 = N, E, S, W
 
   public function new(g: Game, vaid: Int, vx: Int, vy: Int, missionID: Int,
       organID: Int, ?basePartIndex: Int = 0)
@@ -45,6 +47,7 @@ class RivalBaseOrganObject extends AreaObject
       destroyed = false;
       organType = null;
       rivalInfoID = null;
+      facing = 2;
       imageName = CultBaseConst.IMAGE_NAME;
       syncOrganImage();
     }
@@ -82,20 +85,24 @@ class RivalBaseOrganObject extends AreaObject
       super.initPost(onLoad);
     }
 
-// the 3D prop key: an altar's per rival info (its other parts draw nothing), a ward's and a snare's
-// shared, `_broken` once destroyed. read off the copied fields only, so a lair whose raid has ended
-// (leader dead, raid won or lost) keeps its props and never falls back to the 2D sprite
+// the 3D prop key: an altar's per rival info (its other parts draw nothing), a ward's per facing, a
+// snare's shared; `_broken` once destroyed, and a ward or snare `_spent` once the raid is over. read off
+// the copied fields (and the raid's end), so a lair whose raid has ended (leader dead, raid won or lost)
+// keeps its props and never falls back to the 2D sprite
   public override function getModelKey(): String
     {
       if (organType == null)
         return type;
       var broken = (isDestroyed() ? '_broken' : '');
+      var mission = getMission();
+      var dead = (broken != '' ? broken :
+        (mission == null || mission.isCompleted ? '_spent' : ''));
       switch (organType)
         {
           case RIVAL_WARD:
-            return 'cult_rival_ward' + broken;
+            return 'cult_rival_ward_' + facing + dead;
           case RIVAL_TRAP:
-            return 'cult_rival_trap' + broken;
+            return 'cult_rival_trap' + dead;
           default:
         }
       if (basePartIndex != 0)
@@ -208,7 +215,7 @@ class RivalBaseOrganObject extends AreaObject
       return false;
     }
 
-// damages the linked rival organ through combat
+// damages the linked rival organ through combat; one still standing shudders as the blow lands
   public override function onDamage(damage: Int, ?attacker: AI)
     {
       var mission = getMission();
@@ -218,6 +225,17 @@ class RivalBaseOrganObject extends AreaObject
         {
           mission.onSanctumAttacked(attacker);
           mission.damageOrgan(organ, damage);
+          if (!organ.destroyed)
+            game.scene.propFx({
+              col: organ.x,
+              row: organ.y,
+              w: organ.width,
+              h: organ.height,
+              kind: HIT,
+              held: true,
+              dirX: (attacker != null ? organ.x + organ.width / 2 - attacker.x - 0.5 : 0.0),
+              dirY: (attacker != null ? organ.y + organ.height / 2 - attacker.y - 0.5 : 0.0),
+            });
         }
     }
 
@@ -231,8 +249,11 @@ class RivalBaseOrganObject extends AreaObject
         return;
       var target: AI = null;
       var best = 999;
-      for (dir in [ { dx: 0, dy: -1 }, { dx: 1, dy: 0 }, { dx: 0, dy: 1 }, { dx: -1, dy: 0 } ])
+      var shotDir = 0;
+      var dirs = [ { dx: 0, dy: -1 }, { dx: 1, dy: 0 }, { dx: 0, dy: 1 }, { dx: -1, dy: 0 } ];
+      for (di in 0...dirs.length)
         {
+          var dir = dirs[di];
           var tx = x + dir.dx;
           var ty = y + dir.dy;
           var dist = 1;
@@ -244,6 +265,7 @@ class RivalBaseOrganObject extends AreaObject
                 {
                   target = ai;
                   best = dist;
+                  shotDir = di;
                   break;
                 }
               tx += dir.dx;
@@ -253,6 +275,21 @@ class RivalBaseOrganObject extends AreaObject
         }
       if (target == null)
         return;
+      // turn to the shot, then charge, kick and flare (the thorn leaves when the flare peaks)
+      if (facing != shotDir)
+        {
+          facing = shotDir;
+          game.scene.updateObjects3D();
+        }
+      game.scene.propFx({
+        col: x,
+        row: y,
+        w: 1,
+        h: 1,
+        kind: FIRE,
+        dirX: dirs[shotDir].dx,
+        dirY: dirs[shotDir].dy,
+      });
       var dmg = CultBaseConst.turretDamage(CultConst.RIVAL_DEFENSE_LEVEL);
       var weapon: WeaponInfo = {
         isRanged: true,
@@ -264,7 +301,7 @@ class RivalBaseOrganObject extends AreaObject
         textHit: T('{attacker:The} shoots a thorn at {target:the} for {damage} damage.'),
         textHitYou: T('{attacker:The} shoots a thorn at you for {damage} damage.'),
         type: WEAPON_KINETIC,
-        projectile: 'needle',
+        projectile: 'thorn',
         canConceal: false,
         sound: {
           file: 'action-paralysis-spit',

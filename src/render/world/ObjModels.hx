@@ -350,10 +350,11 @@ typedef PropShine = {
   pulseRate:Float,  // its speed as a BASE_MS multiplier. deliberately unrelated to PropPulse.rate,
                     // so the body's swell and the light's breath beat against each other instead of
                     // landing together — the same reason `twist` and `twistRate` are unrelated
-  ?swirl:Float,      // peak of a water swirl drifting over the mask in the glb's XZ (a floor piece), or
-                     // absent for none. thin bright filaments, warped twice so they curl
-  ?swirlCell:Float,  // its pattern size as a fraction of the prop's height. required with `swirl`
-  ?swirlRate:Float,  // its drift speed as a BASE_MS multiplier. required with `swirl`
+  ?ripple:Float,     // the masked albedo swims like water: its uv offset (a few atlas texels) in waves
+                     // over the glb's XZ (a floor piece), or absent for none
+  ?rippleCell:Float, // its wavelength as a fraction of the prop's height. required with `ripple`
+  ?rippleRate:Float, // its drift speed as a BASE_MS multiplier. required with `ripple`
+  ?flash:Bool,       // the texture takes PropGlow.flash, the one flare a firing ward drives
   ?lit:Bool,         // the glow carries the albedo: a fake light on the texture rather than a flat
                      // colour painted over it. absent paints `color` flat
 };
@@ -2077,14 +2078,18 @@ class ObjModels
 // ward reads as armed in the dark without a glow of its own. no motes, the mask is the whole surface
   static function rivalWard():ObjModel
     {
-      var m = rivalProp('cult_rival_ward', RenderConfig.MODELS.cultRivalWard, 3.0, false);
+      var m = rivalProp('cult_rival_ward_0', RenderConfig.MODELS.cultRivalWard, 3.0, false);
+      // one key per way it faces (objects.base.RivalBaseOrganObject.facing: N, E, S, W). the glb's
+      // eye-slit looks along -X, so the frontal yaw needs a quarter turn to face south
+      m.keys = [ for (d in 0...4) 'cult_rival_ward_' + d ];
+      m.turns = [ -Math.PI / 2, Math.PI, Math.PI / 2, 0.0 ];
       m.shine = {
         key: ALL,
         keyLo: 0.0,
         keyHi: 0.5,
         color: 0xffd0b0,
         glow: 1.0,
-        base: 0.35,
+        base: 0.245,
         motes: 0,
         mote: 0.0,
         moteR: 1.0,
@@ -2097,11 +2102,12 @@ class ObjModels
         pulse: 0.85,
         pulseRate: 0.236, // 2π / (4000 ms / BASE_MS): one breath every 4 s
         lit: true,
+        flash: true,
       };
       return m;
     }
 
-// a lair's snare: its green slime glows, crawls and swirls like lit water, so it reads in the dark.
+// a lair's snare: its green slime glows, crawls and its texture swims like water, so it reads in the dark.
 // GREEN (g / max(r, b)) measured in LINEAR off the built atlas: the slime runs 2..5.6 (42% of it), the
 // hooks, the rust and the blood under 1, so 1.6..2.4 keys the slime alone. a flat piece (0.52 tall, 1.9 across in the
 // glb), so the motes circle wide and low across the pool instead of climbing
@@ -2126,9 +2132,9 @@ class ObjModels
         front: Math.PI,
         pulse: 0.35,
         pulseRate: 0.07,
-        swirl: 1.4,
-        swirlCell: 0.3,
-        swirlRate: 0.06,
+        ripple: 0.0015,
+        rippleCell: 0.25,
+        rippleRate: 0.08,
       };
       return m;
     }
@@ -2217,38 +2223,51 @@ class ObjModels
 
 // the table plus a RUINED twin of every placing cult organ row, keyed `<key>_broken`
 // (objects.base.BaseOrganObject.getModelKey): the same glb on the same footprint and turns, slumped,
-// dead and still. a procedural ruin, so a broken organ costs no art and repair is just the old key
+// dead and still. a procedural ruin, so a broken organ costs no art and repair is just the old key.
+// a rival lair's wards and snares also get a SPENT twin, `<key>_spent`: the raid is over, so they stand
+// as they were, greyed and dark (objects.base.RivalBaseOrganObject.getModelKey)
   static function withRuins(rows:Array<ObjModel>):Array<ObjModel>
     {
       var ruins = [ for (m in rows)
         if (m.skip != true &&
             StringTools.startsWith(m.keys[0], 'cult_'))
-          ({
-            keys: [ for (k in m.keys) k + '_broken' ],
-            path: m.path,
-            h: m.h,
-            // the same share of it still buried, and the slump a little deeper
-            sink: m.sink * RUIN_SQUASH + RUIN_SINK,
-            yaw: m.yaw,
-            light: null,
-            anim: null,
-            pulse: null,
-            curl: null,
-            core: null,
-            fly: null,
-            shine: null,
-            eyes: null,
-            lamps: null,
-            arc: null,
-            tether: null,
-            off: m.off,
-            noCast: m.noCast,
-            turns: m.turns,
-            hole: m.hole,
-            squash: RUIN_SQUASH,
-            ruin: true,
-          }:ObjModel) ];
-      return rows.concat(ruins);
+          deadTwin(m, '_broken', true) ];
+      var spent = [ for (m in rows)
+        if (StringTools.startsWith(m.keys[0], 'cult_rival_ward') ||
+            StringTools.startsWith(m.keys[0], 'cult_rival_trap'))
+          deadTwin(m, '_spent', false) ];
+      return rows.concat(ruins).concat(spent);
+    }
+
+// a row's dead twin, keyed `<key><suffix>`: the same glb, footprint and turns, grey, dark and still,
+// and slumped into a heap if `slump`
+  static function deadTwin(m:ObjModel, suffix:String, slump:Bool):ObjModel
+    {
+      return {
+        keys: [ for (k in m.keys) k + suffix ],
+        path: m.path,
+        h: m.h,
+        // the same share of it still buried, and a slump a little deeper
+        sink: (slump ? m.sink * RUIN_SQUASH + RUIN_SINK : m.sink),
+        yaw: m.yaw,
+        light: null,
+        anim: null,
+        pulse: null,
+        curl: null,
+        core: null,
+        fly: null,
+        shine: null,
+        eyes: null,
+        lamps: null,
+        arc: null,
+        tether: null,
+        off: m.off,
+        noCast: m.noCast,
+        turns: m.turns,
+        hole: m.hole,
+        squash: (slump ? RUIN_SQUASH : null),
+        ruin: true,
+      };
     }
 
 // the variant a row's SOLID batch draws with: a ruin needs a material of its own to patch

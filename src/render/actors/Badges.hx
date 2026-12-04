@@ -85,7 +85,7 @@ class Badges {
       var tg = game.ui.hud.targeting;
       paintTargetMarker(obj.entity,
         tg.isTargetedObject(obj),
-        game.ui.hud.state == HUD_TARGETING && tg.isTargetingObject(obj));
+        game.ui.hud.state == HUD_TARGETING && tg.isTargetingObject(obj), obj);
     }
 
 // object readouts nothing else in 3D carries: a padlock on a locked door, and a damaged base
@@ -335,8 +335,9 @@ class Badges {
 // lay the target frame (framed) and/or targeting reticle (cursor) as flat ground quads under
 // an entity's slide pos; reticle a hair higher so it wins the ground z-order over the frame.
 // shadow off on both: they are UI, and a target standing in a building's shadow would otherwise
-// have its own marker halved in brightness exactly when it matters most
-  function paintTargetMarker(e:Entity, framed:Bool, cursor:Bool):Void
+// have its own marker halved in brightness exactly when it matters most. an object (obj) is
+// framed whole instead: centred on its footprint and sized to it (a 2x2 false altar's four cells)
+  function paintTargetMarker(e:Entity, framed:Bool, cursor:Bool, ?obj:AreaObject):Void
     {
       if (!framed && !cursor)
         return;
@@ -344,26 +345,37 @@ class Badges {
       if (a == null)
         return;
       var floor = WorldCtx.floorY(a.col, a.row);
+      var x = a.x;
+      var z = a.z;
+      var scale = TARGET_SCALE;
+      if (obj != null)
+        {
+          var cx = obj.getTargetCenterX();
+          var w = CityConfig.cellToWorld(cx - 0.5, obj.getTargetCenterY() - 0.5);
+          x = w.x;
+          z = w.z;
+          scale *= 2 * (cx - obj.getTargetObject().x);
+        }
       if (framed)
         sprites.paint({
-          x: a.x,
+          x: x,
           y: floor + 0.05,
-          z: a.z,
+          z: z,
           tex: sprites.tex('entities', Const.FRAME_TARGET_FRAME, Const.ROW_REGION_ICON, false),
           op: 1.0,
-          scale: TARGET_SCALE,
+          scale: scale,
           flat: true,
           order: Sprites.ORD_MARK,
           shadow: false,
         });
       if (cursor)
         sprites.paint({
-          x: a.x,
+          x: x,
           y: floor + 0.06,
-          z: a.z,
+          z: z,
           tex: sprites.tex('entities', Const.FRAME_TARGET_RETICLE, Const.ROW_REGION_ICON, false),
           op: 1.0,
-          scale: TARGET_SCALE,
+          scale: scale,
           flat: true,
           order: Sprites.ORD_MARK,
           shadow: false,

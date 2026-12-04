@@ -92,6 +92,7 @@ class Actors {
   var bubbles:ui.hud.ChatBubbles;                        // speech bubbles over speaking AI (HUD-owned)
   var convo:ChatConvo;                                   // chat-mode "talking" bubbles over the two conversers
   var damageNumbers:Array<DamageNumber> = [];            // floating damage numbers, waiting or rising
+  var heldFx:Array<OrganFx3D> = [];                      // organ fx waiting for their blow's impact beat
   var damageCount = 0;                                   // running id for damage number bubble keys
   // scratch: the forma footprint's screen box
   var _fbox:ui.hud.FormaHud.FormaBox = {
@@ -620,6 +621,10 @@ class Actors {
         if (d.col == col &&
             d.row == row)
           d.wait = 0;
+      // and the struck organ's shudder; one that already timed out is dropped here too
+      for (fx in heldFx.copy())
+        if (fx.release(col, row))
+          heldFx.remove(fx);
     }
 
 // advance the damage numbers and queue the shown ones as chat-bubble variants, rising along the
@@ -699,6 +704,7 @@ class Actors {
       offscreen.clear();
       bubbles.clear();
       damageNumbers = [];
+      heldFx = [];
       decals.dispose();
       slimeTrail.dispose();
     }
@@ -962,10 +968,13 @@ class Actors {
       decals.throwMoney(x, y, range);
     }
 
-// play a cult base organ's destroy/repair/upgrade animation (render.particles.OrganFx3D)
-  public function organFx(organ:cult.base.CultBaseOrgan, kind:cult.base.OrganFxKind, onDone:Void -> Void):Void
+// play an organ's animation (render.particles.OrganFx3D). a held one waits in heldFx for its impact beat
+  public function organFx(o:cult.base.OrganFxOpts):Void
     {
-      particles.add(new OrganFx3D(game, particles, organ, kind, onDone));
+      var fx = new OrganFx3D(game, this, particles, o);
+      particles.add(fx);
+      if (o.held == true)
+        heldFx.push(fx);
     }
 
 // play a Metamorphosis II ritual stage at a cell (render.particles.RitualFx3D)
@@ -989,10 +998,11 @@ class Actors {
       particles.add(new AttackFX3D(effect, ax, ay, az, bx, by, bz));
     }
 
-// pulse a pooled muzzle light at the shooter (constant scene light count, no recompile)
-  public function muzzleFlash(x:Float, y:Float, z:Float):Void
+// pulse a pooled muzzle light at the shooter (constant scene light count, no recompile), in the
+// shot light's colour or `color`
+  public function muzzleFlash(x:Float, y:Float, z:Float, ?color:Int):Void
     {
-      muzzleLights.flash(x, y, z);
+      muzzleLights.flash(x, y, z, color);
     }
 
 // snapshot a dying actor's sprite into a fade-out ghost (called before the AI entity is

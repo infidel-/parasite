@@ -2,8 +2,7 @@ package render.sewer;
 
 import three.Three;
 import citygen.CityConfig;
-import cult.base.RivalBaseOrgan;
-import cult.missions.RivalBase;
+import objects.base.RivalBaseOrganObject;
 import game.Game;
 import render.Textures;
 import render.lab.LabFlames;
@@ -17,7 +16,8 @@ import render.world.VisionMask;
 // each lit by the lab burners' flame quads burning candle-orange. DERIVED, NEVER STORED: a function of
 // the altar's cell and the rival's info id, so a reload draws the same lair. the altar spawns on the
 // mission's first turn, after the area is built, so this rebuilds with the prop batches
-// (SewerArea.refreshObjects). three draw calls plus the flames, in a raid area only
+// (SewerArea.refreshObjects). read off the altar OBJECT and not the raid, so the lair outlives it; its
+// candles go out once the altar falls. three draw calls plus the flames, in a raid area only
 class RivalLairDetail
 {
   static inline var CELL = CityConfig.CELL;
@@ -46,25 +46,22 @@ class RivalLairDetail
       this.model = model;
     }
 
-// drop the old lair and draw it again round the raid's altar (nothing outside a raid area)
+// drop the old lair and draw it again round the false altar's object (nothing outside a raid area)
   public function rebuild():Void
     {
       clear();
-      var mission = Std.downcast(game.area.getAreaMission(), RivalBase);
-      if (mission == null)
-        return;
-      var altar:RivalBaseOrgan = null;
-      for (organ in mission.organs)
-        if (organ.type == RIVAL_SANCTUM)
-          altar = organ;
-      if (altar == null)
-        return;
-      var rival = game.getRivalCultByID(mission.rivalCultID);
-      draw(altar.x + 1, altar.y + 1, SIGIL_CELLS.indexOf(rival.rivalInfoID));
+      for (o in game.area.getObjects())
+        if (o.type == 'rival_base_organ')
+          {
+            var altar:RivalBaseOrganObject = cast o;
+            if (altar.organType == RIVAL_SANCTUM &&
+                altar.basePartIndex == 0)
+              draw(altar.x + 1, altar.y + 1, SIGIL_CELLS.indexOf(altar.rivalInfoID), !altar.destroyed);
+          }
     }
 
-// lays the lair round the altar's centre, the grid CORNER (col, row) its 2x2 shares
-  function draw(col:Int, row:Int, sigil:Int):Void
+// lays the lair round the altar's centre, the grid CORNER (col, row) its 2x2 shares; candles lit if `burning`
+  function draw(col:Int, row:Int, sigil:Int, burning:Bool):Void
     {
       var half = (CityConfig.GRID * CELL) / 2;
       var cx = col * CELL - half;
@@ -177,7 +174,8 @@ class RivalLairDetail
           stub.setMatrixAt(i, mtx);
         }
       scene.add(stub);
-      flames = LabFlames.build(scene, lit, FLAME_TIP, FLAME_HOT);
+      if (burning)
+        flames = LabFlames.build(scene, lit, FLAME_TIP, FLAME_HOT);
     }
 
 // breathe the candle flames

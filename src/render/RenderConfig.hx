@@ -505,12 +505,18 @@ class RenderConfig {
   // 3D thrown-projectile choreography (spit clots / spine needles / blood clots): an entities-atlas
   // blob with trailing drips races source->target at chest height, then the impact splat beat (burst
   // decals + splat sound) fires. timings mirror the 2D ParticleSpit/ParticleNeedle feel.
-  // arc = sine lob peak above the flight line (cells); 0 = the flat chest-height race
+  // arc = sine lob peak above the flight line (cells); 0 = the flat chest-height race. delay = BASE_MS
+  // before it leaves; glow = emissive tint (0 none); trail = an ember streak behind it (0 none)
   public static final PROJECTILE = {
-    spit:   { travelMs: 150.0, scale: 0.3,  drips: 3, arc: 0.0 },   // spit clot: fat blob + drip trail
-    needle: { travelMs: 110.0, scale: 0.16, drips: 2, arc: 0.0 },   // spine needle: small + fast afterimages
-    blood:  { travelMs: 220.0, scale: 0.22, drips: 2, arc: 0.55 },  // blood clot: lobbed, short trail
+    spit:   { travelMs: 150.0, scale: 0.3,  drips: 3, arc: 0.0,  delay: 0.0, glow: 0, trail: 0 },   // spit clot: fat blob + drip trail
+    needle: { travelMs: 110.0, scale: 0.16, drips: 2, arc: 0.0,  delay: 0.0, glow: 0, trail: 0 },   // spine needle: small + fast afterimages
+    blood:  { travelMs: 220.0, scale: 0.22, drips: 2, arc: 0.55, delay: 0.0, glow: 0, trail: 0 },  // blood clot: lobbed, short trail
+    // a heretic ward's thorn: an ember head (scale = its glow width, cells) on a streak, no atlas blob,
+    // leaving once the ward's charge flare peaks (render.particles.OrganFx3D.CHARGE_T)
+    thorn:  { travelMs: 300.0, scale: 0.28, drips: 0, arc: 0.0,  delay: 1.5, glow: 0xff7a2a, trail: 0xff8a3a },
     dripGap: 0.2,        // spacing between trail blobs along the flight line (cells)
+    trailLen: 1.2,       // an ember trail's length behind the head (cells)
+    trailWidth: 0.08,    // and its width (cells)
     dripSway: 0.1,       // per-drip lateral offset amplitude (cells)
     wobbleAmp: 0.04,     // sine wobble amplitude on the drips (cells)
     fadeFrac: 0.2,       // trailing fraction of the flight over which everything fades out

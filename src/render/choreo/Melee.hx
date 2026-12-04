@@ -33,11 +33,10 @@ class Melee {
       var onDone = function() {
         if (soundFile != null)
           c.game.scene.sounds.play(soundFile, { x: tgtCol, y: tgtRow });
+        // released on a miss too, and on an object (no entity): its organ shudder waits for this
+        c.actors.releaseDamage(tgtCol, tgtRow);
         if (tgtE != null)
-          {
-            c.actors.hitShake(tgtE);
-            c.actors.releaseDamage(tgtCol, tgtRow);
-          }
+          c.actors.hitShake(tgtE);
         if (spawnBlood)
           c.actors.burst(tgtCol, tgtRow, dx, dz, bloodRow, bloodFirstCol);
         // the attack arc for the swing attacker->target, at each end's chest height. the attacker

@@ -232,6 +232,11 @@ ones that call it.
   never count toward the win (`sanctumDown` reads the altar only). Invariant: a lair object's 3D key is
   self-contained (`organType`/`rivalInfoID` copied on spawn), so the props outlive the raid (leader death,
   win, loss) and never fall back to the 2D sprite; the objects themselves stay, inert.
+  The raid's end (`success`/`fail` -> `refreshLair`) re-keys the wards and snares to their grey `_spent`
+  twins (spent = mission null or complete, no saved flag); a ward's saved `facing` (0..3) turns it to its
+  last shot. `onDamage` queues a held `HIT` organ fx released by the blow's `Actors.releaseDamage`; the
+  altar's fall plays `COLLAPSE` and defers its ruin swap to the fx's end; `RivalLairDetail` snuffs the
+  candles of a destroyed altar.
 - Scenarios: `rival-lifecycle`, `rival-raid`, `heretical-ordeal`, `rival-strike`.
 
 **Timeline**: `scenario/Timeline.hx`, `Event.hx`, `Location.hx`, `NPC.hx`, `Scenario*.hx`
