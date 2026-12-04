@@ -2084,7 +2084,7 @@ class ObjModels
         keyHi: 0.5,
         color: 0xffd0b0,
         glow: 1.0,
-        base: 0.6,
+        base: 0.35,
         motes: 0,
         mote: 0.0,
         moteR: 1.0,
@@ -2095,7 +2095,7 @@ class ObjModels
         spin: 0.0,
         front: 0.0,
         pulse: 0.85,
-        pulseRate: 0.05,
+        pulseRate: 0.236, // 2π / (4000 ms / BASE_MS): one breath every 4 s
         lit: true,
       };
       return m;

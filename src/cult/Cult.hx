@@ -9,6 +9,7 @@ import ai.AIData;
 import cult.effects.*;
 import cult.base.CultBase;
 import cult.ordeals.MetamorphosisPhaseI;
+import cult.ordeals.RivalAttack;
 import Type;
 import l10n.Loc;
 
@@ -249,7 +250,9 @@ class Cult extends _SaveObject
     {
       members = [];
       effects.list = [];
-      ordeals.list = [];
+      // a raid outlives the leader: its false altar can still be razed (by the parasite in a new
+      // host) and the raid still pays out. no member is locked to it, so nothing else reads them
+      ordeals.list = [ for (o in ordeals.list) if (Std.isOfType(o, RivalAttack)) o ];
       // the base defense was one of those ordeals: no defense runs now, and a team attacking the
       // base calls it off (Team.turn)
       if (base != null)

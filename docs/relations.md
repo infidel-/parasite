@@ -222,7 +222,9 @@ ones that call it.
 - `RivalBase` (Raze): the leader always defends the altar (gun, vest), the garrison is the roster up
   to 6 (combat: 4, the next 6 held in `reserveIDs` and sent in two waves at 2/3 and 1/3 altar health,
   `sendWaves`), all armed by `BaseDefense.equipByLevel`. Altar health 20 + 5 per member, cap 80. A leader
-  killed mid-raid wipes the rival through `Cult.destroy` (its defenders drop out); the altar's fall then
+  killed mid-raid wipes the rival through `Cult.destroy` (its defenders drop out); the PLAYER's leader
+  dying keeps the raid (`Cult.destroy` spares `RivalAttack`), so the altar can still be razed (scenario
+  `raid-leader-dies`); the altar's fall then
   wins the raid and `onSuccess` pays it without a second `wipe`. The lair also lays 1-3 heretic wards
   round the altar and 2 snares on the entry path (`spawnDefenses`): 1×1 `RIVAL_WARD`/`RIVAL_TRAP` organs
   through `RivalBaseOrganObject`, whose `turn` shoots / `frob` slimes the player's side (player
@@ -425,7 +427,7 @@ leaving the habitat has to suspend it instead. Scenarios: `phase2-outside`, `pha
 | listener | `Mission.success` | `Mission.fail` | profane timer out | member death | `Cult.destroy` |
 |---|---|---|---|---|---|
 | subclass `onSuccess`/`onFail` | ✓ | ✓ | ✓ | via `Ordeal.onDeath` → `fail` | ✗ |
-| removed from `Ordeals.list` | via `Ordeal.check` | ✓ | ✓ (`Ordeals.turn` iterates a copy; G9, fixed) | ✓ (iterates a copy) | wiped |
+| removed from `Ordeals.list` | via `Ordeal.check` | ✓ | ✓ (`Ordeals.turn` iterates a copy; G9, fixed) | ✓ (iterates a copy) | wiped, raids (`RivalAttack`) kept |
 | mission site area removed | only through exit objects | same | ✗ | ✗ | ✗ |
 
 `ON_AI_DEATH` has one sender, `AI.die`, to the current area's mission. `ON_AI_MAX_CONSENT` comes

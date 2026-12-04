@@ -1387,6 +1387,18 @@ class Scenarios
       if (game.player.state != PLR_STATE_PARASITE)
         return [ 'the player is ' + game.player.state + ' after the leader host died in the raid' ];
       bot.pressAction('skipTurn');
+      // the raid outlives the leader: razing the altar and its defenders still wins it
+      var mission: cult.missions.RivalBase = cast c.ordeals.getAreaMission(game.area);
+      if (mission == null)
+        return [ 'the raid is gone after the leader host died' ];
+      for (organ in mission.organs)
+        if (organ.type == RIVAL_SANCTUM)
+          mission.damageOrgan(organ, organ.health);
+      for (ai in @:privateAccess mission.rivalBaseDefenders())
+        ai.onDamage(ai.health);
+      bot.pressAction('skipTurn');
+      if (!mission.isCompleted)
+        return [ 'razing the altar after the leader died did not win the raid' ];
       return [];
     }
 
