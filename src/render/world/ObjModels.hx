@@ -303,6 +303,7 @@ enum PropKey {
          // 6.7x in blue, so a red-based ratio would put the pool's brown (4.1) beside the amber
          // (10.3) instead of beside the violet. on that atlas min(r,g)/b is identical to g/b, because
          // g never exceeds r anywhere on it
+  ALL;   // the whole surface: a `lit` glow that brightens the texture everywhere (the lair's ward)
 }
 
 // the glow that lives ON a prop's own surface rather than in the air around it: motes travelling a
@@ -349,6 +350,12 @@ typedef PropShine = {
   pulseRate:Float,  // its speed as a BASE_MS multiplier. deliberately unrelated to PropPulse.rate,
                     // so the body's swell and the light's breath beat against each other instead of
                     // landing together — the same reason `twist` and `twistRate` are unrelated
+  ?swirl:Float,      // peak of a water swirl drifting over the mask in the glb's XZ (a floor piece), or
+                     // absent for none. thin bright filaments, warped twice so they curl
+  ?swirlCell:Float,  // its pattern size as a fraction of the prop's height. required with `swirl`
+  ?swirlRate:Float,  // its drift speed as a BASE_MS multiplier. required with `swirl`
+  ?lit:Bool,         // the glow carries the albedo: a fake light on the texture rather than a flat
+                     // colour painted over it. absent paints `color` flat
 };
 
 // one FAMILY of lamps on a prop whose glowing parts are authored geometrically rather than keyed off
@@ -2006,14 +2013,14 @@ class ObjModels
       };
     }
 
-// a false altar's light: its haeresis's colour, hung inside the silhouette so the sigil, the candles
-// and the altar's own front take it, on a slow breath
+// a false altar's light: its haeresis's colour, hung just above the altar so the sigil, the candles
+// and the floor round it take it, on a slow breath
   static function altarLight(color:Int):PropLight
     {
       return {
         color: color,
         mul: 2.0,
-        y: 0.6,
+        y: 1.1,
         pulse: 0.25,
         pulseRate: 0.05,
       };
@@ -2044,8 +2051,7 @@ class ObjModels
         trailGap: 0.0,
         trailSize: 1.0,
       };
-      // two families off its emissive map (art/models.json): the crown sparkles white-gold, and light
-      // runs round the violet band between the plinth's two steps
+      // one family off its emissive map (art/models.json): the crown sparkles white-gold
       m.lamps = {
         list: [
           {
@@ -2061,57 +2067,43 @@ class ObjModels
             sparklePct: 0.25,
             sparkleRate: 0.5,
           },
-          {
-            hue: 0xa000ff,
-            color: 0xc070ff,
-            glow: 2.5,
-            base: 0.15,
-            pulse: 0.3,
-            pulseRate: 0.05,
-            phase: 0.4,
-            run: 0.03,
-            runLen: 0.3,
-            runPeak: 2.0,
-            runDir: [ 1.0, 0.0, 1.0 ],
-          },
         ],
-        tol: 0.5, // gold and violet sit far apart
+        tol: 0.5,
       };
       return m;
     }
 
-// a lair's ward: its ember eye-slits burn and breathe, so a ward reads as armed in the dark.
-// AMBER (g / b) measured in LINEAR off the built atlas: the slits' orange sits over 2.5 (0.45% of
-// it, mean sRGB 185,50,16); the cream bone patches top out ~2.0 and the iron and the blood red ~1,
-// so 2.3..3.5 keys the slits alone
+// a lair's ward: the whole iron slowly brightens and dims, a fake light on its own texture, so a
+// ward reads as armed in the dark without a glow of its own. no motes, the mask is the whole surface
   static function rivalWard():ObjModel
     {
       var m = rivalProp('cult_rival_ward', RenderConfig.MODELS.cultRivalWard, 3.0, false);
       m.shine = {
-        key: AMBER,
-        keyLo: 2.3,
-        keyHi: 3.5,
-        color: 0xff6a1a,
-        glow: 4.0,
-        base: 1.5, // the slits are a few texels: they need a high floor to bloom at all
-        motes: 2,
-        mote: 2.0,
-        moteR: 0.12,
-        r: 0.3,
-        rTop: 0.8,
-        yLo: 0.2,
-        rise: 0.02,
-        spin: 0.05,
-        front: 1.2,
-        pulse: 0.45,
-        pulseRate: 0.09,
+        key: ALL,
+        keyLo: 0.0,
+        keyHi: 0.5,
+        color: 0xffd0b0,
+        glow: 1.0,
+        base: 0.6,
+        motes: 0,
+        mote: 0.0,
+        moteR: 1.0,
+        r: 0.0,
+        rTop: 1.0,
+        yLo: 0.0,
+        rise: 0.0,
+        spin: 0.0,
+        front: 0.0,
+        pulse: 0.85,
+        pulseRate: 0.05,
+        lit: true,
       };
       return m;
     }
 
-// a lair's snare: its green slime glows and crawls, so it reads in the dark. GREEN (g / max(r, b))
-// measured in LINEAR off the built atlas: the slime runs 2..5.6 (42% of it), the hooks, the rust and
-// the blood under 1, so 1.6..2.4 keys the slime alone. a flat piece (0.52 tall, 1.9 across in the
+// a lair's snare: its green slime glows, crawls and swirls like lit water, so it reads in the dark.
+// GREEN (g / max(r, b)) measured in LINEAR off the built atlas: the slime runs 2..5.6 (42% of it), the
+// hooks, the rust and the blood under 1, so 1.6..2.4 keys the slime alone. a flat piece (0.52 tall, 1.9 across in the
 // glb), so the motes circle wide and low across the pool instead of climbing
   static function rivalSnare():ObjModel
     {
@@ -2134,6 +2126,9 @@ class ObjModels
         front: Math.PI,
         pulse: 0.35,
         pulseRate: 0.07,
+        swirl: 1.4,
+        swirlCell: 0.3,
+        swirlRate: 0.06,
       };
       return m;
     }

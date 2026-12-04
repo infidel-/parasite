@@ -4953,8 +4953,8 @@
         0.7,
         1
       ],
-      "note": "the Manipulators' false altar (replaced The Choir Below; gilded lectern, puppet-string hand, broadcast mic, crown on a brass arch): Meshy 6 ($0.80) off a sunburst generate_image on black, propstat --fit 80 then --lift 72; the rest as cult/rival-blooded-mask. Emissive = lamp MARKERS (ObjModels manipulatorsAltar lamps): crown ffc000 (gold tris within 0.18 of 0.014,0.562,0.002) + violet plinth band a000ff (bright-violet albedo, y < -0.6), picked by models-src/cult/rival-manipulators-emissive-select.py on the BUILT glb -> paint.json, then tools/emissive.py <built glb> --tris paint.json --family <hue> --res 1024 --near per family, maxed into one png.",
-      "last_converted": "2026-12-02T19:45:43Z",
+      "note": "the Manipulators' false altar (replaced The Choir Below; gilded lectern, puppet-string hand, broadcast mic, crown on a brass arch): Meshy 6 ($0.80) off a sunburst generate_image on black, propstat --fit 80 then --lift 72; the rest as cult/rival-blooded-mask. Emissive = lamp MARKERS (ObjModels manipulatorsAltar lamps): crown ffc000 (gold tris within 0.18 of 0.014,0.562,0.002) + violet plinth band a000ff (bright-violet albedo, y < -0.6), picked by models-src/cult/rival-manipulators-emissive-select.py on the BUILT glb -> paint.json, then tools/emissive.py <built glb> --tris paint.json --family <hue> --res 1024 --near per family, maxed into one png. 2026-12-05: violet zeroed out of the png (PIL one-off: texels with b > r set black; its glow read uneven over the texture), crown only.",
+      "last_converted": "2026-12-04T19:06:03Z",
       "last_sig": "n1/20000/1024/0.05/-/cult/rival-manipulators-emissive.png@0.35/noMR/bc0.7,0.7,0.7,1/rf0.6"
     },
     "cult/rival-ward": {

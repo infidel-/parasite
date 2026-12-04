@@ -515,3 +515,30 @@ hidden a whole 3D scene rendering behind the region map.
 
 Verdict: landed. Headless quick cut green; the live race was not re-run (no CDP session to drive it).
 
+
+## Haeresis lairs third pass: snare water swirl, ward fake-light pulse, altar light above, violet trim dropped
+
+What changed:
+- `PropShine` got two optional terms, each emitted only when set (program key suffixes `W`, `A`), so
+  other shine rows compile byte-identical programs:
+  - `swirl`/`swirlCell`/`swirlRate`: two rounds of sine domain warp over local XZ, a `pow(1-|sin|, 8)`
+    ridge, times a slow patch mask `smoothstep(0, 0.9, sin(...))`, added to `glowSum` under the key mask.
+  - `lit`: the shine is multiplied by `diffuseColor.rgb`, so it brightens the texture instead of painting
+    a flat colour. `PropKey.ALL` (key `1.0`, keyLo 0, keyHi 0.5) masks the whole surface.
+- Snare: swirl 1.4, cell 0.3, rate 0.06 on its existing GREEN shine.
+- Ward: ember shine and motes removed; ALL + lit, base 0.6, pulse 0.85, rate 0.05 (~19 s period),
+  colour 0xffd0b0.
+- `altarLight` y 0.6 -> 1.1 (above the altar, all four false altars).
+- Manipulators: violet lamp family removed from the row AND zeroed out of
+  `rival-manipulators-emissive.png` (b > r texels): three's base `emissivemap_fragment` still adds the raw
+  map, so a family dropped from the row alone keeps glowing flat.
+
+Measured (live, CDP crop means): ward crop 34 -> 44 over the cycle, each ward on its own phase; floor
+beside it flat (9.5..9.9). Swirl uniform read back through `renderer.properties.get(mat).uniforms`.
+
+Trap: the first swirl (cell 0.12, one ridge, no patch mask) tiled the whole pool into a brain-coral maze;
+a bigger cell alone kept the maze. The patch mask is what makes filaments surface and sink like water.
+Live-tuning tip: shader uniforms ARE reachable from CDP via `view3d.renderer.properties.get(material)
+.uniforms`, no hook needed.
+
+Verdict: landed.

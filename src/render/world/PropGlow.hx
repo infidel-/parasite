@@ -143,6 +143,11 @@ class PropGlow
       // any lamp family that runs a band or sparkles: only then is the motion code emitted
       var hasM = (hasL && Lambda.exists(l.list, function(row) return row.run != null || row.sparkle != null));
       var hasT = (t != null);
+      // the shine's two optional terms: a water swirl over the mask, and emission carried by the
+      // albedo (a fake light on the texture). each is emitted only when asked, so older rows stay
+      // byte-identical
+      var hasW = (hasS && s.swirl != null);
+      var hasA = (hasS && s.lit == true);
       var hasO = (m.light != null && m.light.skipSelf == true);
       var hasF = (f != null);
       // the lamp tables, resolved once here. a MARKER hue is normalised by its own max channel and
@@ -261,6 +266,7 @@ class PropGlow
         front: { value: hasS ? s.front : 0.0 },
         pulse: { value: hasS ? s.pulse : 0.0 },
         pulseRate: { value: hasS ? s.pulseRate : 0.0 },
+        swirl: { value: hasW ? new Vector3(s.swirl, s.swirlCell, s.swirlRate) : new Vector3() },
         eyeC: { value: eyeC },
         eyeF: { value: eyeF },
         eyeG: { value: eyeG },
@@ -342,7 +348,8 @@ class PropGlow
           'uniform float propGlowSpin;\n' +
           'uniform float propGlowFront;\n' +
           'uniform float propGlowPulse;\n' +
-          'uniform float propGlowPulseRate;\n' : '') +
+          'uniform float propGlowPulseRate;\n' +
+          (hasW ? 'uniform vec3 propGlowSwirl;\n' : '') : '') +
         (hasE ?
           // the eye table. sized by a LITERAL because GLSL wants a constant array bound, which is why
           // the count is in the program cache key below
@@ -504,6 +511,7 @@ class PropGlow
         {
           case GREEN: 'diffuseColor.g / max( max( diffuseColor.r, diffuseColor.b ), 1e-4 )';
           case AMBER: 'diffuseColor.g / max( diffuseColor.b, 1e-4 )';
+          case ALL: '1.0';
         };
       var shine = !hasS ? '' :
         '  {\n' +
@@ -549,6 +557,18 @@ class PropGlow
         '    float gd = distance( vGlowPos, gp ) / ( propGlowSpan * propGlowMoteR );\n' +
         '    glowSum += propGlowMote * gw * exp( - gd * gd * 6.0 );\n' +
         '  }\n' +
+        (!hasW ? '' :
+          // the SWIRL: two rounds of sine domain warp over the glb's XZ (a floor piece), ridged so
+          // thin bright filaments curl and drift over the mask like lit water. x = peak, y = cell
+          // as a fraction of the span, z = speed per BASE_MS. per-instance offset off vGlowPh
+          '  vec2 wq = vGlowPos.xz / ( propGlowSpan * propGlowSwirl.y ) + vGlowPh * 17.0;\n' +
+          '  float wt = propGlowTime * propGlowSwirl.z;\n' +
+          '  wq += 1.4 * vec2( sin( wq.y * 1.7 + wt ), cos( wq.x * 1.3 - wt * 0.8 ) );\n' +
+          '  wq += 0.7 * vec2( sin( wq.y * 2.3 - wt * 1.3 ), cos( wq.x * 2.1 + wt * 1.1 ) );\n' +
+          '  float wr = 1.0 - abs( sin( wq.x * 1.6 + wq.y * 1.2 + wt * 0.5 ) );\n' +
+          // a slow patch mask, so filaments surface and sink instead of tiling the whole pool
+          '  float wp = smoothstep( 0.0, 0.9, sin( wq.x * 0.45 - wq.y * 0.35 - wt * 0.6 ) );\n' +
+          '  glowSum += propGlowSwirl.x * pow( wr, 8.0 ) * wp;\n') +
         // the whole glow's own beat, base and motes TOGETHER — so the level crosses the bloom
         // threshold rather than wobbling on one side of it, which is the only version of this a
         // player can actually see. per-instance phase off vGlowPh, so two pods in one room never
@@ -556,7 +576,9 @@ class PropGlow
         // is what lets a row opt out without a second program
         '  glowSum *= 1.0 - propGlowPulse + propGlowPulse *\n' +
         '    ( 0.5 + 0.5 * sin( propGlowTime * propGlowPulseRate + vGlowPh * 6.2832 ) );\n' +
-        '  totalEmissiveRadiance += propGlowColor * glowMask * glowSum;\n' +
+        '  totalEmissiveRadiance += propGlowColor * glowMask * glowSum' +
+        // lit: the glow is a light ON the texture, so it carries the albedo instead of painting flat
+        (hasA ? ' * diffuseColor.rgb' : '') + ';\n' +
         '  }';
       // THE EYES. it writes diffuseColor rather than adding emissive, because it REPLACES the baked
       // eye instead of lighting it: a baked pupil cannot be shifted in uv space and a second one drawn
@@ -928,6 +950,8 @@ class PropGlow
               shader.uniforms.propGlowFront = u.front;
               shader.uniforms.propGlowPulse = u.pulse;
               shader.uniforms.propGlowPulseRate = u.pulseRate;
+              if (hasW)
+                shader.uniforms.propGlowSwirl = u.swirl;
             }
           if (hasL)
             {
@@ -1034,6 +1058,8 @@ class PropGlow
       mat.customProgramCacheKey = function()
         return (prevKey != null ? Std.string(Reflect.callMethod(mat, prevKey, [])) : '') +
           'propGlow' + (hasS ? Std.string(s.motes) + s.key : '') +
+          (hasW ? 'W' : '') +
+          (hasA ? 'A' : '') +
           (hasE ? 'E' + e.list.length : '') +
           // the lamp COUNT and nothing else, for the reason the eye count is here: it is a literal
           // loop bound in the source above while every colour, depth, rate and phase is a uniform.
