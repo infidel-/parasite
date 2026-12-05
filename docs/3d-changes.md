@@ -598,3 +598,29 @@ Measured (live, Manipulators raid): 1 of 12 pools in the square; A/B by zeroing 
 dims the sigil's lower crown, with the hole set it reads clean. No extra draw call or program.
 
 Verdict: landed.
+
+## Cultus Ferri altar: turning spire and keyed teal runes (2026-12-05)
+
+The Cultus Ferri false altar was a still prop with only its altar light. It now gets the two columns the
+other organ props already use, so the change is a row edit (`ObjModels.cultusFerriAltar`): no emissive
+map, no new program kind.
+- **Glow = `shine`, key GREEN, no emissive map.** Measured in LINEAR off the built 1024 atlas:
+  - per triangle (centroid sample), the bright runes, the eye and the channel lines run 1.3..2.1, which is
+    2.7% of the area;
+  - the iron tops out at 1.17 (p99.9), and the dark teal fills under the lines run p50 1.11, p90 1.22;
+  - so 1.25..1.6 keys the lit lines alone. A Manipulators-style `--tris` marker map was not needed:
+    that route exists for colours a ratio cannot split, and this one splits.
+- **Motes**: 4 climb the column only (yLo 0.15, past the steps) at the runes' own radius. Radius profile
+  in heights: ring 0.43 and steps 0.35 end at h 0.12, the spire starts at 0.2, and the column runes and
+  the eye sit at r 0.055 from h 0.2 to 0.6. Settings: base 0.6, glow 1.6, mote 4, pulse 0.4 at rate 0.071
+  (out of step with the light's 0.05).
+- **Motion = `pulse`**:
+  - the floor is at h 0.12 (top of the steps), so the ring and stairs stay put;
+  - amp 0.05, lift 0.4, rate 0.08 (~12 s breath);
+  - twist 0.1 at twistRate 0.05 (~19 s turn).
+  - The first cut (amp 0.04, twist 0.05) did not show from the follow camera. At twist 0.1, the crown
+    horns visibly shift between frames half a period apart. Iron that swells reads rubbery, so the turn
+    carries the motion and the swell stays small.
+
+Verdict: landed. Live in a staged Cultus Ferri raid; the ring, step dots and eye glow, and the spire
+turns on a still base.

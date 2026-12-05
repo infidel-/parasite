@@ -10,6 +10,8 @@ import ai.AI;
 import ai.DefaultLogic;
 import game.Game;
 import objects.AreaObject;
+import objects.base.BaseOrganObject;
+import objects.base.RivalBaseOrganObject;
 
 class AreaTooltip extends BeamTooltip
 {
@@ -215,6 +217,9 @@ class AreaTooltip extends BeamTooltip
       buf.add(Const.smalldebug('[debug] known: ' + o.known() +
         ' walk: ' + o.isWalkable() +
         ' see: ' + o.canSeeThrough()) + '<br/>');
+      var health = structureHealth(o);
+      if (health != null)
+        buf.add(Const.smalldebug('[debug] health ' + health) + '<br/>');
       var linked = o.getLinkedAI();
       if (linked.length > 0)
         {
@@ -224,6 +229,24 @@ class AreaTooltip extends BeamTooltip
           addDebugListRow(buf, 'linked ai', list.join(', '));
         }
       buf.add('</div>');
+    }
+
+// structure life of a cult base or rival lair organ object as "health/max", null for anything else
+  function structureHealth(o: AreaObject): String
+    {
+      if (Std.isOfType(o, RivalBaseOrganObject))
+        {
+          var organ = cast(o, RivalBaseOrganObject).getOrgan();
+          return (organ == null ? 'no organ' :
+            organ.health + '/' + organ.maxHealth + (organ.destroyed ? ' destroyed' : ''));
+        }
+      if (Std.isOfType(o, BaseOrganObject))
+        {
+          var organ = cast(o, BaseOrganObject).getOrgan();
+          return (organ == null ? 'no organ' :
+            organ.health + '/' + organ.maxHealth() + (organ.broken ? ' broken' : ''));
+        }
+      return null;
     }
 
 // get abilities text for debug tooltip

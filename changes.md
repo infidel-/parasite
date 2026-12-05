@@ -10,6 +10,7 @@
 - art: false altars and haeresis lairs are 3D
 - art: false altars glow in their haeresis's colour; snares ripple, wards pulse in the dark
 - art: false altars spark when struck and collapse with a quake; wards flare, kick and turn to shoot ember thorns
+- art: the Cultus Ferri altar turns on its stand, its teal runes glowing
 - art: the university library is 3D, with its own furniture, librarian and region mark
 - art: the cult base grows flesh and pulsing vessels across its habitat floor
 - art: a habitat turns a cult pink once its base starts
@@ -39,6 +40,7 @@
 - cult: the base is now the Sanctum Carnis and the rival cults are the haereses
 - cult: the first metamorphosis sends a follower for the Necronomicon in the university library, past a librarian's elder sign
 - cult: the second metamorphosis is a three-stage ritual with a vision at each stage
+- debug: an object's debug tooltip shows a cult or lair structure's health
 - game: a parasite reborn after its final habitat shock leaves its host behind
 - game: the host's status effects keep running on the region map
 - mods: `ai:die-region` event when the host dies on the region map

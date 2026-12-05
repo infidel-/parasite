@@ -1370,7 +1370,7 @@ class ObjModels
     // the haereses' false altars, one per rival info (objects.base.RivalBaseOrganObject). keyed
     // `cult_` so withRuins gives each its broken twin
     // each altar lights its lair in its haeresis's colour: iron teal, gold, olive-gold, blood red
-    rivalProp('cult_rival_cultusFerri', RenderConfig.MODELS.cultRivalCultusFerri, 5.8, true, altarLight(0x3ad6c4)),
+    cultusFerriAltar(),
     manipulatorsAltar(),
     rivalProp('cult_rival_pharaonicSlumber', RenderConfig.MODELS.cultRivalPharaonicSlumber, 5.4, true,
       altarLight(0xc9b04a)),
@@ -2070,6 +2070,49 @@ class ObjModels
           },
         ],
         tol: 0.5,
+      };
+      return m;
+    }
+
+// the Cultus Ferri's altar: the iron spire breathes and turns on its stand, its teal runes glow and
+// sparks of teal climb the column to the eye. GREEN (g / max(r, b)) measured in LINEAR off the built
+// atlas, per triangle: the bright runes, the eye and the channel lines run 1.3..2.1 (2.7% of the
+// surface), the iron tops out at 1.17 and the dark teal fills under the runes at 1.22, so 1.25..1.6
+// keys the lit lines alone. radius profile, in heights: the ring 0.43 and the steps 0.35 end at 0.12,
+// where the spire starts at 0.2; the column runes and the eye sit at radius 0.055, 0.2..0.6 up
+  static function cultusFerriAltar():ObjModel
+    {
+      var m = rivalProp('cult_rival_cultusFerri', RenderConfig.MODELS.cultRivalCultusFerri, 5.8, true,
+        altarLight(0x3ad6c4));
+      // the floor is the top of the steps, so the ring and the stairs stay put
+      m.pulse = {
+        amp: 0.05,
+        rate: 0.08,
+        lift: 0.4,
+        floor: 0.12,
+        soft: 0.15,
+        twist: 0.1,
+        twistRate: 0.05,
+      };
+      // the motes climb the column only (yLo past the steps), at the runes' own radius
+      m.shine = {
+        key: GREEN,
+        keyLo: 1.25,
+        keyHi: 1.6,
+        color: 0x3ad6c4,
+        glow: 1.6,
+        base: 0.6,
+        motes: 4,
+        mote: 4.0,
+        moteR: 0.06,
+        r: 0.06,
+        rTop: 0.5,
+        yLo: 0.15,
+        rise: 0.02,
+        spin: 0.03,
+        front: 1.2,
+        pulse: 0.4,
+        pulseRate: 0.071,
       };
       return m;
     }
