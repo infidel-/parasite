@@ -561,9 +561,12 @@ What changed:
 - Thorn: new `PROJECTILE.thorn` with `delay` (leaves at the flare's peak) and `trail`; a trailed kind
   draws only a `streak` + `glowQuad` head, no atlas blob.
 - Ward faces its shot: `facing` (saved) picks `cult_rival_ward_<0..3>` rows with `turns`.
-- Snare: the swirl ridge is gone; `ripple` warps the map UV by a sine in uv (amp 0.004, wavelength
-  0.04 uv) on the keyed texels only, so the slime texture itself swims. A first cut gated the key at BOTH
-  ends of the offset at amp 0.0015 and read as no motion at all.
+- Snare: the swirl ridge is gone; `ripple` swirls the pool's VERTICES in XZ (amp 0.04 h, wavelength
+  0.3 h, faded past `rippleRim` 1.4 h so wire and hooks stay put), so the texture rides and stretches.
+  Two uv-warp cuts failed first: gated at both ends (amp 0.0015) it read as no motion; ungated (0.004)
+  it sampled across atlas chart seams and tore dark slivers over the slime. The weight is radial off
+  position, never off the texture: seam-duplicated vertices would read different texels and split.
+  A pale wash on one snare under A/B was the sewer lamp above it flickering, not the swirl.
 - Spent: `withRuins` builds `_spent` twins (ruin material, no squash) for wards and snares, keyed when
   the mission is null or complete; `success()`/`fail()` refresh the lair. Candles skip a dead altar.
 

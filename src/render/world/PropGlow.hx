@@ -147,7 +147,7 @@ class PropGlow
       // any lamp family that runs a band or sparkles: only then is the motion code emitted
       var hasM = (hasL && Lambda.exists(l.list, function(row) return row.run != null || row.sparkle != null));
       var hasT = (t != null);
-      // the shine's three optional terms: a ripple warping the masked albedo like water, emission
+      // the shine's three optional terms: a ripple swirling the pool's vertices like water, emission
       // carried by the albedo (a fake light on the texture), and the shared flare. each is emitted only
       // when asked, so older rows stay byte-identical
       var hasW = (hasS && s.ripple != null);
@@ -271,7 +271,7 @@ class PropGlow
         front: { value: hasS ? s.front : 0.0 },
         pulse: { value: hasS ? s.pulse : 0.0 },
         pulseRate: { value: hasS ? s.pulseRate : 0.0 },
-        ripple: { value: hasW ? new Vector3(s.ripple, s.rippleCell, s.rippleRate) : new Vector3() },
+        ripple: { value: hasW ? new Vector4(s.ripple, s.rippleCell, s.rippleRate, s.rippleRim) : new Vector4() },
         eyeC: { value: eyeC },
         eyeF: { value: eyeF },
         eyeG: { value: eyeG },
@@ -354,7 +354,6 @@ class PropGlow
           'uniform float propGlowFront;\n' +
           'uniform float propGlowPulse;\n' +
           'uniform float propGlowPulseRate;\n' +
-          (hasW ? 'uniform vec3 propGlowRipple;\n' : '') +
           (hasX ? 'varying float vGlowFl;\n' : '') : '') +
         (hasE ?
           // the eye table. sized by a LITERAL because GLSL wants a constant array bound, which is why
@@ -503,6 +502,20 @@ class PropGlow
         // the box's footprint centre, `y` of the height up) and in VIEW space, where three keeps
         // pointLights[ i ].position. a tenth of the height in world units is the match: a view matrix
         // has no scale, so a world length is a view length
+        // the RIPPLE: the pool's own vertices swirl in XZ, so the texture rides the surface and
+        // stretches like water. a uv warp did the same look but sampled across the atlas's chart
+        // seams and tore dark slivers all over the slime. the weight is RADIAL off local position,
+        // never off the texture: a seam's duplicated vertices would read different texels and split.
+        // x = amplitude, y = wavelength, both fractions of the height; z = speed per BASE_MS; w =
+        // the radius (in heights) where the rim and its hooks start and the swirl fades out
+        (hasW ?
+          '  vec2 rp = ( position.xz - propGlowCentre.xz ) / propGlowSpan;\n' +
+          '  vec2 rq = rp / propGlowRipple.y;\n' +
+          '  float rt = propGlowTime * propGlowRipple.z;\n' +
+          '  transformed.xz += propGlowSpan * propGlowRipple.x *\n' +
+          '    ( 1.0 - smoothstep( propGlowRipple.w * 0.8, propGlowRipple.w, length( rp ) ) ) *\n' +
+          '    vec2( sin( rq.y * 2.1 + rt ) + 0.5 * sin( rq.x * 3.7 - rt * 1.3 ),\n' +
+          '      cos( rq.x * 1.9 - rt * 0.9 ) + 0.5 * cos( rq.y * 3.3 + rt * 1.1 ) );\n' : '') +
         (hasO ?
           '  vOwnC = ( viewMatrix * gm *\n' +
           '    vec4( propGlowCentre + vec3( 0.0, propOwnY * propGlowSpan, 0.0 ), 1.0 ) ).xyz;\n' +
@@ -521,20 +534,6 @@ class PropGlow
           case AMBER: 'diffuseColor.g / max( diffuseColor.b, 1e-4 )';
           case ALL: '1.0';
         };
-      // the RIPPLE: the texture itself warped by a sine in uv on the keyed texels, so the slime swims
-      // like water. x = offset in uv, y = wavelength in uv, z = speed per BASE_MS. gated on the source
-      // texel only, so the rust and the rest of the atlas stay put
-      var ripple = !hasW ? '' :
-        '#ifdef USE_MAP\n' +
-        '  {\n' +
-        '  vec4 r0 = texture2D( map, vMapUv );\n' +
-        '  float rm = smoothstep( propGlowKeyLo, propGlowKeyHi, ' + StringTools.replace(key, 'diffuseColor', 'r0') + ' );\n' +
-        '  vec2 rq = vMapUv * 6.2832 / propGlowRipple.y;\n' +
-        '  float rt = propGlowTime * propGlowRipple.z;\n' +
-        '  vec2 ro = propGlowRipple.x * vec2( sin( rq.y + rt ), cos( rq.x - rt * 0.9 ) );\n' +
-        '  diffuseColor *= texture2D( map, vMapUv + ro * rm );\n' +
-        '  }\n' +
-        '#endif\n';
       var shine = !hasS ? '' :
         '  {\n' +
         '  float glowKey = ' + key + ';\n' +
@@ -1032,9 +1031,9 @@ class PropGlow
             'varying float vGlowCam;\n' +
             (hasT ? 'varying vec3 vTarO;\nvarying vec3 vTarV;\n' : '') +
             (hasX ? 'uniform vec4 propGlowFlash;\nvarying float vGlowFl;\n' : '') +
-            (hasO ?
-              'uniform vec3 propGlowCentre;\nuniform float propGlowSpan;\nuniform float propOwnY;\n' +
-              'varying vec3 vOwnC;\nvarying float vOwnR;\n' : '') +
+            (hasO || hasW ? 'uniform vec3 propGlowCentre;\nuniform float propGlowSpan;\n' : '') +
+            (hasW ? 'uniform float propGlowTime;\nuniform vec4 propGlowRipple;\n' : '') +
+            (hasO ? 'uniform float propOwnY;\nvarying vec3 vOwnC;\nvarying float vOwnR;\n' : '') +
             StringTools.replace(shader.vertexShader, '#include <begin_vertex>', vert);
           // <emissivemap_fragment> is the anchor because it is where three has just finished with
           // totalEmissiveRadiance and diffuseColor is still in scope — one anchor gives both the
@@ -1045,9 +1044,6 @@ class PropGlow
           if (hasO)
             shader.fragmentShader = StringTools.replace(shader.fragmentShader,
               '#include <lights_fragment_begin>', lights);
-          if (hasW)
-            shader.fragmentShader = StringTools.replace(shader.fragmentShader, '#include <map_fragment>',
-              ripple);
           if (hasT)
             shader.vertexShader = StringTools.replace(shader.vertexShader, '#include <project_vertex>',
               tarVert);
