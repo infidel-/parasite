@@ -350,9 +350,9 @@ typedef PropShine = {
   pulseRate:Float,  // its speed as a BASE_MS multiplier. deliberately unrelated to PropPulse.rate,
                     // so the body's swell and the light's breath beat against each other instead of
                     // landing together — the same reason `twist` and `twistRate` are unrelated
-  ?ripple:Float,     // the masked albedo swims like water: its uv offset (a few atlas texels) in waves
+  ?ripple:Float,     // the masked texture swims like water: a sine warp's uv offset (a few atlas texels)
                      // over the glb's XZ (a floor piece), or absent for none
-  ?rippleCell:Float, // its wavelength as a fraction of the prop's height. required with `ripple`
+  ?rippleCell:Float, // its wavelength in uv. required with `ripple`
   ?rippleRate:Float, // its drift speed as a BASE_MS multiplier. required with `ripple`
   ?flash:Bool,       // the texture takes PropGlow.flash, the one flare a firing ward drives
   ?lit:Bool,         // the glow carries the albedo: a fake light on the texture rather than a flat
@@ -2132,8 +2132,8 @@ class ObjModels
         front: Math.PI,
         pulse: 0.35,
         pulseRate: 0.07,
-        ripple: 0.0015,
-        rippleCell: 0.25,
+        ripple: 0.004,
+        rippleCell: 0.04,
         rippleRate: 0.08,
       };
       return m;

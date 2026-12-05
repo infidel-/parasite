@@ -521,23 +521,18 @@ class PropGlow
           case AMBER: 'diffuseColor.g / max( diffuseColor.b, 1e-4 )';
           case ALL: '1.0';
         };
-      // the RIPPLE: the masked albedo resampled through a slow two-wave offset over the glb's XZ (a floor
-      // piece), so the slime's own texture stretches and swims like water instead of a glow painted on
-      // it. x = offset in uv (the atlas is a mosaic of small charts, so it stays a few texels), y =
-      // wavelength as a fraction of the span, z = speed per BASE_MS. gated on the key at BOTH ends, so
-      // a texel never pulls in the rust or the next chart over
+      // the RIPPLE: the texture itself warped by a sine in uv on the keyed texels, so the slime swims
+      // like water. x = offset in uv, y = wavelength in uv, z = speed per BASE_MS. gated on the source
+      // texel only, so the rust and the rest of the atlas stay put
       var ripple = !hasW ? '' :
         '#ifdef USE_MAP\n' +
         '  {\n' +
-        '  vec2 rq = vGlowPos.xz / ( propGlowSpan * propGlowRipple.y ) + vGlowPh * 17.0;\n' +
-        '  float rt = propGlowTime * propGlowRipple.z;\n' +
-        '  vec2 ro = propGlowRipple.x * vec2( sin( rq.y * 2.1 + rt ) + 0.5 * sin( rq.x * 3.7 - rt * 1.3 ),\n' +
-        '    cos( rq.x * 1.9 - rt * 0.9 ) + 0.5 * cos( rq.y * 3.3 + rt * 1.1 ) );\n' +
         '  vec4 r0 = texture2D( map, vMapUv );\n' +
-        '  vec4 r1 = texture2D( map, vMapUv + ro );\n' +
-        '  float rm = smoothstep( propGlowKeyLo, propGlowKeyHi, ' + StringTools.replace(key, 'diffuseColor', 'r0') + ' ) *\n' +
-        '    smoothstep( propGlowKeyLo, propGlowKeyHi, ' + StringTools.replace(key, 'diffuseColor', 'r1') + ' );\n' +
-        '  diffuseColor *= mix( r0, r1, rm );\n' +
+        '  float rm = smoothstep( propGlowKeyLo, propGlowKeyHi, ' + StringTools.replace(key, 'diffuseColor', 'r0') + ' );\n' +
+        '  vec2 rq = vMapUv * 6.2832 / propGlowRipple.y;\n' +
+        '  float rt = propGlowTime * propGlowRipple.z;\n' +
+        '  vec2 ro = propGlowRipple.x * vec2( sin( rq.y + rt ), cos( rq.x - rt * 0.9 ) );\n' +
+        '  diffuseColor *= texture2D( map, vMapUv + ro * rm );\n' +
         '  }\n' +
         '#endif\n';
       var shine = !hasS ? '' :
