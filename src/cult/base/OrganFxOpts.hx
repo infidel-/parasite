@@ -10,7 +10,7 @@ typedef OrganFxOpts = {
   var h:Int;
   var kind:OrganFxKind;
   @:optional var held:Bool;             // waits for the blow's impact beat (Actors.releaseDamage)
-  @:optional var dirX:Float;            // the blow's (HIT) or the shot's (FIRE) direction, cells
+  @:optional var dirX:Float;            // the blow's (HIT) or the shot's (FIRE) direction, cells; a RAY's target off the centre
   @:optional var dirY:Float;
   @:optional var onDone:Void -> Void;   // runs when it ends
 }

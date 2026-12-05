@@ -47,6 +47,13 @@ class OrganFx3D extends Particle3D {
   static inline var MUZZLE_Y = 0.62;    // the ward's eye-slit, of its height
   static inline var MUZZLE_OUT = 0.22;  // and out from its axis, of a cell
   static inline var CHIP_BURSTS = 5;    // spark sprays a collapsing altar throws
+  static inline var RAY_T = 4.5;        // the Pharaonic Slumber's ray: its eye's charge (CHARGE_T), the beam, its fade
+  static inline var BEAM_T = 2.0;       // how long the beam burns after the charge, fading
+  public static inline var EYE_Y = 0.62; // the spire eye, of the altar's height (render.sewer.RivalLairDetail's flare)
+  public static inline var EYE_OUT = 0.3; // and toward the camera from its axis, of a cell
+  static inline var BEAM_BEADS = 10;    // soft streaks along the beam, travelling to the target
+  static inline var RAY_COL = 0xd8ff4a; // its core, yellow-green
+  static inline var RAY_HALO = 0x5cff5a; // its halo, green
   // colours
   static inline var BLOOD_COL = 0x8c1c1c;
   static inline var SINEW_COL = 0xd04a78;
@@ -75,6 +82,8 @@ class OrganFx3D extends Particle3D {
   var d:Int;
   var dirX:Float;                       // the blow's or the shot's direction, unit, world
   var dirZ:Float;
+  var rayX:Float;                       // a RAY's target off the centre, world
+  var rayZ:Float;
   var color:Int;                        // its chips: its own light's colour, or CHIP_COL
   var posed:Array<{ p:Models.InstancedProp, i:Int, base:Matrix4 }> = [];
   var onDone:Void -> Void;              // runs when it ends, or null
@@ -103,6 +112,8 @@ class OrganFx3D extends Particle3D {
       var dl = Math.sqrt((o.dirX ?? 0.0) * (o.dirX ?? 0.0) + (o.dirY ?? 0.0) * (o.dirY ?? 0.0));
       dirX = (dl > 0 ? o.dirX / dl : 0.0);
       dirZ = (dl > 0 ? o.dirY / dl : 0.0);
+      rayX = (o.dirX ?? 0.0) * CityConfig.CELL;
+      rayZ = (o.dirY ?? 0.0) * CityConfig.CELL;
       color = CHIP_COL;
       for (pl in ObjModels.placedAt(col, row))
         {
@@ -118,6 +129,7 @@ class OrganFx3D extends Particle3D {
           case BIRTH: BIRTH_T;
           case HIT: HIT_T;
           case FIRE: FIRE_T;
+          case RAY: RAY_T;
         };
       if (kind == BIRTH)
         game.scene.view3d.playQuake();
@@ -218,6 +230,18 @@ class OrganFx3D extends Particle3D {
                 jx = -dirX * k;
                 jz = -dirZ * k;
               }
+          // the eye's charge flares the altar's texture; the ray leaves it and lands in a green spray
+          case RAY:
+            var fl = (t < CHARGE_T ? FLARE * (t / CHARGE_T) : FLARE * Math.max(0.0, 1 - (t - CHARGE_T) / BEAM_T));
+            render.world.PropGlow.flash.value.set(cx, cz, CityConfig.CELL * big * 0.6, fl);
+            if (was < CHARGE_T &&
+                t >= CHARGE_T)
+              {
+                var e = eye();
+                actors.muzzleFlash(e.x, e.y, e.z, RAY_HALO);
+                actors.sparkBurst(cx + rayX, floor + render.particles.Sprites.SIZE * 0.4, cz + rayZ,
+                  -dirX, -dirZ, 0, RAY_COL);
+              }
           // rise from the ruin's height past full and back (an ease-out-back)
           case REPAIR:
             var u = t / REPAIR_T - 1;
@@ -304,6 +328,12 @@ class OrganFx3D extends Particle3D {
         }
     }
 
+// the spire eye of a Pharaonic Slumber altar, world
+  function eye():Vector3
+    {
+      return new Vector3(cx, floor + h * EYE_Y, cz + EYE_OUT * CityConfig.CELL);
+    }
+
 // a ward's shot leaves its slit: an ember flare out along the shot and a muzzle light on the floor
   function muzzle():Void
     {
@@ -335,6 +365,35 @@ class OrganFx3D extends Particle3D {
                 u < 1)
               paint.sparks.glowQuad(cx + dirX * MUZZLE_OUT * cell, floor + h * MUZZLE_Y,
                 cz + dirZ * MUZZLE_OUT * cell, cell * 0.5, EMBER_COL, 0.8 * (1 - u));
+          // the beam: beads streaming from the eye to the target's chest over a wide soft halo, and a
+          // glow at each end, all fading out
+          case RAY:
+            var u = (t - CHARGE_T) / BEAM_T;
+            if (u > 0 &&
+                u < 1)
+              {
+                var a = 1 - u * u;
+                var e = eye();
+                var tx = cx + rayX;
+                var ty = floor + render.particles.Sprites.SIZE * 0.4;
+                var tz = cz + rayZ;
+                var vx = tx - e.x;
+                var vy = ty - e.y;
+                var vz = tz - e.z;
+                var len = Math.sqrt(vx * vx + vy * vy + vz * vz);
+                var seg = len / BEAM_BEADS;
+                for (i in 0...BEAM_BEADS)
+                  {
+                    var k = (i + (t * 3.0) % 1.0) / BEAM_BEADS;
+                    var px = e.x + vx * k;
+                    var py = e.y + vy * k;
+                    var pz = e.z + vz * k;
+                    paint.sparks.streak(px, py, pz, vx, vy, vz, seg * 2.2, cell * 0.5, RAY_HALO, 0.25 * a);
+                    paint.sparks.streak(px, py, pz, vx, vy, vz, seg * 1.8, cell * 0.12, RAY_COL, 0.9 * a);
+                  }
+                paint.sparks.glowQuad(e.x, e.y, e.z, cell * 0.8, RAY_COL, 0.9 * a);
+                paint.sparks.glowQuad(tx, ty, tz, cell * 0.7, RAY_HALO, 0.7 * a);
+              }
           // the impact glow over the struck side, high enough to clear the prop whichever way the
           // camera looks at the blow, gone in a beat
           case HIT:
@@ -384,7 +443,8 @@ class OrganFx3D extends Particle3D {
       if (!landed)
         for (hd in posed)
           hd.p.matrices[hd.i].copy(hd.base);
-      if (kind == FIRE)
+      if (kind == FIRE ||
+          kind == RAY)
         render.world.PropGlow.flash.value.w = 0;
       if (landed)
         game.scene.updateObjects3D();

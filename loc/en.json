@@ -24762,6 +24762,26 @@
    "field": "name"
   },
   {
+   "s": "sleep",
+   "kind": "N",
+   "loc": [
+    "src/effects/Sleep.hx"
+   ],
+   "vars": [],
+   "where": "Sleep.init",
+   "field": "name"
+  },
+  {
+   "s": "Your host wakes up.",
+   "kind": "T",
+   "loc": [
+    "src/effects/Sleep.hx"
+   ],
+   "vars": [],
+   "where": "Sleep.onRemove",
+   "field": "log"
+  },
+  {
    "s": "slime",
    "kind": "N",
    "loc": [
@@ -26966,16 +26986,6 @@
    "field": "name"
   },
   {
-   "s": "Your host is paralyzed.",
-   "kind": "T",
-   "loc": [
-    "src/game/PlayerArea.hx"
-   ],
-   "vars": [],
-   "where": "PlayerArea.action",
-   "field": "actionFailed"
-  },
-  {
    "s": "You release the host.",
    "kind": "T",
    "loc": [
@@ -26985,6 +26995,26 @@
    "vars": [],
    "where": "PlayerArea.action",
    "field": "log"
+  },
+  {
+   "s": "Your host is paralyzed.",
+   "kind": "T",
+   "loc": [
+    "src/game/PlayerArea.hx"
+   ],
+   "vars": [],
+   "where": "PlayerArea.hostHeld",
+   "field": "actionFailed"
+  },
+  {
+   "s": "Your host is asleep.",
+   "kind": "T",
+   "loc": [
+    "src/game/PlayerArea.hx"
+   ],
+   "vars": [],
+   "where": "PlayerArea.hostHeld",
+   "field": "actionFailed"
   },
   {
    "s": "Your host is unable to budge {ai:the}.",
@@ -30614,6 +30644,56 @@
    ],
    "where": "RivalBaseOrganObject.turn",
    "field": "textHitYou"
+  },
+  {
+   "s": "The eye on the false altar opens and turns to you.",
+   "kind": "T",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "vars": [],
+   "where": "RivalBaseOrganObject.slumberTurn"
+  },
+  {
+   "s": "The eye on the false altar opens and turns to {ai:the}.",
+   "kind": "T",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "vars": [
+    "ai"
+   ],
+   "where": "RivalBaseOrganObject.slumberTurn"
+  },
+  {
+   "s": "The eye on the false altar closes.",
+   "kind": "T",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "vars": [],
+   "where": "RivalBaseOrganObject.slumberTurn",
+   "field": "log"
+  },
+  {
+   "s": "A ray from the eye on the false altar puts your host to sleep.",
+   "kind": "T",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "vars": [],
+   "where": "RivalBaseOrganObject.slumberTurn"
+  },
+  {
+   "s": "A ray from the eye on the false altar puts {ai:the} to sleep.",
+   "kind": "T",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "vars": [
+    "ai"
+   ],
+   "where": "RivalBaseOrganObject.slumberTurn"
   },
   {
    "s": "{attacker:The} tries to shoot a spine at {target:the}, but misses.",

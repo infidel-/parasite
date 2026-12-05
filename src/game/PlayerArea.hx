@@ -334,11 +334,9 @@ class PlayerArea extends _SaveObject
 
       var ret = true;
       // cannot do some actions while in paralysis
-      if (state == PLR_STATE_HOST &&
-          player.host.effects.has(EFFECT_PARALYSIS) &&
-          (action.type == ACTION_OBJECT || action.id == 'leaveArea'))
+      if ((action.type == ACTION_OBJECT || action.id == 'leaveArea') &&
+          hostHeld())
         {
-          game.actionFailed(T('Your host is paralyzed.'));
           game.updateHUD();
           return;
         }
@@ -518,15 +516,25 @@ class PlayerArea extends _SaveObject
     }
 
 
+// fails the action and returns true while the host is paralyzed or asleep
+  function hostHeld(): Bool
+    {
+      if (state != PLR_STATE_HOST)
+        return false;
+      if (player.host.effects.has(EFFECT_PARALYSIS))
+        game.actionFailed(T('Your host is paralyzed.'));
+      else if (player.host.effects.has(EFFECT_SLEEP))
+        game.actionFailed(T('Your host is asleep.'));
+      else return false;
+      return true;
+    }
+
 // action: move player by dx,dy
   public function moveAction(dx: Int, dy: Int): Bool
     {
-      // cannot move while in paralysis
-      if (state == PLR_STATE_HOST && player.host.effects.has(EFFECT_PARALYSIS))
-        {
-          game.actionFailed(T('Your host is paralyzed.'));
-          return false;
-        }
+      // cannot move while in paralysis or asleep
+      if (hostHeld())
+        return false;
 
       // try to move to the new location
       return moveBy(dx, dy);
@@ -652,12 +660,9 @@ class PlayerArea extends _SaveObject
       if (state != PLR_STATE_HOST)
         return;
 
-      // cannot attack when paralyzed
-      if (player.host.effects.has(EFFECT_PARALYSIS))
-        {
-          game.actionFailed(T('Your host is paralyzed.'));
-          return;
-        }
+      // cannot attack when paralyzed or asleep
+      if (hostHeld())
+        return;
 
       // check if player can see that spot
       if (!game.area.isVisible(x, y, ai.x, ai.y))
@@ -685,12 +690,9 @@ class PlayerArea extends _SaveObject
       if (state != PLR_STATE_HOST)
         return;
 
-      // cannot attack when paralyzed
-      if (player.host.effects.has(EFFECT_PARALYSIS))
-        {
-          game.actionFailed(T('Your host is paralyzed.'));
-          return;
-        }
+      // cannot attack when paralyzed or asleep
+      if (hostHeld())
+        return;
 
       // check if player can see that spot
       if (!game.area.isVisible(x, y, obj.x, obj.y))
@@ -809,8 +811,9 @@ class PlayerArea extends _SaveObject
 
       var tmp = params.attachHoldBase;
 
-      // effect: paralysis
-      if (!attachHost.effects.has(EFFECT_PARALYSIS))
+      // effect: paralysis or sleep
+      if (!attachHost.effects.has(EFFECT_PARALYSIS) &&
+          !attachHost.effects.has(EFFECT_SLEEP))
         tmp -= Std.int(attachHost.strength / 2);
 
       attachHold += tmp;

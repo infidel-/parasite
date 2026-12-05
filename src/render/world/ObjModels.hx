@@ -1375,8 +1375,7 @@ class ObjModels
     // each altar lights its lair in its haeresis's colour: iron teal, gold, olive-gold, blood red
     cultusFerriAltar(),
     manipulatorsAltar(),
-    rivalProp('cult_rival_pharaonicSlumber', RenderConfig.MODELS.cultRivalPharaonicSlumber, 5.4, true,
-      altarLight(0xc9b04a)),
+    pharaonicSlumberAltar(),
     rivalProp('cult_rival_bloodedMask', RenderConfig.MODELS.cultRivalBloodedMask, 5.4, true, altarLight(0xff2a2a)),
     // the lair's wards and snares, shared by every haeresis
     rivalWard(),
@@ -2129,6 +2128,36 @@ class ObjModels
         trailGap: 0.0,
         trailSize: 1.0,
         fall: 0.01,
+      };
+      return m;
+    }
+
+// the Pharaonic Slumber's altar: its greens breathe a slow bloom (its eyes and the spire eye's ray are
+// RivalLairDetail's and OrganFx3D's). GREEN measured in LINEAR off the built atlas, per triangle: the
+// gold and olive stone run 0..1.3, the bright runes, the spire eye and the dark green pillars and floor
+// ring 2..20 (25% of the surface), so 2.0..3.0 keys every green on it
+  static function pharaonicSlumberAltar():ObjModel
+    {
+      var m = rivalProp('cult_rival_pharaonicSlumber', RenderConfig.MODELS.cultRivalPharaonicSlumber, 5.4, true,
+        altarLight(0xc9b04a));
+      m.shine = {
+        key: GREEN,
+        keyLo: 2.0,
+        keyHi: 3.0,
+        color: 0x5cff5a,
+        glow: 1.0,
+        base: 0.35,
+        motes: 3,
+        mote: 3.0,
+        moteR: 0.08,
+        r: 0.2,
+        rTop: 0.4,
+        yLo: 0.1,
+        rise: 0.02,
+        spin: 0.03,
+        front: 1.2,
+        pulse: 0.6,
+        pulseRate: 0.12,
       };
       return m;
     }

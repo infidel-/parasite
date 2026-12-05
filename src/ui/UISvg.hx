@@ -447,6 +447,13 @@ class UISvg
         '<path d="M12.6 5.9 13.5 5A4.9 4.9 0 0 1 20.4 11.9L12.4 19.9 11.7 15.8 13.5 12.8 11.3 10Z"/></svg>'; // right half
     }
 
+// sleep: three stacked z's, small to large (inline SVG effect glyph)
+  public static function effectSleep(): String
+    {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M3 13h6l-6 7h6"/><path d="M11 6h5l-5 6h5"/><path d="M17 2h4l-4 4h4"/></svg>';
+    }
+
 // host-status badge: interlocking rings (affinity / symbiosis bond)
   public static function badgeAffinity(): String
     {
@@ -550,6 +557,8 @@ class UISvg
             return effectBlackNoise();
           case 'breaking':
             return badgeBreaking();
+          case 'sleep':
+            return effectSleep();
           case 'npc':
             return badgeNpc('#d98a10');            // timeline npc — saturated timeline amber (bloom desaturates toward accent #f7af46)
           case 'missiontarget':

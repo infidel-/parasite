@@ -592,6 +592,7 @@ public function show()
       if (frame == Const.FRAME_SLIME) return 'slime';
       if (frame == Const.FRAME_BLEEDING) return 'bleeding';
       if (frame == Const.FRAME_BLACK_NOISE) return 'blacknoise';
+      if (frame == Const.FRAME_SLEEP) return 'sleep';
       return null;
     }
 
@@ -979,6 +980,10 @@ public function show()
         game.scene.view3d.playDamage(entity, damage,
           game.player.state == PLR_STATE_HOST && game.player.host == this);
       organs.onDamage(damage); // propagate event to organs
+      // a blow wakes a sleeper
+      if (damage > 0 &&
+          effects.has(EFFECT_SLEEP))
+        effects.decrease(EFFECT_SLEEP, 9999, this);
       health -= damage;
       if (health == 0) // AI death
         {
@@ -1335,8 +1340,9 @@ public function show()
       // berserk cannot call for help
       if (effects.has(EFFECT_BERSERK))
         return false;
-      // paralyzed cannot call for help
-      if (effects.has(EFFECT_PARALYSIS))
+      // paralyzed or asleep cannot call for help
+      if (effects.has(EFFECT_PARALYSIS) ||
+          effects.has(EFFECT_SLEEP))
         return false;
       // cultists cannot call for help
       if (isCultist)

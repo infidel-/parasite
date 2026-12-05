@@ -36,6 +36,16 @@ class RivalLairDetail
   static inline var COLUMN_A = 0.06;      // its mean additive opacity
   static inline var COLUMN_BEAT = 0.4;    // breath depth, a fraction of it
   static inline var COLUMN_RATE = 0.06;   // breath speed, a BASE_MS multiplier (~16 s)
+  static inline var EYES = 6;             // the Pharaonic Slumber's floating eyes (one more instance is its spire eye)
+  static inline var EYE_W = 1.6;          // a floating eye's width, world units (half as tall)
+  static inline var EYE_CYCLE = 40.0;     // one eye's open, look round, close and hide, BASE_MS units (+50% hashed)
+  static inline var EYE_HUE_RATE = 0.04;  // the yellow-green drift, a BASE_MS multiplier (~24 s a round)
+  static inline var EYE_R_LO = 3.4;       // its distance off the altar's centre, world units: past the 2.9 ring
+  static inline var EYE_R_HI = 5.6;
+  static inline var EYE_Y_LO = 1.4;       // its height
+  static inline var EYE_Y_HI = 4.4;
+  static inline var SLUMBER_H = 5.4;      // the altar's height (ObjModels' pharaonicSlumber row), for its spire eye
+  static inline var SPIRE_EYE_W = 1.0;    // the spire eye's width
   static var SIGIL_CELLS = [ 'cultusFerri', 'manipulators', 'pharaonicSlumber', 'bloodedMask' ];
 
   var scene:Scene;
@@ -46,7 +56,12 @@ class RivalLairDetail
   var flames:LabFlameSet = null;
   static var columnTex:Texture = null;   // the column's vertical fade, built once
   var column:Mesh = null;                // the Cultus Ferri's light column, null for the other haereses
-  var clock = 0.0;                       // in BASE_MS units, for the column's breath
+  var clock = 0.0;                       // in BASE_MS units, for the column's breath and the eyes
+  var eyes:InstancedMesh = null;         // the Pharaonic Slumber's eyes, null for the other haereses
+  var altar:RivalBaseOrganObject = null; // whose spire eye opens on the foe it will shoot (eyeTargetID)
+  var spireOpen = 0.0;                   // that eye's lids, eased toward open while it is
+  var eyeX = 0.0;                        // the altar's centre, world
+  var eyeZ = 0.0;
 
   public function new(scene:Scene, game:Game, model:Sewer)
     {
@@ -66,7 +81,11 @@ class RivalLairDetail
             var altar:RivalBaseOrganObject = cast o;
             if (altar.organType == RIVAL_SANCTUM &&
                 altar.basePartIndex == 0)
+            {
               draw(altar.x + 1, altar.y + 1, SIGIL_CELLS.indexOf(altar.rivalInfoID), !altar.destroyed);
+              if (eyes != null)
+                this.altar = altar;
+            }
           }
     }
 
@@ -197,6 +216,141 @@ class RivalLairDetail
           column.position.set(cx, 0, cz);
           scene.add(column);
         }
+
+      // the Pharaonic Slumber's eyes round its standing altar
+      if (burning &&
+          SIGIL_CELLS[sigil] == 'pharaonicSlumber')
+        {
+          eyes = eyesMesh();
+          eyeX = cx;
+          eyeZ = cz;
+          scene.add(eyes);
+        }
+    }
+
+// the eyes: one quad per instance, frontal and leaned back like the actor sprites, drawn by a shader
+// off its state (lids open 0..1, where it looks, its own alpha) and its yellow-green hue
+  static function eyesMesh():InstancedMesh
+    {
+      var geo = new PlaneGeometry(1, 0.5);
+      geo.setAttribute('eyeState', new InstancedBufferAttribute(new js.lib.Float32Array((EYES + 1) * 4), 4)
+        .setUsage(untyped THREE.DynamicDrawUsage));
+      geo.setAttribute('eyeHue', new InstancedBufferAttribute(new js.lib.Float32Array(EYES + 1), 1)
+        .setUsage(untyped THREE.DynamicDrawUsage));
+      var mesh = new InstancedMesh(geo, new ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        vertexShader: '
+attribute vec4 eyeState;
+attribute float eyeHue;
+varying vec2 vUv;
+varying vec4 vState;
+varying float vHue;
+void main() {
+  vUv = uv;
+  vState = eyeState;
+  vHue = eyeHue;
+  gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0);
+}',
+        fragmentShader: '
+varying vec2 vUv;
+varying vec4 vState;
+varying float vHue;
+void main() {
+  // the quad is 2:1: x -1..1, y -0.5..0.5
+  vec2 p = (vUv - 0.5) * vec2(2.0, 1.0);
+  float open = vState.x;
+  vec3 col = mix(vec3(1.0, 0.85, 0.2), vec3(0.35, 1.0, 0.3), vHue);
+  // the lids: two arcs meeting at the corners, parted by `open`
+  float arc = 0.24 * (1.0 - p.x * p.x);
+  float d = min(arc * open - p.y, p.y + arc * open * 0.85);
+  float inside = smoothstep(0.0, 0.02, d);
+  float rim = smoothstep(0.035, 0.0, abs(d)) * step(abs(p.x), 1.0);
+  // the iris where it looks, and its slit pupil
+  vec2 ip = p - vec2(vState.y * 0.35, vState.z * 0.05);
+  float iris = smoothstep(0.2, 0.16, length(ip));
+  float pupil = smoothstep(0.05, 0.03, abs(ip.x) / max(0.01, 1.0 - abs(ip.y) * 3.0));
+  vec3 c = col * 0.06;
+  c = mix(c, col * 2.2, iris);
+  c = mix(c, vec3(0.02, 0.03, 0.0), iris * pupil);
+  float a = inside;
+  // the glowing lid line and a soft halo round the eye
+  c = mix(c, col * 1.6, rim * (1.0 - inside * 0.5));
+  a = max(a, rim);
+  float halo = exp(-max(0.0, length(p * vec2(1.0, 3.0)) - 0.5) * 6.0) * 0.3 * (0.3 + 0.7 * open);
+  a = max(a, halo * (1.0 - inside));
+  c = mix(col * 1.2, c, max(inside, rim));
+  gl_FragColor = vec4(c, a * vState.w);
+}',
+      }), EYES + 1);
+      untyped mesh.renderOrder = render.particles.Sprites.ORD_ACTOR + 1;
+      untyped mesh.frustumCulled = false;
+      return mesh;
+    }
+
+// a hash of (a, b) in 0..1
+  static inline function hash(a:Float, b:Float):Float
+    {
+      var v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+      return v - Math.floor(v);
+    }
+
+// pose every eye: a floating one opens somewhere new round the altar each cycle, looks round in three
+// glances and closes; the spire eye opens while the altar has a foe in its sight (its eyeTargetID)
+  function tickEyes(step:Float):Void
+    {
+      var st:InstancedBufferAttribute = untyped eyes.geometry.attributes.eyeState;
+      var hue:InstancedBufferAttribute = untyped eyes.geometry.attributes.eyeHue;
+      var q = new Quaternion().setFromEuler(new Euler(-render.particles.Sprites.TILT, 0, 0));
+      var m = new Matrix4();
+      for (i in 0...EYES)
+        {
+          var len = EYE_CYCLE * (1 + 0.5 * hash(i, 0.5));
+          var v = clock / len + hash(i, 1.5);
+          var n = Math.floor(v);
+          var u = v - n;
+          var open = (u < 0.1 ? smooth(u / 0.1) : (u < 0.7 ? 1.0 : (u < 0.8 ? 1 - smooth((u - 0.7) / 0.1) : 0.0)));
+          // three glances, each easing over the first third of its slot
+          var g = Math.floor(Math.max(0.0, Math.min(2.0, (u - 0.1) / 0.2)));
+          var gu = smooth(Math.min(1.0, ((u - 0.1) / 0.2 - g) * 3));
+          var lx = hash(i * 7 + n, g) * 2 - 1;
+          var ly = hash(i * 7 + n, g + 3) * 2 - 1;
+          var px = (g == 0 ? 0.0 : hash(i * 7 + n, g - 1) * 2 - 1);
+          var py = (g == 0 ? 0.0 : hash(i * 7 + n, g + 2) * 2 - 1);
+          st.array[i * 4] = open;
+          st.array[i * 4 + 1] = px + (lx - px) * gu;
+          st.array[i * 4 + 2] = py + (ly - py) * gu;
+          st.array[i * 4 + 3] = (u < 0.03 ? u / 0.03 : (u > 0.82 ? Math.max(0.0, 1 - (u - 0.82) / 0.04) : 1.0));
+          hue.array[i] = 0.5 + 0.5 * Math.sin(clock * EYE_HUE_RATE + i * 1.7);
+          // where it opens this cycle: the near half round the altar, never behind its spire
+          var a = Math.PI * (0.5 + (hash(i, n + 0.25) - 0.5) * 1.1);
+          var r = EYE_R_LO + (EYE_R_HI - EYE_R_LO) * hash(i, n + 0.75);
+          var y = EYE_Y_LO + (EYE_Y_HI - EYE_Y_LO) * hash(i + 11, n) + 0.12 * Math.sin(clock * 0.08 + i);
+          var w = EYE_W * (0.8 + 0.4 * hash(i + 5, n));
+          m.compose(new Vector3(eyeX + Math.cos(a) * r, y, eyeZ + Math.sin(a) * r), q, new Vector3(w, w, 1));
+          eyes.setMatrixAt(i, m);
+        }
+      // the spire eye: opens fast on a foe, closes slowly after its ray
+      var want = (altar != null && altar.eyeTargetID >= 0 ? 1.0 : 0.0);
+      spireOpen += (want - spireOpen) * Math.min(1.0, step * (want > spireOpen ? 0.6 : 0.2));
+      st.array[EYES * 4] = spireOpen;
+      st.array[EYES * 4 + 1] = 0.3 * Math.sin(clock * 0.15);
+      st.array[EYES * 4 + 2] = 0.0;
+      st.array[EYES * 4 + 3] = Math.min(1.0, spireOpen * 5);
+      hue.array[EYES] = 0.35;
+      m.compose(new Vector3(eyeX, SLUMBER_H * render.particles.OrganFx3D.EYE_Y,
+        eyeZ + render.particles.OrganFx3D.EYE_OUT * CELL), q, new Vector3(SPIRE_EYE_W, SPIRE_EYE_W, 1));
+      eyes.setMatrixAt(EYES, m);
+      eyes.instanceMatrix.needsUpdate = true;
+      st.needsUpdate = true;
+      hue.needsUpdate = true;
+    }
+
+// an ease in and out, 0..1
+  static inline function smooth(u:Float):Float
+    {
+      return u * u * (3 - 2 * u);
     }
 
 // the column's alpha: brightest at the floor, gone at the top (alphaMap reads red, so grey = alpha)
@@ -240,17 +394,20 @@ class RivalLairDetail
       return mesh;
     }
 
-// breathe the candle flames and the light column
+// breathe the candle flames and the light column, and pose the eyes
   public function tick(dtMs:Float):Void
     {
       if (flames != null)
         LabFlames.tick(flames, dtMs);
+      var step = dtMs * RenderConfig.ANIM_SPEED / RenderConfig.BASE_MS;
+      clock += step;
       if (column != null)
         {
-          clock += dtMs * RenderConfig.ANIM_SPEED / RenderConfig.BASE_MS;
           var mat:MeshBasicMaterial = cast column.material;
           mat.opacity = COLUMN_A * (1 + COLUMN_BEAT * Math.sin(clock * COLUMN_RATE));
         }
+      if (eyes != null)
+        tickEyes(step);
     }
 
 // compile the lair's programs in a warm scene: a sigil, a daub and a candle with its flame at the origin
@@ -276,6 +433,7 @@ class RivalLairDetail
         phase: 0.0,
       }], FLAME_TIP, FLAME_HOT), 0.0);
       scene.add(columnMesh());
+      scene.add(eyesMesh());
     }
 
 // a cut-out decal over one sheet, proud of the surface it lies on (the SewerDetail wall decals' set-up)
@@ -334,5 +492,13 @@ class RivalLairDetail
           column.geometry.dispose();
         }
       column = null;
+      if (eyes != null)
+        {
+          scene.remove(eyes);
+          eyes.geometry.dispose();
+        }
+      eyes = null;
+      altar = null;
+      spireOpen = 0.0;
     }
 }

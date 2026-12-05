@@ -14,4 +14,5 @@ enum abstract _AIEffectType(String) to String from String
   var EFFECT_WHITE_POWDER = 'EFFECT_WHITE_POWDER';
   var EFFECT_WITHDRAWAL = 'EFFECT_WITHDRAWAL';
   var EFFECT_DRUNK = 'EFFECT_DRUNK';
+  var EFFECT_SLEEP = 'EFFECT_SLEEP';
 }

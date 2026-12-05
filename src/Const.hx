@@ -46,6 +46,7 @@ class Const
   public static var FRAME_HIGH_CRIME = 9;
   public static var FRAME_BLEEDING = 10;
   public static var FRAME_BLACK_NOISE = 11;
+  public static var FRAME_SLEEP = 12; // svg badge only, no atlas cell
 
   // region icons frames
   public static var ROW_REGION_ICON = 1;

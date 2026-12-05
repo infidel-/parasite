@@ -5,6 +5,7 @@ import ai.AI;
 import ai.CommonLogic;
 import const.CultBaseConst;
 import const.CultConst;
+import effects.Sleep;
 import effects.Slime;
 import cult.base.OrganFxKind;
 import cult.base.RivalBaseOrgan;
@@ -21,6 +22,8 @@ class RivalBaseOrganObject extends AreaObject
   public var organType: _RivalBaseOrganType; // copied off the organ, so the 3D key outlives the mission
   public var rivalInfoID: String;            // the haeresis's info id, copied for the same reason
   public var facing: Int;                    // a ward's: the way it last shot, 0..3 = N, E, S, W
+  public var eyeTimer: Int;                  // a Pharaonic Slumber altar's: turns until its eye next opens
+  public var eyeTargetID: Int;               // and the foe it opened on, firing next turn (-1 = shut)
 
   public function new(g: Game, vaid: Int, vx: Int, vy: Int, missionID: Int,
       organID: Int, ?basePartIndex: Int = 0)
@@ -48,6 +51,8 @@ class RivalBaseOrganObject extends AreaObject
       organType = null;
       rivalInfoID = null;
       facing = 2;
+      eyeTimer = Const.roll(CultConst.RIVAL_SLUMBER_EVERY_MIN, CultConst.RIVAL_SLUMBER_EVERY_MAX);
+      eyeTargetID = -1;
       imageName = CultBaseConst.IMAGE_NAME;
       syncOrganImage();
     }
@@ -240,13 +245,19 @@ class RivalBaseOrganObject extends AreaObject
         }
     }
 
-// a ward shoots the nearest of the player's side down its four lines, once a turn
+// a ward shoots the nearest of the player's side down its four lines, once a turn; a Pharaonic Slumber
+// altar's eye puts one to sleep every few turns
   public override function turn()
     {
       var organ = getOrgan();
       if (organ == null ||
-          organ.destroyed ||
-          organ.type != RIVAL_WARD)
+          organ.destroyed)
+        return;
+      if (organ.type == RIVAL_SANCTUM &&
+          basePartIndex == 0 &&
+          rivalInfoID == CultConst.RIVAL_PHARAONIC_SLUMBER)
+        slumberTurn();
+      if (organ.type != RIVAL_WARD)
         return;
       var target: AI = null;
       var best = 999;
@@ -316,6 +327,75 @@ class RivalBaseOrganObject extends AreaObject
           type: TARGET_AI,
           ai: target
         });
+    }
+
+// the spire eye: every few turns it opens on a foe in reach, a turn's warning, then its ray puts that
+// foe to sleep (or another in reach, if that one got away; it shuts again if none is left)
+  function slumberTurn()
+    {
+      if (eyeTargetID < 0)
+        {
+          eyeTimer--;
+          if (eyeTimer > 0)
+            return;
+          var foe = slumberFoe(-1);
+          if (foe == null)
+            return;
+          eyeTargetID = foe.id;
+          game.log(foe.isPlayerHost() ?
+            T('The eye on the false altar opens and turns to you.') :
+            T('The eye on the false altar opens and turns to {ai:the}.', { ai: foe }));
+          return;
+        }
+      var foe = slumberFoe(eyeTargetID);
+      eyeTargetID = -1;
+      eyeTimer = Const.roll(CultConst.RIVAL_SLUMBER_EVERY_MIN, CultConst.RIVAL_SLUMBER_EVERY_MAX);
+      if (foe == null)
+        {
+          game.log(T('The eye on the false altar closes.'));
+          return;
+        }
+      game.scene.propFx({
+        col: x,
+        row: y,
+        w: 2,
+        h: 2,
+        kind: RAY,
+        dirX: foe.x + 0.5 - (x + 1),
+        dirY: foe.y + 0.5 - (y + 1),
+      });
+      game.scene.sounds.play('attack-stun-rifle', {
+        x: x,
+        y: y,
+        always: true,
+      });
+      game.log(foe.isPlayerHost() ?
+        T('A ray from the eye on the false altar puts your host to sleep.') :
+        T('A ray from the eye on the false altar puts {ai:the} to sleep.', { ai: foe }));
+      foe.onEffect(new Sleep(game, CultConst.RIVAL_SLUMBER_SLEEP));
+    }
+
+// a foe awake, in reach of the 2x2 altar and in its sight: the one with `id` if it still is, else a
+// random other (null if there is none)
+  function slumberFoe(id: Int): AI
+    {
+      var foes = [];
+      for (ai in game.area.getAllAI())
+        {
+          if (!isRivalFoe(ai) ||
+              ai.effects.has(EFFECT_SLEEP))
+            continue;
+          // the altar tile nearest it
+          var nx = Std.int(Math.max(x, Math.min(x + 1, ai.x)));
+          var ny = Std.int(Math.max(y, Math.min(y + 1, ai.y)));
+          if (Math.max(Math.abs(ai.x - nx), Math.abs(ai.y - ny)) > CultConst.RIVAL_SLUMBER_REACH ||
+              !game.area.isVisible(nx, ny, ai.x, ai.y))
+            continue;
+          if (ai.id == id)
+            return ai;
+          foes.push(ai);
+        }
+      return (foes.length == 0 ? null : foes[Std.random(foes.length)]);
     }
 
 // a snare slimes the player's side stepping on it and wears down

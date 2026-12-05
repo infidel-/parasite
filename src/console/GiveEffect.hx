@@ -49,6 +49,8 @@ class GiveEffect extends GiveBase
             effect = new effects.Withdrawal(game, 10);
           case EFFECT_DRUNK:
             effect = new effects.Drunk(game, 10);
+          case EFFECT_SLEEP:
+            effect = new effects.Sleep(game, 10);
         }
       if (effect == null)
         {
@@ -65,7 +67,8 @@ class GiveEffect extends GiveBase
       var all: Array<_AIEffectType> = [
         EFFECT_PARALYSIS, EFFECT_SLIME, EFFECT_PANIC, EFFECT_CANNOT_TEAR_AWAY,
         EFFECT_CRYING, EFFECT_BERSERK, EFFECT_SMASH, EFFECT_BLEEDING,
-        EFFECT_BLACK_NOISE, EFFECT_WHITE_POWDER, EFFECT_WITHDRAWAL, EFFECT_DRUNK
+        EFFECT_BLACK_NOISE, EFFECT_WHITE_POWDER, EFFECT_WITHDRAWAL, EFFECT_DRUNK,
+        EFFECT_SLEEP
       ];
       var list = [];
       for (effect in all)

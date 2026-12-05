@@ -99,7 +99,9 @@ ones that call it.
   `Effect.turn`/`onRemove`/`damageMods`; `AI.onEffect`.
 - `Organs._ai` and `Effects.ai` are parent links: a shallow AIData copy shares them (see Copies).
 - Pedia: hostOrgans, hostBrainProbe, hostSkills, hostAttributes. Hidden: almost every status
-  effect (bleeding, panic, berserk, drunk, withdrawal, paralysis…). SDK: `registerTrait`,
+  effect (bleeding, panic, berserk, drunk, withdrawal, paralysis, sleep…). Sleep (`effects/Sleep`)
+  holds the AI like paralysis (`PlayerArea.hostHeld`, call-for-help, area call postpone) and any blow
+  ends it (`AI.onDamage`); the choir is immune. SDK: `registerTrait`,
   `registerSkill`.
 
 **Chat**: `game/Chat.hx`
@@ -240,6 +242,10 @@ ones that call it.
   last shot. `onDamage` queues a held `HIT` organ fx released by the blow's `Actors.releaseDamage`; the
   altar's fall plays `COLLAPSE` and defers its ruin swap to the fx's end; `RivalLairDetail` snuffs the
   candles of a destroyed altar.
+  The Pharaonic Slumber altar's `slumberTurn` (saved `eyeTimer`/`eyeTargetID`): every 3-5 turns its
+  eye opens on a random foe in sight within 5 cells (logged, `RivalLairDetail` opens the spire eye off
+  `eyeTargetID`), and next turn shoots a `RAY` organ fx and puts that foe (or another one still in reach)
+  to `Sleep` for 3 turns.
 - Scenarios: `rival-lifecycle`, `rival-raid`, `heretical-ordeal`, `rival-strike`.
 
 **Timeline**: `scenario/Timeline.hx`, `Event.hx`, `Location.hx`, `NPC.hx`, `Scenario*.hx`

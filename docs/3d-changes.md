@@ -649,3 +649,32 @@ The keyed teal runes (`shine` GREEN 1.25..1.6) stay. The motion moved off the pr
 
 Verdict: landed. Live in a staged Cultus Ferri raid: the column is transparent over the altar, and the
 sparkles move between frames 3 s apart.
+
+## Pharaonic Slumber altar: green bloom, floating eyes, spire-eye ray (2026-12-06)
+
+- **Bloom**: `shine` GREEN on the glb (`ObjModels.pharaonicSlumberAltar`). Measured g/max(r,b) in
+  LINEAR: stone 0..1.3; the runes, eye, dark pillars and floor ring sit at 2..20+ (~25% of the surface).
+  Key 2.0..3.0, colour 0x5cff5a, pulse 0.6 at 0.12 per BASE_MS.
+  - The first cut (glow 1.4, base 0.8) flooded the pillars into flat green. At glow 1.0 and base 0.35,
+    the stone reads between the pulses.
+- **Eyes**: one InstancedMesh (`RivalLairDetail.eyesMesh`), 6 floating eyes plus the spire eye. It is a
+  ShaderMaterial on a 1x0.5 plane, frontal (leaned back by TILT).
+  - Lids are parabolic arcs parted by `open`, over a rim, an iris that looks around, a slit pupil and a
+    soft halo. Hue mixes yellow to green per instance.
+  - Each eye runs a hashed 40-beat cycle (open, three glances, close, hidden) and moves to a new spot
+    in the near arc round the altar each cycle.
+  - The first cut (arc 0.36, sclera at 0.25 of the colour) read as pale rectangles. Arc 0.24, sclera
+    0.06, width 1.6 and a tighter halo read as almond eyes.
+  - The spire eye eases open while `eyeTargetID >= 0`, the logic's one-turn telegraph.
+- **Ray**: `OrganFxKind.RAY` in `OrganFx3D`, lasting 4.5 BASE_MS.
+  - It charges with `PropGlow.flash` on the altar, then a muzzle flash at the eye and a spark burst at
+    the target's chest.
+  - The beam is 10 travelling bead streaks (green halo 0.5 cell at 0.25 opacity, yellow core 0.12 cell
+    at 0.9) plus a glow quad at each end, fading 1-u².
+- Trap: an fx screenshot from a minimized window shows nothing, because rAF is throttled and the fx
+  then catches up in one step after restore. Restore first, poll the fx's `t` to mid-beam, then shoot.
+- Cost: one draw call for the eyes; the beam uses pooled sparks; the ShaderMaterial is warmed in
+  `RivalLairDetail.warm`.
+
+Verdict: landed. Live in a staged Pharaonic Slumber raid: eyes open round the altar, the bloom
+pulses, and the ray hits the host, who sleeps under the Zzz badge.

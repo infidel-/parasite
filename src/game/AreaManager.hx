@@ -146,7 +146,8 @@ class AreaManager extends _SaveObject
 
           // paralyzed caller cannot phone/radio: postpone the call until the effect ends
           if (e.ai != null &&
-              e.ai.effects.has(EFFECT_PARALYSIS) &&
+              (e.ai.effects.has(EFFECT_PARALYSIS) ||
+               e.ai.effects.has(EFFECT_SLEEP)) &&
               (e.type == AREAEVENT_CALL_LAW ||
                e.type == AREAEVENT_CALL_BACKUP ||
                e.type == AREAEVENT_CALL_TEAM_BACKUP))

@@ -14,6 +14,7 @@ import cult.base.CultBase;
 import cult.base.CultBaseOrgan;
 import cult.base.CultBaseResources;
 import const.CultBaseConst;
+import const.CultConst;
 
 typedef _Scenario = {
   var start: String; // the start a fuzz run would take (Headless.begin)
@@ -1533,6 +1534,55 @@ class Scenarios
           ', health ' + snare.health + '/' + snare.maxHealth);
       game.area.removeAI(foe);
       for (o in [ wardObj, snareObj ])
+        game.area.removeObject(o);
+
+      // a Pharaonic Slumber altar's eye opens on a foe in reach, rays it to sleep the turn after, and a
+      // blow wakes it
+      var spot: _Point = null;
+      for (y in 0...game.area.height - 1)
+        for (x in 0...game.area.width - 4)
+          if (spot == null &&
+              @:privateAccess mission.canPlaceSanctumAt(x, y) &&
+              game.area.isWalkable(x + 3, y) &&
+              game.area.getAI(x + 3, y) == null &&
+              !game.area.hasObjectAt(x + 3, y) &&
+              game.area.isVisible(x + 1, y, x + 3, y))
+            spot = { x: x, y: y };
+      @:privateAccess mission.spawnSanctumGroup(spot.x, spot.y);
+      var parts: Array<objects.base.RivalBaseOrganObject> = [];
+      for (o in game.area.getObjects())
+        if (o.type == 'rival_base_organ')
+          {
+            var obj: objects.base.RivalBaseOrganObject = cast o;
+            if (obj.organType == RIVAL_SANCTUM)
+              parts.push(obj);
+          }
+      var altarObj = parts.filter(function(o) return o.basePartIndex == 0)[0];
+      altarObj.rivalInfoID = CultConst.RIVAL_PHARAONIC_SLUMBER;
+      var sleeper = game.area.spawnAI('thug', spot.x + 3, spot.y, false);
+      sleeper.isCustos = true;
+      sleeper.maxHealth = 1000;
+      sleeper.health = 1000;
+      game.area.addAI(sleeper);
+      for (i in 0...CultConst.RIVAL_SLUMBER_EVERY_MAX)
+        if (altarObj.eyeTargetID < 0)
+          altarObj.turn();
+      if (altarObj.eyeTargetID != sleeper.id)
+        errs.push('the slumber altar\'s eye never opened on a foe in reach in ' + CultConst.RIVAL_SLUMBER_EVERY_MAX + ' turns');
+      else
+        {
+          altarObj.turn();
+          if (!sleeper.effects.has(EFFECT_SLEEP))
+            errs.push('the slumber altar\'s ray did not put its foe to sleep');
+          else
+            {
+              sleeper.onDamage(1);
+              if (sleeper.effects.has(EFFECT_SLEEP))
+                errs.push('a blow did not wake a sleeper');
+            }
+        }
+      game.area.removeAI(sleeper);
+      for (o in parts)
         game.area.removeObject(o);
       game.cults[0].ordeals.list.remove(holder);
       return errs;

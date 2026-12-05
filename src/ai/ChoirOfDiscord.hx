@@ -50,11 +50,12 @@ class ChoirOfDiscord extends AI
       super.initPost(onLoad);
     }
 
-// immune to panic and paralysis — the choir's mind is too discordant to fear or freeze
+// immune to panic, paralysis and sleep — the choir's mind is too discordant to fear, freeze or sleep
   public override function onEffect(effect: Effect)
     {
       if (effect.type == EFFECT_PANIC ||
-          effect.type == EFFECT_PARALYSIS)
+          effect.type == EFFECT_PARALYSIS ||
+          effect.type == EFFECT_SLEEP)
         return;
 
       super.onEffect(effect);

@@ -46,6 +46,12 @@ class CultConst
   public static inline var RIVAL_RESERVE = 6;
   // base organ level a lair's wards and snares use for their damage, slime and health
   public static inline var RIVAL_DEFENSE_LEVEL = 2;
+  // the Pharaonic Slumber altar's spire eye: its reach in tiles off the altar, how long its ray's sleep
+  // lasts, and the turns between rays (it opens on its target one turn before it fires)
+  public static inline var RIVAL_SLUMBER_REACH = 5;
+  public static inline var RIVAL_SLUMBER_SLEEP = 3;
+  public static inline var RIVAL_SLUMBER_EVERY_MIN = 3;
+  public static inline var RIVAL_SLUMBER_EVERY_MAX = 5;
   // snares laid on the way to the false altar
   public static inline var RIVAL_TRAPS = 2;
   // flesh, blood and bone each that wiping out a rival base brings to the player's base

@@ -12,4 +12,5 @@ enum OrganFxKind
   HIT;      // a blow lands: a short shudder and chips and sparks off the struck face
   COLLAPSE; // a false altar falls: shudders, the place quakes, slumps to its ruin in a spray of chips
   FIRE;     // a heretic ward shoots: its texture flares, then it kicks back with a flare out of its slit
+  RAY;      // the Pharaonic Slumber altar's spire eye flares and shoots its ray at dirX/dirY (cells off its centre)
 }
