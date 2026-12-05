@@ -10,7 +10,7 @@
 - art: false altars and haeresis lairs are 3D
 - art: false altars glow in their haeresis's colour; snares ripple, wards pulse in the dark
 - art: false altars spark when struck and collapse with a quake; wards flare, kick and turn to shoot ember thorns
-- art: the Cultus Ferri altar turns on its stand, its teal runes glowing
+- art: the Cultus Ferri altar glows under a column of teal light, sparkles falling through it
 - art: the university library is 3D, with its own furniture, librarian and region mark
 - art: the cult base grows flesh and pulsing vessels across its habitat floor
 - art: a habitat turns a cult pink once its base starts

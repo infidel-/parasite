@@ -294,18 +294,24 @@ class PropFX {
                 (1 + f.rVar * 0.5 * Math.sin(ts * spin * 0.37 + h3 * 2 * Math.PI));
               var rx = Math.cos(a) * rad;
               var rz = Math.sin(a) * rad;
+              // a falling dot: its height runs top -> floor and wraps, on a sqrt bell so it fades in
+              // at the top and out at the floor instead of popping (max: sin dips a hair under 0)
+              var fu = (f.fall == null ? 0.0 : ts * f.fall * (0.7 + 0.6 * h1) + h2);
+              fu -= Math.floor(fu);
+              var fy = (f.fall == null ? cy : floor + h * (f.y + f.yVar) * (1 - fu));
+              var fw = (f.fall == null ? 1.0 : Math.sqrt(Math.max(0.0, Math.sin(fu * Math.PI))));
               var m = flySlot(f.tex);
               var mat = flyMat[fi];
               // twinkle: dips to alpha * (1 - twinkle) and back on a beat of its own. sampled at the
               // segment's OWN past time, so the tail carries the head's brightness history instead of
               // a flat ramp. k * k on top of it — a comet falls off faster than linear, and linear
               // reads as a dashed line
-              mat.opacity = f.alpha * k * k *
+              mat.opacity = f.alpha * k * k * fw *
                 (1 - f.twinkle * (0.5 - 0.5 * Math.sin(ts * spin * 2.3 + h4 * 2 * Math.PI)));
               mat.color.setHex(f.color);
               mat.color.multiplyScalar(f.glow);
               m.position.set(x + rx,
-                cy - rz * Math.sin(tl) + h * f.bob * Math.sin(ts * spin * 0.61 + h1 * 2 * Math.PI),
+                fy - rz * Math.sin(tl) + h * f.bob * Math.sin(ts * spin * 0.61 + h1 * 2 * Math.PI),
                 z + rz * Math.cos(tl));
               m.rotation.set(-Sprites.TILT, 0, 0);
               var q = h * f.size * (f.trailSize + (1 - f.trailSize) * k);

@@ -601,6 +601,8 @@ Verdict: landed.
 
 ## Cultus Ferri altar: turning spire and keyed teal runes (2026-12-05)
 
+> SUPERSEDED by Cultus Ferri altar: still iron, light column, falling sparkles (2026-12-05)
+
 The Cultus Ferri false altar was a still prop with only its altar light. It now gets the two columns the
 other organ props already use, so the change is a row edit (`ObjModels.cultusFerriAltar`): no emissive
 map, no new program kind.
@@ -624,3 +626,26 @@ map, no new program kind.
 
 Verdict: landed. Live in a staged Cultus Ferri raid; the ring, step dots and eye glow, and the spire
 turns on a still base.
+
+## Cultus Ferri altar: still iron, light column, falling sparkles (2026-12-05)
+
+The spire's `pulse` (swell + turn) was dropped: the user's call was that iron cannot breathe or turn.
+The keyed teal runes (`shine` GREEN 1.25..1.6) stay. The motion moved off the prop and into light:
+- **Column**: one open `CylinderGeometry` (`RivalLairDetail.columnMesh`), built only for a standing
+  Cultus Ferri altar, cleared with the lair:
+  - radius 3.1 (the ring's 0.54 of 5.8 h), height 8;
+  - additive teal, double-sided single pass, with a canvas alpha fade (1 at the floor, 0.43 at 0.3 up,
+    0 at the top);
+  - renderOrder `ORD_ACTOR + 1`, as LightCone, so what stands in it takes the tint;
+  - opacity 0.06, breathing +/-40% at 0.06 per BASE_MS (~16 s).
+  - The first cut at 0.12 read as a solid teal shaft and washed the altar out; at 0.06 the altar reads
+    through it.
+- **Falling sparkles**: a new optional `PropFly.fall` (laps per BASE_MS, +/-30% per dot). The dot's
+  height runs from y + yVar down to the floor and wraps. Its opacity rides a sqrt bell over the fall,
+  so nothing pops at either end. It keeps orbiting, so it swirls down. Rows without `fall` are
+  unchanged. Ferri row: 10 dots, r 0.3 +/-40%, size 0.07, tilt 0, fall 0.01 (~15 s), twinkle 0.9.
+- Cost: one draw call for the column, plus the sparkles' pooled quads; no new program kind beyond one
+  MeshBasic + alphaMap, warmed in `RivalLairDetail.warm`.
+
+Verdict: landed. Live in a staged Cultus Ferri raid: the column is transparent over the altar, and the
+sparkles move between frames 3 s apart.

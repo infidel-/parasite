@@ -239,6 +239,9 @@ typedef PropFly = {
   trailGap:Float, // clock step between trailing samples, in BASE_MS units. trail * this is how far
                   // back the tail reaches, so the two together set its length
   trailSize:Float,// the tail-end quad's size as a fraction of the head's
+  ?fall:Float,    // the dots FALL instead of holding a ring height: laps per BASE_MS from y + yVar down
+                  // to the floor (each dot +/-30%), wrapping to the top and fading in and out at the
+                  // ends. absent = the ring above. a falling dot still orbits, so it swirls down
 };
 
 // short lightning discharged by a prop that is a POWER source: brief jagged strokes that snap on
@@ -2074,26 +2077,16 @@ class ObjModels
       return m;
     }
 
-// the Cultus Ferri's altar: the iron spire breathes and turns on its stand, its teal runes glow and
-// sparks of teal climb the column to the eye. GREEN (g / max(r, b)) measured in LINEAR off the built
-// atlas, per triangle: the bright runes, the eye and the channel lines run 1.3..2.1 (2.7% of the
-// surface), the iron tops out at 1.17 and the dark teal fills under the runes at 1.22, so 1.25..1.6
-// keys the lit lines alone. radius profile, in heights: the ring 0.43 and the steps 0.35 end at 0.12,
-// where the spire starts at 0.2; the column runes and the eye sit at radius 0.055, 0.2..0.6 up
+// the Cultus Ferri's altar: iron, so it stands still. its teal runes glow, sparks of teal climb the
+// column to the eye, and teal sparkles swirl down through the light column RivalLairDetail raises over
+// it. GREEN (g / max(r, b)) measured in LINEAR off the built atlas, per triangle: the bright runes,
+// the eye and the channel lines run 1.3..2.1 (2.7% of the surface), the iron tops out at 1.17 and the
+// dark teal fills under the runes at 1.22, so 1.25..1.6 keys the lit lines alone. the column runes and
+// the eye sit at radius 0.055, 0.2..0.6 up
   static function cultusFerriAltar():ObjModel
     {
       var m = rivalProp('cult_rival_cultusFerri', RenderConfig.MODELS.cultRivalCultusFerri, 5.8, true,
         altarLight(0x3ad6c4));
-      // the floor is the top of the steps, so the ring and the stairs stay put
-      m.pulse = {
-        amp: 0.05,
-        rate: 0.08,
-        lift: 0.4,
-        floor: 0.12,
-        soft: 0.15,
-        twist: 0.1,
-        twistRate: 0.05,
-      };
       // the motes climb the column only (yLo past the steps), at the runes' own radius
       m.shine = {
         key: GREEN,
@@ -2113,6 +2106,29 @@ class ObjModels
         front: 1.2,
         pulse: 0.4,
         pulseRate: 0.071,
+      };
+      // the falling sparkles: inside the light column (its radius is the ring's, 0.54 h), from its
+      // top down to the floor
+      m.fly = {
+        tex: RenderConfig.TEXTURES.fxFirefly,
+        perLevel: 10,
+        y: 1.1,
+        yVar: 0.3,
+        r: 0.3,
+        rVar: 0.4,
+        tilt: 0.0,
+        size: 0.07,
+        color: 0x8ff5ea,
+        glow: 3.0,
+        alpha: 0.9,
+        rate: 0.04,
+        rateVar: 0.5,
+        bob: 0.0,
+        twinkle: 0.9,
+        trail: 0,
+        trailGap: 0.0,
+        trailSize: 1.0,
+        fall: 0.01,
       };
       return m;
     }

@@ -1,6 +1,7 @@
 package render.sewer;
 
 import three.Three;
+import js.Browser;
 import citygen.CityConfig;
 import objects.base.RivalBaseOrganObject;
 import game.Game;
@@ -30,6 +31,11 @@ class RivalLairDetail
   static inline var FLAME_TIP = 0xff7a1a; // the burner flame's two layers, burning candle-orange
   static inline var FLAME_HOT = 0xffd27a;
   // the sigil sheet's 2x2, in reading order (decals/rival-sigils)
+  static inline var COLUMN_R = 3.1;       // the Cultus Ferri's light column: the altar ring's radius (0.54 of its 5.8 h)
+  static inline var COLUMN_H = 8.0;       // its height, where its falling sparkles start (ObjModels.cultusFerriAltar fly)
+  static inline var COLUMN_A = 0.06;      // its mean additive opacity
+  static inline var COLUMN_BEAT = 0.4;    // breath depth, a fraction of it
+  static inline var COLUMN_RATE = 0.06;   // breath speed, a BASE_MS multiplier (~16 s)
   static var SIGIL_CELLS = [ 'cultusFerri', 'manipulators', 'pharaonicSlumber', 'bloodedMask' ];
 
   var scene:Scene;
@@ -38,6 +44,9 @@ class RivalLairDetail
   var meshes:Array<Mesh> = [];
   var stub:InstancedMesh = null;         // the candle stubs, one instanced draw
   var flames:LabFlameSet = null;
+  static var columnTex:Texture = null;   // the column's vertical fade, built once
+  var column:Mesh = null;                // the Cultus Ferri's light column, null for the other haereses
+  var clock = 0.0;                       // in BASE_MS units, for the column's breath
 
   public function new(scene:Scene, game:Game, model:Sewer)
     {
@@ -179,13 +188,69 @@ class RivalLairDetail
       scene.add(stub);
       if (burning)
         flames = LabFlames.build(scene, lit, FLAME_TIP, FLAME_HOT);
+
+      // the Cultus Ferri's column of teal light over its standing altar
+      if (burning &&
+          SIGIL_CELLS[sigil] == 'cultusFerri')
+        {
+          column = columnMesh();
+          column.position.set(cx, 0, cz);
+          scene.add(column);
+        }
     }
 
-// breathe the candle flames
+// the column's alpha: brightest at the floor, gone at the top (alphaMap reads red, so grey = alpha)
+  static function columnFade():Texture
+    {
+      var cv = Browser.document.createCanvasElement();
+      cv.width = 4;
+      cv.height = 64;
+      var ctx = cv.getContext2d();
+      // canvas top = cylinder top (v 1)
+      var g = ctx.createLinearGradient(0, 0, 0, 64);
+      g.addColorStop(0.0, 'rgb(0,0,0)');
+      g.addColorStop(0.7, 'rgb(110,110,110)');
+      g.addColorStop(1.0, 'rgb(255,255,255)');
+      ctx.fillStyle = cast g;
+      ctx.fillRect(0, 0, 4, 64);
+      var tex = new CanvasTexture(cv);
+      tex.colorSpace = THREE.NoColorSpace;
+      return tex;
+    }
+
+// a transparent open cylinder of teal light, brightest at the floor and fading out at the top
+  static function columnMesh():Mesh
+    {
+      if (columnTex == null)
+        columnTex = columnFade();
+      var geo = new CylinderGeometry(COLUMN_R, COLUMN_R, COLUMN_H, 32, 1, true);
+      geo.translate(0, COLUMN_H / 2, 0);
+      var mesh = new Mesh(geo, new MeshBasicMaterial({
+        color: 0x3ad6c4,
+        transparent: true,
+        opacity: COLUMN_A,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        forceSinglePass: true,
+        blending: untyped THREE.AdditiveBlending,
+        alphaMap: columnTex,
+      }));
+      // after the actors, as render.LightCone does, so what stands in the light takes its tint
+      untyped mesh.renderOrder = render.particles.Sprites.ORD_ACTOR + 1;
+      return mesh;
+    }
+
+// breathe the candle flames and the light column
   public function tick(dtMs:Float):Void
     {
       if (flames != null)
         LabFlames.tick(flames, dtMs);
+      if (column != null)
+        {
+          clock += dtMs * RenderConfig.ANIM_SPEED / RenderConfig.BASE_MS;
+          var mat:MeshBasicMaterial = cast column.material;
+          mat.opacity = COLUMN_A * (1 + COLUMN_BEAT * Math.sin(clock * COLUMN_RATE));
+        }
     }
 
 // compile the lair's programs in a warm scene: a sigil, a daub and a candle with its flame at the origin
@@ -210,6 +275,7 @@ class RivalLairDetail
         z: 0.0,
         phase: 0.0,
       }], FLAME_TIP, FLAME_HOT), 0.0);
+      scene.add(columnMesh());
     }
 
 // a cut-out decal over one sheet, proud of the surface it lies on (the SewerDetail wall decals' set-up)
@@ -262,5 +328,11 @@ class RivalLairDetail
         for (q in flames.quads)
           scene.remove(q);
       flames = null;
+      if (column != null)
+        {
+          scene.remove(column);
+          column.geometry.dispose();
+        }
+      column = null;
     }
 }
