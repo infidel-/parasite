@@ -374,15 +374,19 @@ class OrganFx3D extends Particle3D {
         }
     }
 
-// put every posed placement back, and land a destroy: the props rebuild with the ruin
+// put every posed placement back, and land a destroy: the props rebuild with the ruin. a destroy
+// leaves its intact model SLUMPED: the rebuild cross-fades it out over the ruin (ObjModels.handOver),
+// and put back it stood up again at full height and faded there
   override public function onDeath():Void
     {
-      for (hd in posed)
-        hd.p.matrices[hd.i].copy(hd.base);
+      var landed = ((kind == DESTROY || kind == COLLAPSE) &&
+        game.area.id == areaID);
+      if (!landed)
+        for (hd in posed)
+          hd.p.matrices[hd.i].copy(hd.base);
       if (kind == FIRE)
         render.world.PropGlow.flash.value.w = 0;
-      if ((kind == DESTROY || kind == COLLAPSE) &&
-          game.area.id == areaID)
+      if (landed)
         game.scene.updateObjects3D();
       if (onDone != null)
         onDone();

@@ -54,6 +54,7 @@
 
 ### Fixes
 - ai: guards at facility and base doors keep their posts after a load when a door was left open
+- art: a falling altar no longer stands back up before it fades into its ruin
 - art: no sewer puddle shows through a haeresis lair's floor sigil
 - boot: a damaged language file starts the game in English instead of not at all
 - cult: a base defense whose attackers vanished without dying sends a fresh wave instead of never ending
