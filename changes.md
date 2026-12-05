@@ -51,6 +51,7 @@
 
 ### Fixes
 - ai: guards at facility and base doors keep their posts after a load when a door was left open
+- art: no sewer puddle shows through a haeresis lair's floor sigil
 - boot: a damaged language file starts the game in English instead of not at all
 - cult: a base defense whose attackers vanished without dying sends a fresh wave instead of never ending
 - cult: a cult destroyed during a base defense no longer freezes the base and the team attacking it
@@ -84,6 +85,7 @@
 - game: the corp mission target can be placed in any office, not only the left part of the area
 - mods: a mod weapon missing some of its attack texts no longer crashes the attack
 - render: leaving an area while it is still loading no longer jams the game with errors
+- ui: a parasite without a host is no longer offered to attack a haeresis snare
 - ui: alien ship part names take the right article in log lines
 - ui: Ballistospores shows its paralysis time instead of a panic time
 - ui: German and French translation fixes

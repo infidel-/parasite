@@ -46,6 +46,8 @@ typedef SewerWaterLayout = {
   pools:Array<SewerPool>,
   // trickles, each a spine from a wall foot to its pool
   streams:Array<Array<SewerStreamPoint>>,
+  // each trickle's sink, an index into pools
+  sinks:Array<Int>,
 };
 
 // standing water on the walkway, and the trickles that feed it. the third attempt at water down
@@ -77,6 +79,9 @@ class SewerWater
   static var uTint = { value: new Color(SewerStyle.WATER_SPEC_TINT) };
   static var uCap = { value: SewerStyle.WATER_SPEC_CAP };
   static var uScale = { value: SewerStyle.WATER_SCALE };
+  // the dry square (x, z, half side; half <= 0 = none): a pool overlapping it, and the trickles into
+  // that pool, are not drawn. a rival lair's sigil (RivalLairDetail), which lands after the floor is built
+  static var uHole = { value: new Vector3(0, 0, -1) };
 
 // the water meshes into the scene
   public static function build(scene:Scene, m:Sewer):Void
@@ -84,10 +89,20 @@ class SewerWater
       var lay = layout(m);
       var pools = MeshBufTools.make();
       var R = SewerStyle.POOL_RECTS;
+      // per vertex: its pool's centre and half reach, for the dry-square test
+      var ppool:Array<Float> = [];
+      inline function tag(arr:Array<Float>, p:SewerPool, n:Int)
+        for (i in 0...n)
+          {
+            arr.push(p.x);
+            arr.push(p.z);
+            arr.push(Math.max(p.w, p.d) / 2);
+          }
       for (p in lay.pools)
         {
           var r = R[p.cell];
           quad(pools, p, [r[0], r[3], r[2], r[3], r[2], r[1], r[0], r[1]]);
+          tag(ppool, p, 4);
         }
       // both meshes are built even when the level rolled nothing: the warm demo tunnel may well
       // roll none, and a mesh that is never added is a program that compiles on the first real
@@ -95,6 +110,7 @@ class SewerWater
       var geo = new BufferGeometry();
       geo.setAttribute('position', new Float32BufferAttribute(pools.pos, 3));
       geo.setAttribute('uv', new Float32BufferAttribute(pools.uv, 2));
+      geo.setAttribute('waterPool', new Float32BufferAttribute(ppool, 3));
       geo.setIndex(pools.idx);
       geo.computeVertexNormals();
       // nearly opaque on purpose: three multiplies the specular by the fragment alpha too, so the
@@ -121,12 +137,18 @@ class SewerWater
       var uv:Array<Float> = [];
       var col:Array<Float> = [];
       var idx:Array<Int> = [];
-      for (s in lay.streams)
-        strip(s, pos, uv, col, idx);
+      var spool:Array<Float> = [];
+      for (i in 0...lay.streams.length)
+        {
+          var n = Std.int(pos.length / 3);
+          strip(lay.streams[i], pos, uv, col, idx);
+          tag(spool, lay.pools[lay.sinks[i]], Std.int(pos.length / 3) - n);
+        }
       var sgeo = new BufferGeometry();
       sgeo.setAttribute('position', new Float32BufferAttribute(pos, 3));
       sgeo.setAttribute('uv', new Float32BufferAttribute(uv, 2));
       sgeo.setAttribute('color', new Float32BufferAttribute(col, 4));
+      sgeo.setAttribute('waterPool', new Float32BufferAttribute(spool, 3));
       sgeo.setIndex(idx);
       sgeo.computeVertexNormals();
       flow = Textures.loadTexture(SewerStyle.WATER_STREAM, 'roof');
@@ -145,6 +167,12 @@ class SewerWater
       }), SewerStyle.STREAM_RIPPLE, SewerStyle.STREAM_RATE)));
       smesh.receiveShadow = true;
       scene.add(smesh);
+    }
+
+// dry the pools overlapping the square centred (x, z), `half` to a side (0: none)
+  public static function hole(x:Float, z:Float, half:Float):Void
+    {
+      uHole.value.set(x, z, half);
     }
 
 // scroll the trickles toward their pools (the map's own offset) and run the ripple clock
@@ -187,10 +215,15 @@ class SewerWater
           shader.uniforms.waterTint = uTint;
           shader.uniforms.waterCap = uCap;
           shader.uniforms.waterScale = uScale;
-          shader.vertexShader = 'varying vec2 vWaterXZ;\n' +
+          shader.uniforms.waterHole = uHole;
+          // a pool in the dry square collapses every vertex to a clipped point (w 0): no fragments
+          shader.vertexShader = 'varying vec2 vWaterXZ;\nattribute vec3 waterPool;\nuniform vec3 waterHole;\n' +
             StringTools.replace(shader.vertexShader, '#include <project_vertex>',
               '#include <project_vertex>\n' +
-              '  vWaterXZ = ( modelMatrix * vec4( transformed, 1.0 ) ).xz;');
+              '  vWaterXZ = ( modelMatrix * vec4( transformed, 1.0 ) ).xz;\n' +
+              '  if ( waterHole.z > 0.0 &&\n' +
+              '    max( abs( waterPool.x - waterHole.x ), abs( waterPool.y - waterHole.y ) ) < waterHole.z + waterPool.z )\n' +
+              '    gl_Position = vec4( 0.0 );');
           var f = shader.fragmentShader;
           // after <normal_fragment_maps>: `normal` exists and <lights_physical_fragment>, which reads
           // roughnessFactor, has not run yet — one anchor serves both
@@ -262,6 +295,7 @@ class SewerWater
       var half = (CityConfig.GRID * CELL) / 2;
       var pools:Array<SewerPool> = [];
       var streams:Array<Array<SewerStreamPoint>> = [];
+      var sinks:Array<Int> = [];
       // is (cx,cz) clear of every pool placed so far? two overlapping translucent pools
       // double-darken where they meet
       function clear(cx:Float, cz:Float):Bool
@@ -307,6 +341,7 @@ class SewerWater
               if (!place(m, pools, end.x + fx * r, end.z + fz * r, SewerStyle.STREAM_POOL, hh >> 3))
                 continue;
               streams.push(s);
+              sinks.push(pools.length - 1);
             }
       for (brow in 0...Std.int((m.h + 1) / 2))
         for (bcol in 0...Std.int((m.w + 1) / 2))
@@ -346,6 +381,7 @@ class SewerWater
       return {
         pools: pools,
         streams: streams,
+        sinks: sinks,
       };
     }
 

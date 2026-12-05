@@ -582,3 +582,19 @@ the depth test ate it when the attacker stood north of it (camera south). Third:
 is shorter than CDP screenshot latency; verify at `ANIM_SPEED = 0.003`, not by eye at 1x.
 
 Verdict: landed.
+
+## Sewer pools dried under a haeresis sigil (2026-12-05)
+
+A shallow pool (`SewerWater`, from the floor build) showed through the rival floor sigil, which
+`RivalLairDetail` lays later, once the altar spawns. The water is two merged meshes built once, so the
+pool cannot be dropped from the layout without rebuilding the floor.
+- Each water vertex carries `waterPool` (its pool's centre xz and half reach). A trickle's vertices
+  carry its sink pool's, so a trickle never runs into a dry spot.
+- One shared uniform `uHole` (x, z, half side), set through `SewerWater.hole` by the lair's `draw` and
+  cleared by `rebuild`. A pool whose square overlaps it gets `gl_Position = vec4(0)` (w 0, clipped):
+  the whole pool goes, never a clipped edge.
+
+Measured (live, Manipulators raid): 1 of 12 pools in the square; A/B by zeroing the uniform, the pool
+dims the sigil's lower crown, with the hole set it reads clean. No extra draw call or program.
+
+Verdict: landed.

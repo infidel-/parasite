@@ -50,6 +50,7 @@ class RivalLairDetail
   public function rebuild():Void
     {
       clear();
+      SewerWater.hole(0, 0, 0);
       for (o in game.area.getObjects())
         if (o.type == 'rival_base_organ')
           {
@@ -76,6 +77,8 @@ class RivalLairDetail
         [ cx + s, SewerStyle.FLOOR_DECAL_Y, cz - s ], [ cx - s, SewerStyle.FLOOR_DECAL_Y, cz - s ],
         [ u0, v0, u0 + 0.5, v0, u0 + 0.5, v0 + 0.5, u0, v0 + 0.5 ]);
       add(b, decalMaterial('textures/decals/rival-sigils.png', THREE.DoubleSide));
+      // no standing water under it: the pools are there from the floor build, the sigil lands later
+      SewerWater.hole(cx, cz, s);
 
       // the daubings: the nearest open wall faces, one sheet cell each, hashed off the face
       var faces = [];

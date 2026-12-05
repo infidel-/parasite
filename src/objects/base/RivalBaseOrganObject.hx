@@ -195,7 +195,8 @@ class RivalBaseOrganObject extends AreaObject
 // update available object actions
   override function updateActionList()
     {
-      if (!isAttackableByFriend())
+      if (game.player.state != PLR_STATE_HOST ||
+          !isAttackableByFriend())
         return;
       game.ui.hud.addAction({
         id: 'attackRivalBaseOrgan',
