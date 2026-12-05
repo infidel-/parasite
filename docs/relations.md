@@ -245,7 +245,7 @@ ones that call it.
   The Pharaonic Slumber altar's `slumberTurn` (saved `eyeTimer`/`eyeTargetID`): every 3-5 turns its
   eye opens on a random foe in sight within 5 cells (logged, `RivalLairDetail` opens the spire eye off
   `eyeTargetID`), and next turn shoots a `RAY` organ fx and puts that foe (or another one still in reach)
-  to `Sleep` for 3 turns.
+  to `Sleep` for 3 turns, with `cult/slumber-ray`.
 - Scenarios: `rival-lifecycle`, `rival-raid`, `heretical-ordeal`, `rival-strike`.
 
 **Timeline**: `scenario/Timeline.hx`, `Event.hx`, `Location.hx`, `NPC.hx`, `Scenario*.hx`

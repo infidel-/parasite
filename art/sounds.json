@@ -3980,6 +3980,30 @@
         "cult/stone-hit1.mp3",
         "cult/stone-hit2.mp3"
       ]
+    },
+    "cult/slumber-ray": {
+      "area": "cult",
+      "loop": false,
+      "lufs": -20,
+      "variants": [
+        {
+          "file": "cult/slumber-ray-cassette1.wav",
+          "model": "cassette",
+          "endpoint": "cassetteai/sound-effects-generator",
+          "prompt": "an eerie magical ray beam fired from a glowing stone eye: a short rising shimmering charge, then a humming crackling energy beam zap, ending in a soft drowsy fading chime, single event, underground brick sewer chamber, realistic close sound effect, no music, no voices",
+          "duration": 2,
+          "seed": null,
+          "cost": 0.01,
+          "native_loop": false,
+          "generated": "2026-12-06T00:00",
+          "bakeoff": "bake-off 2026-12-06: elevenlabs/sonilo/cassette, losers in sounds-src/unused/cult"
+        }
+      ],
+      "last_converted": "2026-12-06T01:29:07",
+      "last_sig": "-20/128k/False/500/hp40x2",
+      "last_outputs": [
+        "cult/slumber-ray1.mp3"
+      ]
     }
   }
 }

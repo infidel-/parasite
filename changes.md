@@ -11,11 +11,12 @@
 - art: false altars glow in their haeresis's colour; snares ripple, wards pulse in the dark
 - art: false altars spark when struck and collapse with a quake; wards flare, kick and turn to shoot ember thorns
 - art: the Cultus Ferri altar glows under a column of teal light, sparkles falling through it
-- art: the Pharaonic Slumber altar pulses green, glowing eyes open and close round it
+- art: the Pharaonic Slumber altar pulses green, faint eyes circling it open and close
 - art: the university library is 3D, with its own furniture, librarian and region mark
 - art: the cult base grows flesh and pulsing vessels across its habitat floor
 - art: a habitat turns a cult pink once its base starts
 - audio: altars, wards, snares and base organs sound when struck and destroyed
+- audio: the Pharaonic Slumber altar's sleep ray has its own sound
 - audio: the university library has its own room sounds
 - console: `cult stage` sets up any cult stage in one command; `cu` is now `cult`, with readable subcommands (debug build)
 - cult: -redacted- in the university library

@@ -364,7 +364,7 @@ class RivalBaseOrganObject extends AreaObject
         dirX: foe.x + 0.5 - (x + 1),
         dirY: foe.y + 0.5 - (y + 1),
       });
-      game.scene.sounds.play('attack-stun-rifle', {
+      game.scene.sounds.play('cult/slumber-ray', {
         x: x,
         y: y,
         always: true,

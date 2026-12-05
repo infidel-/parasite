@@ -678,3 +678,22 @@ sparkles move between frames 3 s apart.
 
 Verdict: landed. Live in a staged Pharaonic Slumber raid: eyes open round the altar, the bloom
 pulses, and the ray hits the host, who sleeps under the Zzz badge.
+
+## Pharaonic Slumber eyes: tilted orbits, fainter, narrower (2026-12-06)
+
+Second pass on the floating eyes (`RivalLairDetail.tickEyes`), at the user's call:
+- Width x0.8 (`EYE_ASPECT`, the spire eye too). The 2:1 quad read as stretched.
+- Opacity 0.3 (`EYE_ALPHA`, floating eyes only; the spire eye stays opaque, as the ray's telegraph).
+- Each cycle a new orbit round the altar:
+  - radius 3.4..5.6, centre height 2.2..3.6;
+  - lap speed `EYE_SPIN` 0.03 rad per BASE_MS (+/-40%), random direction;
+  - a tilt of up to 20 degrees (`EYE_ORBIT_TILT` 0.35 rad) about a random level axis. The level circle
+    is turned by Rodrigues with the axis in the floor plane, so the lift is
+    `(sa*x - ca*z) * sin(tilt)` and needs no matrix;
+  - the start angle is in the eye's own sixth of the ring, so the eyes spread instead of bunching.
+  - Heights were raised from 1.4..4.4: the tilt swings +/-1.9 at the widest radius and would have sunk
+    an eye through the floor.
+- An interim cut that only drifted (0.35, then 0.5 world units) round a fixed spot in the front half
+  was replaced: the eyes clustered in front of the altar and barely moved.
+
+Verdict: landed. Live: frames 3 s apart show every eye moved, at different heights on all sides.

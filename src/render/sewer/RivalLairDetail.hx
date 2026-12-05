@@ -37,13 +37,17 @@ class RivalLairDetail
   static inline var COLUMN_BEAT = 0.4;    // breath depth, a fraction of it
   static inline var COLUMN_RATE = 0.06;   // breath speed, a BASE_MS multiplier (~16 s)
   static inline var EYES = 6;             // the Pharaonic Slumber's floating eyes (one more instance is its spire eye)
-  static inline var EYE_W = 1.6;          // a floating eye's width, world units (half as tall)
+  static inline var EYE_W = 1.6;          // a floating eye's height x2, world units
+  static inline var EYE_ASPECT = 0.8;     // its width off EYE_W: the 2:1 quad squeezed to 1.6:1
+  static inline var EYE_ALPHA = 0.3;      // a floating eye's opacity
+  static inline var EYE_SPIN = 0.03;      // its lap round the altar, radians per BASE_MS (~31 s a lap, +/-40% hashed)
+  static inline var EYE_ORBIT_TILT = 0.35; // its orbit's tilt off the floor's plane, radians at most (20 degrees)
   static inline var EYE_CYCLE = 40.0;     // one eye's open, look round, close and hide, BASE_MS units (+50% hashed)
   static inline var EYE_HUE_RATE = 0.04;  // the yellow-green drift, a BASE_MS multiplier (~24 s a round)
   static inline var EYE_R_LO = 3.4;       // its distance off the altar's centre, world units: past the 2.9 ring
   static inline var EYE_R_HI = 5.6;
-  static inline var EYE_Y_LO = 1.4;       // its height
-  static inline var EYE_Y_HI = 4.4;
+  static inline var EYE_Y_LO = 2.2;       // its orbit's centre height; the 20 degree tilt swings it +/-1.9
+  static inline var EYE_Y_HI = 3.6;
   static inline var SLUMBER_H = 5.4;      // the altar's height (ObjModels' pharaonicSlumber row), for its spire eye
   static inline var SPIRE_EYE_W = 1.0;    // the spire eye's width
   static var SIGIL_CELLS = [ 'cultusFerri', 'manipulators', 'pharaonicSlumber', 'bloodedMask' ];
@@ -321,14 +325,27 @@ void main() {
           st.array[i * 4] = open;
           st.array[i * 4 + 1] = px + (lx - px) * gu;
           st.array[i * 4 + 2] = py + (ly - py) * gu;
-          st.array[i * 4 + 3] = (u < 0.03 ? u / 0.03 : (u > 0.82 ? Math.max(0.0, 1 - (u - 0.82) / 0.04) : 1.0));
+          st.array[i * 4 + 3] = EYE_ALPHA * (u < 0.03 ? u / 0.03 : (u > 0.82 ? Math.max(0.0, 1 - (u - 0.82) / 0.04) : 1.0));
           hue.array[i] = 0.5 + 0.5 * Math.sin(clock * EYE_HUE_RATE + i * 1.7);
-          // where it opens this cycle: the near half round the altar, never behind its spire
-          var a = Math.PI * (0.5 + (hash(i, n + 0.25) - 0.5) * 1.1);
+          // each cycle a new orbit round the altar: its radius, height, lap speed and way round, and a tilt
+          // of up to 20 degrees about a random level axis; it starts in its own sector so the eyes spread
           var r = EYE_R_LO + (EYE_R_HI - EYE_R_LO) * hash(i, n + 0.75);
-          var y = EYE_Y_LO + (EYE_Y_HI - EYE_Y_LO) * hash(i + 11, n) + 0.12 * Math.sin(clock * 0.08 + i);
+          var spin = EYE_SPIN * (0.6 + 0.8 * hash(i + 3, n)) * (hash(i + 4, n) < 0.5 ? -1 : 1);
+          var a = Math.PI * 2 * (i + 0.2 + 0.6 * hash(i, n + 0.25)) / EYES + clock * spin;
+          var tilt = EYE_ORBIT_TILT * (hash(i + 6, n) * 2 - 1);
+          var az = Math.PI * 2 * hash(i + 7, n);
+          var ca = Math.cos(az);
+          var sa = Math.sin(az);
+          var ox = Math.cos(a) * r;
+          var oz = Math.sin(a) * r;
+          // the level circle turned by `tilt` about the axis (ca, 0, sa)
+          var d = ox * ca + oz * sa;
+          var x = d * ca + (ox - d * ca) * Math.cos(tilt);
+          var z = d * sa + (oz - d * sa) * Math.cos(tilt);
+          var y = (sa * ox - ca * oz) * Math.sin(tilt) +
+            EYE_Y_LO + (EYE_Y_HI - EYE_Y_LO) * hash(i + 11, n);
           var w = EYE_W * (0.8 + 0.4 * hash(i + 5, n));
-          m.compose(new Vector3(eyeX + Math.cos(a) * r, y, eyeZ + Math.sin(a) * r), q, new Vector3(w, w, 1));
+          m.compose(new Vector3(eyeX + x, y, eyeZ + z), q, new Vector3(w * EYE_ASPECT, w, 1));
           eyes.setMatrixAt(i, m);
         }
       // the spire eye: opens fast on a foe, closes slowly after its ray
@@ -340,7 +357,7 @@ void main() {
       st.array[EYES * 4 + 3] = Math.min(1.0, spireOpen * 5);
       hue.array[EYES] = 0.35;
       m.compose(new Vector3(eyeX, SLUMBER_H * render.particles.OrganFx3D.EYE_Y,
-        eyeZ + render.particles.OrganFx3D.EYE_OUT * CELL), q, new Vector3(SPIRE_EYE_W, SPIRE_EYE_W, 1));
+        eyeZ + render.particles.OrganFx3D.EYE_OUT * CELL), q, new Vector3(SPIRE_EYE_W * EYE_ASPECT, SPIRE_EYE_W, 1));
       eyes.setMatrixAt(EYES, m);
       eyes.instanceMatrix.needsUpdate = true;
       st.needsUpdate = true;
