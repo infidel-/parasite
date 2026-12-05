@@ -1400,6 +1400,12 @@ class Scenarios
       bot.pressAction('skipTurn');
       if (!mission.isCompleted)
         return [ 'razing the altar after the leader died did not win the raid' ];
+      // leaving the won lair shows the razed altar's message once
+      if (c.razedAreaID != game.area.id)
+        return [ 'a won raid did not mark its lair for the leave message' ];
+      c.onLeaveArea(game.area);
+      if (c.razedAreaID != -1)
+        return [ 'leaving the won lair did not clear its mark' ];
       return [];
     }
 

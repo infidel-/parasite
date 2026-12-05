@@ -200,8 +200,10 @@ class RivalBaseOrganObject extends AreaObject
 // update available object actions
   override function updateActionList()
     {
+      // a multi-tile organ offers one attack, from its part nearest the player
       if (game.player.state != PLR_STATE_HOST ||
-          !isAttackableByFriend())
+          !isAttackableByFriend() ||
+          getAttackPartNear(game.playerArea.x, game.playerArea.y) != this)
         return;
       game.ui.hud.addAction({
         id: 'attackRivalBaseOrgan',

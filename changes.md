@@ -43,6 +43,7 @@
 - cult: the first metamorphosis sends a follower for the Necronomicon in the university library, past a librarian's elder sign
 - cult: the second metamorphosis is a three-stage ritual with a vision at each stage
 - cult: the Pharaonic Slumber altar's eye puts a nearby foe to sleep every few turns
+- cult: leaving a razed false altar's lair shows its own event
 - debug: an object's debug tooltip shows a cult or lair structure's health
 - game: a parasite reborn after its final habitat shock leaves its host behind
 - game: a sleep effect: a sleeping host cannot act until it is struck or wakes up
@@ -94,6 +95,7 @@
 - mods: a mod weapon missing some of its attack texts no longer crashes the attack
 - render: leaving an area while it is still loading no longer jams the game with errors
 - ui: a parasite without a host is no longer offered to attack a haeresis snare
+- ui: a false altar offers one attack action, not one per tile next to the player
 - ui: alien ship part names take the right article in log lines
 - ui: Ballistospores shows its paralysis time instead of a panic time
 - ui: German and French translation fixes

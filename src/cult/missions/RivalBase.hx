@@ -675,6 +675,7 @@ class RivalBase extends Mission
 
       // every body in the mission area is the raid's
       BaseDefenseLogic.loadBodiesIntoStorage(game, 0);
+      game.cults[0].razedAreaID = areaID;
     }
 
 // a raid that ends greys its lair's wards and snares out (RivalBaseOrganObject.getModelKey)

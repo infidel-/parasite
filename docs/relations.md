@@ -227,7 +227,9 @@ ones that call it.
   killed mid-raid wipes the rival through `Cult.destroy` (its defenders drop out); the PLAYER's leader
   dying keeps the raid (`Cult.destroy` spares `RivalAttack`), so the altar can still be razed (scenario
   `raid-leader-dies`); the altar's fall then
-  wins the raid and `onSuccess` pays it without a second `wipe`. The lair also lays 1-3 heretic wards
+  wins the raid and `onSuccess` pays it without a second `wipe`. `onSuccess` also sets the player cult's saved
+  `razedAreaID`: the ordeal is gone at once (`Ordeals.success`), so `Cult.onLeaveArea` shows the razed
+  altar's message (`event/rival_altar_destroyed`) when the player leaves that area, and clears it. The lair also lays 1-3 heretic wards
   round the altar and 2 snares on the entry path (`spawnDefenses`): 1×1 `RIVAL_WARD`/`RIVAL_TRAP` organs
   through `RivalBaseOrganObject`, whose `turn` shoots / `frob` slimes the player's side (player
   cultists, custodes, the host) at `CultConst.RIVAL_DEFENSE_LEVEL` on the base organs' tables. They
