@@ -3987,7 +3987,7 @@
       "lufs": -16,
       "variants": [
         {
-          "file": "cult/slumber-ray-cassette1.wav",
+          "file": "cult/slumber-ray-cassette1-fixed.wav",
           "model": "cassette",
           "endpoint": "cassetteai/sound-effects-generator",
           "prompt": "an eerie magical ray beam fired from a glowing stone eye: a short rising shimmering charge, then a humming crackling energy beam zap, ending in a soft drowsy fading chime, single event, underground brick sewer chamber, realistic close sound effect, no music, no voices",
@@ -3996,10 +3996,11 @@
           "cost": 0.01,
           "native_loop": false,
           "generated": "2026-12-06T00:00",
-          "bakeoff": "bake-off 2026-12-06: elevenlabs/sonilo/cassette, losers in sounds-src/unused/cult"
+          "bakeoff": "bake-off 2026-12-06: elevenlabs/sonilo/cassette, losers in sounds-src/unused/cult",
+          "fix": "the raw take clips (0 dBFS, 10 samples in its first 10 ms) and ends on a hard cut: unused/cult/slumber-ray-cassette1-raw.wav -> ffmpeg -af \"volume=-3dB,adeclip,afade=t=in:d=0.005,afade=t=out:st=1.94:d=0.06\" cult/slumber-ray-cassette1-fixed.wav"
         }
       ],
-      "last_converted": "2026-12-06T01:40:02",
+      "last_converted": "2026-12-06T01:45:55",
       "last_sig": "-16/128k/False/500/hp40x2",
       "last_outputs": [
         "cult/slumber-ray1.mp3"
