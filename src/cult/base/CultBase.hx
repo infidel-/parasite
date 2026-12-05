@@ -409,6 +409,13 @@ class CultBase extends _SaveObject
   public function damageOrgan(organ: CultBaseOrgan, damage: Int)
     {
       organ.health -= damage;
+      if (game.scene != null &&
+          game.area == area())
+        game.scene.sounds.play(organ.health > 0 ? 'cult/flesh-hit' : 'cult/flesh-rupture', {
+          x: organ.x,
+          y: organ.y,
+          always: true,
+        });
       if (organ.health > 0)
         {
           if (organ.type == COR_NEFANDUM)

@@ -582,6 +582,7 @@ class RivalBase extends Mission
       if (organ.destroyed)
         return;
       organ.health -= damage;
+      organSound(organ, organ.health > 0 ? 'hit' : (organ.type == RIVAL_TRAP ? 'rupture' : 'collapse'));
       if (organ.type != RIVAL_SANCTUM)
         {
           if (organ.health > 0)
@@ -617,6 +618,20 @@ class RivalBase extends Mission
         });
       game.log(T('The false altar collapses.'));
       sendWaves(organ);
+    }
+
+// plays a rival organ's hit or destroy sound where it stands: the altar and wards are stone, a snare
+// is slime. only in the area being played, and never headless
+  function organSound(organ: RivalBaseOrgan, what: String)
+    {
+      if (game.scene == null ||
+          game.area.id != organ.areaID)
+        return;
+      game.scene.sounds.play('cult/' + (organ.type == RIVAL_TRAP ? 'flesh-' : 'stone-') + what, {
+        x: organ.x,
+        y: organ.y,
+        always: true,
+      });
     }
 
 // refreshes visible object parts linked to rival organ

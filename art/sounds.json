@@ -3871,6 +3871,115 @@
       "last_outputs": [
         "library/tome1.mp3"
       ]
+    },
+    "cult/stone-collapse": {
+      "area": "cult",
+      "loop": false,
+      "lufs": -18,
+      "variants": [
+        {
+          "file": "cult/stone-collapse-sonilo1.wav",
+          "model": "sonilo",
+          "endpoint": "sonilo/v1.1/text-to-sound-effects",
+          "prompt": "a carved stone altar cracking apart and collapsing, heavy stone blocks crumbling and thudding onto a brick floor, rubble and grit settling, single event, underground brick sewer chamber, realistic close sound effect, no music, no voices",
+          "duration": 3.529433,
+          "seed": null,
+          "cost": 0.0063,
+          "native_loop": false,
+          "generated": "2026-12-05T00:00",
+          "bakeoff": "bake-off 2026-12-05: elevenlabs/sonilo/cassette, losers in sounds-src/unused/cult"
+        }
+      ],
+      "last_converted": "2026-12-05T19:05:23",
+      "last_sig": "-18/128k/False/500/hp40x2",
+      "last_outputs": [
+        "cult/stone-collapse1.mp3"
+      ]
+    },
+    "cult/flesh-hit": {
+      "area": "cult",
+      "loop": false,
+      "lufs": -20,
+      "variants": [
+        {
+          "file": "cult/flesh-hit-elevenlabs1.wav",
+          "model": "elevenlabs",
+          "endpoint": "fal-ai/elevenlabs/sound-effects/v2",
+          "prompt": "a heavy blow into a wet mass of living flesh and gristle, thick squelching thud with a slap, single impact, underground brick sewer chamber, realistic close sound effect, no music, no voices",
+          "duration": 1.48,
+          "seed": null,
+          "cost": 0.003,
+          "native_loop": false,
+          "generated": "2026-12-05T00:00",
+          "bakeoff": "bake-off 2026-12-05: elevenlabs/sonilo/cassette, losers in sounds-src/unused/cult"
+        }
+      ],
+      "last_converted": "2026-12-05T19:05:23",
+      "last_sig": "-20/128k/False/500/hp40x2",
+      "last_outputs": [
+        "cult/flesh-hit1.mp3"
+      ]
+    },
+    "cult/flesh-rupture": {
+      "area": "cult",
+      "loop": false,
+      "lufs": -18,
+      "variants": [
+        {
+          "file": "cult/flesh-rupture-sonilo1.wav",
+          "model": "sonilo",
+          "endpoint": "sonilo/v1.1/text-to-sound-effects",
+          "prompt": "a large mass of living flesh tearing open and bursting, wet rupture and a gush of fluid, then gristle slumping to the floor with a sloppy settle, single event, underground brick sewer chamber, realistic close sound effect, no music, no voices",
+          "duration": 2.972154,
+          "seed": null,
+          "cost": 0.0054,
+          "native_loop": false,
+          "generated": "2026-12-05T00:00",
+          "bakeoff": "bake-off 2026-12-05: elevenlabs/sonilo/cassette, losers in sounds-src/unused/cult"
+        }
+      ],
+      "last_converted": "2026-12-05T19:05:23",
+      "last_sig": "-18/128k/False/500/hp40x2",
+      "last_outputs": [
+        "cult/flesh-rupture1.mp3"
+      ]
+    },
+    "cult/stone-hit": {
+      "area": "cult",
+      "loop": false,
+      "lufs": -20,
+      "variants": [
+        {
+          "file": "cult/stone-hit-sonilo1.wav",
+          "model": "sonilo",
+          "endpoint": "sonilo/v1.1/text-to-sound-effects",
+          "prompt": "loud forceful impact of a heavy iron weapon smashing into a solid stone altar block, deep powerful thud with a hard crack and chips of stone flying, dry close recording with only a very short slight room tail, no long reverb, punchy, realistic sound effect, no music, no voices",
+          "duration": 1.486077,
+          "seed": null,
+          "cost": 0.0027,
+          "native_loop": false,
+          "generated": "2026-12-05T00:00",
+          "bakeoff": "bake-off 2026-12-05: two rounds (round 1 sonilo too reverby, elevenlabs too dry and weak), losers in sounds-src/unused/cult"
+        },
+        {
+          "file": "cult/stone-hit-sonilo2.wav",
+          "model": "sonilo",
+          "endpoint": "sonilo/v1.1/text-to-sound-effects",
+          "prompt": "loud forceful impact of a heavy iron weapon smashing into a solid stone altar block, deep powerful thud with a hard crack and chips of stone flying, dry close recording with only a very short slight room tail, no long reverb, punchy, realistic sound effect, no music, no voices",
+          "duration": 1.486077,
+          "seed": null,
+          "cost": 0.0027,
+          "native_loop": false,
+          "generated": "2026-12-05T00:00",
+          "bakeoff": "bake-off 2026-12-05: two rounds (round 1 sonilo too reverby, elevenlabs too dry and weak), losers in sounds-src/unused/cult"
+        }
+      ],
+      "last_converted": "2026-12-05T20:01:59",
+      "last_sig": "-20/128k/False/500/hp40x2",
+      "last_outputs": [
+        "cult/stone-hit1.mp3",
+        "cult/stone-hit2.mp3"
+      ]
     }
   }
 }
