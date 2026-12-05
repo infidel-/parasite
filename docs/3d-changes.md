@@ -682,7 +682,7 @@ pulses, and the ray hits the host, who sleeps under the Zzz badge.
 ## Pharaonic Slumber eyes: tilted orbits, fainter, narrower (2026-12-06)
 
 Second pass on the floating eyes (`RivalLairDetail.tickEyes`), at the user's call:
-- Width x0.8 (`EYE_ASPECT`, the spire eye too). The 2:1 quad read as stretched.
+- Width x0.72 (`EYE_ASPECT`, the spire eye too): x0.8 first, still stretched, then 10% less.
 - Opacity 0.3 (`EYE_ALPHA`, floating eyes only; the spire eye stays opaque, as the ray's telegraph).
 - Each cycle a new orbit round the altar:
   - radius 3.4..5.6, centre height 2.2..3.6;

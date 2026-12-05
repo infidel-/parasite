@@ -3984,7 +3984,7 @@
     "cult/slumber-ray": {
       "area": "cult",
       "loop": false,
-      "lufs": -20,
+      "lufs": -16,
       "variants": [
         {
           "file": "cult/slumber-ray-cassette1.wav",
@@ -3999,8 +3999,8 @@
           "bakeoff": "bake-off 2026-12-06: elevenlabs/sonilo/cassette, losers in sounds-src/unused/cult"
         }
       ],
-      "last_converted": "2026-12-06T01:29:07",
-      "last_sig": "-20/128k/False/500/hp40x2",
+      "last_converted": "2026-12-06T01:40:02",
+      "last_sig": "-16/128k/False/500/hp40x2",
       "last_outputs": [
         "cult/slumber-ray1.mp3"
       ]

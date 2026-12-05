@@ -38,7 +38,7 @@ class RivalLairDetail
   static inline var COLUMN_RATE = 0.06;   // breath speed, a BASE_MS multiplier (~16 s)
   static inline var EYES = 6;             // the Pharaonic Slumber's floating eyes (one more instance is its spire eye)
   static inline var EYE_W = 1.6;          // a floating eye's height x2, world units
-  static inline var EYE_ASPECT = 0.8;     // its width off EYE_W: the 2:1 quad squeezed to 1.6:1
+  static inline var EYE_ASPECT = 0.72;    // its width off EYE_W: the 2:1 quad squeezed to 1.44:1
   static inline var EYE_ALPHA = 0.3;      // a floating eye's opacity
   static inline var EYE_SPIN = 0.03;      // its lap round the altar, radians per BASE_MS (~31 s a lap, +/-40% hashed)
   static inline var EYE_ORBIT_TILT = 0.35; // its orbit's tilt off the floor's plane, radians at most (20 degrees)
