@@ -567,6 +567,9 @@ What changed:
   it sampled across atlas chart seams and tore dark slivers over the slime. The weight is radial off
   position, never off the texture: seam-duplicated vertices would read different texels and split.
   A pale wash on one snare under A/B was the sewer lamp above it flickering, not the swirl.
+  Bones swirled with the slime at first; `rippleW` is now baked per vertex on load (the map's key at
+  each uv, averaged over every vertex sharing a position so seams never split, eased two rings): 3.8k of
+  18.3k verts move, bone interiors hold still frame to frame.
 - Spent: `withRuins` builds `_spent` twins (ruin material, no squash) for wards and snares, keyed when
   the mission is null or complete; `success()`/`fail()` refresh the lair. Candles skip a dead altar.
 

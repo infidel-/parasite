@@ -4,6 +4,7 @@ import three.Three;
 import render.RenderConfig;
 import render.world.ObjModels.ObjModel;
 import render.world.ObjModels.PropKey;
+import render.world.ObjModels.PropShine;
 import render.world.PropShader.ShaderPatch;
 
 // the grown props' SURFACE GLOW, folded into the material they already draw with. two terms, both
@@ -103,6 +104,93 @@ class PropGlow
         patch(o.material, o.geometry, m);
     }
 
+// bake the ripple's per-vertex weight into `rippleW`: 1 on the slime, 0 on what lies in it (bones, wire),
+// so only the water swirls. the row's key read off the map at each vertex's uv, AVERAGED over every vertex
+// sharing a position (a uv seam duplicates them, and two copies moving apart would split the surface),
+// then eased over two rings of neighbours so a dark fleck in the slime does not pin it. once per geometry;
+// the GHOST and warm-up meshes share it. the key's floor sits a third under the glow's keyLo, so the
+// slime's dark crust counts as water while the grey bones (ratio ~1) stay out
+  static function rippleWeights(geo:BufferGeometry, mat:Dynamic, s:PropShine):Void
+    {
+      if (geo.getAttribute('rippleW') != null ||
+          mat.map == null)
+        return;
+      var img = mat.map.image;
+      var iw:Int = img.width;
+      var ih:Int = img.height;
+      var cv = js.Browser.document.createCanvasElement();
+      cv.width = iw;
+      cv.height = ih;
+      var ctx = cv.getContext2d();
+      ctx.drawImage(img, 0, 0);
+      var px = ctx.getImageData(0, 0, iw, ih).data;
+      var pos = geo.getAttribute('position');
+      var uv = geo.getAttribute('uv');
+      var lo = s.keyLo * 0.7;
+      var hi = s.keyLo;
+      // one id per distinct position, and the mean key over its duplicates
+      var ids = [];
+      var byPos = new Map<String, Int>();
+      var sum = [];
+      var cnt = [];
+      for (i in 0...pos.count)
+        {
+          var k = Math.round(pos.getX(i) * 1e4) + ',' + Math.round(pos.getY(i) * 1e4) + ',' +
+            Math.round(pos.getZ(i) * 1e4);
+          var id = byPos.get(k);
+          if (id == null)
+            {
+              id = sum.length;
+              byPos.set(k, id);
+              sum.push(0.0);
+              cnt.push(0);
+            }
+          ids.push(id);
+          var tx = Std.int(Math.max(0, Math.min(iw - 1, uv.getX(i) * iw)));
+          var ty = Std.int(Math.max(0, Math.min(ih - 1, uv.getY(i) * ih)));
+          var o = (ty * iw + tx) * 4;
+          var r = Math.pow(px[o] / 255, 2.2);
+          var g = Math.pow(px[o + 1] / 255, 2.2);
+          var b = Math.pow(px[o + 2] / 255, 2.2);
+          var key = switch (s.key)
+            {
+              case GREEN: g / Math.max(Math.max(r, b), 1e-4);
+              case AMBER: g / Math.max(b, 1e-4);
+              case ALL: hi;
+            };
+          var t = Math.max(0, Math.min(1, (key - lo) / (hi - lo)));
+          sum[id] += t * t * (3 - 2 * t);
+          cnt[id]++;
+        }
+      var w = [for (j in 0...sum.length) sum[j] / cnt[j]];
+      // two easing passes over the triangle edges, in position space
+      var idx = geo.index;
+      for (pass in 0...2)
+        {
+          var acc = [for (j in 0...w.length) w[j]];
+          var num = [for (j in 0...w.length) 1];
+          var f = 0;
+          while (f < idx.count)
+            {
+              for (c in 0...3)
+                {
+                  var a = ids[idx.getX(f + c)];
+                  var bb = ids[idx.getX(f + (c + 1) % 3)];
+                  acc[a] += w[bb];
+                  num[a]++;
+                  acc[bb] += w[a];
+                  num[bb]++;
+                }
+              f += 3;
+            }
+          w = [for (j in 0...w.length) acc[j] / num[j]];
+        }
+      var arr = new js.lib.Float32Array(pos.count);
+      for (i in 0...pos.count)
+        arr[i] = w[ids[i]];
+      geo.setAttribute('rippleW', new BufferAttribute(arr, 1));
+    }
+
 // fold the glow into one material. `geo` is needed as well as the material because every offset and
 // radius here is a FRACTION of the prop's own extent rather than a world number: render.Models
 // .instanced scales by HEIGHT alone, so a hand-typed constant stops meaning what it said the moment a
@@ -151,6 +239,8 @@ class PropGlow
       // carried by the albedo (a fake light on the texture), and the shared flare. each is emitted only
       // when asked, so older rows stay byte-identical
       var hasW = (hasS && s.ripple != null);
+      if (hasW)
+        rippleWeights(geo, mat, s);
       var hasA = (hasS && s.lit == true);
       var hasX = (hasS && s.flash == true);
       var hasO = (m.light != null && m.light.skipSelf == true);
@@ -505,14 +595,15 @@ class PropGlow
         // the RIPPLE: the pool's own vertices swirl in XZ, so the texture rides the surface and
         // stretches like water. a uv warp did the same look but sampled across the atlas's chart
         // seams and tore dark slivers all over the slime. the weight is RADIAL off local position,
-        // never off the texture: a seam's duplicated vertices would read different texels and split.
+        // never off the texture in the shader: a seam's duplicated vertices would read different texels
+        // and split. the slime/bone split rides `rippleW` instead, baked per POSITION by rippleWeights.
         // x = amplitude, y = wavelength, both fractions of the height; z = speed per BASE_MS; w =
         // the radius (in heights) where the rim and its hooks start and the swirl fades out
         (hasW ?
           '  vec2 rp = ( position.xz - propGlowCentre.xz ) / propGlowSpan;\n' +
           '  vec2 rq = rp / propGlowRipple.y;\n' +
           '  float rt = propGlowTime * propGlowRipple.z;\n' +
-          '  transformed.xz += propGlowSpan * propGlowRipple.x *\n' +
+          '  transformed.xz += propGlowSpan * propGlowRipple.x * rippleW *\n' +
           '    ( 1.0 - smoothstep( propGlowRipple.w * 0.8, propGlowRipple.w, length( rp ) ) ) *\n' +
           '    vec2( sin( rq.y * 2.1 + rt ) + 0.5 * sin( rq.x * 3.7 - rt * 1.3 ),\n' +
           '      cos( rq.x * 1.9 - rt * 0.9 ) + 0.5 * cos( rq.y * 3.3 + rt * 1.1 ) );\n' : '') +
@@ -1032,7 +1123,7 @@ class PropGlow
             (hasT ? 'varying vec3 vTarO;\nvarying vec3 vTarV;\n' : '') +
             (hasX ? 'uniform vec4 propGlowFlash;\nvarying float vGlowFl;\n' : '') +
             (hasO || hasW ? 'uniform vec3 propGlowCentre;\nuniform float propGlowSpan;\n' : '') +
-            (hasW ? 'uniform float propGlowTime;\nuniform vec4 propGlowRipple;\n' : '') +
+            (hasW ? 'uniform float propGlowTime;\nuniform vec4 propGlowRipple;\nattribute float rippleW;\n' : '') +
             (hasO ? 'uniform float propOwnY;\nvarying vec3 vOwnC;\nvarying float vOwnR;\n' : '') +
             StringTools.replace(shader.vertexShader, '#include <begin_vertex>', vert);
           // <emissivemap_fragment> is the anchor because it is where three has just finished with

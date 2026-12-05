@@ -299,6 +299,7 @@ typedef RendererInfo = {
 // every attribute three builds off a glb is one of these. typed because reading uv per TEXEL
 // (render.PolyPaint) leans on it far harder than reading a vertex per triangle ever did
 @:native("THREE.BufferAttribute") extern class BufferAttribute {
+  public function new(array:Dynamic, itemSize:Int); // a typed array, itemSize floats per vertex
   public var array:Dynamic;      // the backing typed array, whichever width the loader chose
   public var count:Int;          // ELEMENTS, not floats: vertices for position/uv, corners for index
   public var itemSize:Int;
