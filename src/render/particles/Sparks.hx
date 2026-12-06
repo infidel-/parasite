@@ -56,6 +56,9 @@ class Sparks {
       var mat:Dynamic = m.material;
       mat.opacity = op;
       untyped mat.color.setHex(color);
+      // the pool is shared with flameQuad, which may have left its texture and blending on this quad
+      untyped mat.map = tex;
+      mat.blending = untyped THREE.AdditiveBlending;
       // orthonormal basis so local +X (length) = velocity dir, +Z (normal) ~ toward camera,
       // +Y = width; fed as the mesh rotation, with scale stretching X/Y afterward
       var sp = Math.sqrt(vx * vx + vy * vy + vz * vz);
@@ -94,8 +97,9 @@ class Sparks {
 // draw an upright textured quad at (cx,cy,cz): width w, height h; fixed front-facing (no camera
 // yaw) and leaned back by Sprites.TILT toward the overhead camera, exactly like the actor sprites,
 // so the flame stays coplanar with — and glued to — its barrel from every camera angle.
-// tinted color, additive at opacity op. shares this pool with streak() — the flame body sprite
-  public function flameQuad(cx:Float, cy:Float, cz:Float, w:Float, h:Float, texture:Texture, color:Int, op:Float, order:Int = 0):Void
+// tinted color, at opacity op, additive unless told otherwise. shares this pool with streak() — the flame body sprite
+  public function flameQuad(cx:Float, cy:Float, cz:Float, w:Float, h:Float, texture:Texture, color:Int, op:Float, order:Int = 0,
+      additive:Bool = true):Void
     {
       var m = pool[idx];
       if (m == null)
@@ -117,6 +121,8 @@ class Sparks {
       mat.opacity = op;
       untyped mat.color.setHex(color);
       untyped mat.map = texture;
+      // a lit flame adds; painted matter (the gore flipbook) lays over what is behind it. pooled, so set every call
+      mat.blending = (additive ? untyped THREE.AdditiveBlending : untyped THREE.NormalBlending);
       // fixed front-facing, leaned back by TILT — matches render.particles.Sprites upright actors.
       // the tall flame is pivoted at its BASE (not center): shift the center so the base stays pinned
       // to the barrel rim through the lean, or the top swings the base off the barrel
@@ -155,6 +161,7 @@ class Sparks {
       mat.opacity = op;
       untyped mat.color.setHex(color);
       untyped mat.map = tex;
+      mat.blending = untyped THREE.AdditiveBlending;
       m.position.set(cx, cy, cz);
       m.rotation.set(-Sprites.TILT, 0, 0);
       m.scale.set(w, w, 1);

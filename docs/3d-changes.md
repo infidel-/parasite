@@ -697,3 +697,27 @@ Second pass on the floating eyes (`RivalLairDetail.tickEyes`), at the user's cal
   was replaced: the eyes clustered in front of the altar and barely moved.
 
 Verdict: landed. Live: frames 3 s apart show every eye moved, at different heights on all sides.
+
+## Blooded Mask altar: radial lamp run, blood arc, gore flipbook (2026-12-06)
+
+The Blooded Mask false altar gets lamps and a feed fx (`ObjModels.bloodedMaskAltar`, `OrganFxKind.BLOOD`):
+- Emissive map `cult/rival-blooded-mask-emissive.png` with three marker hues. Pool rings (green) ripple,
+  the blood stream (blue) flows down, the mask's inner core (red) pulses. `emissiveStrength` 0.02 hides
+  the underlay.
+- New `PropLamp.runAt` field: the run band travels RADIALLY from a local centre instead of along an
+  axis. `lampRun.w` = 1 flags it and the centre rides in the `lampDir` slot, so there is no new uniform:
+  `rx = mix(dot(pos, dir), distance(pos, dir), lr.w)`. Rows without `runAt` keep w = 0 and are unchanged.
+- The arc is 16 travelling bead streaks on a parabola from the pool to the defender's chest (halo 0.35
+  cell at 0.35, core 0.09 cell at 0.85). It drains into the target, then a `BloodDrop3D` burst.
+- The gore is a generated 2x2 flipbook (`fx/gore-tear`, keyed locally from an uncut drop, 87% alpha 0).
+  It is loaded as four `Textures.loadTexture` shares (repeat 0.5, per-frame offset, one upload) and
+  drawn twice, painted then additive at 0.7, over a dim glow.
+- Trap: the actor sprite hid the flipbook. Shifting it +z toward the camera only slid it down the screen.
+  The fix was draw order: coplanar, `flameQuad` order 6 > `Sprites.ORD_ACTOR` 5.
+- Trap: `flameQuad` gained a NormalBlending option. Streak, glowQuad and flameQuad share one mesh pool,
+  so streak and glowQuad now reset `map` and additive blending on every call, or a painted gore quad leaks
+  its blending into the next spark.
+- Trap: with the game window covered, FPS throttled to 1 and the fx stepped. Raise it before slow capture.
+
+Verdict: landed. Live in a staged Blooded Mask raid at ANIM_SPEED 0.1: the arc lands on the thug, the
+flesh-tear frames play over its sprite, and it heals 4→8 under the inverted-drop badge.

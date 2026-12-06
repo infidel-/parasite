@@ -327,7 +327,7 @@ class RivalBase extends Mission
     }
 
 // returns live rival cultists defending this base
-  function rivalBaseDefenders(): Array<AI>
+  public function rivalBaseDefenders(): Array<AI>
     {
       var defenders = [];
       for (ai in game.area.getAllAI())

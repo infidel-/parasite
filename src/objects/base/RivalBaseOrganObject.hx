@@ -5,6 +5,7 @@ import ai.AI;
 import ai.CommonLogic;
 import const.CultBaseConst;
 import const.CultConst;
+import effects.BloodFed;
 import effects.Sleep;
 import effects.Slime;
 import cult.base.OrganFxKind;
@@ -22,7 +23,8 @@ class RivalBaseOrganObject extends AreaObject
   public var organType: _RivalBaseOrganType; // copied off the organ, so the 3D key outlives the mission
   public var rivalInfoID: String;            // the haeresis's info id, copied for the same reason
   public var facing: Int;                    // a ward's: the way it last shot, 0..3 = N, E, S, W
-  public var eyeTimer: Int;                  // a Pharaonic Slumber altar's: turns until its eye next opens
+  public var eyeTimer: Int;                  // a Pharaonic Slumber altar's: turns until its eye next opens (a
+                                             // Blooded Mask's: until its blood next arcs)
   public var eyeTargetID: Int;               // and the foe it opened on, firing next turn (-1 = shut)
 
   public function new(g: Game, vaid: Int, vx: Int, vy: Int, missionID: Int,
@@ -248,7 +250,7 @@ class RivalBaseOrganObject extends AreaObject
     }
 
 // a ward shoots the nearest of the player's side down its four lines, once a turn; a Pharaonic Slumber
-// altar's eye puts one to sleep every few turns
+// altar's eye puts one to sleep every few turns, a Blooded Mask's blood feeds a defender
   public override function turn()
     {
       var organ = getOrgan();
@@ -259,6 +261,10 @@ class RivalBaseOrganObject extends AreaObject
           basePartIndex == 0 &&
           rivalInfoID == CultConst.RIVAL_PHARAONIC_SLUMBER)
         slumberTurn();
+      if (organ.type == RIVAL_SANCTUM &&
+          basePartIndex == 0 &&
+          rivalInfoID == CultConst.RIVAL_BLOODED_MASK)
+        bloodTurn();
       if (organ.type != RIVAL_WARD)
         return;
       var target: AI = null;
@@ -375,6 +381,57 @@ class RivalBaseOrganObject extends AreaObject
         T('A ray from the eye on the false altar puts your host to sleep.') :
         T('A ray from the eye on the false altar puts {ai:the} to sleep.', { ai: foe }));
       foe.onEffect(new Sleep(game, CultConst.RIVAL_SLUMBER_SLEEP));
+    }
+
+// the blood pool: every few turns blood arcs out of it into the nearest fighting defender in reach and
+// sight that is not still fed, healing it and feeding its blows (waits a turn at a time for one)
+  function bloodTurn()
+    {
+      eyeTimer--;
+      if (eyeTimer > 0)
+        return;
+      var mission = getMission();
+      if (mission == null)
+        return;
+      var best: AI = null;
+      var bestDist = CultConst.RIVAL_BLOOD_REACH + 1.0;
+      for (ai in mission.rivalBaseDefenders())
+        {
+          if (ai.state != AI_STATE_ALERT ||
+              ai.isPlayerHost() ||
+              ai.effects.has(EFFECT_BLOOD_FED))
+            continue;
+          // the altar tile nearest it
+          var nx = Std.int(Math.max(x, Math.min(x + 1, ai.x)));
+          var ny = Std.int(Math.max(y, Math.min(y + 1, ai.y)));
+          var dist = Math.max(Math.abs(ai.x - nx), Math.abs(ai.y - ny));
+          if (dist < bestDist &&
+              game.area.isVisible(nx, ny, ai.x, ai.y))
+            {
+              best = ai;
+              bestDist = dist;
+            }
+        }
+      if (best == null)
+        return;
+      eyeTimer = Const.roll(CultConst.RIVAL_BLOOD_EVERY_MIN, CultConst.RIVAL_BLOOD_EVERY_MAX);
+      game.scene.propFx({
+        col: x,
+        row: y,
+        w: 2,
+        h: 2,
+        kind: BLOOD,
+        dirX: best.x + 0.5 - (x + 1),
+        dirY: best.y + 0.5 - (y + 1),
+      });
+      game.scene.sounds.play('cult/blood-arc', {
+        x: x,
+        y: y,
+        always: true,
+      });
+      game.log(T('Blood arcs out of the false altar and tears into {ai:the}, knitting the wounds shut as it feeds.', { ai: best }));
+      best.health = Std.int(Math.min(best.maxHealth, best.health + CultConst.RIVAL_BLOOD_HEAL));
+      best.onEffect(new BloodFed(game, CultConst.RIVAL_BLOOD_TURNS));
     }
 
 // a foe awake, in reach of the 2x2 altar and in its sight: the one with `id` if it still is, else a

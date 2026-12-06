@@ -13,4 +13,5 @@ enum OrganFxKind
   COLLAPSE; // a false altar falls: shudders, the place quakes, slumps to its ruin in a spray of chips
   FIRE;     // a heretic ward shoots: its texture flares, then it kicks back with a flare out of its slit
   RAY;      // the Pharaonic Slumber altar's spire eye flares and shoots its ray at dirX/dirY (cells off its centre)
+  BLOOD;    // the Blooded Mask altar's blood arcs out of its pool into dirX/dirY (cells off its centre), tearing it open
 }

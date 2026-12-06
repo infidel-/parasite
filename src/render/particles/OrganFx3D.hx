@@ -54,6 +54,20 @@ class OrganFx3D extends Particle3D {
   static inline var BEAM_BEADS = 10;    // soft streaks along the beam, travelling to the target
   static inline var RAY_COL = 0xd8ff4a; // its core, yellow-green
   static inline var RAY_HALO = 0x5cff5a; // its halo, green
+  static inline var ARC_T = 3.0;        // the Blooded Mask's blood: its head's flight from the pool to the defender
+  static inline var DRAIN_T = 4.0;      // and its tail's after it, the line draining into the wound
+  static inline var GORE_T = 4.0;       // the flesh-tear flipbook on the defender, four frames
+  static inline var BLOOD_T = 7.0;      // the whole of it: ARC_T + the longer of DRAIN_T and GORE_T
+  static inline var POOL_Y = 0.23;      // the pool the blood leaves, of the altar's height (its glb's pool centre)
+  static inline var POOL_OUT = 0.11;    // and toward the camera from its axis, of a cell
+  static inline var ARC_LIFT = 1.2;     // the arc's rise over the straight line, cells
+  static inline var ARC_BEADS = 16;     // soft streaks along the whole arc, flowing to the defender
+  static inline var GORE_SIZE = 1.3;    // the flipbook's size, of an actor sprite's (the art fills ~60% of its frame)
+  static inline var GORE_OUT = 0.05;    // and toward the camera off the defender, of a cell (drawn over its sprite by order)
+  static inline var GORE_ORD = 6;       // its draw order: over the actor sprites (Sprites.ORD_ACTOR)
+  static inline var GORE_DROPS = 10;    // the blood burst the tear throws
+  static inline var ARC_CORE = 0xd0141e; // the blood line's core, deep red
+  static inline var ARC_HALO = 0x6a0610; // its glow, dark red
   // colours
   static inline var BLOOD_COL = 0x8c1c1c;
   static inline var SINEW_COL = 0xd04a78;
@@ -86,6 +100,7 @@ class OrganFx3D extends Particle3D {
   var rayZ:Float;
   var color:Int;                        // its chips: its own light's colour, or CHIP_COL
   var posed:Array<{ p:Models.InstancedProp, i:Int, base:Matrix4 }> = [];
+  static var goreTex:Array<Texture> = null; // the flesh-tear flipbook's four frames: shares of one sheet, each offset to its quarter
   var onDone:Void -> Void;              // runs when it ends, or null
 
   public function new(game:Game, actors:Actors, particles:Particles3D, o:OrganFxOpts)
@@ -130,6 +145,7 @@ class OrganFx3D extends Particle3D {
           case HIT: HIT_T;
           case FIRE: FIRE_T;
           case RAY: RAY_T;
+          case BLOOD: BLOOD_T;
         };
       if (kind == BIRTH)
         game.scene.view3d.playQuake();
@@ -242,6 +258,15 @@ class OrganFx3D extends Particle3D {
                 actors.sparkBurst(cx + rayX, floor + render.particles.Sprites.SIZE * 0.4, cz + rayZ,
                   -dirX, -dirZ, 0, RAY_COL);
               }
+          // the blood lands: the defender's flesh tears open and throws a burst of drops
+          case BLOOD:
+            if (was < ARC_T &&
+                t >= ARC_T)
+              {
+                var ic = Const.bloodIcon('red');
+                BloodDrop3D.burst(particles, game, Math.round(col + 0.5 + rayX / CityConfig.CELL),
+                  Math.round(row + 0.5 + rayZ / CityConfig.CELL), dirX, dirZ, ic.row, ic.col, GORE_DROPS);
+              }
           // rise from the ruin's height past full and back (an ease-out-back)
           case REPAIR:
             var u = t / REPAIR_T - 1;
@@ -334,6 +359,33 @@ class OrganFx3D extends Particle3D {
       return new Vector3(cx, floor + h * EYE_Y, cz + EYE_OUT * CityConfig.CELL);
     }
 
+// a point on the Blooded Mask's blood arc, k 0 (the pool) .. 1 (the defender's chest), world
+  function arc(k:Float):Vector3
+    {
+      var y0 = floor + h * POOL_Y;
+      var z0 = cz + POOL_OUT * CityConfig.CELL;
+      var y1 = floor + render.particles.Sprites.SIZE * 0.4;
+      return new Vector3(cx + rayX * k, y0 + (y1 - y0) * k + 4 * ARC_LIFT * CityConfig.CELL * k * (1 - k),
+        z0 + (cz + rayZ - z0) * k);
+    }
+
+// the flesh-tear flipbook's frames, loaded once: four shares of the sheet, each windowed onto its quarter
+  static function gore():Array<Texture>
+    {
+      if (goreTex != null)
+        return goreTex;
+      goreTex = [];
+      for (i in 0...4)
+        {
+          var t = render.Textures.loadTexture(RenderConfig.TEXTURES.goreTear, 'wall');
+          t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+          t.repeat.set(0.5, 0.5);
+          t.offset.set((i % 2) * 0.5, (i < 2 ? 0.5 : 0.0));
+          goreTex.push(t);
+        }
+      return goreTex;
+    }
+
 // a ward's shot leaves its slit: an ember flare out along the shot and a muzzle light on the floor
   function muzzle():Void
     {
@@ -393,6 +445,46 @@ class OrganFx3D extends Particle3D {
                   }
                 paint.sparks.glowQuad(e.x, e.y, e.z, cell * 0.8, RAY_COL, 0.9 * a);
                 paint.sparks.glowQuad(tx, ty, tz, cell * 0.7, RAY_HALO, 0.7 * a);
+              }
+          // the blood line: beads flowing along the arc between its tail and its head, a glow on the head
+          // in flight, then the flesh tearing open on the defender in a flipbook over a red glow
+          case BLOOD:
+            var head = Math.min(1.0, t / ARC_T);
+            var tail = Math.max(0.0, Math.min(1.0, (t - ARC_T) / DRAIN_T));
+            var seg = 1.0 / ARC_BEADS;
+            for (i in 0...ARC_BEADS)
+              {
+                var k = (i + (t * 2.0) % 1.0) * seg;
+                if (k < tail ||
+                    k > head)
+                  continue;
+                var p = arc(k);
+                var q = arc(k + seg * 0.5);
+                var vx = q.x - p.x;
+                var vy = q.y - p.y;
+                var vz = q.z - p.z;
+                var len = Math.sqrt(vx * vx + vy * vy + vz * vz);
+                paint.sparks.streak(p.x, p.y, p.z, vx, vy, vz, len * 3.0, cell * 0.35, ARC_HALO, 0.35);
+                paint.sparks.streak(p.x, p.y, p.z, vx, vy, vz, len * 2.4, cell * 0.09, ARC_CORE, 0.85);
+              }
+            if (head < 1)
+              {
+                var e = arc(head);
+                paint.sparks.glowQuad(e.x, e.y, e.z, cell * 0.3, ARC_CORE, 0.6);
+              }
+            var g = (t - ARC_T) / GORE_T;
+            if (g >= 0 &&
+                g < 1)
+              {
+                var e = arc(1.0);
+                var s = render.particles.Sprites.SIZE * GORE_SIZE;
+                var tex = gore()[Std.int(g * 4)];
+                var op = (g < 0.75 ? 1.0 : (1 - g) * 4);
+                var z = e.z + GORE_OUT * cell;
+                paint.sparks.glowQuad(e.x, e.y, z, s * 0.9, ARC_HALO, 0.6 * (1 - g));
+                // painted, then the same frame added over it: the dark crimson art lifts off the dark floor
+                paint.sparks.flameQuad(e.x, e.y, z, s, s, tex, 0xffffff, op, GORE_ORD, false);
+                paint.sparks.flameQuad(e.x, e.y, z, s, s, tex, 0xffffff, op * 0.7, GORE_ORD);
               }
           // the impact glow over the struck side, high enough to clear the prop whichever way the
           // camera looks at the blow, gone in a beat

@@ -4923,6 +4923,8 @@
     },
     "cult/rival-blooded-mask": {
       "src": "cult/cult-rival-blooded-mask-meshy.glb",
+      "emissiveSrc": "cult/rival-blooded-mask-emissive.png",
+      "emissiveStrength": 0.02,
       "tris": 20000,
       "tex": 1024,
       "error": 0.05,
@@ -4934,9 +4936,9 @@
         0.7,
         1
       ],
-      "note": "a haeresis's false altar (objects.base.RivalBaseOrganObject, RIVAL_SANCTUM, 2x2): Meshy 6 (meshy_image_to_3d, $0.80) off a sunburst edit_image of its 128px cult-base.png atlas cell redrawn at 1k on black (skull-mask wall), then propstat --lift 72 (the cult/base-* organs' subject p50); the ref is archived beside the glb as -src.png. The cult/base-* family's cut (20,000 tris, tex 1024, baseColor 0.7, noMR) but no sat 0.6: an altar's colour is its haeresis's identity, not flesh to match the Sanctum's. roughness 0.6: metal and stone, not the organs' wet 0.3 highlight.",
-      "last_converted": "2026-12-02T10:44:19Z",
-      "last_sig": "n1/20000/1024/0.05/-/-/noMR/bc0.7,0.7,0.7,1/rf0.6"
+      "note": "a haeresis's false altar (objects.base.RivalBaseOrganObject, RIVAL_SANCTUM, 2x2): Meshy 6 (meshy_image_to_3d, $0.80) off a sunburst edit_image of its 128px cult-base.png atlas cell redrawn at 1k on black (skull-mask wall), then propstat --lift 72 (the cult/base-* organs' subject p50); the ref is archived beside the glb as -src.png. The cult/base-* family's cut (20,000 tris, tex 1024, baseColor 0.7, noMR) but no sat 0.6: an altar's colour is its haeresis's identity, not flesh to match the Sanctum's. roughness 0.6: metal and stone, not the organs' wet 0.3 highlight. Emissive = lamp MARKERS only (ObjModels bloodedMaskAltar lamps): pool surface 00ff00 (up-facing reddish tris within 0.24 of x 0, z 0.15, y -0.6..-0.44), falling stream 0000ff (red tris |x| < 0.04, y -0.48..-0.02, z > -0.05), mask core ff0000 (dark or red tris in the split, x -0.13..0.15, y 0.15..0.75, z > -0.05), picked by models-src/cult/rival-blooded-mask-emissive-select.py on the BUILT glb -> paint.json, then tools/emissive.py <built glb> --tris paint.json --family <hue> --res 1024 --near per family (bleed 0), maxed into one png. emissiveStrength 0.02: the primaries' flat underlay stays invisible, the lamps read the raw sample.",
+      "last_converted": "2026-12-06T14:22:05Z",
+      "last_sig": "n1/20000/1024/0.05/-/cult/rival-blooded-mask-emissive.png@0.02/noMR/bc0.7,0.7,0.7,1/rf0.6"
     },
     "cult/rival-manipulators": {
       "src": "cult/cult-rival-manipulators-meshy.glb",

@@ -284,9 +284,11 @@ class PropGlow
             // sparkle cell are floored away from 0 because both divide
             lampRun.push(new Vector4(row.run != null ? row.run : 0.0,
               row.runLen != null ? Math.max(row.runLen, 1e-3) : 1.0,
-              row.run != null && row.runPeak != null ? row.runPeak : 0.0, 0.0));
+              row.run != null && row.runPeak != null ? row.runPeak : 0.0, row.runAt != null ? 1.0 : 0.0));
+            // a ring's centre rides the axis slot, flagged by the run's w
             var d = (row.runDir != null ? row.runDir : [ 1.0, 0.0, 0.0 ]);
-            lampDir.push(new Vector3(d[0], d[1], d[2]).normalize());
+            lampDir.push(row.runAt != null ? new Vector3(row.runAt[0], row.runAt[1], row.runAt[2]) :
+              new Vector3(d[0], d[1], d[2]).normalize());
             lampSpark.push(new Vector4(row.sparkleCell != null ? Math.max(row.sparkleCell, 1e-3) : 1.0,
               row.sparklePct != null ? row.sparklePct : 0.0,
               row.sparkle != null ? row.sparkle : 0.0,
@@ -833,9 +835,11 @@ class PropGlow
         '    float lm = lb.x * ( 1.0 - lb.y + lb.y * lt );\n' +
         (!hasM ? '' :
           // the RUN: a band per wavelength along the family's axis, sliding at its speed, a narrow
-          // smooth crest over a dark trough so it reads as light travelling and not as a stripe
+          // smooth crest over a dark trough so it reads as light travelling and not as a stripe. a
+          // ringed run (w 1) measures the distance from its centre instead, so the bands are circles
           '    vec4 lr = propLampRun[ i ];\n' +
-          '    float rq = fract( dot( vGlowPos, propLampDir[ i ] ) / ( propGlowSpan * lr.y ) -\n' +
+          '    float rx = mix( dot( vGlowPos, propLampDir[ i ] ), distance( vGlowPos, propLampDir[ i ] ), lr.w );\n' +
+          '    float rq = fract( rx / ( propGlowSpan * lr.y ) -\n' +
           '      propGlowTime * lr.x + vGlowPh );\n' +
           '    float rb = smoothstep( 0.6, 1.0, 1.0 - abs( rq * 2.0 - 1.0 ) );\n' +
           '    lm += lr.z * rb * rb;\n' +

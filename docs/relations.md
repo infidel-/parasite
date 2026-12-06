@@ -247,6 +247,9 @@ ones that call it.
   eye opens on a random foe in sight within 5 cells (logged, `RivalLairDetail` opens the spire eye off
   `eyeTargetID`), and next turn shoots a `RAY` organ fx and puts that foe (or another one still in reach)
   to `Sleep` for 3 turns, with `cult/slumber-ray`.
+  The Blooded Mask altar's `bloodTurn` (reuses the saved `eyeTimer`): every 3-5 turns the nearest
+  alert defender in sight within 5 cells (not already fed) gets a `BLOOD` organ fx, +4 health and
+  `BloodFed` (+2 damage via `damageMods`, 3 turns), with `cult/blood-arc`; none in reach retries next turn.
 - Scenarios: `rival-lifecycle`, `rival-raid`, `heretical-ordeal`, `rival-strike`.
 
 **Timeline**: `scenario/Timeline.hx`, `Event.hx`, `Location.hx`, `NPC.hx`, `Scenario*.hx`

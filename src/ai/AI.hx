@@ -593,6 +593,7 @@ public function show()
       if (frame == Const.FRAME_BLEEDING) return 'bleeding';
       if (frame == Const.FRAME_BLACK_NOISE) return 'blacknoise';
       if (frame == Const.FRAME_SLEEP) return 'sleep';
+      if (frame == Const.FRAME_BLOOD_FED) return 'bloodfed';
       return null;
     }
 

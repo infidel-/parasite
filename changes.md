@@ -10,6 +10,7 @@
 - art: false altars and haeresis lairs are 3D
 - art: false altars glow in their haeresis's colour; snares ripple, wards pulse in the dark
 - art: false altars spark when struck and collapse with a quake; wards flare, kick and turn to shoot ember thorns
+- art: the Blooded Mask altar's pool ripples, its blood flows and its mask glows
 - art: the Cultus Ferri altar glows under a column of teal light, sparkles falling through it
 - art: the Pharaonic Slumber altar pulses green, faint eyes circling it open and close
 - art: the university library is 3D, with its own furniture, librarian and region mark
@@ -42,6 +43,7 @@
 - cult: the base is now the Sanctum Carnis and the rival cults are the haereses
 - cult: the first metamorphosis sends a follower for the Necronomicon in the university library, past a librarian's elder sign
 - cult: the second metamorphosis is a three-stage ritual with a vision at each stage
+- cult: the Blooded Mask altar feeds blood to a nearby defender every few turns, healing it and hardening its blows
 - cult: the Pharaonic Slumber altar's eye puts a nearby foe to sleep every few turns
 - cult: razing a false altar shows its own event
 - debug: an object's debug tooltip shows a cult or lair structure's health

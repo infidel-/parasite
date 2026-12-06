@@ -132,6 +132,17 @@
       "built_linear": 0.2012,
       "built_srgb": 108.5
     },
+    "fx/gore-tear": {
+      "src": "fx/gore-tear.png",
+      "class": "sprite",
+      "res": 512,
+      "needs_alpha": true,
+      "prompt": "SEPARATION IS THE MOST IMPORTANT REQUIREMENT: a 2x2 grid of FOUR separate animation frames, one centred in each quadrant of the square image, each one filling about 70 percent of its quadrant and kept clear of the quadrant edges, with an EMPTY gutter between neighbours. Nothing may cross from one quadrant into another. The four frames are one half-abstract gore effect seen dead straight on, a burst of torn flesh and blood erupting outward from one central point, played in order: TOP-LEFT frame 1 - a small vertical split tearing open at the centre, a few short dark-red flesh ribbons curling away from it and a first thin spurt of blood droplets. TOP-RIGHT frame 2 - the tear wide open, ragged ribbons of crimson flesh and pale pink sinew peeling outward in a star, a spray of blood flying out in all directions. BOTTOM-LEFT frame 3 - the full burst at its biggest, long torn ribbons of flesh and strands of sinew flung out, a wide fan of blood drops and splashes. BOTTOM-RIGHT frame 4 - the burst dissipating, the ribbons thinned to loose curling shreds, scattered falling droplets, the centre mostly empty. Stylized and half-abstract, like flowing curved brush strokes of deep crimson, dark wine red and a little pale flesh pink, crisp shapes, no anatomy, no organs, no bones, no faces, no body, no wound edges of skin, nothing recognisable but torn ribbons and spray. No text, no frame lines, no labels, nothing else. [gpt-image-2.6-sunburst high, background transparent] [append textures.json style]",
+      "note": "the Blooded Mask altar's blood arc lands in this (render.particles.OrganFx3D BLOOD): a 2x2 FLIPBOOK, frames in reading order, each a quarter of the sheet picked by texture offset (one image, four clones). the drop came back UNCUT (alpha min 146, 0% at 0, a painted ~42,25,32 backdrop), so it is KEYED: raw at fx/Unused/gore-tear-raw.png, `python3 fx/Unused/gore-tear-key.py fx/Unused/gore-tear-raw.png fx/gore-tear.png` (alpha = RGB distance to the backdrop median, ramp 22..60, blur 0.8) gave 87% at 0; the pale sinews key half-through",
+      "last_converted": "2026-12-06T19:32:11",
+      "built_linear": 0.05,
+      "built_srgb": 63.6
+    },
     "city/ground-asphalt": {
       "src": "city/ground-asphalt.png",
       "class": "tile",

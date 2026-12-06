@@ -405,6 +405,8 @@ typedef PropLamp = {
   ?runPeak:Float,      // the band's brightness on top of the beat, in the family's own `color * glow`
   ?runDir:Array<Float>, // [x, y, z] in the glb's own frame, normalised in the shader: the axis the band
                         // runs along. a diagonal runs along a rectangular trim's front AND its sides
+  ?runAt:Array<Float>,  // [x, y, z] in the glb's own frame: the band RINGS OUT from this point instead,
+                        // a circle per wavelength (a ripple across a pool). runDir is ignored then
   ?sparkle:Float,      // twinkling points scattered over the family: a point's peak, in `color * glow`.
                        // absent = no sparkle
   ?sparkleCell:Float,  // a point per CELL of a 3D grid this size, as a fraction of the prop's height;
@@ -1376,7 +1378,7 @@ class ObjModels
     cultusFerriAltar(),
     manipulatorsAltar(),
     pharaonicSlumberAltar(),
-    rivalProp('cult_rival_bloodedMask', RenderConfig.MODELS.cultRivalBloodedMask, 5.4, true, altarLight(0xff2a2a)),
+    bloodedMaskAltar(),
     // the lair's wards and snares, shared by every haeresis
     rivalWard(),
     rivalSnare(),
@@ -2135,6 +2137,59 @@ class ObjModels
 // the Pharaonic Slumber's altar: its greens breathe a slow bloom (its eyes and the spire eye's ray are
 // RivalLairDetail's and OrganFx3D's). GREEN measured in LINEAR off the built atlas, per triangle: the
 // gold and olive stone run 0..1.3, the bright runes, the spire eye and the dark green pillars and floor
+// the Blooded Mask's altar: three lamp families off its emissive map (art/models.json). rings of light
+// ripple out across the blood pool from where the stream lands, light runs down the stream into it,
+// and the split in the mask's face glows on a slow beat
+  static function bloodedMaskAltar():ObjModel
+    {
+      var m = rivalProp('cult_rival_bloodedMask', RenderConfig.MODELS.cultRivalBloodedMask, 5.4, true,
+        altarLight(0xff2a2a));
+      m.lamps = {
+        list: [
+          // the pool: rings out from the stream's landing spot
+          {
+            hue: 0x00ff00,
+            color: 0xd0141e,
+            glow: 2.0,
+            base: 0.2,
+            pulse: 0.3,
+            pulseRate: 0.05,
+            phase: 0.0,
+            run: 0.1,
+            runLen: 0.045,
+            runPeak: 1.0,
+            runAt: [ 0.0, -0.51, 0.16 ],
+          },
+          // the stream: bands sliding down it
+          {
+            hue: 0x0000ff,
+            color: 0xe01a22,
+            glow: 2.0,
+            base: 0.3,
+            pulse: 0.0,
+            pulseRate: 0.0,
+            phase: 0.0,
+            run: -0.3,
+            runLen: 0.06,
+            runPeak: 1.4,
+            runDir: [ 0.0, 1.0, 0.0 ],
+          },
+          // the mask's core
+          {
+            hue: 0xff0000,
+            color: 0xff2030,
+            glow: 2.5,
+            base: 0.55,
+            pulse: 0.5,
+            pulseRate: 0.07,
+            phase: 0.3,
+          },
+        ],
+        tol: 0.5,
+      };
+      return m;
+    }
+
 // ring 2..20 (25% of the surface), so 2.0..3.0 keys every green on it
   static function pharaonicSlumberAltar():ObjModel
     {

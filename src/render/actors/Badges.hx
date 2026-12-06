@@ -629,6 +629,7 @@ class Badges {
       if (key == 'bleeding') return '#f26a6a';    // red — blood
       if (key == 'blacknoise') return '#a45fe0';  // parasite purple — black noise
       if (key == 'sleep') return '#b6e04a';       // yellow-green — the Pharaonic Slumber's eye
+      if (key == 'bloodfed') return '#d4203c';    // deep crimson — the Blooded Mask's gift, apart from bleeding's red
       if (key == 'breaking') return '#f26a6a';    // danger-red — host close to collapsing (--text-color-alert)
       // cult pink — the player's own cult. pushed past --text-color-cultist (#fd97ff): lit + full glow +
       // tone mapping washed that to (252,183,240) on screen, this lands on the info hud's (254,154,250)

@@ -454,6 +454,13 @@ class UISvg
         '<path d="M3 13h6l-6 7h6"/><path d="M11 6h5l-5 6h5"/><path d="M17 2h4l-4 4h4"/></svg>';
     }
 
+// blood-fed: a hollow drop hanging point down, apart from bleeding's filled upright one (inline SVG effect glyph)
+  public static function effectBloodFed(): String
+    {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M12 3c4.5 5.5 6 8 6 11a6 6 0 0 1-12 0c0-3 1.5-5.5 6-11z" transform="rotate(180 12 12)"/></svg>';
+    }
+
 // host-status badge: interlocking rings (affinity / symbiosis bond)
   public static function badgeAffinity(): String
     {
@@ -559,6 +566,8 @@ class UISvg
             return badgeBreaking();
           case 'sleep':
             return effectSleep();
+          case 'bloodfed':
+            return effectBloodFed();
           case 'npc':
             return badgeNpc('#d98a10');            // timeline npc — saturated timeline amber (bloom desaturates toward accent #f7af46)
           case 'missiontarget':

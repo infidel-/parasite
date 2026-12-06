@@ -51,6 +51,8 @@ class GiveEffect extends GiveBase
             effect = new effects.Drunk(game, 10);
           case EFFECT_SLEEP:
             effect = new effects.Sleep(game, 10);
+          case EFFECT_BLOOD_FED:
+            effect = new effects.BloodFed(game, 10);
         }
       if (effect == null)
         {
@@ -68,7 +70,7 @@ class GiveEffect extends GiveBase
         EFFECT_PARALYSIS, EFFECT_SLIME, EFFECT_PANIC, EFFECT_CANNOT_TEAR_AWAY,
         EFFECT_CRYING, EFFECT_BERSERK, EFFECT_SMASH, EFFECT_BLEEDING,
         EFFECT_BLACK_NOISE, EFFECT_WHITE_POWDER, EFFECT_WITHDRAWAL, EFFECT_DRUNK,
-        EFFECT_SLEEP
+        EFFECT_SLEEP, EFFECT_BLOOD_FED
       ];
       var list = [];
       for (effect in all)

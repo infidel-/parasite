@@ -1451,6 +1451,7 @@ class RenderConfig {
     doorMetal: 'textures/city/door-metal.png',       // closed roll-up warehouse door (metal facade street faces)
     roofMetal: 'textures/city/roof-metal.png',       // metal warehouse gable-roof slopes (distinct from the wall)
     flame: 'textures/fx/flame.png',                  // burning-barrel flame sprite (chroma-keyed alpha)
+    goreTear: 'textures/fx/gore-tear.png',           // the Blooded Mask's flesh-tear flipbook, 2x2 frames in reading order
     // wall decals (alpha PNGs, bg removed). bullet holes are spawned dynamically on wall hits;
     // graffiti/posters/cracks are placed statically on bare walls at city build. missing files
     // fall back to a procedural canvas (opaque) until real art is supplied

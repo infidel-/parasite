@@ -24708,6 +24708,16 @@
    "field": "onHostDeath"
   },
   {
+   "s": "blood-fed",
+   "kind": "N",
+   "loc": [
+    "src/effects/BloodFed.hx"
+   ],
+   "vars": [],
+   "where": "BloodFed.init",
+   "field": "name"
+  },
+  {
    "s": "cannot tear away",
    "kind": "N",
    "loc": [
@@ -30714,6 +30724,18 @@
     "ai"
    ],
    "where": "RivalBaseOrganObject.slumberTurn"
+  },
+  {
+   "s": "Blood arcs out of the false altar and tears into {ai:the}, knitting the wounds shut as it feeds.",
+   "kind": "T",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "vars": [
+    "ai"
+   ],
+   "where": "RivalBaseOrganObject.bloodTurn",
+   "field": "log"
   },
   {
    "s": "{attacker:The} tries to shoot a spine at {target:the}, but misses.",

@@ -15,4 +15,5 @@ enum abstract _AIEffectType(String) to String from String
   var EFFECT_WITHDRAWAL = 'EFFECT_WITHDRAWAL';
   var EFFECT_DRUNK = 'EFFECT_DRUNK';
   var EFFECT_SLEEP = 'EFFECT_SLEEP';
+  var EFFECT_BLOOD_FED = 'EFFECT_BLOOD_FED';
 }

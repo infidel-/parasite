@@ -52,6 +52,14 @@ class CultConst
   public static inline var RIVAL_SLUMBER_SLEEP = 3;
   public static inline var RIVAL_SLUMBER_EVERY_MIN = 3;
   public static inline var RIVAL_SLUMBER_EVERY_MAX = 5;
+  // the Blooded Mask altar arcs blood into its nearest fighting defender every few turns: heals it and
+  // feeds its blows for a while
+  public static inline var RIVAL_BLOOD_REACH = 5;
+  public static inline var RIVAL_BLOOD_HEAL = 4;
+  public static inline var RIVAL_BLOOD_DAMAGE = 2;
+  public static inline var RIVAL_BLOOD_TURNS = 3;
+  public static inline var RIVAL_BLOOD_EVERY_MIN = 3;
+  public static inline var RIVAL_BLOOD_EVERY_MAX = 5;
   // snares laid on the way to the false altar
   public static inline var RIVAL_TRAPS = 2;
   // flesh, blood and bone each that wiping out a rival base brings to the player's base
