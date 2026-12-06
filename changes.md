@@ -17,6 +17,7 @@
 - art: the cult base grows flesh and pulsing vessels across its habitat floor
 - art: a habitat turns a cult pink once its base starts
 - audio: altars, wards, snares and base organs sound when struck and destroyed
+- audio: the Blooded Mask altar's blood arc has its own sound
 - audio: the Pharaonic Slumber altar's sleep ray has its own sound
 - audio: the university library has its own room sounds
 - console: `cult stage` sets up any cult stage in one command; `cu` is now `cult`, with readable subcommands (debug build)

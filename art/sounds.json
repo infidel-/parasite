@@ -4005,6 +4005,31 @@
       "last_outputs": [
         "cult/slumber-ray1.mp3"
       ]
+    },
+    "cult/blood-arc": {
+      "area": "cult",
+      "loop": false,
+      "lufs": -16,
+      "variants": [
+        {
+          "file": "cult/blood-arc-elevenlabs1-fixed.wav",
+          "model": "elevenlabs",
+          "endpoint": "fal-ai/elevenlabs/sound-effects/v2",
+          "prompt": "a thick dark syrupy liquid whooshing out of a basin through the air in an arc, a wet liquid swoosh, then a sudden wet squelching rip like tearing wet meat and a heavy splash, single event, underground brick chamber, realistic close sound effect, no music, no voices",
+          "duration": 2,
+          "seed": null,
+          "cost": 0.004,
+          "native_loop": false,
+          "generated": "2026-12-06T00:00",
+          "bakeoff": "bake-off 2026-12-06: elevenlabs/sonilo/cassette, losers in sounds-src/unused/cult",
+          "fix": "the raw take swells for 0.7 s (peak after the arc lands at 0.45 s) and peaks near 0 dBFS: unused/cult/blood-arc-elevenlabs1-raw.wav -> ffmpeg -af \"atrim=start=0.25,asetpts=PTS-STARTPTS,volume=-3dB,adeclip,afade=t=in:d=0.005,afade=t=out:st=1.6:d=0.15\" cult/blood-arc-elevenlabs1-fixed.wav"
+        }
+      ],
+      "last_converted": "2026-12-06T20:20:15",
+      "last_sig": "-16/128k/False/500/hp40x2",
+      "last_outputs": [
+        "cult/blood-arc1.mp3"
+      ]
     }
   }
 }
