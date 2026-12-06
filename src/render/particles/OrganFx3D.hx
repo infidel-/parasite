@@ -261,14 +261,20 @@ class OrganFx3D extends Particle3D {
                 actors.sparkBurst(cx + rayX, floor + render.particles.Sprites.SIZE * 0.4, cz + rayZ,
                   -dirX, -dirZ, 0, RAY_COL);
               }
-          // the blood lands: the defender's flesh tears open and throws a burst of drops
+          // the blood lands: the defender's flesh tears open, throws a burst of drops and sounds
           case BLOOD:
             if (was < ARC_T &&
                 t >= ARC_T)
               {
                 var ic = Const.bloodIcon('red');
-                BloodDrop3D.burst(particles, game, Math.round(col + 0.5 + rayX / CityConfig.CELL),
-                  Math.round(row + 0.5 + rayZ / CityConfig.CELL), dirX, dirZ, ic.row, ic.col, GORE_DROPS);
+                var tx = Math.round(col + 0.5 + rayX / CityConfig.CELL);
+                var ty = Math.round(row + 0.5 + rayZ / CityConfig.CELL);
+                BloodDrop3D.burst(particles, game, tx, ty, dirX, dirZ, ic.row, ic.col, GORE_DROPS);
+                game.scene.sounds.play('cult/flesh-tear', {
+                  x: tx,
+                  y: ty,
+                  always: true,
+                });
               }
           // rise from the ruin's height past full and back (an ease-out-back)
           case REPAIR:

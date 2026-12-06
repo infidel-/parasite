@@ -85,6 +85,19 @@ class PropGlow
       uTime.value += dtMs * RenderConfig.ANIM_SPEED / RenderConfig.BASE_MS;
     }
 
+// a marker hue as a max-normalised vector, in sRGB (gamma 1) or linear (gamma 2.2): the emissive map's
+// sample arrives in one or the other (the lamp families' note), so a match tries both
+  static function hueVec(hue:Int, gamma:Float):Vector3
+    {
+      var r = Math.pow(((hue >> 16) & 255) / 255.0, gamma);
+      var g = Math.pow(((hue >> 8) & 255) / 255.0, gamma);
+      var b = Math.pow((hue & 255) / 255.0, gamma);
+      var m = Math.max(r, Math.max(g, b));
+      if (m < 1e-5)
+        m = 1.0;
+      return new Vector3(r / m, g / m, b / m);
+    }
+
 // patch a mesh's material, tolerating a mesh that is not there yet and a prop that does not glow.
 // every glb-backed prop arrives through a loader callback, so its InstancedMesh is null for the first
 // frames — the same reason render.world.PropShader.patchMesh is called per frame rather than at build
@@ -235,6 +248,10 @@ class PropGlow
       // any lamp family that runs a band or sparkles: only then is the motion code emitted
       var hasM = (hasL && Lambda.exists(l.list, function(row) return row.run != null || row.sparkle != null));
       var hasT = (t != null);
+      var hasK = (hasT &&
+        t.holeHue != null);
+      var hasH = (hasT &&
+        (t.holes.length > 0 || hasK));
       // the shine's three optional terms: a ripple swirling the pool's vertices like water, emission
       // carried by the albedo (a fake light on the texture), and the shared flare. each is emitted only
       // when asked, so older rows stay byte-identical
@@ -262,20 +279,8 @@ class PropGlow
       if (hasL)
         for (row in l.list)
           {
-            var sr = ((row.hue >> 16) & 255) / 255.0;
-            var sg = ((row.hue >> 8) & 255) / 255.0;
-            var sb = (row.hue & 255) / 255.0;
-            var sm = Math.max(sr, Math.max(sg, sb));
-            if (sm < 1e-5)
-              sm = 1.0;
-            lampHue.push(new Vector3(sr / sm, sg / sm, sb / sm));
-            var lr = Math.pow(sr, 2.2);
-            var lg = Math.pow(sg, 2.2);
-            var lb = Math.pow(sb, 2.2);
-            var lm = Math.max(lr, Math.max(lg, lb));
-            if (lm < 1e-5)
-              lm = 1.0;
-            lampHueL.push(new Vector3(lr / lm, lg / lm, lb / lm));
+            lampHue.push(hueVec(row.hue, 1.0));
+            lampHueL.push(hueVec(row.hue, 2.2));
             lampCol.push(new Color(row.color).multiplyScalar(row.glow));
             lampBeat.push(new Vector4(row.base, row.pulse, row.pulseRate, row.phase));
             // absent is hue-only: a floor this low puts every texel past the 0.004 gate at 1
@@ -409,6 +414,8 @@ class PropGlow
         tarStars: { value: hasT ? t.stars : 0.0 },
         tarOoze: { value: hasT ? t.ooze : 0.0 },
         tarFlow: { value: hasT ? t.flow : 0.0 },
+        tarHoleHue: { value: hasK ? hueVec(t.holeHue, 1.0) : new Vector3() },
+        tarHoleHueL: { value: hasK ? hueVec(t.holeHue, 2.2) : new Vector3() },
         // the own light's height for PropLight.skipSelf, PropLights' own rule
         ownY: { value: hasO ? (m.light.y != null ? m.light.y : RenderConfig.PROP_LIGHT.yMul) : 0.0 },
         // black blood's own clock and odds, so the floor's splats and the portal's tar are one stuff
@@ -495,6 +502,7 @@ class PropGlow
           'uniform float propTarStarR;\n' +
           'uniform float propTarOoze;\n' +
           'uniform float propTarFlow;\n' +
+          (hasK ? 'uniform vec3 propTarHoleHue;\nuniform vec3 propTarHoleHueL;\n' : '') +
           'varying vec3 vTarO;\n' +
           'varying vec3 vTarV;\n' : '') +
         (hasO ?
@@ -863,7 +871,7 @@ class PropGlow
         '  }\n' +
         '  }\n' +
         '  }\n' +
-        '  #endif';
+        '  #endif\n';
       // THE TAR. Everything here is in one plane, the row's own (`flat`): swizzled so that .xy lies in
       // it and .z runs along its normal toward the camera, so the sheet and the floor piece share
       // every line below. BRACED, and the table loops are literal bounds, for the reasons above
@@ -900,6 +908,17 @@ class PropGlow
           // a thin violet lip just outside, the light of the far side catching the edge
           '    rim = max( rim, smoothstep( 0.85, 1.0, te ) * ( 1.0 - smoothstep( 1.0, 1.12, te ) ) );\n' +
           '  }\n') +
+        // the marker-keyed holes: the lamps' hue match (both colour spaces, the nearer wins, gated off
+        // black for the NaN), weighted by how much of the texel is marker so the crack's edge is soft
+        (!hasK ? '' :
+          '  #ifdef USE_EMISSIVEMAP\n' +
+          '  {\n' +
+          '  float hm = max( max( emissiveColor.r, emissiveColor.g ), emissiveColor.b );\n' +
+          '  if ( hm > 0.004 )\n' +
+          '    hole = max( hole, ( 1.0 - smoothstep( 0.15, 0.3, min( distance( emissiveColor.rgb / hm, propTarHoleHue ),\n' +
+          '      distance( emissiveColor.rgb / hm, propTarHoleHueL ) ) ) ) * min( hm / 0.3, 1.0 ) );\n' +
+          '  }\n' +
+          '  #endif\n') +
         '  tar *= 1.0 - hole;\n' +
         '  diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.003 ), tar );\n' +
         // the FILM: Blood.shimmerColor's hue, ping-ponging over teal -> violet -> magenta on Blood's
@@ -951,7 +970,7 @@ class PropGlow
         // the rim as the camera moves — the parallax is the whole of the "window" — while a flap of
         // the sheet only moves the fragment ALONG its own ray and finds the same star. each cell holds
         // at most one star, twinkling on a beat of its own, white-blue or warm
-        (t.holes.length == 0 ? '' :
+        (!hasH ? '' :
           '  diffuseColor.rgb *= 1.0 - hole;\n' +
           '  vec3 sd = normalize( tv );\n' +
           '  vec3 sky = vec3( 0.0 );\n' +
@@ -1093,6 +1112,8 @@ class PropGlow
               shader.uniforms.propTarStarR = u.tarStarR;
           shader.uniforms.propTarOoze = u.tarOoze;
           shader.uniforms.propTarFlow = u.tarFlow;
+          shader.uniforms.propTarHoleHue = u.tarHoleHue;
+          shader.uniforms.propTarHoleHueL = u.tarHoleHueL;
             }
           if (hasF)
             {
@@ -1178,7 +1199,7 @@ class PropGlow
           // the motion terms are emitted conditionally, so a row with them is a different source
           (hasM ? 'M' : '') +
           // the tar's two table counts, for the same reason: both are literal loop bounds
-          (hasT ? 'T' + t.pools.length + 'h' + t.holes.length : '') +
+          (hasT ? 'T' + t.pools.length + 'h' + t.holes.length + (hasK ? 'k' : '') : '') +
           (hasO ? 'O' : '') +
           (hasF ? 'F' : '');
       mat.needsUpdate = true;

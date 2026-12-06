@@ -557,6 +557,8 @@ typedef PropTar = {
                            // (a floor piece always does)
   flow:Float,              // how fast it slides, world units per BASE_MS. "slowly": a drop takes ~half
                            // a minute down a 4.8 sheet at 0.02
+  ?holeHue:Int,            // an emissive-map marker whose texels are holes too, in their painted
+                           // shape (a crack an ellipse would overpaint), or absent
 };
 
 // a live cord arcing from this prop to each AI it holds (objects.AreaObject.getLinkedAI). unlike
@@ -2138,8 +2140,8 @@ class ObjModels
 // RivalLairDetail's and OrganFx3D's). GREEN measured in LINEAR off the built atlas, per triangle: the
 // gold and olive stone run 0..1.3, the bright runes, the spire eye and the dark green pillars and floor
 // the Blooded Mask's altar: three lamp families off its emissive map (art/models.json). rings of light
-// ripple out across the blood pool from where the stream lands, light runs down the stream into it,
-// and the split in the mask's face glows on a slow beat
+// ripple out across the blood pool from where the stream lands and light runs down the stream into it.
+// the split in the mask's face is a window onto stars (PropTar.holeHue)
   static function bloodedMaskAltar():ObjModel
     {
       var m = rivalProp('cult_rival_bloodedMask', RenderConfig.MODELS.cultRivalBloodedMask, 5.4, true,
@@ -2174,18 +2176,23 @@ class ObjModels
             runPeak: 1.4,
             runDir: [ 0.0, 1.0, 0.0 ],
           },
-          // the mask's core
-          {
-            hue: 0xff0000,
-            color: 0xff2030,
-            glow: 2.5,
-            base: 0.55,
-            pulse: 0.5,
-            pulseRate: 0.07,
-            phase: 0.3,
-          },
         ],
         tol: 0.5,
+      };
+      // the split in the mask opens onto space: its ff0000 marker texels are a window onto the
+      // portal's parallax stars. nothing keyed as tar, so the film, glints and ooze stay off
+      m.tar = {
+        dark: 0.0,
+        flat: false,
+        pools: [],
+        holes: [],
+        film: 0.0,
+        glint: 0.0,
+        cell: 0.35,
+        stars: 2.0,
+        ooze: 0.0,
+        flow: 0.0,
+        holeHue: 0xff0000,
       };
       return m;
     }

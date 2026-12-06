@@ -4030,6 +4030,31 @@
       "last_outputs": [
         "cult/blood-arc1.mp3"
       ]
+    },
+    "cult/flesh-tear": {
+      "area": "cult",
+      "loop": false,
+      "lufs": -16,
+      "variants": [
+        {
+          "file": "cult/flesh-tear-elevenlabs1-fixed.wav",
+          "model": "elevenlabs",
+          "endpoint": "fal-ai/elevenlabs/sound-effects/v2",
+          "prompt": "a sudden wet squelching rip like pulling a thick wet leather strap apart, fibres stretching and snapping, a short wet splash after it, single event, underground brick chamber, realistic close foley sound effect, no music, no voices",
+          "duration": 1.5,
+          "seed": null,
+          "cost": 0.003,
+          "native_loop": false,
+          "generated": "2026-12-06T00:00",
+          "bakeoff": "bake-off 2026-12-06: elevenlabs/sonilo/cassette, losers in sounds-src/unused/cult (elevenlabs refused the raw-meat wording, so its prompt says a leather strap)",
+          "fix": "its rip starts 0.125 s in, after the blood lands: unused/cult/flesh-tear-elevenlabs1-raw.wav -> ffmpeg -af \"atrim=start=0.08,asetpts=PTS-STARTPTS,afade=t=in:d=0.005\" cult/flesh-tear-elevenlabs1-fixed.wav"
+        }
+      ],
+      "last_converted": "2026-12-07T01:28:29",
+      "last_sig": "-16/128k/False/500/hp40x2",
+      "last_outputs": [
+        "cult/flesh-tear1.mp3"
+      ]
     }
   }
 }

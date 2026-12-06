@@ -742,3 +742,22 @@ The user found the bead-streak arc unconvincing. It is now a mesh, like the cult
   compile. Keep the numbers literal in the shader string.
 
 Verdict: landed. Live at ANIM_SPEED 0.1: a solid wet arc with a glowing head, drained into the thug.
+
+## Blooded Mask split: marker-keyed tar holes onto stars (2026-12-07)
+
+The user wanted the mask's split to open onto the beyond like the summoning portal's eyes, not glow red.
+- `PropTar.holeHue` (optional): an emissive-marker hue whose texels are holes too, in their painted shape.
+  The portal's `holes` are ellipses in the box frame and would overpaint the mask around a jagged crack.
+- The match is the lamps' own: max-normalised emissive sample against the hue in sRGB and in linear
+  (`PropGlow.hueVec`, now shared with the lamp setup), nearer wins, `1 - smoothstep(0.15, 0.3, d)`,
+  weighted by `min(hm / 0.3, 1)` so the crack's antialiased edge stays soft. Gated `hm > 0.004` (NaN).
+- Inside the hole the existing tar terms run unchanged: diffuse zeroed, three parallax star planes off the
+  view ray, violet nebula and rim. `dark`, `film`, `glint`, `ooze` are 0, so nothing else turns to tar.
+- The mask core lamp family (ff0000) is gone; its marker texels now only key the hole. Program key gains
+  `k` so the hue-keyed tar compiles its own source.
+- Trap: the Blooded Mask is the first row with BOTH lamps and tar. The lamp block ended `#endif` with no
+  newline, so the tar's `{` landed on the directive line and the fragment failed to compile
+  (`'{' : unexpected token after conditional expression`). Fixed at the source.
+
+Verdict: landed. Live in a staged Blooded Mask raid: the split is a violet star window in its jagged
+shape, and the stars slide against the mask when the camera pans.
