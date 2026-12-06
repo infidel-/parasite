@@ -721,3 +721,24 @@ The Blooded Mask false altar gets lamps and a feed fx (`ObjModels.bloodedMaskAlt
 
 Verdict: landed. Live in a staged Blooded Mask raid at ANIM_SPEED 0.1: the arc lands on the thug, the
 flesh-tear frames play over its sprite, and it heals 4→8 under the inverted-drop badge.
+
+## Blooded Mask blood line: a lit tube, not bead streaks (2026-12-06)
+
+The user found the bead-streak arc unconvincing. It is now a mesh, like the cult base's vessels:
+- `render.particles.BloodTube` is a `TubeGeometry` (48 rings x 8, radius 0.045 cell) along a
+  CatmullRom through 9 points of `OrganFx3D.arc`. Its MeshStandardMaterial is dark wet red, roughness
+  0.2, with a faint emissive.
+- The shader patch is the `CultDetail.vessel` idea:
+  - `uv.x` (arc length 0..1) is clipped to [tail, head] by discard, so the line shoots out of the pool
+    and then drains into the defender;
+  - the ends taper to a point, displaced along `objectNormal`;
+  - 4 bulges flow down it (+45% radius, x2 emissive, `ARC_FLOW` 0.4 per BASE_MS).
+- One material per tube for its own span uniform. The cache key `bloodTube` is shared, so it is
+  warmed once in `SewerWarm`. It hangs off `Actors.actorGroup` (now public read) and is disposed in
+  `onDeath`.
+- Trap: a narrow `pow(.., 6)` bulge at x3.5 emissive read as candy stripes where the tube crossed the
+  sprite. Softened to `pow 3`, x2.
+- Trap: a `+` of a Haxe Float into GLSL prints `6`, not `6.0`, and an int times a float does not
+  compile. Keep the numbers literal in the shader string.
+
+Verdict: landed. Live at ANIM_SPEED 0.1: a solid wet arc with a glowing head, drained into the thug.

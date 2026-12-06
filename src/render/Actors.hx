@@ -71,7 +71,7 @@ typedef PickHit = {
 class Actors {
   var game:Game;
   var camera:PerspectiveCamera;                           // read live for billboard yaw (future)
-  var actorGroup:Group;                                   // scene group; shots attach their own meshes to it
+  public var actorGroup(default, null):Group;            // scene group; shots and fx attach their own meshes to it
 
   var sprites:Sprites;                                    // lit billboard/decal paint surface (quad pool + atlas cache)
   var beams:Beams;                                        // unlit additive bright-FX pool (gun tracers, muzzle flash)

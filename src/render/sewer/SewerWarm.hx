@@ -27,6 +27,8 @@ class SewerWarm
       CultDetail.warm(sc);
       // and a haeresis lair's: sigil, daub, candle and its flame (render.sewer.RivalLairDetail)
       RivalLairDetail.warm(sc);
+      // and the Blooded Mask altar's blood line (render.particles.BloodTube)
+      render.particles.BloodTube.warm(sc);
       // and the muzzle-flash point-light pool, for the SAME reason the city warm scene parks one:
       // Actors adds it to every real scene, tunnels included, and NUM_POINT_LIGHTS is in every lit
       // material's program key. without it the whole shell warms at 0 point lights and recompiles at

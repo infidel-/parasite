@@ -350,6 +350,12 @@ typedef RendererInfo = {
   public function getLength():Float;                              // total arc length, world units
 }
 
+// a tube swept along a curve (render.particles.BloodTube): uv.x runs 0..1 along it by arc length,
+// and each ring vertex's normal points straight out from the curve
+@:native("THREE.TubeGeometry") extern class TubeGeometry extends BufferGeometry {
+  public function new(path:CatmullRomCurve3, ?tubularSegments:Int, ?radius:Float, ?radialSegments:Int, ?closed:Bool);
+}
+
 @:native("THREE.MeshStandardMaterial") extern class MeshStandardMaterial {
   public function new(params:Dynamic);
   public var map:Texture;

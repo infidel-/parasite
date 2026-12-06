@@ -61,13 +61,14 @@ class OrganFx3D extends Particle3D {
   static inline var POOL_Y = 0.23;      // the pool the blood leaves, of the altar's height (its glb's pool centre)
   static inline var POOL_OUT = 0.11;    // and toward the camera from its axis, of a cell
   static inline var ARC_LIFT = 1.2;     // the arc's rise over the straight line, cells
-  static inline var ARC_BEADS = 16;     // soft streaks along the whole arc, flowing to the defender
+  static inline var ARC_POINTS = 9;     // points the arc's curve is laid through
+  static inline var ARC_FLOW = 0.4;     // the tube's bulges flowing down it, per BASE_MS
   static inline var GORE_SIZE = 1.3;    // the flipbook's size, of an actor sprite's (the art fills ~60% of its frame)
   static inline var GORE_OUT = 0.05;    // and toward the camera off the defender, of a cell (drawn over its sprite by order)
   static inline var GORE_ORD = 6;       // its draw order: over the actor sprites (Sprites.ORD_ACTOR)
   static inline var GORE_DROPS = 10;    // the blood burst the tear throws
-  static inline var ARC_CORE = 0xd0141e; // the blood line's core, deep red
-  static inline var ARC_HALO = 0x6a0610; // its glow, dark red
+  static inline var ARC_CORE = 0xd0141e; // the blood line's head glow, deep red
+  static inline var ARC_HALO = 0x6a0610; // the tear's glow, dark red
   // colours
   static inline var BLOOD_COL = 0x8c1c1c;
   static inline var SINEW_COL = 0xd04a78;
@@ -100,6 +101,8 @@ class OrganFx3D extends Particle3D {
   var rayZ:Float;
   var color:Int;                        // its chips: its own light's colour, or CHIP_COL
   var posed:Array<{ p:Models.InstancedProp, i:Int, base:Matrix4 }> = [];
+  var tube:BloodTube = null;            // the Blooded Mask's blood line, built on its first frame
+  var curve:CatmullRomCurve3 = null;    // and the arc it runs along
   static var goreTex:Array<Texture> = null; // the flesh-tear flipbook's four frames: shares of one sheet, each offset to its quarter
   var onDone:Void -> Void;              // runs when it ends, or null
 
@@ -446,30 +449,21 @@ class OrganFx3D extends Particle3D {
                 paint.sparks.glowQuad(e.x, e.y, e.z, cell * 0.8, RAY_COL, 0.9 * a);
                 paint.sparks.glowQuad(tx, ty, tz, cell * 0.7, RAY_HALO, 0.7 * a);
               }
-          // the blood line: beads flowing along the arc between its tail and its head, a glow on the head
-          // in flight, then the flesh tearing open on the defender in a flipbook over a red glow
+          // the blood line: a tube along the arc between its tail and its head, a glow on the head in
+          // flight, then the flesh tearing open on the defender in a flipbook over a red glow
           case BLOOD:
             var head = Math.min(1.0, t / ARC_T);
             var tail = Math.max(0.0, Math.min(1.0, (t - ARC_T) / DRAIN_T));
-            var seg = 1.0 / ARC_BEADS;
-            for (i in 0...ARC_BEADS)
+            if (tube == null)
               {
-                var k = (i + (t * 2.0) % 1.0) * seg;
-                if (k < tail ||
-                    k > head)
-                  continue;
-                var p = arc(k);
-                var q = arc(k + seg * 0.5);
-                var vx = q.x - p.x;
-                var vy = q.y - p.y;
-                var vz = q.z - p.z;
-                var len = Math.sqrt(vx * vx + vy * vy + vz * vz);
-                paint.sparks.streak(p.x, p.y, p.z, vx, vy, vz, len * 3.0, cell * 0.35, ARC_HALO, 0.35);
-                paint.sparks.streak(p.x, p.y, p.z, vx, vy, vz, len * 2.4, cell * 0.09, ARC_CORE, 0.85);
+                curve = new CatmullRomCurve3([ for (i in 0...ARC_POINTS) arc(i / (ARC_POINTS - 1)) ]);
+                tube = new BloodTube(curve);
+                actors.actorGroup.add(tube.mesh);
               }
+            tube.set(tail, head, t * ARC_FLOW);
             if (head < 1)
               {
-                var e = arc(head);
+                var e = curve.getPointAt(head);
                 paint.sparks.glowQuad(e.x, e.y, e.z, cell * 0.3, ARC_CORE, 0.6);
               }
             var g = (t - ARC_T) / GORE_T;
@@ -540,6 +534,8 @@ class OrganFx3D extends Particle3D {
         render.world.PropGlow.flash.value.w = 0;
       if (landed)
         game.scene.updateObjects3D();
+      if (tube != null)
+        tube.dispose();
       if (onDone != null)
         onDone();
     }
