@@ -15366,26 +15366,6 @@
    "field": "logsg"
   },
   {
-   "s": "The False Altar Razed",
-   "kind": "T",
-   "loc": [
-    "src/cult/Cult.hx"
-   ],
-   "vars": [],
-   "where": "Cult.onLeaveArea",
-   "field": "title"
-  },
-  {
-   "s": "The false altar lies in ruins behind you, its candles out and its heretics dead or scattered. The haeresis is broken, and its spoils go to the Sanctum.",
-   "kind": "T",
-   "loc": [
-    "src/cult/Cult.hx"
-   ],
-   "vars": [],
-   "where": "Cult.onLeaveArea",
-   "field": "text"
-  },
-  {
    "s": "{cult} gains a new burden: {effect}.",
    "kind": "T",
    "loc": [
@@ -22643,6 +22623,26 @@
    ],
    "where": "RivalAttack.initiateAction",
    "field": "name"
+  },
+  {
+   "s": "The False Altar Razed",
+   "kind": "T",
+   "loc": [
+    "src/cult/ordeals/RivalAttack.hx"
+   ],
+   "vars": [],
+   "where": "RivalAttack.onSuccess",
+   "field": "title"
+  },
+  {
+   "s": "The false altar lies in ruins, its candles out and its heretics dead or scattered. The haeresis is broken, and its spoils go to the Sanctum.",
+   "kind": "T",
+   "loc": [
+    "src/cult/ordeals/RivalAttack.hx"
+   ],
+   "vars": [],
+   "where": "RivalAttack.onSuccess",
+   "field": "text"
   },
   {
    "s": "Unmask the Heretics",

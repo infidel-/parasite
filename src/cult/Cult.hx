@@ -34,7 +34,6 @@ class Cult extends _SaveObject
   public var level: Int;
   public var base: CultBase;
   public var metamorphosisPhaseIComplete: Bool;
-  public var razedAreaID: Int; // a won raid's lair area: leaving it shows the razed altar's message
   var turnCounter: Int;
 
   public function new(g: Game)
@@ -77,7 +76,6 @@ class Cult extends _SaveObject
       level = 1;
       base = null;
       metamorphosisPhaseIComplete = false;
-      razedAreaID = -1;
       turnCounter = 0;
     }
 
@@ -1087,16 +1085,6 @@ class Cult extends _SaveObject
           if (!m.isCompleted)
             m.onLeaveArea(area);
       MetamorphosisPhaseI.checkHeld(this);
-      // leaving a won raid's lair: the false altar lies in ruins (the raid's ordeal is gone by now)
-      if (area.id == razedAreaID)
-        {
-          razedAreaID = -1;
-          game.message({
-            title: T('The False Altar Razed'),
-            text: T('The false altar lies in ruins behind you, its candles out and its heretics dead or scattered. The haeresis is broken, and its spoils go to the Sanctum.'),
-            img: 'event/rival_altar_destroyed',
-          });
-        }
       recalc();
       if (base != null)
         base.onLeaveArea();

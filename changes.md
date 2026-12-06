@@ -43,7 +43,7 @@
 - cult: the first metamorphosis sends a follower for the Necronomicon in the university library, past a librarian's elder sign
 - cult: the second metamorphosis is a three-stage ritual with a vision at each stage
 - cult: the Pharaonic Slumber altar's eye puts a nearby foe to sleep every few turns
-- cult: leaving a razed false altar's lair shows its own event
+- cult: razing a false altar shows its own event
 - debug: an object's debug tooltip shows a cult or lair structure's health
 - game: a parasite reborn after its final habitat shock leaves its host behind
 - game: a sleep effect: a sleeping host cannot act until it is struck or wakes up

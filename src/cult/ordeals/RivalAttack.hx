@@ -59,4 +59,14 @@ class RivalAttack extends Ordeal
           });
         }
     }
+
+// the raid is won: the false altar lies in ruins
+  override function onSuccess()
+    {
+      game.message({
+        title: T('The False Altar Razed'),
+        text: T('The false altar lies in ruins, its candles out and its heretics dead or scattered. The haeresis is broken, and its spoils go to the Sanctum.'),
+        img: 'event/rival_altar_destroyed',
+      });
+    }
 }
