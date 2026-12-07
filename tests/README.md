@@ -337,3 +337,5 @@ Otherwise it is *inferred* from the save's date against the `src/VERSION` histor
 | `facility-cult4-t162-v1.1` | 1.1 (inferred) | 3 | 162 | facility | *needs pickpocket* |
 | `region-facility-parasite-t158-v1.1` | 1.1 (inferred) | 3 | 158 | region, no host | *needs pickpocket* |
 | `habitat-computer-t265-v1.1` | 1.1 (made by the tests) | 3 | 265 | habitat, host | the timeline past USE_COMPUTER: the goal bot's game at that goal (`--run tutorial:SCENARIO_ALIEN_FIND_SHIP:6:4000 --save-at GOAL_USE_COMPUTER`) |
+| `l2-strong-t1-v1.2` | 1.2 (stated) | 3 | 1 | region, host | the L2 bot's strong start: `cult stage level1-max` (exactly one level 3, re-rolled until so) + a microhabitat, saves NOOB |
+| `l2-lean-t1-v1.2` | 1.2 (stated) | 3 | 1 | region, host | the L2 bot's lean start: `cult stage level1` (5 members, no gear) + one follower raised to level 3 + a microhabitat, saves NOOB |
