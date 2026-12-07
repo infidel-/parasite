@@ -25,8 +25,8 @@ Enter key reaching a button that `act()` had just focused, and self-lit quads re
 ## Running
 - **Messages:** `SendMessage`, the first line a self-contained summary. A worker started with `--remote-control` has a
   Remote Control twin under the same name: send to the local `[ref]` the refusal lists.
-- **Kick after every start or restart** (in reaper-control the startup prompt never arrived, four times out of four):
-  "Start: read docs/worker-loop.md (Worker) and '<brief>' and follow them; your job is Phase X."
+- **No kick message after a start or restart** (2026-12-08: "kick message is not needed"): `start-worker.sh` passes
+  the start prompt itself, and the brief's status line names the phase. (reaper-control needed one; this repo doesn't.)
 - **The controller reviews every phase before it is committed:** the diff against the brief and the CLAUDE.md code
   style, then the result in the live game. A wrong result goes back to the same worker with the cause and a concrete
   target, not to the user.
@@ -40,7 +40,7 @@ Enter key reaching a button that `act()` had just focused, and self-lit quads re
 ## Fresh workers
 - **A worker's context only grows** (reaper-control's reached ~255k and ~561k by a fifth phase), and every call
   resends it. At a phase boundary (committed, the worker holding): `tools/loop/worker-ctx [name]`; past about 100k,
-  `tools/loop/worker-restart [name]`, then the kick message. Never mid-phase: the half-done state isn't in the log.
+  `tools/loop/worker-restart [name]` (no kick needed). Never mid-phase: the half-done state isn't in the log.
 - `worker-restart` writes `/tmp/parasite-worker-restart-<name>` and stops the session; `start-worker.sh` loops on that
   flag and starts it again on the same brief in the same pane. A plain `/exit` ends it. It refuses a worker not started
   by `start-worker.sh` (stopping it would close the pane).
