@@ -269,6 +269,9 @@ class RivalBase extends Mission
       ai.updateData(data, 'on rival base spawn');
       ai.setCult(rival);
       BaseDefense.equipByLevel(ai, level);
+      // no radios: a defender left cultless by the altar's fall would call for backup
+      while (ai.inventory.has('radio'))
+        ai.inventory.remove('radio');
       ai.isAggressive = true;
       ai.isRelentless = true;
       ai.isGuard = true;

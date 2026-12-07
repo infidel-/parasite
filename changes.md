@@ -73,6 +73,7 @@
 - cult: a load no longer lets a new cult mission take an id already in use
 - cult: a mission target keeps its marker after a load
 - cult: a base defense stores only its own corpses and clears them off the floor
+- cult: haeresis lair defenders carry no radios, so a fallen altar's guards no longer call the police
 - cult: a rival base falls only once its defenders are dead too, and it pays out its remains
 - cult: a profane ordeal running out of time no longer makes the next ordeal skip its turn
 - cult: a summoned cultist taken over by the parasite grows organs on its own body
