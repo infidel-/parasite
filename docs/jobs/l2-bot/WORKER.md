@@ -1,6 +1,6 @@
 # L2 balancing bot (worker brief)
 
-**Status: Phase 0 now.** Phases done: none. (The controller updates this line at each phase boundary.)
+**Status: Phase 0 now.** Phases done: 1 (fixtures `l2-strong-t1-v1.2`, `l2-lean-t1-v1.2` in `tests/saves`, by the controller). (The controller updates this line at each phase boundary.)
 
 **Controller:** session `parasite-2 [a7871d]` (`ListAgents`; there is another `parasite-2`, so send to the `[a7871d]`
 ref). You are the worker: read `docs/worker-loop.md` § Worker first. **You never use CDP** (no `mcp__chrome-devtools__*`,
@@ -35,7 +35,7 @@ The user's decisions:
 - Same failure twice in a row: stop and tell the controller.
 
 ## Phase 0: combat and rebirth fixes (game code)
-Files: `src/ai/CommonLogic.hx`, `src/game/PlayerArea.hx`, `src/game/AreaGame.hx`, `src/game/Game.hx`,
+Files: `src/ai/CommonLogic.hx`, `src/const/Jobs.hx`, `src/game/PlayerArea.hx`, `src/game/AreaGame.hx`, `src/game/Game.hx`,
 `src/game/Player.hx` (only if needed), `src/cult/missions/BaseDefenseLogic.hx` (comment), `src/test/Scenarios.hx`,
 `tests/README.md`, `docs/relations.md`, `changes.md`.
 - **A missed player attack costs 2 AP, a hit 1.** `CommonLogic.logicAttack` calls `game.playerArea.actionPost()` on a
@@ -58,6 +58,17 @@ Files: `src/ai/CommonLogic.hx`, `src/game/PlayerArea.hx`, `src/game/AreaGame.hx`
     sewer missions (`SewerExit`), city-cell missions (strike, heresy kill, kill, persuade), the base habitat during a
     Base Defense. Report any that falls back to `findEmptyLocation`.
   - `BaseDefenseLogic.hx` ~98: the comment says rebirth walked the player out; make it true again.
+- **Duplicate job names** (`src/const/Jobs.hx`; the user approved the rename). `getJobInfo` reads `jobsByName`, which
+  keeps the LAST block holding a name, so a corporate L2 'operations director' counts as a combat L3 (it broke the
+  level-3 cap and Phase I's "exactly one L3"). Pairs, by block line: 'operations director' (corpo L2 ~907 / agent L3
+  ~1296), 'research assistant' (student L2 / scientist L1), 'paralegal' and 'legal secretary' (formalCivilian L2 /
+  lawfare civilian L1), 'site supervisor' (foreman L1 / security L2), 'lieutenant colonel' (police L3 / officer L2),
+  'intelligence officer' (agent L2 / officer L1), 'chief of staff' (political L3 / soldier L3), 'intelligence chief'
+  (police L3 / agent L3), 'field supervisor' (security L2 / agent L2), 'operations officer' (agent L2 / officer L2),
+  and 'cashier' twice in one block. Keep the name in the block whose meaning it fits best and give the other a new,
+  plausible, unique job title in the same register (e.g. 'covert operations director'); drop the in-block repeat.
+  List every rename in your report (the controller tells the user; the new `N()` strings get translated later).
+  Add a scenario `job-names`: no name in two blocks (every `names` entry maps back to its own block).
 - **Scenarios** (`src/test/Scenarios.hx`, register them like the others, and their `tests/README.md` lines):
   - `miss-cost`: a player attack forced to miss (find how other scenarios force a roll, or set the skill to 0 / use a
     target the roll can't hit) leaves `playerArea.ap` one lower, not two.
@@ -67,7 +78,7 @@ Files: `src/ai/CommonLogic.hx`, `src/game/PlayerArea.hx`, `src/game/AreaGame.hx`
 - **Docs:** `docs/relations.md` rebirth row (~82-88) and the line ~341 ("rebirth walks you out") and ~386: rebirth now
   stays in a mission area; add the invariant "a rebirth never leaves a mission area" to the invariants table (~523).
   `changes.md` under the current version (`src/VERSION`): Fixes `- game: a missed attack no longer costs a whole turn`;
-  Changes `- game: a parasite dying in a mission is reborn at the mission area's entrance` (list kept sorted).
+  Changes `- game: a parasite dying in a mission is reborn at the mission area's entrance`; Fixes `- cult: followers with a job name shared by two jobs no longer count at the wrong level` (list kept sorted).
 - Check: `cd src && make` passes with both new scenarios. Report: the logicAttack paths you checked, and the arrival
   each mission area type gets.
 
