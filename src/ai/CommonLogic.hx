@@ -270,8 +270,6 @@ class CommonLogic
               // set alerted state
               if (attacker.ai.state == AI_STATE_IDLE)
                 attacker.ai.setState(AI_STATE_ALERT, REASON_DAMAGE);
-              // post-action call
-              game.playerArea.actionPost();
             }
           return;
         }

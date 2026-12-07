@@ -7403,7 +7403,7 @@
    "where": "Jobs.initJobTable"
   },
   {
-   "s": "research assistant",
+   "s": "teaching assistant",
    "kind": "N",
    "loc": [
     "src/const/Jobs.hx"
@@ -7979,7 +7979,7 @@
    "where": "Jobs.initJobTable"
   },
   {
-   "s": "paralegal",
+   "s": "contracts paralegal",
    "kind": "N",
    "loc": [
     "src/const/Jobs.hx"
@@ -8024,7 +8024,7 @@
    "where": "Jobs.initJobTable"
   },
   {
-   "s": "legal secretary",
+   "s": "executive legal secretary",
    "kind": "N",
    "loc": [
     "src/const/Jobs.hx"
@@ -8700,6 +8700,15 @@
   },
   {
    "s": "lab technician",
+   "kind": "N",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "vars": [],
+   "where": "Jobs.initJobTable"
+  },
+  {
+   "s": "research assistant",
    "kind": "N",
    "loc": [
     "src/const/Jobs.hx"
@@ -9881,6 +9890,15 @@
    "where": "Jobs.initJobTable"
   },
   {
+   "s": "paralegal",
+   "kind": "N",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "vars": [],
+   "where": "Jobs.initJobTable"
+  },
+  {
    "s": "case researcher",
    "kind": "N",
    "loc": [
@@ -9900,6 +9918,15 @@
   },
   {
    "s": "court reporter",
+   "kind": "N",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "vars": [],
+   "where": "Jobs.initJobTable"
+  },
+  {
+   "s": "legal secretary",
    "kind": "N",
    "loc": [
     "src/const/Jobs.hx"
@@ -10605,7 +10632,7 @@
    "where": "Jobs.initJobTable"
   },
   {
-   "s": "lieutenant colonel",
+   "s": "police colonel",
    "kind": "N",
    "loc": [
     "src/const/Jobs.hx"
@@ -10632,7 +10659,7 @@
    "where": "Jobs.initJobTable"
   },
   {
-   "s": "intelligence chief",
+   "s": "criminal intelligence chief",
    "kind": "N",
    "loc": [
     "src/const/Jobs.hx"
@@ -10813,6 +10840,15 @@
   },
   {
    "s": "security coordinator",
+   "kind": "N",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "vars": [],
+   "where": "Jobs.initJobTable"
+  },
+  {
+   "s": "site security supervisor",
    "kind": "N",
    "loc": [
     "src/const/Jobs.hx"
@@ -11037,7 +11073,7 @@
    "where": "Jobs.initJobTable"
   },
   {
-   "s": "operations officer",
+   "s": "covert operations officer",
    "kind": "N",
    "loc": [
     "src/const/Jobs.hx"
@@ -11074,6 +11110,15 @@
   },
   {
    "s": "operations manager",
+   "kind": "N",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "vars": [],
+   "where": "Jobs.initJobTable"
+  },
+  {
+   "s": "field agent supervisor",
    "kind": "N",
    "loc": [
     "src/const/Jobs.hx"
@@ -11129,6 +11174,24 @@
   },
   {
    "s": "division chief",
+   "kind": "N",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "vars": [],
+   "where": "Jobs.initJobTable"
+  },
+  {
+   "s": "covert operations director",
+   "kind": "N",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "vars": [],
+   "where": "Jobs.initJobTable"
+  },
+  {
+   "s": "intelligence chief",
    "kind": "N",
    "loc": [
     "src/const/Jobs.hx"
@@ -11678,6 +11741,15 @@
    "where": "Jobs.initJobTable"
   },
   {
+   "s": "chief of the general staff",
+   "kind": "N",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "vars": [],
+   "where": "Jobs.initJobTable"
+  },
+  {
    "s": "lieutenant",
    "kind": "N",
    "loc": [
@@ -11706,6 +11778,15 @@
   },
   {
    "s": "staff officer",
+   "kind": "N",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "vars": [],
+   "where": "Jobs.initJobTable"
+  },
+  {
+   "s": "military intelligence officer",
    "kind": "N",
    "loc": [
     "src/const/Jobs.hx"
@@ -11750,7 +11831,25 @@
    "where": "Jobs.initJobTable"
   },
   {
+   "s": "lieutenant colonel",
+   "kind": "N",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "vars": [],
+   "where": "Jobs.initJobTable"
+  },
+  {
    "s": "executive officer",
+   "kind": "N",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "vars": [],
+   "where": "Jobs.initJobTable"
+  },
+  {
+   "s": "operations officer",
    "kind": "N",
    "loc": [
     "src/const/Jobs.hx"

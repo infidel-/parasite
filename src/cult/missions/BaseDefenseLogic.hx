@@ -95,7 +95,7 @@ class BaseDefenseLogic
     }
 
 // true when a wave was tracked and none of it is left in the area: attackers that vanished without
-// dying (rebirth walked the player out, an invaded one despawned). targetIDs shrinks only on a death,
+// dying (an invaded one despawned). targetIDs shrinks only on a death,
 // so the defense could never finish; the missions spawn a fresh wave instead
   public static function waveGone(game: Game, targetIDs: Array<Int>): Bool
     {

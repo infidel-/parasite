@@ -85,7 +85,9 @@ ones that call it.
   affinity loss, which matches the other voluntary sacrifice (`Habitat.putObject`).
 - Hidden: nurture points per host type; rebirth gives each improvement a 50% chance to lose a
   level, +9 turns, and the ovum loses a level; a host the parasite died in is left behind
-  (`Player.releaseHost`). Rebirth notifies nobody else. Pedia: impOvum.
+  (`Player.releaseHost`). Inside a mission area the parasite is reborn in that area, at
+  `AreaGame.entryLocation()`; elsewhere it goes to the ovum on the region map. Rebirth notifies nobody
+  else. Pedia: impOvum.
 
 **Habitat**: `game/Habitat.hx`, `objects/HabitatObject.hx` and the habitat organs
 - Owns energy balance, regen, watcher (S, as `AreaGame.habitat`).
@@ -338,7 +340,7 @@ area, no `removeAI`). All but D6 go through `AreaGame.removeAI`.
 | `Cult.onRemoveAI` → `AIData.updateData` | ✓ (D2) | ✓ | ✗ SAFE: flag cleared first | ✗ record kept, live copy lost |
 | custos `CultBase.onRemoveAI` | n/a (guards) | ✓ | n/a | ✗ |
 | mission target copies | ✗ SAFE: a mission target never despawns (`AI.checkDespawn` asks `AreaGame.isMissionTarget`; P2, fixed: it came back from its stale record) | ✗ SAFE: a mission area can't be left | n/a | n/a |
-| BaseDefense `targetIDs` | ✗ SAFE: a wave with none left alive is spawned anew (`BaseDefenseLogic.waveGone`; G8, fixed) | ✗ same (rebirth walks you out) | n/a | n/a |
+| BaseDefense `targetIDs` | ✗ SAFE: a wave with none left alive is spawned anew (`BaseDefenseLogic.waveGone`; G8, fixed) | ✗ SAFE: a rebirth stays in the mission area | n/a | n/a |
 | `Targeting.target` | ✓ `AreaGame.removeAI` (P9, fixed: a despawned target could still be attacked from its last tile) | ✓ | ✓ | n/a |
 | mod event | ✗ none exists (Neighbour ideas) | ✗ | ✗ | ✗ |
 
@@ -383,7 +385,7 @@ Only `cults[0]` gets enter/leave: SAFE, because rivals have no base, ordeals or 
 Leave checks, run by every exit object and `PlayerArea.leaveAreaAction`: `AreaGame.canLeave`
 (mission lock unless `Mission.canLeave`, `Goals.leaveAreaPre`), `Cult.leavePre` (each follower 10% death). The habitat exit
 also refuses with outsiders present; preserved AIs, the host and custodes are not outsiders (G4,
-fixed: custodes kept the player in the base habitat). `Game.beginRebirth` skips every check.
+fixed: custodes kept the player in the base habitat). `Game.beginRebirth` skips every check, which is why it never leaves a mission area.
 
 ### Habitat
 
@@ -521,6 +523,7 @@ body).
 |---|---|---|---|
 | a custos is never a host | host-death paths skip the custodes | `BaseCustosAI.canAttach` | no (structural) |
 | a mission area can't be left until its mission completes | mission targets never die on the region map | `AreaGame.canLeave` (not `Game.beginRebirth`) | no (structural) |
+| a rebirth never leaves a mission area | a raid garrison and a base defense wave outlive the player's death | `Game.beginRebirth` (`player.inMissionArea()` stays put at `AreaGame.entryLocation()`) | yes (`rebirth-mission`) |
 | the player cult is `cults[0]`; only it has a base, ordeals and missions | enter/leave notify only `cults[0]` | `Game.init`, `MetamorphosisPhaseII` | no |
 | every id counter is above every live id; mission ids are unique across all cults | lookups by id (`Ordeals.getMissionByID`, `AreaGame.getAIByID`, the base defense) | `Game.restartPre` resets, each `loadPost` raises, `Loader.rebuildAIDataMaxID` runs last | yes |
 | mission ids start at 1, so 0 is never a mission | `CultBase.initPost` reads a defense id of 0 as none | `Mission._maxID`, `Game.restartPre` | no |

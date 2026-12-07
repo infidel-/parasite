@@ -48,6 +48,7 @@
 - cult: the Pharaonic Slumber altar's eye puts a nearby foe to sleep every few turns
 - cult: razing a false altar shows its own event
 - debug: an object's debug tooltip shows a cult or lair structure's health
+- game: a parasite dying in a mission is reborn at the mission area's entrance
 - game: a parasite reborn after its final habitat shock leaves its host behind
 - game: a sleep effect: a sleeping host cannot act until it is struck or wakes up
 - game: the host's status effects keep running on the region map
@@ -80,11 +81,13 @@
 - cult: a team ambush set before the base grew no longer burns the base habitat
 - cult: custodes and spine turrets no longer attack the player's host or preserved hosts
 - cult: custodes no longer keep the player inside the base habitat
+- cult: followers with a job name shared by two jobs no longer count at the wrong level
 - cult: the Group's final team attacks the cult base instead of a habitat
 - cult: the second metamorphosis performed outside a habitat is refused instead of used up
 - game: a despawned AI no longer stays the attack target
 - game: a former NPC host reported dead after getting away stays dead
 - game: a host grown into a habitat organ no longer comes back as its NPC
+- game: a missed attack no longer costs a whole turn
 - game: a parasite attached to a host that gets killed falls off instead of crashing the invade
 - game: a parasite with no host on a spaceship slot no longer crashes
 - game: a save made on the region map keeps the host's organ growing

@@ -1635,13 +1635,6 @@ class PlayerArea extends _SaveObject
 
           return;
         }
-
-      // 10% chance of parasite receiving part of damage
-      var damage = __Math.damage({
-        name: 'transmit to parasite',
-        chance: 10,
-        val: (damage == 1 ? 1 : 2),
-      });
     }
 
 

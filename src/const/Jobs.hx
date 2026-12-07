@@ -152,7 +152,6 @@ class Jobs
             N('childcare worker'),
             N('home health aide'),
             N('personal care aide'),
-            N('cashier'),
             N('stocker'),
             N('packer'),
             N('meat packer'),
@@ -351,7 +350,7 @@ class Jobs
         {
           group: GROUP_CIVILIAN,
           type: 'student',
-          names: [ N('graduate student'), N('research assistant'), N('academy fellow') ],
+          names: [ N('graduate student'), N('teaching assistant'), N('academy fellow') ],
           level: 2,
           minIncome: 900,
           maxIncome: 1500,
@@ -507,12 +506,12 @@ class Jobs
             N('conference planner'),
             N('accountant'),
             N('admin assistant'),
-            N('paralegal'),
+            N('contracts paralegal'),
             N('insurance agent'),
             N('loan officer'),
             N('web developer'),
             N('support specialist'),
-            N('legal secretary'),
+            N('executive legal secretary'),
             N('executive assistant'),
             N('sales rep'),
             N('marketing specialist'),
@@ -1170,10 +1169,10 @@ class Jobs
             N('public safety director'),
             N('deputy chief'),
             N('police captain'),
-            N('lieutenant colonel'),
+            N('police colonel'),
             N('operations commander'),
             N('special operations overseer'),
-            N('intelligence chief'),
+            N('criminal intelligence chief'),
             N('federal marshal')
           ],
           level: 3,
@@ -1215,7 +1214,7 @@ class Jobs
             N('team leader'),
             N('field supervisor'),
             N('security coordinator'),
-            N('site supervisor')
+            N('site security supervisor')
           ],
           level: 2,
           minIncome: 3600,
@@ -1271,12 +1270,12 @@ class Jobs
             N('handler'),
             N('ops coordinator'),
             N('senior field agent'),
-            N('operations officer'),
+            N('covert operations officer'),
             N('intelligence officer'),
             N('special agent'),
             N('task force leader'),
             N('operations manager'),
-            N('field supervisor')
+            N('field agent supervisor')
           ],
           level: 2,
           minIncome: 9200,
@@ -1293,7 +1292,7 @@ class Jobs
             N('deputy director'),
             N('assistant director'),
             N('division chief'),
-            N('operations director'),
+            N('covert operations director'),
             N('intelligence chief'),
             N('field operations director'),
             N('executive director')
@@ -1418,7 +1417,7 @@ class Jobs
             N('military strategist'),
             N('operations general'),
             N('field marshal'),
-            N('chief of staff')
+            N('chief of the general staff')
           ],
           level: 3,
           minIncome: 28000,
@@ -1433,7 +1432,7 @@ class Jobs
             N('second lieutenant'),
             N('captain'),
             N('staff officer'),
-            N('intelligence officer'),
+            N('military intelligence officer'),
             N('signals officer'),
             N('logistics officer'),
             N('adjutant')

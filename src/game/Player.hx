@@ -281,9 +281,9 @@ class Player extends _SaveObject
       game.beginRebirth();
     }
 
-// leaves the host behind alive on a rebirth. in an area it stays there, groggy, and the rebirth's
-// area leave despawns it like any former host; on the region map (or with the area already being
-// left) it just walks off, and its NPC can be spawned again
+// leaves the host behind alive on a rebirth. in an area it stays there, groggy (a rebirth outside a
+// mission area then leaves the area, which despawns it like any former host); on the region map (or
+// with the area already being left) it just walks off, and its NPC can be spawned again
   function releaseHost()
     {
       if (game.location == LOCATION_AREA &&

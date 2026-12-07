@@ -342,6 +342,41 @@ class AreaGame extends _SaveObject
       _pathEngine = new aPath.Engine(this, width, height);
     }
 
+// finds the location where the player appears on entering this area (also where a rebirth in it lands)
+  public function entryLocation(): { x: Int, y: Int }
+    {
+      // at game start always appear on empty location
+      var loc = null;
+      if (typeID == AREA_MILITARY_BASE)
+        loc = findOutsideLocation();
+      else if (!info.isInhabited || game.turns == 0)
+        loc = findEmptyLocation();
+      else
+        {
+          // location is inhabited, find random exit object
+          var tmp = [];
+          for (o in _objects)
+            if (o.type == info.exit)
+              tmp.push(o);
+
+          if (tmp.length == 0)
+            {
+              trace('inhabited area with no ' + info.exit + ' objects, weird');
+              loc = findEmptyLocation();
+            }
+          else
+            {
+              var o = tmp[Std.random(tmp.length)];
+              loc = { x: o.x, y: o.y };
+              // the library's stairs stand over their sealed well: arrive beside them
+              if (!isWalkable(o.x, o.y))
+                loc = findEmptyLocationNear(o.x, o.y, 3);
+            }
+        }
+
+      return loc;
+    }
+
 // enter this area: generate if needed and update view
   public function enter()
     {
@@ -381,35 +416,7 @@ class AreaGame extends _SaveObject
       if (isHabitat && game.group.team != null)
         game.group.team.onEnterHabitat();
 
-      // find location to appear
-      // at game start always appear on empty location
-      var loc = null;
-      if (typeID == AREA_MILITARY_BASE)
-        loc = findOutsideLocation();
-      else if (!info.isInhabited || game.turns == 0)
-        loc = findEmptyLocation();
-      else
-        {
-          // location is inhabited, find random exit object
-          var tmp = [];
-          for (o in _objects)
-            if (o.type == info.exit)
-              tmp.push(o);
-
-          if (tmp.length == 0)
-            {
-              trace('inhabited area with no ' + info.exit + ' objects, weird');
-              loc = findEmptyLocation();
-            }
-          else
-            {
-              var o = tmp[Std.random(tmp.length)];
-              loc = { x: o.x, y: o.y };
-              // the library's stairs stand over their sealed well: arrive beside them
-              if (!isWalkable(o.x, o.y))
-                loc = findEmptyLocationNear(o.x, o.y, 3);
-            }
-        }
+      var loc = entryLocation();
 
       // recreate player host AI entity
       if (game.player.state == PLR_STATE_HOST)

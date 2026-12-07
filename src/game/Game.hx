@@ -536,10 +536,18 @@ class Game extends _SaveObject
         img: 'pedia/parasite'
       };
 
-      // move player to ovum in region mode
-      if (location == LOCATION_AREA)
-        setLocation(LOCATION_REGION);
-      playerRegion.moveTo(ovumObj.x, ovumObj.y, false);
+      // a mission area can't be left: reborn at its entrance. otherwise at the ovum in region mode
+      if (player.inMissionArea())
+        {
+          var loc = area.entryLocation();
+          playerArea.moveTo(loc.x, loc.y);
+        }
+      else
+        {
+          if (location == LOCATION_AREA)
+            setLocation(LOCATION_REGION);
+          playerRegion.moveTo(ovumObj.x, ovumObj.y, false);
+        }
 
       // repaint scene and show message
       scene.updateCamera();

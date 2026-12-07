@@ -164,6 +164,18 @@ class Scenarios
       start: 's11',
       run: rebirthArea,
     },
+    'rebirth-mission' => {
+      start: 'new+cult_stage_level2-rival-attack',
+      run: rebirthMission,
+    },
+    'miss-cost' => {
+      start: 's11',
+      run: missCost,
+    },
+    'job-names' => {
+      start: 'new',
+      run: jobNames,
+    },
   ];
   // the fixture with a cult base, standing in its habitat
   static inline var BASE = 'save/habitat-cult-base-t108-v0.21.json.gz';
@@ -307,7 +319,7 @@ class Scenarios
       return [];
     }
 
-// a team base defense whose wave vanished without dying (walked out and back in, as a rebirth does)
+// a team base defense whose wave vanished without dying (walked out and back in)
 // spawns a fresh wave, or it could never finish
   static function defenseWaveGone(game: Game, bot: Bot): Array<String>
     {
@@ -2460,6 +2472,91 @@ class Scenarios
       game.player.death('habitatShock');
       game.endRebirth();
       return rebornFree(game, npc);
+    }
+
+// the same death inside a mission area: the area can't be left, so the parasite is reborn at its
+// entrance, the garrison stays, and the ovum pays a level
+  static function rebirthMission(game: Game, bot: Bot): Array<String>
+    {
+      var errs = makeOvum(game, bot);
+      if (errs.length > 0)
+        return errs;
+      if (!bot.pressAction('enterMissionArea'))
+        return [ 'no way into the raid area from the region map' ];
+      var area = game.area;
+      var mission: cult.missions.RivalBase = cast game.cults[0].ordeals.getAreaMission(area);
+      // the garrison spawns on the area's first turn
+      bot.pressAction('skipTurn');
+      var garrison = @:privateAccess mission.rivalBaseDefenders().length;
+      if (garrison == 0)
+        return [ 'the raid area has no garrison' ];
+      game.player.death('habitatShock');
+      game.endRebirth();
+      if (game.location != LOCATION_AREA ||
+          game.area != area)
+        return [ 'reborn outside the raid area' ];
+      if (game.player.state != PLR_STATE_PARASITE)
+        errs.push('reborn as ' + game.player.state + ', not a free parasite');
+      var near = 999;
+      for (o in area.getObjects())
+        if (o.type == 'sewer_exit')
+          near = Std.int(Math.min(near, Math.max(Math.abs(o.x - game.playerArea.x), Math.abs(o.y - game.playerArea.y))));
+      if (near > 1)
+        errs.push('reborn ' + near + ' tiles from the nearest sewer exit');
+      var left = @:privateAccess mission.rivalBaseDefenders().length;
+      if (left != garrison)
+        errs.push('the garrison went from ' + garrison + ' to ' + left + ' with the rebirth');
+      if (game.player.evolutionManager.ovum.level != 0)
+        errs.push('the ovum is at level ' + game.player.evolutionManager.ovum.level + ', not 0');
+      return errs;
+    }
+
+// a player attack costs one action point whether it hits or misses
+  static function missCost(game: Game, bot: Bot): Array<String>
+    {
+      var host = game.player.host;
+      var loc = game.area.findEmptyLocationNear(game.playerArea.x, game.playerArea.y, 2);
+      var thug = game.area.spawnAI('thug', loc.x, loc.y);
+      if (!standBeside(game, thug.x, thug.y))
+        return [ 'no tile beside the target' ];
+      host.maxHealth = 100000;
+      var misses = 0;
+      for (i in 0...500)
+        {
+          // keep both alive and the host in breath so only the attack moves the action points
+          host.health = host.maxHealth;
+          host.energy = host.maxEnergy;
+          thug.maxHealth = 100000;
+          thug.health = thug.maxHealth;
+          game.playerArea.ap = 2;
+          var turns = game.turns;
+          game.playerArea.attackAction(thug, true);
+          if (game.playerArea.ap != 1 ||
+              game.turns != turns)
+            return [ 'attack ' + i + ' left ' + game.playerArea.ap + ' AP (turns ' + turns + ' -> ' + game.turns + '), not 1' ];
+          if (thug.health == thug.maxHealth)
+            misses++;
+          if (misses >= 3)
+            return [];
+        }
+      return [ 'no 3 misses in 500 attacks' ];
+    }
+
+// no job name sits in two job blocks, nor twice in one: the name map keeps the last block holding a name
+  static function jobNames(game: Game, bot: Bot): Array<String>
+    {
+      var errs = [];
+      for (list in @:privateAccess game.jobs.jobsByGroup)
+        for (info in list)
+          for (i in 0...info.names.length)
+            {
+              var name = info.names[i];
+              if (game.jobs.getJobInfo(name) != info)
+                errs.push('\'' + name + '\' in ' + info.type + ' L' + info.level + ' maps to another block');
+              if (info.names.indexOf(name) != i)
+                errs.push('\'' + name + '\' twice in ' + info.type + ' L' + info.level);
+            }
+      return errs;
     }
 
 // a rebirth left the parasite free and its old host's NPC unlinked
