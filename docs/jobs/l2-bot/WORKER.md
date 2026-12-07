@@ -1,6 +1,6 @@
 # L2 balancing bot (worker brief)
 
-**Status: Phase 0 now.** Phases done: 1 (fixtures `l2-strong-t1-v1.2`, `l2-lean-t1-v1.2` in `tests/saves`, by the controller). (The controller updates this line at each phase boundary.)
+**Status: Phase 2 now.** Phases done: 0 (a40c874b), 1 (fixtures `l2-strong-t1-v1.2`, `l2-lean-t1-v1.2` in `tests/saves`, by the controller). (The controller updates this line at each phase boundary.)
 
 **Controller:** session `parasite-2 [a7871d]` (`ListAgents`; there is another `parasite-2`, so send to the `[a7871d]`
 ref). You are the worker: read `docs/worker-loop.md` § Worker first. **You never use CDP** (no `mcp__chrome-devtools__*`,
@@ -98,8 +98,17 @@ Files: `src/test/Headless.hx`, `src/test/Bot.hx`, `tools/test.mjs`, root `Makefi
 - `tools/test.mjs`: tally kind `l2` (~104-108), parse `@stat` next to `@reach` (~118), `--report <file>` writing a
   markdown table per fixture × rival (n, median, p10, p90, win rate), and an `l2:PHASE2=N` reach gate (~157-160).
 - Root `Makefile`: `make l2 count=N` runs only the l2 batch on both fixtures.
-- Check: with `l2Goal` still returning null (random fallback) a run goes end to end and prints milestones and stats.
-(Detailed at the phase boundary.)
+- Fixtures: `save/l2-strong-t1-v1.2.json.gz` and `save/l2-lean-t1-v1.2.json.gz` (both NOOB saves, region map, a
+  habitat, exactly one L3). `--count` seeds per fixture; the step cap is the id's `<steps>` (default 6000).
+- The stats in this phase are the run-level ones you can read without the bot: turns to each milestone, money and
+  power at start/end, final cult size, rival info ids (`@stat run rival_combat <id>`, `@stat run rival_noncombat <id>`),
+  outcome (`wiped_all`, `lost_<reason>`, `stalled`, `cap`). Per-fight stats come in Phase 4; leave a single
+  `stat(kind, key, value)` helper in `l2Run` for them.
+- A stub `src/test/BotL2.hx` is Phase 3's; here `Bot.step` for policy `l2` just returns null so the random fallback
+  plays.
+- Check: `node tools/test.mjs --kind l2 --count 2` (or however the kind filter is spelled) runs 4 ids end to end, each
+  prints milestones + `@stat` lines, and `--report /tmp/x.md` writes a table. `cd src && make` still passes (the l2
+  suite is NOT in the quick cut).
 
 ## Phase 3: bot Phase I and II
 Files: ❔ `src/test/BotL2.hx`, `src/test/Bot.hx`.
