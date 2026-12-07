@@ -1582,6 +1582,38 @@ class Scenarios
             }
         }
       game.area.removeAI(sleeper);
+
+      // a Blooded Mask altar feeds a wounded alert defender in reach when its timer runs out: health,
+      // the blood-fed damage bonus, a new timer; a calm one and an already fed one go hungry
+      altarObj.rivalInfoID = CultConst.RIVAL_BLOODED_MASK;
+      var fed = game.area.spawnAI('thug', spot.x + 3, spot.y, false);
+      fed.setCult(rival);
+      fed.maxHealth = 20;
+      fed.health = 10;
+      game.area.addAI(fed);
+      altarObj.eyeTimer = 1;
+      altarObj.turn();
+      if (fed.effects.has(EFFECT_BLOOD_FED))
+        errs.push('the blooded mask altar fed a calm defender');
+      fed.setState(AI_STATE_ALERT);
+      altarObj.eyeTimer = 1;
+      altarObj.turn();
+      var bonus = (fed.effects.has(EFFECT_BLOOD_FED) ?
+        fed.effects.get(EFFECT_BLOOD_FED).damageMods(null)[0].val : 0);
+      if (fed.health != 10 + CultConst.RIVAL_BLOOD_HEAL ||
+          bonus != CultConst.RIVAL_BLOOD_DAMAGE)
+        errs.push('the blooded mask altar\'s feed left health ' + fed.health + ', damage bonus ' + bonus);
+      if (altarObj.eyeTimer < CultConst.RIVAL_BLOOD_EVERY_MIN ||
+          altarObj.eyeTimer > CultConst.RIVAL_BLOOD_EVERY_MAX)
+        errs.push('the blooded mask altar\'s next feed is ' + altarObj.eyeTimer + ' turns off');
+      var fedHP = fed.health;
+      altarObj.eyeTimer = 1;
+      altarObj.turn();
+      if (fed.health != fedHP)
+        errs.push('the blooded mask altar fed an already fed defender');
+      // a bare rival cultist is no member to lose (the ward's friend above)
+      fed.isCultist = false;
+      game.area.removeAI(fed);
       for (o in parts)
         game.area.removeObject(o);
       game.cults[0].ordeals.list.remove(holder);
