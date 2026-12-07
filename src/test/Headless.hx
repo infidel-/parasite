@@ -69,9 +69,11 @@ class Headless
   ];
   static var milestones = MILESTONES;
   // the bot policy play() uses when it is not the goal or random one (cult), and what it calls after
-  // every step (the cult run's own milestones)
+  // every step (the cult and l2 runs' own milestones)
   static var botPolicy: String = null;
   static var onStep: Void -> Void = null;
+  // set by onStep to end the run cleanly after the current step (the l2 run's last milestone)
+  static var stopRun = false;
   // the in-memory save slots the runs use
   static inline var FIXTURE_SLOT = 5;
   static inline var ROUNDTRIP_SLOT = 93;
@@ -162,6 +164,11 @@ class Headless
           cultRun(id, parts[1], Std.parseInt(parts[2]), Std.parseInt(parts[3]));
           return;
         }
+      else if (parts[0] == 'l2')
+        {
+          l2Run(id, parts[1], Std.parseInt(parts[2]), Std.parseInt(parts[3]));
+          return;
+        }
       else if (parts[0] == 'scenario')
         scenario(parts[1], Std.parseInt(parts[2]));
       else
@@ -200,6 +207,7 @@ class Headless
           suite != 'loc' &&
           suite != 'endgame' &&
           suite != 'cult' &&
+          suite != 'l2' &&
           suite != 'scenario' &&
           suite != 'tutorial' &&
           suite != 'timeline')
@@ -281,6 +289,13 @@ class Headless
                 f.indexOf('city-medium-cult8') > 0) f ])))
           for (i in 0...(st.indexOf('save/') == 0 ? 3 : count))
             ids.push('cult:' + st + ':' + (seed0 + i) + ':2000');
+      // the l2 balancing bot from the level 2 fixtures, on request only (not in the soak: it plays up to
+      // 6000 steps a run). --count seeds per fixture, --steps the cap
+      if (suite == 'l2')
+        for (st in (start != null ? start.split(',') : [ for (f in saves)
+            if (f.indexOf('save/l2-') == 0) f ]))
+          for (i in 0...intArg('--count', 3))
+            ids.push('l2:' + st + ':' + (seed0 + i) + ':' + intArg('--steps', 6000));
       return ids;
     }
 
@@ -532,6 +547,9 @@ class Headless
                 reached: reached,
               };
             }
+          // the l2 runs read the game's own roll breakdowns (the gray INFO lines)
+          if (botPolicy == 'l2')
+            game.config.extendedInfo = true;
           bot = new Bot(game, seed, (botPolicy != null ? botPolicy : goal != null ? 'goal' : 'random'));
           // the start itself holds the invariants: a load restores counters and links before any step
           var broken = bot.check();
@@ -547,6 +565,7 @@ class Headless
           step = 0;
           while (step < steps &&
               step != stopAt &&
+              !stopRun &&
               (goal == null ||
                !game.goals.completed(goal)))
             {
@@ -784,6 +803,187 @@ class Headless
         '\n    last log: ' + logTail(8).join(' | '));
       exit(EXIT_STALLED);
     }
+
+// the l2 balancing bot from a level 2 fixture (a cult before Metamorphosis I), to both rivals wiped, the
+// game over or the step cap. Its milestones are the cult's own, read off the game after every step
+// (turn of the first time each held); the run's numbers go out as `@stat <kind> <key> <value>` lines
+// that tools/test.mjs pools into reports/l2-balance.md. Exits 0 on a wipe of both rivals, EXIT_STALLED
+// otherwise (tallied, not failed): only a broken invariant or a throw fails a run
+  static function l2Run(id: String, start: String, seed: Int, steps: Int)
+    {
+      botPolicy = 'l2';
+      milestones = [];
+      var reached = new Map<String, Int>();
+      var order: Array<String> = [];
+      var rivals = new Map<Int, cult.RivalCult>();
+      var wiped = new Map<Int, Bool>();
+      var rebirths = 0;
+      var inRebirth = false;
+      var begun: { turn: Int, money: Int, power: Int, res: Int } = null;
+      var mark = function(name: String)
+        {
+          if (!reached.exists(name))
+            {
+              reached[name] = game.turns;
+              order.push(name);
+            }
+        };
+      // the members' power, and the spendable power resources, over all six kinds (money apart)
+      var powerOf = function(p: _CultPower): Int
+        {
+          return p.combat + p.media + p.lawfare + p.corporate + p.political + p.occult;
+        };
+      onStep = function() {
+        var c = game.cults[0];
+        if (begun == null)
+          begun = { turn: game.turns, money: c.resources.money, power: powerOf(c.power), res: powerOf(c.resources) };
+
+        // the metamorphoses: an ordeal up, the library entered, the ordeal done
+        for (o in c.ordeals.list)
+          {
+            if (Std.isOfType(o, cult.ordeals.MetamorphosisPhaseI))
+              mark('PHASE1_START');
+            else if (Std.isOfType(o, cult.ordeals.MetamorphosisPhaseII))
+              mark('HABITAT');
+            else if (Std.isOfType(o, cult.ordeals.RivalAttack))
+              mark('RAZE');
+            // a raid's altar down (its mission outlives the area until the rival's people are dead too)
+            for (m in o.missions)
+              if (Std.isOfType(m, cult.missions.RivalBase))
+                {
+                  var raid: cult.missions.RivalBase = cast m;
+                  for (organ in raid.organs)
+                    if (organ.type == RIVAL_SANCTUM &&
+                        organ.health <= 0)
+                      mark('ALTAR_DOWN');
+                }
+          }
+        if (game.player.inMissionArea())
+          {
+            var m = c.ordeals.getAreaMission(game.area);
+            if (Std.isOfType(m, cult.missions.Necronomicon))
+              mark('LIBRARY');
+            else if (Std.isOfType(m, cult.missions.RivalBase))
+              mark('RAID_IN');
+          }
+        if (c.metamorphosisPhaseIComplete)
+          {
+            mark('PHASE1_START');
+            mark('PHASE1');
+          }
+        if (c.level >= 2)
+          {
+            mark('HABITAT');
+            mark('PHASE2');
+          }
+
+        // the rivals: researched, razed, wiped (a wiped rival leaves game.cults, so each is remembered)
+        for (r in game.getRivalCults())
+          {
+            rivals[r.id] = r;
+            for (n in 1...4)
+              if (r.rivalRevealedLevel >= n)
+                mark('REVEALED_' + n);
+          }
+        var all = true;
+        for (r in rivals)
+          {
+            if (r.state == CULT_STATE_DEAD ||
+                game.cults.indexOf(r) < 0)
+              {
+                wiped[r.id] = true;
+                mark('WIPED_' + r.rivalInfoID);
+              }
+            else all = false;
+          }
+        if (Lambda.count(rivals) >= 2 &&
+            all)
+          {
+            mark('WIPED_ALL');
+            stopRun = true;
+          }
+
+        // losses: a rebirth, the cult dead (the run is over, the game goes on without it)
+        if (game.state == GAMESTATE_REBIRTH &&
+            !inRebirth)
+          {
+            rebirths++;
+            mark('REBIRTH');
+          }
+        inRebirth = (game.state == GAMESTATE_REBIRTH);
+        if (c.state == CULT_STATE_DEAD)
+          {
+            mark('LOST_cultDead');
+            stopRun = true;
+          }
+      };
+      var res = play(start, seed, steps, -1, null);
+      if (res.failure != null)
+        {
+          fail(seed, 'at step ' + res.step + ' (turn ' + game.turns + '): ' + res.failure +
+            '\n    replay: make test args="--run ' + id + '"' +
+            '\n    last steps: ' + res.trail.join(' | ') +
+            '\n    last log: ' + logTail(8).join(' | '));
+          finish(id);
+          return;
+        }
+
+      // how it ended: both rivals wiped, the game lost (the reason from the finish text), the cult
+      // dead, the bot out of things to do, or the step cap
+      var outcome = 'cap';
+      if (reached.exists('WIPED_ALL'))
+        outcome = 'wiped_all';
+      else if (game.state == GAMESTATE_FINISH)
+        {
+          var reason = 'unknown';
+          var tail = logTail(3).join(' ');
+          for (k in @:privateAccess Game.deathText.keys())
+            if (tail.indexOf(~/<[^>]*>/g.replace(@:privateAccess Game.deathText[k], '')) >= 0)
+              reason = k;
+          outcome = 'lost_' + reason;
+          mark(reason == 'corNefandum' ? 'DEFENSE_LOST' : 'LOST_' + reason);
+        }
+      else if (reached.exists('LOST_cultDead'))
+        outcome = 'lost_cultDead';
+      else if (res.step < steps)
+        outcome = 'stalled';
+      var c = game.cults[0];
+      log('@milestones ' + order.join(','));
+      for (n in order)
+        log('@reach ' + n + ' ' + reached[n]);
+      stat('run', 'outcome', outcome);
+      stat('run', 'steps', res.step);
+      stat('run', 'turns', game.turns);
+      stat('run', 'rebirths', rebirths);
+      if (begun != null)
+        {
+          stat('run', 'turn_start', begun.turn);
+          stat('run', 'money_start', begun.money);
+          stat('run', 'power_start', begun.power);
+          stat('run', 'res_start', begun.res);
+        }
+      stat('run', 'money_end', c.resources.money);
+      stat('run', 'power_end', powerOf(c.power));
+      stat('run', 'res_end', powerOf(c.resources));
+      stat('run', 'members_end', c.members.length);
+      for (r in rivals)
+        stat('run', (r.rivalTactic == RIVAL_COMBAT ? 'rival_combat' : 'rival_noncombat'), r.rivalInfoID);
+      if (outcome == 'wiped_all')
+        {
+          exit(0);
+          return;
+        }
+      log('l2 ' + id + ': ' + outcome + ' at turn ' + game.turns + ' (' + game.state + ', player ' + game.player.state +
+        ')\n    replay: make test args="--run ' + id + '"' +
+        '\n    last steps: ' + res.trail.join(' | ') +
+        '\n    last log: ' + logTail(8).join(' | '));
+      exit(EXIT_STALLED);
+    }
+
+// one balancing number of an l2 run, for the runner's report: kind (run, raid, defense, strike, heresy,
+// library), key (the rival's info id inside it where it applies) and a number or word
+  static function stat(kind: String, key: String, value: Any)
+    log('@stat ' + kind + ' ' + key + ' ' + value);
 
 // play a few random steps from a start point, then save, load that save and save again: anything
 // a save does not carry, or a load changes, shows up as a difference between the two

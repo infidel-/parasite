@@ -58,7 +58,7 @@ class Bot
   var game: Game;
   var rng: Void -> Float;
   public var trail: Array<String>; // the last TRAIL steps taken, newest last
-  public var policy: String; // random, goal (the tutorial, the timeline, the habitat, the endgame), or cult (ordeals and profane missions); random where it has no say
+  public var policy: String; // random, goal (the tutorial, the timeline, the habitat, the endgame), cult (ordeals and profane missions) or l2 (the balancing bot); random where it has no say
   var walkFailed = false; // the goal policy's last walk had no path: hand the next step to random
   var fled: game.AreaGame = null; // the area the goal policy last fled, not to be entered again straight away
   var opened = ''; // the window the goal policy last opened, and the turn it did (one try a turn each)
@@ -100,7 +100,8 @@ class Bot
       if (list.length == 0)
         return false;
       var o = (policy == 'goal' ? goal(list) :
-        policy == 'cult' ? cultGoal(list) : null);
+        policy == 'cult' ? cultGoal(list) :
+        policy == 'l2' ? l2Goal(list) : null);
       // a step a goal policy leaves to chance never leaves the host: that walked a bare parasite
       // into a lab's guards, the way the timeline past the computer went on. nor does it probe the
       // abducted target on the way to the ship: a probe costs the host health, and the target dying
@@ -969,6 +970,13 @@ class Bot
         return find(list, 'skipTurn');
       talkTo = ai;
       return find(list, 'converseMenu');
+    }
+
+// the l2 balancing policy (cult level 2 from a fixture to both rivals wiped): null until Phase 3
+// writes it, which leaves every step to the random fallback
+  function l2Goal(list: Array<_BotOption>): _BotOption
+    {
+      return null;
     }
 
 // the cult policy: the Cult window worked (a running ordeal funded, else a new one started), cult

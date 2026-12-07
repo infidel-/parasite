@@ -1,6 +1,6 @@
 # L2 balancing bot (worker brief)
 
-**Status: Phase 2 now.** Phases done: 0 (a40c874b), 1 (fixtures `l2-strong-t1-v1.2`, `l2-lean-t1-v1.2` in `tests/saves`, by the controller). (The controller updates this line at each phase boundary.)
+**Status: Phase 3 now.** Phases done: 2 (harness), 0 (a40c874b), 1 (fixtures `l2-strong-t1-v1.2`, `l2-lean-t1-v1.2` in `tests/saves`, by the controller). (The controller updates this line at each phase boundary.)
 
 **Controller:** session `parasite-2 [a7871d]` (`ListAgents`; there is another `parasite-2`, so send to the `[a7871d]`
 ref). You are the worker: read `docs/worker-loop.md` § Worker first. **You never use CDP** (no `mcp__chrome-devtools__*`,
@@ -111,8 +111,29 @@ Files: `src/test/Headless.hx`, `src/test/Bot.hx`, `tools/test.mjs`, root `Makefi
   suite is NOT in the quick cut).
 
 ## Phase 3: bot Phase I and II
-Files: ❔ `src/test/BotL2.hx`, `src/test/Bot.hx`.
-(Detailed at the phase boundary.)
+Files: ❔ `src/test/BotL2.hx`, `src/test/Bot.hx`, `src/test/Headless.hx` (only for milestones/stats), `tests/README.md`,
+`docs/jobs/l2-bot/LOG.md`.
+- `BotL2` holds the `Bot` (pass it in) and does the policy; `Bot.l2Goal` becomes a one-line delegate. Make the Bot
+  helpers it needs reachable (public or `@:allow(test.BotL2)`), do not copy them.
+- **First: the host problem Phase 2 surfaced.** Random play loses the cult in 10-30 turns: the player rides the cult
+  LEADER, every host's energy drains each turn (`Player.turn` ~157-170, `__Math.hostEnergyPerTurn`), and the leader's
+  death is `Cult.destroy()`. Read how a player keeps a cult alive in practice: what happens to the leader when the
+  parasite leaves it (in an area, then on leaving the area; does the member survive as data?), whether energy comes back
+  anywhere (habitat, nutrients), and whether the leader can be re-ridden. Report the facts before writing the policy,
+  then make the bot do what a careful player does (most likely: get off the leader somewhere safe early and play on
+  ordinary hosts, swapping a host before it expires). Losing the cult is a real outcome only when a fight causes it.
+- **Phase I:** Initiate `metamorphosisPhaseI` (cult window, `initiateOrdeal` submenu), then let a cult turn pass (the
+  ordeal offers nothing before), travel to the library marker on the region map, `enterMissionArea` (or `enterArea`),
+  deal with the librarian (kill it, or approach the lectern out of its 3-cell sign range while possible; a parasite
+  cannot attach to it while it holds the sign), `get` the book next to the lectern (the host must be human and have
+  room), leave by the stairs (`leaveArea`). Reference: `Scenarios.phase1Library`, `takeBook`, `leaveByStairs`.
+- **Phase II:** `enterHabitat`, Initiate `metamorphosisPhaseII`, then its ordeal entry's `channelRitual` 3 times,
+  answering each vision CHOICE window. Reference: `Scenarios.phase2Ritual`.
+- Weapons: learn the host's unlearned weapon once (`learn.<id>`) when the host carries one.
+- After PHASE2 the policy may return null (Phase 4 takes it from there); stop the run at PHASE2 for this phase's check
+  if that is simplest, behind a flag Phase 4 removes.
+- Check: `node tools/test.mjs --suite l2 --count 10` on both fixtures: most runs reach PHASE2; every run that doesn't
+  has its stall explained in the log (milestone reached, trail). `cd src && make` passes.
 
 ## Phase 4: L2 loop and fights, combat rival
 ## Phase 5: both rivals and the endgame

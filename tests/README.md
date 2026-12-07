@@ -9,12 +9,13 @@ states, broken invariants and saves that do not survive a load.
 | `make test` | the full soak: every suite, 20 seeds, 1000 steps (580 runs, ~135 s on 6 cores) |
 | `make test args="--suite fuzz --start s21 --count 50"` | one suite, chosen start points and seeds |
 | `make test args="--run <id>"` | replay ONE run: the id a failure prints |
+| `make l2 count=N [steps=6000]` | the L2 balancing bot (suite `l2`) from both `l2-*` fixtures, N seeds each, and its tables in `reports/l2-balance.md` (not part of the soak or the quick cut) |
 
-Arguments are `--suite all|smoke|fuzz|compat|roundtrip|continue|loc|tutorial|timeline|endgame|cult|scenario`, `--start new,s1,save/<file>`
+Arguments are `--suite all|smoke|fuzz|compat|roundtrip|continue|loc|tutorial|timeline|endgame|cult|l2|scenario`, `--start new,s1,save/<file>`
 (a start is `new`, `sandbox`, `mods`, a preset or a fixture, then console commands chained with `+`,
 `_` for a space: `s1+cult_stage_level1`, `new+cult_stage_level2-rival-attack`; `cult stage` runs whatever earlier
 stage is missing, so one command reaches any cult state),
-`--seed N`, `--count N`, `--steps N`, and for the tutorial `--goal GOAL_X` (default
+`--seed N`, `--count N`, `--steps N`, `--report FILE` (the l2 suite's markdown tables), and for the tutorial `--goal GOAL_X` (default
 `SCENARIO_ALIEN_FIND_SHIP`, quick `GOAL_TRAVEL_EVENT`) and `--reach GOAL=N,...` (`kind:GOAL=N`
 counts that kind's runs alone, as `timeline:PROGRESS_TIMELINE=1`), `--save-at GOAL`
 (write the game the moment a goal run reaches that goal, to `tests/out/`, the makings of a fixture). Add `--full` to print a known failure's whole report, `--stop N` to
@@ -206,6 +207,7 @@ base, the rival base, cult8):
 | `continue` | the 11 presets and the console cult × 3 seeds (quick: `s1`, `s2`) | random play to step 30, on to the first quiet step (no walk, region trip, repeated action or window under way), save. Then 100 steps on a second seed, and save. A fresh process loads the quiet save and plays the same 100 steps: the two last saves must match |
 | `loc` | `fr`, `de` and `pseudo` × the new games and presets (quick: `fr` and `de` from `s1`, `pseudo` from `s2`) | random play in that language (`loc:<code>:<start>:<seed>:<steps>`, served to Loc by `host.lang`), then its English twin (`loc:en:…`): the two saves must match, apart from the log, because a save holds English keys only. The soak lists the strings a run met with no translation |
 | `endgame` | `s3` and `s31` × seeds (soak only) | the goal policy to the end of the game; fails when no run reaches FINISH (`--reach FINISH=1`) |
+| `l2` | `tests/saves/l2-*` (a level 1 cult before Metamorphosis I) × `--count` seeds (default 3), `--steps` cap (default 6000); explicit `--suite l2` or `make l2` only | the balancing bot, id `l2:save/<fixture>:<seed>:<steps>`: plays to both rivals wiped, the game over, the cult dead or the cap, with the game's INFO roll lines on. Prints `@milestones`/`@reach <NAME> <turn>` (PHASE1_START, LIBRARY, PHASE1, HABITAT, PHASE2, REVEALED_1..3, RAZE, RAID_IN, ALTAR_DOWN, WIPED_<rival info id>, WIPED_ALL, REBIRTH, DEFENSE_LOST, LOST_<reason>) and `@stat <kind> <key> <value>` lines (kind `run` today: outcome, steps, turns, rebirths, money/power/res at start and end, members_end, `rival_combat`/`rival_noncombat` info ids; `Headless.stat` is the one place a later phase adds fight stats). Exit 0 on `WIPED_ALL`, 4 otherwise (tallied, never failed); an invariant break or throw fails as everywhere. `--report` pools every `@stat` per fixture: outcomes, milestone turns (n, median, p10, p90), rivals (n, win rate, turns to wipe) and every numeric stat. A gate: `--reach l2:PHASE2=N`. Until the bot's policy exists (Phase 3) the random fallback plays and the cult dies in ~20 turns |
 | `cult` | the console cult × seeds, the cult fixtures × 3 (soak only) | the cult policy; fails when no run sees a profane ordeal over (`--reach PROFANE_DONE=1`) |
 | `tutorial` | new games × seeds (twice the seeds in the soak), the GOAL policy | works through the tutorial, the timeline and the habitat to `--goal`; the suite fails when fewer runs than `--reach` reach a gated milestone (default one run each for LEARN_NPC, CREATE_HABITAT and USE_COMPUTER; quick, TRAVEL_EVENT). The soak prints each milestone's reach and min/median/max turns |
 | `timeline` | the `habitat-computer` fixture × seeds, as is and with event 11 learned by console (soak only) | the GOAL policy on from USE_COMPUTER, to PROGRESS_TIMELINE and FIND_SHIP, tallied apart (`timeline`, `timeline+11`); fails when no plain run completes event 11's note (`--reach timeline:PROGRESS_TIMELINE=1`; measured 3 of 20). The event-11 runs have no gate: one of 20 finds the ship |

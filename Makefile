@@ -5,7 +5,7 @@ include env
 # stop before any command if env lost a key: an empty path would turn "$(X)/" into "/"
 $(foreach k,HAXE_PORT BUILD OBSIDIAN_REPORTS RELEASE_KIT,$(if $($(k)),,$(error env: $(k) is empty)))
 
-.PHONY: game-debug testmod main test fixture report loc loc-probe loc-build mod-sdk steam-docs steam-vdf steam-upload steam-demo-upload itch-zips itch-push soviet soviet-preview sshot reload reload-load git-diff tex adopt model-deps models model-export ai gen sounds entities
+.PHONY: game-debug testmod main test l2 fixture report loc loc-probe loc-build mod-sdk steam-docs steam-vdf steam-upload steam-demo-upload itch-zips itch-push soviet soviet-preview sshot reload reload-load git-diff tex adopt model-deps models model-export ai gen sounds entities
 
 game-debug:
 	cd src && $(MAKE) electron
@@ -24,6 +24,12 @@ gen:
 test:
 	cd src && haxe project_test.hxml
 	timeout 3600 node tools/test.mjs $(args)
+
+# the l2 balancing bot (cult level 2) from both fixtures, count seeds each, and its report. See tests/README.md.
+# usage: make l2 [count=5] [steps=6000]
+l2:
+	cd src && haxe project_test.hxml
+	timeout 3600 node tools/test.mjs --suite l2 --count $(or $(count),3) --steps $(or $(steps),6000) --report reports/l2-balance.md $(args)
 
 # pack a save slot as a test fixture: $(BUILD)/saveNN.json -> tests/saves/<name>-v<VERSION>.json.gz
 # (-n: no name or time in the gzip header, so one save packs to the same bytes). Then add its row
