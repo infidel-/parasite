@@ -61,6 +61,8 @@ class BotL2
   // the level the bot raises its Caldarium to (2 custodes a level); the harness start step
   // `bot-caldarium3` sets 3
   public static var caldariumLevel = 1;
+  // the bot rings the heart with ribwalls once its turrets stand; the harness start step `bot-walls`
+  public static var walls = false;
   // a host under this energy is swapped for a fresh one before anything else
   static inline var SWAP_ENERGY = 25;
   // a region trip needs this much host energy per cell of distance (the wilderness costs 10 a step), plus
@@ -1291,6 +1293,23 @@ class BotL2
         return (afford(RAT_NEST) ? ringSpot(base, RAT_NEST, RING_MIN) : null);
       if (turrets.length < TURRETS)
         return (afford(SPINE_TURRET) ? turretSpot(base, turrets) : null);
+      // the ring of cells touching the heart walled off, a ribwall at a time
+      if (walls)
+        {
+          var heart = base.getHeart();
+          for (x in heart.x - 1...heart.x + 3)
+            for (y in heart.y - 1...heart.y + 3)
+              if (ring(heart, x, y) == 1 &&
+                  buildable(base, RIBWALL, x, y))
+                return (afford(RIBWALL) ? {
+                  organ: RIBWALL,
+                  custos: null,
+                  x: x,
+                  y: y,
+                  dir: 0,
+                  tend: -1,
+                } : null);
+        }
       if (!CUSTODES)
         return null;
       if (!base.hasWorkingOrgan(CAULDRON))
@@ -1620,6 +1639,7 @@ class BotL2
         'turn' => game.turns,
         'heart_hp' => base.getHeart().health,
         'heart_level' => base.getHeart().level,
+        'ribwalls_working' => [ for (o in base.organs) if (o.type == RIBWALL && o.isWorking()) o ].length,
         'turrets_working' => [ for (o in base.organs) if (o.type == SPINE_TURRET && o.isWorking()) o ].length,
         'turret_levels' => Lambda.fold(base.organs, function(o, sum) return sum + (o.type == SPINE_TURRET ? o.level : 0), 0),
         'broken' => [ for (o in base.organs) if (o.broken) o ].length,
@@ -1744,6 +1764,15 @@ class BotL2
             f.gone[id] = true;
             f.killsOurs++;
           }
+      // a defense: each step the attackers stand, and those of them inside a working turret's line
+      if (f.kind == 'defense')
+        for (ai in f.foes)
+          if (ai.state != AI_STATE_DEAD)
+            {
+              count('foe_steps');
+              if (inTurretLine(ai.x, ai.y))
+                count('foe_steps_inline');
+            }
       // the altar: the turn it was first hit, the turns to its fall
       if (Std.isOfType(f.mission, cult.missions.RivalBase))
         for (organ in cast(f.mission, cult.missions.RivalBase).organs)
@@ -1854,6 +1883,36 @@ class BotL2
             dealt['kill_' + by] = (dealt.exists('kill_' + by) ? dealt['kill_' + by] : 0) + 1;
           return ret;
         });
+    }
+
+// adds one to a counter of the fight in hand
+  static function count(key: String)
+    {
+      dealt[key] = (dealt.exists(key) ? dealt[key] : 0) + 1;
+    }
+
+// true when the tile lies on the line a working base turret shoots down, up to what blocks its sight
+  function inTurretLine(x: Int, y: Int): Bool
+    {
+      for (o in game.cults[0].base.organs)
+        {
+          if (o.type != SPINE_TURRET ||
+              !o.isWorking())
+            continue;
+          var dx = [ 0, 1, 0, -1 ][o.direction];
+          var dy = [ -1, 0, 1, 0 ][o.direction];
+          var tx = o.x + dx;
+          var ty = o.y + dy;
+          while (game.area.canSeeThrough(tx, ty))
+            {
+              if (tx == x &&
+                  ty == y)
+                return true;
+              tx += dx;
+              ty += dy;
+            }
+        }
+      return false;
     }
 
 // the fight is over: its @stat lines, the rival's info id in each key
