@@ -1,6 +1,6 @@
 # Worker loops
 
-A **controller** session (the judgment, the review and the user's contact) drives a **worker** session (Sonnet,
+A **controller** session (the judgment, the review and the user's contact) drives a **worker** session (Sonnet by default,
 effort high: reads the source, edits, builds) through a job too long or too mechanical for one context. Adapted from
 reaper-control's `docs/worker-loop.md` (its first run: 2026-11-15), with one difference: **here the worker runs in
 the repo itself**, so the repo CLAUDE.md, the global rules and the memory all load and the code style holds without
@@ -20,7 +20,7 @@ Enter key reaching a button that `act()` had just focused, and self-lit quads re
   marked "now" that is long done.
 - **Standing rules from another session go in the brief** (a game window's "ask first"), or a fresh worker asks again.
 - **The user starts each worker in a pane of their own:** `tools/loop/start-worker.sh <brief> [name]` (name default
-  `parasite-worker`). Never open, split or move panes for them.
+  `parasite-worker`), Sonnet unless `MODEL=opus` is in front of it. Never open, split or move panes for them.
 
 ## Running
 - **Messages:** `SendMessage`, the first line a self-contained summary. A worker started with `--remote-control` has a
@@ -43,7 +43,8 @@ Enter key reaching a button that `act()` had just focused, and self-lit quads re
   `tools/loop/worker-restart [name]` (no kick needed). Never mid-phase: the half-done state isn't in the log.
 - `worker-restart` writes `/tmp/parasite-worker-restart-<name>` and stops the session; `start-worker.sh` loops on that
   flag and starts it again on the same brief in the same pane. A plain `/exit` ends it. It refuses a worker not started
-  by `start-worker.sh` (stopping it would close the pane).
+  by `start-worker.sh` (stopping it would close the pane). `MODEL=opus tools/loop/worker-restart [name]` switches the
+  model at that restart (the flag carries it); a loop started before 2026-12-08 ignores it and needs a pane restart.
 - A slash command sent as a message (`/clear`) doesn't run in the receiving session: restart instead.
 
 ## Git
