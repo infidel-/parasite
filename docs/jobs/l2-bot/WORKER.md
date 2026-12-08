@@ -1,6 +1,6 @@
 # L2 balancing bot (worker brief)
 
-**Status: Phase 3 now.** Phases done: 2 (harness), 0 (a40c874b), 1 (fixtures `l2-strong-t1-v1.2`, `l2-lean-t1-v1.2` in `tests/saves`, by the controller). (The controller updates this line at each phase boundary.)
+**Status: Phase 4 now.** Phases done: 3 + 3b (BotL2 Phase I/II, f4f9de6a; ~9/20 reach PHASE2), 2 (harness), 0 (a40c874b), 1 (fixtures `l2-strong-t1-v1.2`, `l2-lean-t1-v1.2` in `tests/saves`, by the controller). (The controller updates this line at each phase boundary.)
 
 **Controller:** session `parasite-2 [a7871d]` (`ListAgents`; there is another `parasite-2`, so send to the `[a7871d]`
 ref). You are the worker: read `docs/worker-loop.md` § Worker first. **You never use CDP** (no `mcp__chrome-devtools__*`,
@@ -136,6 +136,26 @@ Files: ❔ `src/test/BotL2.hx`, `src/test/Bot.hx`, `src/test/Headless.hx` (only 
   has its stall explained in the log (milestone reached, trail). `cd src && make` passes.
 
 ## Phase 4: L2 loop and fights, combat rival
+Files: `src/test/BotL2.hx`, `src/test/Headless.hx` (stats), `tools/test.mjs` (report columns only if needed),
+`tests/README.md`, `docs/jobs/l2-bot/LOG.md`. Game code: none (a game bug goes to the controller).
+- Remove `stopAtPhase2`. After PHASE2 each step, in order: 1) in a mission area: fight; 2) an active Base Defense: go
+  home, `enterHabitat`/base, fight; 3) a heresy: pay with power or money when the Cult window offers it, else run its
+  kill mission; 4) research the COMBAT rival (one research at a time; skip if already running) to revealed 3; 5) cull
+  it once (pressure >= 20, revealed >= 1); 6) raze it: travel, `enterMissionArea`, summon every free armed member,
+  fight to the altar down and the defenders dead, leave by a SewerExit. Rest between fights: back to the habitat,
+  wait cult turns while hosts and members heal.
+- Fights reuse Phase 3's pieces: armed member as host, followers `command.attack` (altar too), member body first on a
+  host loss, a ward's line left when not attacking it. A rebirth stays in the area (phase 0): keep fighting from the
+  entrance.
+- Stats via `Headless.stat(kind, key, value)`, one line per fight, kind `raid` / `defense` / `heresy` / `library`:
+  turns, host_hp_lost, hosts_lost, rebirths, members_in, members_lost, kills_ours, kills_theirs, altar_turns (raid),
+  waves (raid/defense), outcome (won/lost/fled). `library` gets the Phase I fight's numbers too (it is the biggest
+  killer today). Snapshots at step boundaries; who-killed-whom from the death log lines or `ModEventRegistry`
+  `AI_DIE_PRE` if that is simpler.
+- The non-combat rival is left alone this phase (heresies still answered).
+- Check: `node tools/test.mjs --suite l2 --count 10 --report <scratch>` on both fixtures: runs past PHASE2 reach RAZE /
+  RAID_IN / ALTAR_DOWN / WIPED_<combat id>; per-fight `@stat` lines in the report; every stall explained in the log.
+  `cd src && make` passes.
 ## Phase 5: both rivals and the endgame
 ## Phase 6: report plumbing
 (Detailed at each boundary.)
