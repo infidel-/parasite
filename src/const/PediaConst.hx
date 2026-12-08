@@ -521,7 +521,7 @@ Hover over an NPC or an object - show a tooltip with what you know about it<br>"
           id: 'cultCustodes',
           name: T('Custodes'),
           text: T("<p>Custodes are guardians of flesh grown in the Sanctum. They need a working <span class=window-cult-ordeals-title>Caldarium</span>, and every level of it supports more of them. In Forma, pick a custos and place it on a free tile, which becomes its post.</p>") +
-            T("<p><span class=window-cult-ordeals-title>Firmus</span> is a sturdy guard that slams its foes and takes a beating. <span class=window-cult-ordeals-title>Mordax</span> is a savage one with a vicious bite: it hits harder but falls sooner.</p>") +
+            T("<p><span class=window-cult-ordeals-title>Firmus</span> is a sturdy guard that slams its foes and takes a beating. <span class=window-cult-ordeals-title>Mordax</span> is a savage one with a vicious bite: it hits harder but falls sooner. Stuns never take hold of a Firmus, and a Mordax sometimes shakes one off.</p>") +
             T("<p>Custodes do not follow you. They hold their posts, attack any intruder they see, and rush to the heart when it is wounded. The parasite cannot attach to them. They heal slowly between attacks, but a custos that dies is gone for good.</p>"),
         },
         {
