@@ -30,6 +30,7 @@ test:
 l2:
 	cd src && haxe project_test.hxml
 	timeout 3600 node tools/test.mjs --suite l2 --count $(or $(count),3) --steps $(or $(steps),6000) --report reports/l2-balance.md $(args)
+	$(MAKE) report
 
 # pack a save slot as a test fixture: $(BUILD)/saveNN.json -> tests/saves/<name>-v<VERSION>.json.gz
 # (-n: no name or time in the gzip header, so one save packs to the same bytes). Then add its row

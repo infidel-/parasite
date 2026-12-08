@@ -874,6 +874,12 @@ class Headless
         if (c.level >= 2)
           {
             mark('HABITAT');
+            if (!reached.exists('PHASE2'))
+              {
+                stat('run', 'money_p2', c.resources.money);
+                stat('run', 'power_p2', powerOf(c.power));
+                stat('run', 'res_p2', powerOf(c.resources));
+              }
             mark('PHASE2');
           }
 

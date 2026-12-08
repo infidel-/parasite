@@ -36,6 +36,8 @@ typedef _Fight = {
   var rebirthing: Bool; // a rebirth under way
   var foes: Map<Int, ai.AI>; // the enemies seen alive
   var gone: Map<Int, Bool>; // the dead ones already counted, ours and theirs
+  var heartFrom: Int; // the base heart's health when a defense began
+  var custodesFrom: Int; // the custodes standing when a defense began
 }
 
 // one thing the base grows in Forma: an organ (with the way a turret faces) or a custos
@@ -115,6 +117,11 @@ class BotL2
   var badBuild = new Map<String, Bool>(); // the Forma tiles a build did not take on, by type and tile
   var defenses = 0; // the base defenses begun so far: the stats of the Nth are under kind prepN
   var annulPage: cult.Ordeal = null; // the ordeal whose page was opened to annul it
+  var spend = new Map<String, Int>(); // what the cult paid, by '<money|power|stock>_<what for>'
+  var spendFor = ''; // what the next payment is for (set when the payment is chosen)
+  var ledgerFrom: { money: Int, power: Int, stock: Int } = null; // the cult's purses at the last step
+  var econFrom = -1; // the turn PHASE2 was first seen on (-1: not yet)
+  var econBucket = -1; // the 200-turn bucket the combat resource was last sampled in
 
   public function new(b: Bot, g: Game)
     {
@@ -129,6 +136,7 @@ class BotL2
       var ui = game.ui;
       var c = game.cults[0];
       track();
+      ledger();
       for (o in list)
         if (o.kind == 'answer')
           return o;
@@ -164,6 +172,55 @@ class BotL2
       if (game.location == LOCATION_AREA)
         return area(list);
       return null;
+    }
+
+// the cult's purses since the last step: a drop in money or power is a payment for what the last choice was
+// (`spendFor`), a drop in the base stockpile with Forma open is the base's growing; plus the combat resource
+// sampled every 200 turns after PHASE2 (kind econ)
+  function ledger()
+    {
+      var c = game.cults[0];
+      var r = c.resources;
+      var now = {
+        money: r.money,
+        power: r.combat + r.media + r.lawfare + r.corporate + r.political + r.occult,
+        stock: (c.base != null ? c.base.resources.flesh + c.base.resources.blood + c.base.resources.bone : 0),
+      };
+      if (ledgerFrom != null)
+        {
+          var pay = function(kind: String, what: String, n: Int)
+            {
+              if (n > 0)
+                spend[kind + '_' + what] = (spend.exists(kind + '_' + what) ? spend[kind + '_' + what] : 0) + n;
+            };
+          pay('money', spendFor == '' ? 'other' : spendFor, ledgerFrom.money - now.money);
+          pay('power', spendFor == '' ? 'other' : spendFor, ledgerFrom.power - now.power);
+          if (game.ui.hud.state == HUD_BASE_BUILDING)
+            pay('stock', 'forma', ledgerFrom.stock - now.stock);
+        }
+      ledgerFrom = now;
+      spendFor = '';
+      if (stage() == 'done')
+        {
+          if (econFrom < 0)
+            econFrom = game.turns;
+          var b = Std.int((game.turns - econFrom) / 200);
+          if (b != econBucket)
+            {
+              econBucket = b;
+              Headless.stat('econ', 'combat_t' + (b * 200), r.combat);
+              Headless.stat('econ', 'money_t' + (b * 200), r.money);
+            }
+        }
+    }
+
+// what an ordeal's payment is for, in the ledger's words
+  function spendKind(o: cult.Ordeal): String
+    {
+      return Std.isOfType(o, cult.ordeals.HereticalOrdeal) ? 'heresy' :
+        Std.isOfType(o, cult.ordeals.RecruitFollower) ? 'recruit' :
+        Std.isOfType(o, cult.ordeals.RivalResearch) ? 'research' :
+        Std.isOfType(o, cult.ordeals.RivalStrike) ? 'cull' : 'other';
     }
 
 // the stage the cult is at: start1 (open Metamorphosis I), library (carry the book out), start2 (open II in
@@ -841,6 +898,7 @@ class BotL2
         if (x.id != null &&
             StringTools.startsWith(x.id, 'spend.'))
           {
+            spendFor = spendKind(payable());
             if (x.id == 'spend.money')
               money = x;
             else return x;
@@ -1159,6 +1217,7 @@ class BotL2
           if (equipFor != plan.memberID)
             return bot.first(list, [ 'back', 'escape' ]);
           bought++;
+          spendFor = 'bazaar';
           return buy;
         }
       for (x in list)
@@ -1716,6 +1775,8 @@ class BotL2
         rebirthing: false,
         foes: new Map<Int, ai.AI>(),
         gone: new Map<Int, Bool>(),
+        heartFrom: (game.cults[0].base != null ? game.cults[0].base.getHeart().health : 0),
+        custodesFrom: (game.cults[0].base != null ? game.cults[0].base.custodes.length : 0),
       };
     }
 
@@ -1744,6 +1805,13 @@ class BotL2
         }
       for (key in n.keys())
         Headless.stat(k, pre + key, n[key]);
+      // a defense's losses at the base, before the outcome line that closes the fight
+      if (k == 'defense')
+        {
+          var base = game.cults[0].base;
+          Headless.stat(k, pre + 'heart_hp_lost', Std.int(Math.max(0, f.heartFrom - base.getHeart().health)));
+          Headless.stat(k, pre + 'custodes_lost', Std.int(Math.max(0, f.custodesFrom - base.custodes.length)));
+        }
       Headless.stat(k, pre + 'outcome', outcome);
       if (k == 'defense')
         Headless.stat('prep' + defenses, 'won', n['won']);
@@ -1752,9 +1820,12 @@ class BotL2
 // the run is over (the game lost, or the step cap): the fight in hand is closed as lost or left open
   public static function flush(lost: Bool)
     {
-      if (current != null &&
-          current.fight != null)
+      if (current == null)
+        return;
+      if (current.fight != null)
         current.endFight(lost ? 'lost' : 'open');
+      for (key in current.spend.keys())
+        Headless.stat('spend', key, current.spend[key]);
     }
 
 // ============================================================================================
