@@ -13585,7 +13585,7 @@
    "where": "PediaConst.builtinContents"
   },
   {
-   "s": "<p>The Sanctum draws heretics. Pressure on it builds every cult turn, faster with a stronger heart, and the haereses add their own. When it boils over, the profane ordeal <span class=window-cult-ordeals-title>Defend Cor Nefandum</span> begins: attackers enter the Sanctum and make for the heart, cutting down any defender they see and tearing through the organs in their way. Kill them all before the timer runs out, or the heart is destroyed. A Group team that would ambush you attacks the Sanctum the same way.</p>",
+   "s": "<p>The Sanctum draws heretics. Pressure on it builds every cult turn, faster with a stronger heart, and the haereses add their own. When it boils over, the profane ordeal <span class=window-cult-ordeals-title>Defend Cor Nefandum</span> begins: attackers enter the Sanctum and make for the heart, cutting down any defender they see and tearing through the organs in their way. Kill them all before the timer runs out, or the heart is destroyed. A Group team that would ambush you attacks the Sanctum the same way, unless the Sanctum lies in a safe habitat.</p>",
    "kind": "T",
    "loc": [
     "src/const/PediaConst.hx"
