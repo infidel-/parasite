@@ -746,17 +746,19 @@ class Scenarios
           for (i in 0...3)
             thugs[i].health = 500;
         }
-      // worn armor soaks a level 1 spine and not a level 2 one, over 10 shots each (one shot can fall in both ranges)
+      // worn armor soaks all of a level 1 spine's damage and half of a level 2 one's, over 40 shots each (one
+      // shot can fall in more than one range; the best shot shows the pierce is there)
       thugs[0].inventory.addID('kevlarArmor', true);
       var armor = thugs[0].inventory.clothing.info.armor.damage;
       for (level in [ 1, 2 ])
         {
           turret.level = level;
           var dmg = CultBaseConst.turretDamage(level);
-          var lo = (level >= 2 ? dmg.min : 0);
-          var hi = (level >= 2 ? dmg.max : dmg.max - armor);
+          var soak = Math.ceil(armor * (level >= 2 ? 0.5 : 1));
+          var lo = Std.int(Math.max(0, dmg.min - soak));
+          var hi = dmg.max - soak;
           var shots = [];
-          for (i in 0...10)
+          for (i in 0...40)
             {
               turret.health = turret.maxHealth();
               thugs[0].health = 500;
@@ -770,6 +772,9 @@ class Scenarios
                 errs.push('a level ' + level + ' turret did ' + shots.join('/') + ' through armor ' + armor + ', not ' + lo + '-' + hi);
                 break;
               }
+          if (level >= 2 &&
+              Lambda.fold(shots, function(h, m) return (h > m ? h : m), 0) <= dmg.max - armor)
+            errs.push('a level ' + level + ' turret never got past the full armor ' + armor + ': ' + shots.join('/'));
         }
       thugs[0].health = 500;
       // the player host and a preserved host stand in line and are never shot, the foe behind them is

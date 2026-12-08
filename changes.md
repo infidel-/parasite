@@ -27,7 +27,7 @@
 - cult: base attackers head for Cor Nefandum and fight its defenders on sight
 - cult: base attacks come from the rival cults, armed by member level
 - cult: base defenses grow to level 3; turrets hit harder and can be turned, gates make foes bleed, Tardans slows
-- cult: base turrets pierce worn armor from level 2, and upgraded gates bite harder
+- cult: base turrets pass through half of worn armor from level 2, and upgraded gates bite harder
 - cult: base walls and gates block line of sight
 - cult: base walls and gates can run north-south as well as east-west
 - cult: Cadaverum can drain a stored body into blood

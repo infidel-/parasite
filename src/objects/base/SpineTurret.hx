@@ -70,7 +70,7 @@ class SpineTurret extends BaseOrganObject
                 type: WEAPON_KINETIC,
                 projectile: 'needle',
                 canConceal: false,
-                piercesArmor: CultBaseConst.turretPierces(organ.level),
+                armorPierce: CultBaseConst.turretArmorPierce(organ.level),
                 sound: {
                   file: 'action-paralysis-spit',
                   radius: 8,

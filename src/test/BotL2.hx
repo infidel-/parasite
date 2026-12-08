@@ -61,6 +61,9 @@ class BotL2
   // the level the bot raises its Caldarium to (2 custodes a level); the harness start step
   // `bot-caldarium3` sets 3
   public static var caldariumLevel = 1;
+  // the level the bot raises its passage Porta to right after the turrets' second; the harness start step
+  // `bot-porta3` sets 3
+  public static var portaLevel = 1;
   // the bot rings the heart with ribwalls once its turrets stand; the harness start step `bot-walls`
   public static var walls = false;
   // research and culls wait while they would leave fewer than 3 free members for a defense; the harness start
@@ -1387,6 +1390,12 @@ class BotL2
       for (t in turrets)
         if (t.level < 2)
           return upgrade(base, t);
+      // the Porta to the bot's target level, saved up for
+      for (o in base.organs)
+        if (o.type == RIBGATE &&
+            o.isWorking() &&
+            o.level < portaLevel)
+          return upgrade(base, o);
       // the ring of cells touching the heart walled off, a ribwall at a time
       if (walls)
         {

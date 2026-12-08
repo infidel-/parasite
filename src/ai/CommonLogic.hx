@@ -390,13 +390,13 @@ class CommonLogic
                   val: - Std.int(o.params.armor)
                 });
 
-              // armor
+              // armor, less the share the weapon pierces (rounded in the wearer's favour)
               var clothing = target.ai.inventory.clothing.info;
-              if (clothing.armor.damage != 0 &&
-                  weapon.piercesArmor != true)
+              var armor = Math.ceil(clothing.armor.damage * (1 - (weapon.armorPierce == null ? 0 : weapon.armorPierce)));
+              if (armor != 0)
                 mods.push({
                   name: clothing.name,
-                  val: - clothing.armor.damage
+                  val: - armor
                 });
             }
           // effect-driven damage bonuses

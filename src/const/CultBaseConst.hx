@@ -229,10 +229,10 @@ class CultBaseConst
       ][level - 1];
     }
 
-// does a spine turret's spine pierce worn armor at a level
-  public static function turretPierces(level: Int): Bool
+// returns the share of worn armor a spine turret's spine passes through at a level
+  public static function turretArmorPierce(level: Int): Float
     {
-      return level >= 2;
+      return (level >= 2 ? 0.5 : 0);
     }
 
 // returns how many AIs in line a spine turret hits at a level
