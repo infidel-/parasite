@@ -1,6 +1,6 @@
 # L2 balancing bot (worker brief)
 
-**Status: Phase 5 now.** Phases done: 4b (98efb9d7: base prep, 5 game fixes; first defense lean 2/4, strong 5/6, every later defense lost; library bell now calls security once, 9d86979f), 4 (7b632011: loop, raids, defenses, per-fight stats; every PHASE2 run lost to the first base defense), 3 + 3b (BotL2 Phase I/II, f4f9de6a; ~9/20 reach PHASE2), 2 (harness), 0 (a40c874b), 1 (fixtures `l2-strong-t1-v1.2`, `l2-lean-t1-v1.2` in `tests/saves`, by the controller). (The controller updates this line at each phase boundary.)
+**Status: Phase 6 now.** Phases done: 5 (f0d66afc: upkeep, both rivals, habitat leave fixes; defenses won by index 27/32, 13/22, 5/9; the Group's team 0/7), 4b (98efb9d7: base prep, 5 game fixes; first defense lean 2/4, strong 5/6, every later defense lost; library bell now calls security once, 9d86979f), 4 (7b632011: loop, raids, defenses, per-fight stats; every PHASE2 run lost to the first base defense), 3 + 3b (BotL2 Phase I/II, f4f9de6a; ~9/20 reach PHASE2), 2 (harness), 0 (a40c874b), 1 (fixtures `l2-strong-t1-v1.2`, `l2-lean-t1-v1.2` in `tests/saves`, by the controller). (The controller updates this line at each phase boundary.)
 
 **Controller:** session `parasite-2 [a7871d]` (`ListAgents`; there is another `parasite-2`, so send to the `[a7871d]`
 ref). You are the worker: read `docs/worker-loop.md` § Worker first. **You never use CDP** (no `mcp__chrome-devtools__*`,
@@ -188,7 +188,20 @@ with the controller's yes.
 - Check: `--suite l2 --count 10` on both fixtures: defenses won per index, how far past the first defense, all four rival
   ids in the rival table across the batch (raise `--count` if a rival never comes up). `cd src && make` passes.
 ## Phase 6: report plumbing
-(Detailed at each boundary.)
+Files: `tools/test.mjs` (`l2Report`), root `Makefile` (`l2`), `src/test/BotL2.hx` / `Headless.hx` only for a missing stat,
+`tests/README.md`, `docs/jobs/l2-bot/LOG.md`. No game code.
+The flat `stat | n | median` dump stays at the bottom as an appendix. Above it, per fixture, tables a balancer reads:
+- **Funnel:** runs reaching each milestone, as a count and a % of the runs (PHASE1, PHASE2, first defense won, REVEALED_3,
+  RAZE, WIPED_<combat>, WIPED_ALL), plus where the runs that didn't reach the next one died (LOST_* reason, at what stage).
+- **Defenses by index:** for index 1, 2, 3...: fought, won, attacker (rival id or `group`), median turns, heart HP lost,
+  members lost, custodes lost, the `prep<N>` numbers beside it (organs, turret levels, members on hand, custodes).
+- **Fights by kind and opponent:** defense, raid, strike, heresy, library and group, grouped by rival id: n, win rate,
+  median/p90 turns, host HP lost, hosts lost, rebirths, members lost, kills by side.
+- **Economy:** cult money and power at PHASE2 and at the end, spent on what (BazaarNet, research, cull, Forma), the
+  combat resource over time. If a number isn't logged yet, add the `@stat` line in BotL2.
+- `make l2 count=N` writes `reports/l2-balance.md` and then runs `make report`.
+- Check: `make l2 count=10`. Spot-check two runs' raw `@stat` lines (`--log`) against their rows in the report, and
+  say which two in LOG.md. `cd src && make` passes.
 
 ## Facts (from the controller's exploration; read the code before relying on them)
 - One cult turn = 10 time units (area turn 1, region move 5). **All cult turns stop while the player is in a mission
