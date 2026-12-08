@@ -34,6 +34,9 @@ class BotL2
   var want: ai.AI = null; // the host to ride next, when it is a chosen one (a summoned member)
   var tTurn = -1; // the turn T was last pressed in
   var tCount = 0; // the presses of T in that turn
+  var cmTurn = -1; // the turn the command menu was last opened in
+  var rTurn = -1; // the turn targeting was last rotated in
+  var rCount = 0; // the rotations in that turn
   var waited = 0; // the steps spent waiting for them
 
   public function new(b: Bot, g: Game)
@@ -58,6 +61,9 @@ class BotL2
         return bodyWindow(list);
       if (ui.state != UISTATE_DEFAULT)
         return null;
+      // the command menu, opened on a target: the followers are sent at it
+      if (ui.hud.state == HUD_COMMAND_MENU)
+        return first(list, 'command.attack', 'escape');
       if (ui.hud.state == HUD_TARGETING)
         return (foe != null && foe.state != AI_STATE_DEAD ? strike(list, foe) : bot.find(list, 'escape'));
       if (ui.hud.state == HUD_PICKUP_MENU)
@@ -133,7 +139,6 @@ class BotL2
               }
           if (root != null)
             return root;
-          callIDs = [];
           return bot.find(list, 'escape');
         }
       if (st == 'start1')
@@ -341,11 +346,12 @@ class BotL2
           [ 'invadeHost', 'invadeEarly', 'hardenGrip' ] :
           [ 'invadeHost', 'hardenGrip', 'invadeEarly' ]));
       // an armed foe beside the host is fought, whatever the plan: running with it at the back is worse
-      var foeNear = (onLeader() ? null : adjacentFoe());
+      // with the book in hand the way out comes first: only a guard in the way is answered, the followers hold the rest
+      var foeNear = (onLeader() ? null : adjacentFoe(cult.ordeals.MetamorphosisPhaseI.isHeld(game)));
       if (foeNear != null)
         {
           foe = foeNear;
-          return strike(list, foeNear);
+          return engage(list, foeNear);
         }
       if (p.hostControl < 50)
         {
@@ -421,7 +427,7 @@ class BotL2
     }
 
 // the nearest alerted armed AI the host can answer: any in sight with a gun in hand, else one beside it
-  function adjacentFoe(): ai.AI
+  function adjacentFoe(close: Bool): ai.AI
     {
       var p = game.player;
       var pa = game.playerArea;
@@ -440,6 +446,7 @@ class BotL2
             if (d < bestD &&
                 (d <= 1 ||
                  (ranged &&
+                  !close &&
                   d <= 12 &&
                   game.area.isVisible(pa.x, pa.y, ai.x, ai.y))))
               {
@@ -470,7 +477,9 @@ class BotL2
           (want.state == AI_STATE_DEAD ||
            game.area.getAIByID(want.id) == null))
         want = null;
-      var human = (want != null ? want : bot.nearestAI(true, takeable));
+      var human = (want != null ? want : nearestMember());
+      if (human == null)
+        human = bot.nearestAI(true, takeable);
       var here = game.area.getAI(pa.x, pa.y);
       var o = bot.find(list, 'attachHost');
       if (o != null &&
@@ -483,6 +492,27 @@ class BotL2
       if (ai == null)
         return leaveArea(list);
       return bot.walk(ai.x, ai.y);
+    }
+
+// the nearest living follower the parasite may take: a member body is the safe pick, a cultist accepts it
+  function nearestMember(): ai.AI
+    {
+      var pa = game.playerArea;
+      var best: ai.AI = null;
+      var bestD = 99;
+      for (ai in game.area.getAllAI())
+        if (ai.isPlayerCultist() &&
+            ai.state != AI_STATE_DEAD &&
+            takeable(ai))
+          {
+            var d = Std.int(Math.max(Math.abs(ai.x - pa.x), Math.abs(ai.y - pa.y)));
+            if (d < bestD)
+              {
+                best = ai;
+                bestD = d;
+              }
+          }
+      return best;
     }
 
 // a host to be swapped: the nearest human, stepped out beside
@@ -540,14 +570,14 @@ class BotL2
         {
           callIDs = muscle();
         }
+      // one summon at a time: the next waits until the last member has arrived
       if (callIDs.length > 0)
         {
-          var o = bot.openOnce(list, UISTATE_CULT);
-          if (o != null)
-            return o;
+          var o = (game.cults[0].canCallHelp() ? bot.openOnce(list, UISTATE_CULT) : null);
+          return (o != null ? o : bot.find(list, 'skipTurn'));
         }
       if (called > 0 &&
-          waited < 12 &&
+          waited < 40 &&
           followersHere() < called)
         {
           waited++;
@@ -585,10 +615,10 @@ class BotL2
           // a gun when the keeper is in sight, else the fists beside it
           if (p.host.inventory.getCurrentRangedWeapon() != null &&
               game.area.isVisible(pa.x, pa.y, keeper.x, keeper.y))
-            return strike(list, keeper);
+            return engage(list, keeper);
           if (d > 1)
             return bot.walkNear(keeper.x, keeper.y);
-          return strike(list, keeper);
+          return engage(list, keeper);
         }
       // the book from the lectern: room in the pocket, then Get from beside it
       if (needsRoom())
@@ -606,19 +636,23 @@ class BotL2
       return (w != null ? w : bot.find(list, 'skipTurn'));
     }
 
-// up to three free members to summon, the armed ones first (never the leader: it dying ends the cult)
+// the free members to summon: every armed one (a gun in the pocket), else the three hardiest; never the
+// leader, whose death ends the cult
   function muscle(): Array<Int>
     {
       var c = game.cults[0];
-      var order = [ 'soldier', 'agent', 'police', 'security', 'officer', 'thug' ];
       var ids = [];
-      for (t in order)
-        for (id in c.getFreeMembers(1))
-          if (ids.length < 3 &&
-              id != c.members[0].id &&
-              c.getMemberByID(id).type == t)
-            ids.push(id);
-      return ids;
+      for (id in c.getFreeMembers(1))
+        if (id != c.members[0].id &&
+            c.getMemberByID(id).inventory.getCurrentRangedWeapon() != null)
+          ids.push(id);
+      if (ids.length > 0)
+        return ids;
+      for (id in c.getFreeMembers(1))
+        if (id != c.members[0].id)
+          ids.push(id);
+      ids.sort(function(a, b) return c.getMemberByID(b).health - c.getMemberByID(a).health);
+      return ids.slice(0, 3);
     }
 
 // how many of the cult's followers stand in the area
@@ -633,10 +667,55 @@ class BotL2
       return n;
     }
 
+// the followers sent at a target first (target it, open the command menu, Destroy), then the host's own
+// shot or blow; the menu is tried once a turn, it fails when the target is off screen
+  function engage(list: Array<_BotOption>, target: ai.AI): _BotOption
+    {
+      var t = game.ui.hud.targeting;
+      if (followersHere() > 0 &&
+          !ordered(target) &&
+          cmTurn != game.turns &&
+          t.target != null &&
+          t.target.ai == target)
+        {
+          var o = bot.find(list, 'commandMenu');
+          if (o != null)
+            {
+              cmTurn = game.turns;
+              return o;
+            }
+        }
+      return strike(list, target);
+    }
+
+// do all the followers in the area have the attack order on this target?
+  function ordered(target: ai.AI): Bool
+    {
+      for (ai in game.area.getAllAI())
+        if (ai.isPlayerCultist() &&
+            ai != game.player.host &&
+            ai.state != AI_STATE_DEAD &&
+            (ai.command.type != CMD_ATTACK ||
+             ai.command.attackTargetID != target.id))
+          return false;
+      return true;
+    }
+
 // hit or shoot an AI: T into targeting, rotate to it, confirm, then `s` for a gun in range, else `a`
   function strike(list: Array<_BotOption>, target: ai.AI): _BotOption
     {
       var t = game.ui.hud.targeting;
+      if (game.ui.hud.state == HUD_TARGETING)
+        {
+          // the target never comes round (out of the list): out of targeting, the turn passes
+          if (rTurn != game.turns)
+            {
+              rTurn = game.turns;
+              rCount = 0;
+            }
+          if (++rCount > 8)
+            return bot.find(list, 'escape');
+        }
       if (game.ui.hud.state == HUD_TARGETING)
         return bot.press('target ' + target.id, (t.targetingTarget != null &&
           t.targetingTarget.ai == target ? 'Enter' : 'Numpad6'), '', false);

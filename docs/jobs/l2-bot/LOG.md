@@ -36,3 +36,15 @@ Files: `src/test/BotL2.hx` (new), `src/test/Bot.hx` (`l2` field, `l2Goal` delega
   - strong 3: `lost_cultDead` at T32: the leader (host) fought a police officer after a street-thug shootout in the first city cell and was killed as host; the first area there was hot and had no exit within reach.
 - Not done: followers' `command.attack` on the keeper and guards (brief priority 2), attach-to-a-guard-body when the host dies (3). Followers are summoned but fight only what attacks them.
 - Finding: the library kills an unevolved ovum-0 parasite: the bell after the book plus civilians calling security make the walk out lethal in most runs, and nothing in these fixtures (ovum 0, BRAIN_PROBE2/MICROHABITAT1) can absorb a death.
+
+## Phase 3b: lean on the members (2026-12-08)
+Files: `src/test/BotL2.hx` only (+ `Bot.hx` TRAIL touched and put back to 30).
+- Summon EVERY free armed member into the library (one `callMember` at a time: the next waits while `canCallHelp()` is false, up to 40 turns for all to arrive); with no armed member, the three hardiest.
+- Followers: `engage()` targets (T), opens the command menu (`key c`) and presses `command.attack` on the keeper and on each guard in sight, once per turn (`ordered()` skips a target every follower already has). The command menu state is handled in `step`.
+- Bare parasite attaches to the nearest living member before anyone else (`nearestMember`; dead bodies cannot be attached).
+- With the book in hand only a guard within one cell is answered; the bot walks on (followers hold the rest).
+- Loops fixed: targeting that never lands on the target (8 rotations a turn, then Escape), `T` twice a turn.
+- Batch `node tools/test.mjs --suite l2 --count 10 --steps 3000` (lean fixture re-made with armed followers, fa4fb20b): 20 runs, **6/20 PHASE2** (lean 6, 9; strong 2, 4, 6, 8), **4 failed on an invariant**, 9 `lost_noHealth`, 1 `lost_cultDead`.
+- The 4 invariant breaks (lean 3, 10; strong 1, 7) are a game bug, not the bot: `AI <follower> has enemy <guard>, not in the area`, always one area after the library. The follower leaves the library with the dead or alive guard still on `enemies`; `AreaGame.leave()` removes the AIs one by one and `removeAI` clears the id only from the AIs still in `_ai`, so a member removed before the guard keeps its id, and the member object (AI is the cult's member record) re-enters the next area with it. Sending the followers off with `command.leaveArea` first (which wipes the list) did not help: they re-add the enemy in the turn it takes to leave. These runs were on their way to PHASE2 (PHASE1 reached), so the true count is nearer 10/20.
+- Stalls: 9 runs die to guards in the library (11 before): backups keep coming after the bell (a run met 14 guards), the host dies on the way to the stairs and the bare parasite is shot before it takes a member; strong 3 loses the leader as host (hot first city cell, unchanged).
+- `cd src && make`: passes (72 runs, 0 failed).

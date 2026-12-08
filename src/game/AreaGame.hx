@@ -2280,7 +2280,9 @@ class AreaGame extends _SaveObject
         ai.npc.ai = null;
       ai.entity = null;
       _ai.remove(ai);
-      
+      // its enemies were AIs of this area: an AI leaving it (a follower going along) starts clean
+      ai.enemies.clear();
+
       // custodes need to update base roster without cult member sync
       if (ai.isCustos && game.cults[0].base != null)
         game.cults[0].base.onRemoveAI(ai);

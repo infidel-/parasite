@@ -82,6 +82,7 @@
 - cult: custodes and spine turrets no longer attack the player's host or preserved hosts
 - cult: custodes no longer keep the player inside the base habitat
 - cult: followers with a job name shared by two jobs no longer count at the wrong level
+- cult: followers leaving an area no longer keep its enemies
 - cult: the Group's final team attacks the cult base instead of a habitat
 - cult: the second metamorphosis performed outside a habitat is refused instead of used up
 - game: a despawned AI no longer stays the attack target
