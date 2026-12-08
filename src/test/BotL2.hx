@@ -54,6 +54,10 @@ class BotL2
 {
   // the policy of the run in play, for Headless to flush the last fight's numbers
   public static var current: BotL2 = null;
+  // the damage and kills in the fight in hand by who dealt them, and what the custodes soaked (null
+  // between fights); filled by the harness's own wrap of AI.onDamage, no game code
+  static var dealt: Map<String, Int> = null;
+  static var wrapped = false;
   // a host under this energy is swapped for a fresh one before anything else
   static inline var SWAP_ENERGY = 25;
   // a region trip needs this much host energy per cell of distance (the wilderness costs 10 a step), plus
@@ -1763,6 +1767,8 @@ class BotL2
               Headless.stat('group', 'defense_team_size', game.group.team.size);
             }
         }
+      wrapDamage();
+      dealt = new Map();
       fight = {
         mission: m,
         areaID: game.area.id,
@@ -1785,6 +1791,46 @@ class BotL2
         heartFrom: (game.cults[0].base != null ? game.cults[0].base.getHeart().health : 0),
         custodesFrom: (game.cults[0].base != null ? game.cults[0].base.custodes.length : 0),
       };
+    }
+
+// wraps AI.onDamage on the prototype once (the harness's own, no game code): during a fight, the damage
+// dealt to the enemy and the kills by who dealt them (dmg_/kill_ player, member, custos, turret), and
+// the damage the enemy dealt to custodes (soaked_custos)
+  static function wrapDamage()
+    {
+      if (wrapped)
+        return;
+      wrapped = true;
+      var proto = Reflect.field(ai.AI, 'prototype');
+      var orig = Reflect.field(proto, 'onDamage');
+      Reflect.setField(proto, 'onDamage', function(damage: Int, attacker: Attacker, skip: Bool)
+        {
+          var self: ai.AI = js.Lib.nativeThis;
+          var wasDead = (self.state == AI_STATE_DEAD);
+          var ret = Reflect.callMethod(self, orig, [ damage, attacker, skip ]);
+          if (dealt == null ||
+              attacker == null ||
+              damage <= 0)
+            return ret;
+          var g = self.game;
+          var by = (attacker.isPlayer ? 'player' :
+            attacker.ai != null && attacker.ai.isCustos ? 'custos' :
+            attacker.ai != null && attacker.ai.isPlayerCultist() ? 'member' :
+            Std.isOfType(attacker.obj, objects.base.SpineTurret) ? 'turret' : 'foe');
+          var ours = (self.isCustos ||
+            self.isPlayerCultist() ||
+            g.player.host == self);
+          var key = (!ours && by != 'foe' ? 'dmg_' + by :
+            ours && self.isCustos && by == 'foe' ? 'soaked_custos' : null);
+          if (key == null)
+            return ret;
+          dealt[key] = (dealt.exists(key) ? dealt[key] : 0) + damage;
+          if (!ours &&
+              !wasDead &&
+              self.state == AI_STATE_DEAD)
+            dealt['kill_' + by] = (dealt.exists('kill_' + by) ? dealt['kill_' + by] : 0) + 1;
+          return ret;
+        });
     }
 
 // the fight is over: its @stat lines, the rival's info id in each key
@@ -1810,6 +1856,9 @@ class BotL2
           n['altar_turns'] = f.altarTurns;
           n['waves'] = cast(f.mission, cult.missions.RivalBase).wavesSent;
         }
+      for (key in dealt.keys())
+        n[key] = dealt[key];
+      dealt = null;
       for (key in n.keys())
         Headless.stat(k, pre + key, n[key]);
       // a defense's losses at the base, before the outcome line that closes the fight
