@@ -23,6 +23,8 @@ typedef _BotOption = {
   @:optional var action: _PlayerAction; // the HUD action behind it (its item and object)
 }
 
+// the l2 policy (test.BotL2) works through this class's helpers
+@:allow(test.BotL2)
 class Bot
 {
   // event NPC types that carry a gun: a bare parasite attaching to one was shot, run after run
@@ -67,6 +69,7 @@ class Bot
   var talkTo: ai.AI = null; // the AI the goal policy is out to chat with (the converse menu picks it)
   var cultTried: Map<String, Int> = new Map(); // the Cult window actions the cult policy tried, and the turn it did
   var startsOrdeals: Bool; // the cult policy starts communal ordeals on odd seeds; they lock the free members a profane ordeal needs, so even seeds leave them be
+  var l2: BotL2 = null; // the l2 balancing policy, for policy l2
   var leftTurn = -1; // the turn the policy last tried to leave an area (an area may refuse, and a refusal passes no turn)
 
   public function new(g: Game, seed: Int, policy: String)
@@ -76,6 +79,8 @@ class Bot
       rng = gen.Rng.mulberry32(seed);
       trail = [];
       this.policy = policy;
+      if (policy == 'l2')
+        l2 = new BotL2(this, g);
       // the log a save brought in was written before this bot: its lines are not checked
       lastMessage = game.messageList.last();
     }
@@ -972,11 +977,10 @@ class Bot
       return find(list, 'converseMenu');
     }
 
-// the l2 balancing policy (cult level 2 from a fixture to both rivals wiped): null until Phase 3
-// writes it, which leaves every step to the random fallback
+// the l2 balancing policy (test.BotL2); null leaves the step to the random fallback
   function l2Goal(list: Array<_BotOption>): _BotOption
     {
-      return null;
+      return l2.step(list);
     }
 
 // the cult policy: the Cult window worked (a running ordeal funded, else a new one started), cult

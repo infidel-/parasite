@@ -896,6 +896,10 @@ class Headless
               }
             else all = false;
           }
+        // Phase 3 ends the run at the second metamorphosis (BotL2.stopAtPhase2)
+        if (BotL2.stopAtPhase2 &&
+            reached.exists('PHASE2'))
+          stopRun = true;
         if (Lambda.count(rivals) >= 2 &&
             all)
           {
@@ -933,6 +937,9 @@ class Headless
       var outcome = 'cap';
       if (reached.exists('WIPED_ALL'))
         outcome = 'wiped_all';
+      else if (BotL2.stopAtPhase2 &&
+          reached.exists('PHASE2'))
+        outcome = 'phase2';
       else if (game.state == GAMESTATE_FINISH)
         {
           var reason = 'unknown';
@@ -948,6 +955,9 @@ class Headless
       else if (res.step < steps)
         outcome = 'stalled';
       var c = game.cults[0];
+      // --log N: the last N lines of the game log, for reading a run
+      if (has('--log'))
+        log(logTail(intArg('--log', 40)).join('\n'));
       log('@milestones ' + order.join(','));
       for (n in order)
         log('@reach ' + n + ' ' + reached[n]);
@@ -968,7 +978,8 @@ class Headless
       stat('run', 'members_end', c.members.length);
       for (r in rivals)
         stat('run', (r.rivalTactic == RIVAL_COMBAT ? 'rival_combat' : 'rival_noncombat'), r.rivalInfoID);
-      if (outcome == 'wiped_all')
+      if (outcome == 'wiped_all' ||
+          outcome == 'phase2')
         {
           exit(0);
           return;

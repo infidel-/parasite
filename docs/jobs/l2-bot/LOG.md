@@ -20,3 +20,19 @@ Files: `src/test/Headless.hx`, `src/test/Bot.hx`, `tools/test.mjs`, `Makefile`, 
 - `cd src && make`: 72 runs, 0 failed (l2 not in the quick cut).
 - Not exercised yet: LIBRARY, RAID_IN, ALTAR_DOWN, WIPED_*, REBIRTH, DEFENSE_LOST, LOST_<finish reason> (need the Phase 3-4 bot).
 - `money_start`/stats read at the end of the first step, not before it.
+
+## Phase 3: bot Phase I and II (2026-12-08)
+Files: `src/test/BotL2.hx` (new), `src/test/Bot.hx` (`l2` field, `l2Goal` delegate, `@:allow`), `src/test/Headless.hx` (`stopAtPhase2`, outcome `phase2`, `--log N`), `tests/README.md`.
+- Policy: step off the leader inside an area (never fight with it, never leave it in an area with alertness >= FLEE or an alerted armed AI: a police officer killing it as an area AI ends the cult), ride NPC hosts (never the leader, the host just left, or an AI that cannot be attached), swap under 25 energy, walk out so the leader turns back into data. A habitat refuses to be left with a free AI in it, the leader included, so the leader is walked out first.
+- Library: travel to the marker, learn items, summon up to three free armed members (`callMember`), wait for them, ride the one with the best `health + gun`, learn its gun then mark it active (`active.<id>`; the first known weapon is the blade otherwise), shoot the librarian (sign range 3, 2 dmg/turn), `get` the book from beside the lectern, walk to the stairs from BESIDE them (the stairs cell is not walkable; `Bot.leave` walked to it and failed forever: that alone took PHASE2 from 0/10 to 4/20), `leaveArea`.
+- Fights: an alerted armed AI in sight is shot with a gun in hand, else punched when adjacent. T with no target twice in a turn passes the turn instead (it looped forever on an off-screen guard).
+- Phase II: `enterHabitat`, `metamorphosisPhaseII`, `channelRitual` x3 with vision answers (reached in 4 runs).
+- `cd src && make`: see the controller note; l2 is not in the quick cut.
+- Batch `node tools/test.mjs --suite l2 --count 10 --steps 3000`: 20 runs, 0 failed, **4/20 reach PHASE2** (lean 2, strong 5, 6, 9), 1 more holds PHASE1 (strong 7).
+- Stalls (all `lost_*`, game over at ovum 0 — a bare parasite has 10 hp and a death ends the game):
+  - 11 runs (lean 1, 4, 5, 6, 7, 9, 10; strong 1, 2, 4, 8, 10) reach LIBRARY and die to the guards: civilians call the security / police, the sign-fight or gunfire raises alertness, guards with pistols (2-8 a shot) arrive while the host (9 hp civilian, or the member) is mid-fight or walking the ~20 cells to the stairs; the host dies, the bare parasite is shot dead in 2-3 turns. Lean has no armed member, so the keeper dies to fists (9 hp keeper, 2-4 a punch, sign 2/turn on a 9 hp host).
+  - 2 runs (lean 3, 8) `lost_noEnergy`: the bare parasite is inside the keeper's sign range with no host it may attach to (`cannot attach`), the sign burns it.
+  - strong 7: took the book (PHASE1) and died to police on the way to the habitat.
+  - strong 3: `lost_cultDead` at T32: the leader (host) fought a police officer after a street-thug shootout in the first city cell and was killed as host; the first area there was hot and had no exit within reach.
+- Not done: followers' `command.attack` on the keeper and guards (brief priority 2), attach-to-a-guard-body when the host dies (3). Followers are summoned but fight only what attacks them.
+- Finding: the library kills an unevolved ovum-0 parasite: the bell after the book plus civilians calling security make the walk out lethal in most runs, and nothing in these fixtures (ovum 0, BRAIN_PROBE2/MICROHABITAT1) can absorb a death.
