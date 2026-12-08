@@ -384,8 +384,8 @@ Only `cults[0]` gets enter/leave: SAFE, because rivals have no base, ordeals or 
 
 Leave checks, run by every exit object and `PlayerArea.leaveAreaAction`: `AreaGame.canLeave`
 (mission lock unless `Mission.canLeave`, `Goals.leaveAreaPre`), `Cult.leavePre` (each follower 10% death). The habitat exit
-also refuses with outsiders present; preserved AIs, the host and custodes are not outsiders (G4,
-fixed: custodes kept the player in the base habitat). `Game.beginRebirth` skips every check, which is why it never leaves a mission area.
+also refuses with outsiders present; preserved AIs, the host, custodes and the player's own cultists are not outsiders (G4,
+fixed: custodes kept the player in the base habitat; a follower in the habitat did too, and "Leave us!" could not move it out: it fled to the far corner and despawned only out of sight, `CommandLogic` now also walks it to a `habitat_exit` and takes it there). `Game.beginRebirth` skips every check, which is why it never leaves a mission area.
 
 ### Habitat
 

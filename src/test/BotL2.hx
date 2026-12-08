@@ -45,6 +45,7 @@ typedef _Build = {
   var x: Int; // the tile
   var y: Int;
   var dir: Int; // the way a turret faces: 0 north, 1 east, 2 south, 3 west
+  var tend: Int; // the tend row to run on the organ standing on the tile (0 upgrade, 1 repair), -1 to grow one
 }
 
 class BotL2
@@ -98,22 +99,21 @@ class BotL2
   var leaveWait = 0; // the steps spent waiting to leave for a follower still fighting
   var areaID = -1; // the area of the last step (the muster starts again in a new one)
   var fight: _Fight = null; // the fight under way in a mission area
-  var culled = false; // the combat rival was struck once already
+  var culled = new Map<Int, Bool>(); // the rivals struck once already, by cult id
   var rested = 0; // the steps spent resting before a raid
   var reMuster = -100; // the turn the faithful were last called again for want of a host
   var bad = new Map<Int, Int>(); // the AIs the parasite failed to attach to (clothing it cannot pierce), by the turn
   var aTurn = -1; // the turn attachHost was last chosen in
   var aID = -1; // and the AI it was for
-  var dismissing = false; // the command menu is opened to send the followers away, not at a target
-  var dismissTurn = -100; // the turn they were last sent away
   var spot: { x: Int, y: Int } = null; // the open cell the habitat ritual is channelled on (null: not chosen yet)
   var equipFor = -1; // the follower the Bazaar's equip list is open for
   var prepTries = new Map<String, Int>(); // the Cult window steps spent on each purchase or recruit, by plan key
   var bought = 0; // the Bazaar items bought
   var recruited = 0; // the followers sought
+  var mended = 0; // the organs mended in Forma
   var built = 0; // the organs and custodes grown in Forma
   var badBuild = new Map<String, Bool>(); // the Forma tiles a build did not take on, by type and tile
-  var firstDefense = true; // the next base defense is the first of the run
+  var defenses = 0; // the base defenses begun so far: the stats of the Nth are under kind prepN
   var annulPage: cult.Ordeal = null; // the ordeal whose page was opened to annul it
 
   public function new(b: Bot, g: Game)
@@ -143,9 +143,7 @@ class BotL2
       // the command menu, opened on a target: the followers are sent at it
       if (ui.hud.state == HUD_COMMAND_MENU)
         {
-          var leaving = dismissing;
-          dismissing = false;
-          return (leaving ? first(list, 'command.leaveArea', 'escape') : first(list, 'command.attack', 'escape'));
+          return first(list, 'command.attack', 'escape');
         }
       if (ui.hud.state == HUD_TARGETING)
         return (foe != null && foe.state != AI_STATE_DEAD ? strike(list, foe) : bot.find(list, 'escape'));
@@ -488,7 +486,7 @@ class BotL2
           if (o != null)
             return o;
         }
-      // a habitat refuses to be left with a free AI in it, the leader included: out first, to a city
+      // the leader ridden in a habitat: out first, to a city (a free human host is taken there)
       if (onLeader() &&
           game.area.isHabitat)
         return leaveArea(list);
@@ -692,10 +690,6 @@ class BotL2
 // cult, and an alerted follower left behind is lost one time in ten (Cult.leavePre)
   function leaveArea(list: Array<_BotOption>): _BotOption
     {
-      // a habitat is left with no outsiders in it: the followers are sent away first
-      if (game.area.isHabitat &&
-          followersHere() > 0)
-        return dismiss(list);
       for (ai in game.area.getAllAI())
         if (ai.isPlayerCultist() &&
             ai != game.player.host &&
@@ -718,14 +712,16 @@ class BotL2
 
 // ============================================================================================
 // after the metamorphoses: research, cull, raze, heresies and base defenses
-
+// the rival the loop works on: the combat one while it stands, then the other, or null
 // the combat rival still standing, or null
   function combatRival(): cult.RivalCult
     {
-      for (r in game.getRivalCults(true))
+      var rivals = game.getRivalCults(true);
+      // the combat rival first, once it is wiped the other one
+      for (r in rivals)
         if (r.rivalTactic == RIVAL_COMBAT)
           return r;
-      return null;
+      return (rivals.length > 0 ? rivals[0] : null);
     }
 
 // the rival an ordeal is about, -1 when it is about none
@@ -780,7 +776,7 @@ class BotL2
           quiet &&
           !running(cult.ordeals.RivalResearch, r))
         return 'rivalResearch';
-      if (!culled &&
+      if (!culled.exists(r.id) &&
           quiet &&
           r.rivalRevealedLevel >= 1 &&
           r.members.length >= 2 &&
@@ -886,7 +882,7 @@ class BotL2
                 x.action.obj.rivalCultID == combatRival().id)
               {
                 if (want == 'rivalStrike')
-                  culled = true;
+                  culled[combatRival().id] = true;
                 return x;
               }
           var i = bot.find(list, 'initiateOrdeal');
@@ -1204,6 +1200,20 @@ class BotL2
           game.area == null ||
           game.area.id != base.areaID)
         return null;
+      // what the last defense broke is mended first: the heart, then the broken organs, defenses before the rest
+      var hurt = base.organs.filter(function(o) return o.broken || o == base.getHeart() && o.health < o.maxHealth());
+      hurt.sort(function(a, b) return (a.type == COR_NEFANDUM ? 0 : a.type == SPINE_TURRET ? 1 : 2) - (b.type == COR_NEFANDUM ? 0 : b.type == SPINE_TURRET ? 1 : 2));
+      for (o in hurt)
+        if (!badBuild.exists('tend/' + o.id + '/' + o.health + '/' + o.level) &&
+            base.validateRepair(o) == '')
+          return {
+            organ: o.type,
+            custos: null,
+            x: o.x,
+            y: o.y,
+            dir: 0,
+            tend: 1,
+          };
       var turrets = [ for (o in base.organs) if (o.type == SPINE_TURRET) o ];
       var nests = [ for (o in base.organs) if (o.type == RAT_NEST) o ].length;
       var afford = function(type: _CultBaseOrganType) return base.resources.canAfford(CultBaseConst.buildCost(type));
@@ -1224,13 +1234,34 @@ class BotL2
         {
           var b = ringSpot(base, null, 1);
           if (b != null)
-            b.custos = (base.custodes.length % 2 == 0 ? 'firmus' : 'mordax');
-          return b;
+            {
+              b.custos = (base.custodes.length % 2 == 0 ? 'firmus' : 'mordax');
+              return b;
+            }
+        }
+      // the turrets hit harder, from what the stockpile holds above a heart's mending
+      var reserve = new cult.base.CultBaseResources(10, 8, 8);
+      for (t in turrets)
+        {
+          var cost = t.upgradeCost();
+          if (t.level < 3 &&
+              t.isWorking() &&
+              base.validateUpgrade(t) == '' &&
+              base.resources.canAfford(new cult.base.CultBaseResources(cost.flesh + reserve.flesh, cost.blood + reserve.blood, cost.bone + reserve.bone)))
+            return {
+              organ: SPINE_TURRET,
+              custos: null,
+              x: t.x,
+              y: t.y,
+              dir: 0,
+              tend: 0,
+            };
         }
       return null;
     }
 
-// can a build be tried on the tile: the base's own check, the player's cell, a tile not given up on
+// can a build be tried on the tile: the base's own check, the player's cell, a tile not given up on, and a habitat
+// that stays whole (an organ that cuts the room in two, or the exit off, is the player's own wall)
   function buildable(base: cult.base.CultBase, type: _CultBaseOrganType, x: Int, y: Int): Bool
     {
       var pa = game.playerArea;
@@ -1240,7 +1271,64 @@ class BotL2
          y != pa.y) &&
         (type == null ?
           base.validateCustos(x, y) == '' :
-          base.validateBuild(type, x, y) == '');
+          base.validateBuild(type, x, y) == '') &&
+        keepsOpen(type, x, y);
+    }
+
+// true when the floor reached from the exit loses nothing but the footprint of a build laid on it
+  function keepsOpen(type: _CultBaseOrganType, x: Int, y: Int): Bool
+    {
+      var w = (type == null ? 1 : CultBaseConst.info(type).w);
+      var h = (type == null ? 1 : CultBaseConst.info(type).h);
+      var before = reach(0, 0, 0, 0);
+      var after = reach(x, y, w, h);
+      var covered = 0;
+      for (cx in x...x + w)
+        for (cy in y...y + h)
+          if (before.exists(cx * 1000 + cy))
+            covered++;
+      return Lambda.count(after) == Lambda.count(before) - covered;
+    }
+
+// the floor cells reached on foot from beside the habitat's exit, a rectangle of them laid with an organ
+  function reach(x: Int, y: Int, w: Int, h: Int): Map<Int, Bool>
+    {
+      var a = game.area;
+      var open = function(cx: Int, cy: Int) return (a.isWalkable(cx, cy) &&
+        !(cx >= x && cx < x + w && cy >= y && cy < y + h));
+      var exit = bot.nearestObject('habitat_exit');
+      var seen = new Map<Int, Bool>();
+      var queue = [];
+      for (dx in -1...2)
+        for (dy in -1...2)
+          if (open(exit.x + dx, exit.y + dy))
+            {
+              seen[(exit.x + dx) * 1000 + exit.y + dy] = true;
+              queue.push({ x: exit.x + dx, y: exit.y + dy });
+            }
+      while (queue.length > 0)
+        {
+          var c = queue.pop();
+          for (dx in -1...2)
+            for (dy in -1...2)
+              {
+                var nx = c.x + dx;
+                var ny = c.y + dy;
+                // no squeezing between two diagonal corners
+                if ((dx == 0 &&
+                     dy == 0) ||
+                    (dx != 0 &&
+                     dy != 0 &&
+                     (!open(c.x + dx, c.y) ||
+                      !open(c.x, c.y + dy))) ||
+                    !open(nx, ny) ||
+                    seen.exists(nx * 1000 + ny))
+                  continue;
+                seen[nx * 1000 + ny] = true;
+                queue.push({ x: nx, y: ny });
+              }
+        }
+      return seen;
     }
 
 // the way from the heart to a tile, as a turret faces it (0 north, 1 east, 2 south, 3 west)
@@ -1296,6 +1384,7 @@ class BotL2
                   x: x,
                   y: y,
                   dir: dir,
+                  tend: -1,
                 };
               }
           }
@@ -1323,6 +1412,7 @@ class BotL2
                     x: x,
                     y: y,
                     dir: 0,
+                    tend: -1,
                   };
                 }
             }
@@ -1336,6 +1426,30 @@ class BotL2
       var b = buildPlan();
       if (b == null)
         return bot.first(list, [ 'baseExit', 'escape' ]);
+      if (b.tend >= 0)
+        return {
+          kind: 'act',
+          label: 'forma tend ' + b.organ + ' ' + b.x + ',' + b.y + ' row ' + b.tend,
+          id: 'forma.tend',
+          f: function()
+            {
+              var base = game.cults[0].base;
+              var organ = base.getOrganAt(b.x, b.y);
+              var hp = organ.health;
+              var was = organ.broken;
+              var level = organ.level;
+              var forma = game.ui.hud.forma;
+              forma.onMapClick(b.x, b.y);
+              @:privateAccess forma.runRow(b.tend);
+              forma.closeTend();
+              if (organ.health == hp &&
+                  organ.level == level &&
+                  organ.broken == was)
+                badBuild['tend/' + organ.id + '/' + hp + '/' + level] = true;
+              else
+                mended++;
+            },
+        };
       return {
         kind: 'act',
         label: 'forma ' + (b.custos != null ? b.custos : Std.string(b.organ)) + ' ' + b.x + ',' + b.y,
@@ -1356,15 +1470,33 @@ class BotL2
           else
             {
               built++;
-              // the first Nidus turns its rats to bone (the turrets cost most of it), the second to blood
               if (b.organ == RAT_NEST)
-                base.setFocus(base.getOrganAt(b.x, b.y), (base.organs.filter(function(o) return o.type == RAT_NEST).length == 1 ? BONE : BLOOD));
+                refocus();
             }
         },
       };
     }
 
-// the numbers of the preparation, printed when the first base defense begins
+// the Nidus rats turned to the scarcest stocks, one resource each, the scarcest to the first: flesh is the one the
+// base runs out of (repairs, custodes), and the cap is 100 so a full stock is not worth a rat
+  function refocus()
+    {
+      var base = game.cults[0].base;
+      var r = base.resources;
+      var stock = [ FLESH => r.flesh, BLOOD => r.blood, BONE => r.bone ];
+      var order = [ FLESH, BLOOD, BONE ];
+      order.sort(function(a, b) return stock[a] - stock[b]);
+      var i = 0;
+      for (o in base.organs)
+        if (o.type == RAT_NEST)
+          {
+            var focus = order[i++ % 3];
+            if (base.validateFocus(o, focus) == '')
+              base.setFocus(o, focus);
+          }
+    }
+
+// the numbers of the preparation, printed when each base defense begins (kind prep1, prep2, ...)
   function prepStat()
     {
       var c = game.cults[0];
@@ -1393,18 +1525,26 @@ class BotL2
         'bought' => bought,
         'recruited' => recruited,
         'built' => built,
+        'mended' => mended,
         'money' => c.resources.money,
         'combat' => c.resources.combat,
         'flesh' => base.resources.flesh,
         'blood' => base.resources.blood,
         'bone' => base.resources.bone,
         'turn' => game.turns,
+        'heart_hp' => base.getHeart().health,
+        'heart_level' => base.getHeart().level,
+        'turrets_working' => [ for (o in base.organs) if (o.type == SPINE_TURRET && o.isWorking()) o ].length,
+        'turret_levels' => Lambda.fold(base.organs, function(o, sum) return sum + (o.type == SPINE_TURRET ? o.level : 0), 0),
+        'broken' => [ for (o in base.organs) if (o.broken) o ].length,
+        'pressure' => base.attackPressure,
       ];
+      var kind = 'prep' + defenses;
       for (key in n.keys())
-        Headless.stat('prep', key, n[key]);
+        Headless.stat(kind, key, n[key]);
       // the ordeals running, which hold the free members
       for (o in c.ordeals.list)
-        Headless.stat('prep', 'ordeal_' + Type.getClassName(Type.getClass(o)).split('.').pop(), o.getLockedCultists().length);
+        Headless.stat(kind, 'ordeal_' + Type.getClassName(Type.getClass(o)).split('.').pop(), o.getLockedCultists().length);
     }
 
 // the base habitat between fights: the Cult window's business done, out for a mission elsewhere, the armed
@@ -1420,6 +1560,7 @@ class BotL2
           if (o != null)
             return o;
         }
+      refocus();
       // the base grows what it can pay for
       if (buildPlan() != null)
         {
@@ -1542,14 +1683,20 @@ class BotL2
             kind = (Std.isOfType(o, cult.ordeals.RivalAttack) ? 'raid' :
               Std.isOfType(o, cult.ordeals.RivalStrike) ? 'strike' :
               Std.isOfType(o, cult.ordeals.HereticalOrdeal) ? 'heresy' :
-              Std.isOfType(o, cult.ordeals.BaseDefense) ? 'defense' : 'library');
+              Std.isOfType(o, cult.ordeals.BaseDefense) ||
+              Std.isOfType(o, cult.ordeals.TeamBaseDefense) ? 'defense' : 'library');
             var r = game.getRivalCultByID(rivalIDOf(o));
             if (r != null)
               rival = r.rivalInfoID;
+            // the Group's team is no rival cult
+            if (Std.isOfType(o, cult.ordeals.TeamBaseDefense))
+              rival = 'group';
           }
-      if (kind == 'defense' &&
-          firstDefense)
-        prepStat();
+      if (kind == 'defense')
+        {
+          defenses++;
+          prepStat();
+        }
       fight = {
         mission: m,
         areaID: game.area.id,
@@ -1598,12 +1745,8 @@ class BotL2
       for (key in n.keys())
         Headless.stat(k, pre + key, n[key]);
       Headless.stat(k, pre + 'outcome', outcome);
-      if (k == 'defense' &&
-          firstDefense)
-        {
-          firstDefense = false;
-          Headless.stat('prep', 'first_won', n['won']);
-        }
+      if (k == 'defense')
+        Headless.stat('prep' + defenses, 'won', n['won']);
     }
 
 // the run is over (the game lost, or the step cap): the fight in hand is closed as lost or left open
@@ -1612,20 +1755,6 @@ class BotL2
       if (current != null &&
           current.fight != null)
         current.endFight(lost ? 'lost' : 'open');
-    }
-
-// the followers told to leave the area (command menu, "Leave us!"), once in ten turns; a turn passes meanwhile
-  function dismiss(list: Array<_BotOption>): _BotOption
-    {
-      var o = bot.find(list, 'commandMenu');
-      if (o != null &&
-          game.turns - dismissTurn >= 10)
-        {
-          dismissTurn = game.turns;
-          dismissing = true;
-          return o;
-        }
-      return wait(list, 'followers leaving');
     }
 
 // ============================================================================================

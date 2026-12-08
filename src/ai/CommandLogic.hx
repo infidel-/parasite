@@ -125,6 +125,15 @@ class CommandLogic
       return true;
     }
 
+// check if ai stands beside a habitat's exit: a follower that walked there is out, seen or not
+  static function isHabitatExitTile(ai: AI): Bool
+    {
+      for (o in game.area.getObjectsInRadius(ai.x, ai.y, 1, false))
+        if (o.type == 'habitat_exit')
+          return true;
+      return false;
+    }
+
 // check if ai is standing on an exit tile, or beside one used from beside it (the corp stairs)
   static function isExitTile(ai: AI): Bool
     {
@@ -151,14 +160,16 @@ class CommandLogic
 
       for (o in game.area.getObjects())
         {
-          // only consider elevator and stairs tiles
+          // only consider elevator, stairs and habitat exit tiles
           if (o.type != 'elevator' &&
-              o.type != 'stairs')
+              o.type != 'stairs' &&
+              o.type != 'habitat_exit')
             continue;
           // the tile itself, and the eight round one used from beside it (the corp stairs, whose
-          // own cell is sealed)
+          // own cell is sealed, and a habitat's exit)
           var cands = [ { x: o.x, y: o.y } ];
-          if (o.canActivateNear())
+          if (o.canActivateNear() ||
+              o.type == 'habitat_exit')
             for (dx in -1...2)
               for (dy in -1...2)
                 if (dx != 0 ||
@@ -205,6 +216,14 @@ class CommandLogic
       var isVisible = game.area.isVisible(
         game.playerArea.x, game.playerArea.y, ai.x, ai.y);
 
+      // a habitat's exit takes a follower at once
+      if (isHabitatExitTile(ai))
+        {
+          ai.traceAI('CommandLogic', 'leave area habitat exit');
+          game.area.removeAI(ai);
+          return true;
+        }
+
       // despawn immediately after reaching elevator or stairs
       if (isExitTile(ai))
         {
@@ -228,6 +247,11 @@ class CommandLogic
         {
           ai.traceAI('CommandLogic', 'leave area move to exit');
           ai.logicMoveTo(target.x, target.y);
+          if (isHabitatExitTile(ai))
+            {
+              game.area.removeAI(ai);
+              return true;
+            }
           if (isExitTile(ai))
             {
               if (!game.area.isVisible(

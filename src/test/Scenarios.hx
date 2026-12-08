@@ -184,6 +184,14 @@ class Scenarios
       start: BASE + RECRUITS,
       run: leaveAttach,
     },
+    'habitat-leave-with-follower' => {
+      start: BASE + RECRUITS,
+      run: habitatLeaveWithFollower,
+    },
+    'habitat-leave-followers' => {
+      start: BASE + RECRUITS,
+      run: habitatLeaveFollowers,
+    },
   ];
   // the fixture with a cult base, standing in its habitat
   static inline var BASE = 'save/habitat-cult-base-t108-v0.21.json.gz';
@@ -2664,6 +2672,115 @@ class Scenarios
       if (ai.command.type != CMD_NONE)
         return [ 'the follower still holds ' + ai.command.type + ' with the parasite on it' ];
       return [];
+    }
+
+// the player leaves a habitat with a member of its cult standing in it: no outsider blocks the way, and the
+// member goes with it as from any area (an area's AI are removed on leave, the member stays on the roster)
+  static function habitatLeaveWithFollower(game: Game, bot: Bot): Array<String>
+    {
+      var c = game.cults[0];
+      var m = null;
+      for (x in c.members)
+        if (x.id != game.player.host.id &&
+            game.area.getAIByID(x.id) == null)
+          {
+            m = x;
+            break;
+          }
+      if (m == null)
+        return [ 'the fixture has no follower to call in' ];
+      var loc = game.area.findEmptyLocationNear(game.playerArea.x, game.playerArea.y, 3);
+      var ai = game.area.spawnAI(m.type, loc.x, loc.y, false);
+      ai.updateData(m, 'on spawn');
+      game.area.addAI(ai);
+      var area = game.area;
+      game.playerArea.leaveAreaAction({
+        id: 'leaveArea',
+        type: ACTION_AREA,
+        name: 'Leave area',
+        energy: 0,
+      });
+      var errs = [];
+      if (game.location != LOCATION_REGION)
+        errs.push('the player could not leave the habitat with a member of its cult in it');
+      if (area.getAIByID(m.id) != null)
+        errs.push('the member is still in the habitat the player left');
+      if (c.getMemberByID(m.id) == null)
+        errs.push('the member is gone from the roster');
+      return errs;
+    }
+
+// followers told to leave a habitat walk to its exit and are gone with the player in plain sight, and the
+// player can then leave
+  static function habitatLeaveFollowers(game: Game, bot: Bot): Array<String>
+    {
+      var c = game.cults[0];
+      var errs = [];
+      var told = 0;
+      // one follower on the visible floor farthest from the player: a follower flees to such a corner, and a
+      // visible one never despawns on its own
+      var pa = game.playerArea;
+      // the player beside the exit: a follower fleeing it ends in the far corner, in sight
+      for (o in game.area.getObjects())
+        if (o.type == 'habitat_exit')
+          {
+            var spot = game.area.findEmptyLocationNear(o.x, o.y, 1);
+            pa.moveTo(spot.x, spot.y);
+            break;
+          }
+      var far = null;
+      var farD = -1;
+      for (x in 0...game.area.width)
+        for (y in 0...game.area.height)
+          if (game.area.isWalkable(x, y) &&
+              !game.area.hasAI(x, y) &&
+              game.area.isVisible(pa.x, pa.y, x, y) &&
+              Const.distanceSquared(x, y, pa.x, pa.y) > farD)
+            {
+              far = { x: x, y: y };
+              farD = Const.distanceSquared(x, y, pa.x, pa.y);
+            }
+      for (m in c.members)
+        if (m.id != game.player.host.id &&
+            game.area.getAIByID(m.id) == null)
+          {
+            var ai = game.area.spawnAI(m.type, far.x, far.y, false);
+            ai.updateData(m, 'on spawn');
+            game.area.addAI(ai);
+            break;
+          }
+      for (ai in game.area.getAllAI())
+        if (ai.isPlayerCultist() &&
+            ai != game.player.host)
+          {
+            ai.command.type = CMD_LEAVE_AREA;
+            told++;
+          }
+      if (told == 0)
+        return [ 'the fixture has no follower' ];
+      for (t in 0...80)
+        {
+          bot.pressAction('skipTurn');
+          var left = Lambda.count(game.area.getAllAI(), function(ai) return ai.isPlayerCultist() && ai != game.player.host);
+          if (left == 0)
+            break;
+        }
+      for (ai in game.area.getAllAI())
+        if (ai.isPlayerCultist() &&
+            ai != game.player.host)
+          errs.push('follower ' + ai.id + ' is still in the habitat 80 turns after "Leave us!"');
+      if (errs.length == 0)
+        {
+          game.playerArea.leaveAreaAction({
+            id: 'leaveArea',
+            type: ACTION_AREA,
+            name: 'Leave area',
+            energy: 0,
+          });
+          if (game.location != LOCATION_REGION)
+            errs.push('the player could not leave the habitat once the followers were gone');
+        }
+      return errs;
     }
 
 // no job name sits in two job blocks, nor twice in one: the name map keeps the last block holding a name

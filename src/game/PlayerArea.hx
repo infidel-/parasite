@@ -962,12 +962,14 @@ class PlayerArea extends _SaveObject
           if (!skipOutsiderCheck &&
               game.area.hasAnyAI())
             {
-              // preserved AI are allowed, and so are the custodes: they guard the base and stay
+              // preserved AI are allowed, and so are the custodes: they guard the base and stay; the player's
+              // own cultists are no outsiders, they leave with the player like from any area
               var ok = true;
               for (ai in game.area.getAllAI())
                 if (ai.state != AI_STATE_PRESERVED &&
                     ai.state != AI_STATE_HOST &&
-                    !ai.isCustos)
+                    !ai.isCustos &&
+                    !ai.isPlayerCultist())
                   {
                     ok = false;
                     break;
