@@ -71,6 +71,7 @@
 - boot: a damaged language file starts the game in English instead of not at all
 - cult: a base defense whose attackers vanished without dying sends a fresh wave instead of never ending
 - cult: a cult destroyed during a base defense no longer freezes the base and the team attacking it
+- cult: base attackers no longer get stuck on a corner between two walls
 - cult: a custos landing a hit no longer crashes the game
 - cult: a Kill or Persuade target no longer wanders off and returns elsewhere
 - cult: Cor Nefandum no longer grows over the habitat's growths

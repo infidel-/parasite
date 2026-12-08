@@ -190,7 +190,8 @@ ones that call it.
 - Attacks: `addPressure` (no `cultID`) picks a live rival weighted by `1 + combat power`, the generic
   thugs only when none lives; `startDefense` registers the ordeal, mission id, timer and
   `defenseFirstBodyID` (only bodies made since count). `BaseDefenseLogic` routes attackers to Cor Nefandum
-  through the organs on the way. `Team.turn` turns a `TEAM_AMBUSH` into a base defense while a base
+  through the organs on the way, hitting each only from a tile with a strict line to it (never across two
+  closed corners: `canHitOrgan`). `Team.turn` turns a `TEAM_AMBUSH` into a base defense while a base
   exists; the final team after the director's death does the same.
 - Defense organs (Murus, Porta, Turris, Tardans) have 3 levels; a working Murus or Porta blocks sight.
   Custodes heal +1 per cult turn (live in the base, records elsewhere, none during a defense) and never

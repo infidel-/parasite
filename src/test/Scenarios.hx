@@ -1189,6 +1189,20 @@ class Scenarios
               walls++;
             }
       var a = attackers[0];
+
+      // a corner of the ring broken open: the heart is never hit from there across the two ribwalls beside it
+      var corner = base.getOrganAt(heart.x - 1, heart.y - 1);
+      if (corner != null &&
+          corner.type == RIBWALL)
+        {
+          base.damageOrgan(corner, corner.health);
+          a.setPosition(corner.x, corner.y);
+          var step = @:privateAccess cult.missions.BaseDefenseLogic.getHeartRoute(game, base, heart, a);
+          if (step != null &&
+              step.obj != null &&
+              step.obj.getOrgan() == heart)
+            errs.push('the heart is hit across two closed corners');
+        }
       var hits: Array<_CultBaseOrganType> = [];
       for (i in 0...40)
         {

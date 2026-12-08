@@ -198,7 +198,8 @@ class BaseDefenseLogic
           done[cur] = true;
           var cx = cur % w;
           var cy = Std.int(cur / w);
-          if (isBesideOrgan(heart, cx, cy))
+          if (isBesideOrgan(heart, cx, cy) &&
+              canHitOrgan(game, heart, cx, cy))
             {
               goal = cur;
               break;
@@ -214,6 +215,10 @@ class BaseDefenseLogic
                 continue;
               var cost = getTileCost(game, base, heart, x, y);
               var next = y * w + x;
+              // an organ is broken from a tile it can be hit from: never across two closed corners
+              if (cost == BREAK_COST &&
+                  !area.isVisible(cx, cy, x, y, null, true))
+                continue;
               if (cost < 0 ||
                   done[next] ||
                   dist[cur] + cost >= dist[next])
@@ -294,6 +299,17 @@ class BaseDefenseLogic
       return beside;
     }
 
+// true when a part of the organ can be hit from the tile: next to it, and not across two closed corners
+  static function canHitOrgan(game: Game, organ: CultBaseOrgan, x: Int, y: Int): Bool
+    {
+      for (pt in organ.footprint())
+        if (Math.abs(x - pt.x) <= 1 &&
+            Math.abs(y - pt.y) <= 1 &&
+            game.area.isVisible(x, y, pt.x, pt.y, null, true))
+          return true;
+      return false;
+    }
+
 // finds a part of the organ next to the attacker to hit, null when none can be
   static function getOrganHit(game: Game, organ: CultBaseOrgan,
       ai: AI): BaseDefenseAttackTarget
@@ -301,7 +317,8 @@ class BaseDefenseLogic
       for (pt in organ.footprint())
         {
           if (Math.abs(ai.x - pt.x) > 1 ||
-              Math.abs(ai.y - pt.y) > 1)
+              Math.abs(ai.y - pt.y) > 1 ||
+              !game.area.isVisible(ai.x, ai.y, pt.x, pt.y, null, true))
             continue;
           var obj = getOrganObject(game, organ, pt.x, pt.y);
           if (obj != null &&
