@@ -3,7 +3,6 @@
 ## 1.2
 
 ### Changes
-- art: a habitat turns a cult pink once its base starts
 - art: a raided lair's wards and snares go grey, its candles out
 - art: broken cult base buildings slump into grey, dead ruins
 - art: cult base buildings animate when destroyed, repaired or upgraded
@@ -12,10 +11,11 @@
 - art: false altars glow in their haeresis's colour; snares ripple, wards pulse in the dark
 - art: false altars spark when struck and collapse with a quake; wards flare, kick and turn to shoot ember thorns
 - art: the Blooded Mask altar's pool ripples, its blood flows and its mask splits open onto stars
-- art: the cult base grows flesh and pulsing vessels across its habitat floor
 - art: the Cultus Ferri altar glows under a column of teal light, sparkles falling through it
 - art: the Pharaonic Slumber altar pulses green, faint eyes circling it open and close
 - art: the university library is 3D, with its own furniture, librarian and region mark
+- art: the cult base grows flesh and pulsing vessels across its habitat floor
+- art: a habitat turns a cult pink once its base starts
 - audio: altars, wards, snares and base organs sound when struck and destroyed
 - audio: the Blooded Mask altar's blood arc and the flesh it tears have their own sounds
 - audio: the Pharaonic Slumber altar's sleep ray has its own sound
@@ -39,15 +39,15 @@
 - cult: haeresis lairs have wards and snares
 - cult: Nidus Murium can focus its rats on flesh, blood or bone
 - cult: non-combat rival cults raise heresies against the player's cult
-- cult: razing a false altar shows its own event
 - cult: Reap the Unwary costs money or two powers, and needs a working Cadaverum to finish
-- cult: the base is now the Sanctum Carnis and the rival cults are the haereses
-- cult: the Blooded Mask altar feeds blood to a nearby defender every few turns, healing it and hardening its blows
-- cult: the first metamorphosis sends a follower for the Necronomicon in the university library, past a librarian's elder sign
 - cult: the Manipulators replace The Choir Below among the haereses
 - cult: the Metamorphosis ordeals are open again
-- cult: the Pharaonic Slumber altar's eye puts a nearby foe to sleep every few turns
+- cult: the base is now the Sanctum Carnis and the rival cults are the haereses
+- cult: the first metamorphosis sends a follower for the Necronomicon in the university library, past a librarian's elder sign
 - cult: the second metamorphosis is a three-stage ritual with a vision at each stage
+- cult: the Blooded Mask altar feeds blood to a nearby defender every few turns, healing it and hardening its blows
+- cult: the Pharaonic Slumber altar's eye puts a nearby foe to sleep every few turns
+- cult: razing a false altar shows its own event
 - cult: your own cult members no longer keep you from leaving the habitat
 - debug: an object's debug tooltip shows a cult or lair structure's health
 - game: a parasite dying in a mission is reborn at the mission area's entrance
@@ -68,31 +68,32 @@
 - art: a falling altar no longer stands back up before it fades into its ruin
 - art: no sewer puddle shows through a haeresis lair's floor sigil
 - boot: a damaged language file starts the game in English instead of not at all
-- cult: "Leave us!" sends followers out of the habitat
-- cult: a base defense stores only its own corpses and clears them off the floor
 - cult: a base defense whose attackers vanished without dying sends a fresh wave instead of never ending
 - cult: a cult destroyed during a base defense no longer freezes the base and the team attacking it
 - cult: a custos landing a hit no longer crashes the game
-- cult: a follower ordered out of an area no longer despawns under the parasite riding it
 - cult: a Kill or Persuade target no longer wanders off and returns elsewhere
-- cult: a load no longer lets a new cult mission take an id already in use
-- cult: a mission target keeps its marker after a load
-- cult: a profane ordeal running out of time no longer makes the next ordeal skip its turn
-- cult: a rival base falls only once its defenders are dead too, and it pays out its remains
-- cult: a summoned cultist taken over by the parasite grows organs on its own body
-- cult: a team ambush set before the base grew no longer burns the base habitat
-- cult: base organ actions are listed once, not once per tile of a large organ
 - cult: Cor Nefandum no longer grows over the habitat's growths
 - cult: Cor Nefandum no longer grows over the player
+- cult: base organ actions are listed once, not once per tile of a large organ
+- cult: a load no longer lets a new cult mission take an id already in use
+- cult: a mission target keeps its marker after a load
+- cult: a base defense stores only its own corpses and clears them off the floor
+- cult: haeresis lair defenders carry no radios, so a fallen altar's guards no longer call the police
+- cult: a rival base falls only once its defenders are dead too, and it pays out its remains
+- cult: a profane ordeal running out of time no longer makes the next ordeal skip its turn
+- cult: a summoned cultist taken over by the parasite grows organs on its own body
+- cult: a team ambush set before the base grew no longer burns the base habitat
 - cult: custodes and spine turrets no longer attack the player's host or preserved hosts
 - cult: custodes no longer keep the player inside the base habitat
-- cult: followers leaving an area no longer keep its enemies
 - cult: followers with a job name shared by two jobs no longer count at the wrong level
-- cult: haeresis lair defenders carry no radios, so a fallen altar's guards no longer call the police
-- cult: the Group's final team attacks the cult base instead of a habitat
+- cult: a follower ordered out of an area no longer despawns under the parasite riding it
+- cult: followers leaving an area no longer keep its enemies
 - cult: the library's bell calls campus security once
+- cult: the Group's final team attacks the cult base instead of a habitat
 - cult: the second metamorphosis performed outside a habitat is refused instead of used up
+- cult: "Leave us!" sends followers out of the habitat
 - game: a despawned AI no longer stays the attack target
+- game: an AI killed by another in the same turn no longer takes its own turn
 - game: a former NPC host reported dead after getting away stays dead
 - game: a host grown into a habitat organ no longer comes back as its NPC
 - game: a missed attack no longer costs a whole turn
@@ -101,7 +102,6 @@
 - game: a save made on the region map keeps the host's organ growing
 - game: a save that fails to load returns to the main menu instead of a broken game
 - game: a second new game in one session starts its log at turn 0
-- game: an AI killed by another in the same turn no longer takes its own turn
 - game: an NPC host walking back into its own area no longer spawns a second copy of that NPC
 - game: an old save's never-visited city area is built at full size
 - game: loading or restarting during a habitat ambush no longer burns the habitat
@@ -110,13 +110,13 @@
 - game: the corp mission target can be placed in any office, not only the left part of the area
 - mods: a mod weapon missing some of its attack texts no longer crashes the attack
 - render: leaving an area while it is still loading no longer jams the game with errors
-- ui: a false altar offers one attack action, not one per tile next to the player
 - ui: a parasite without a host is no longer offered to attack a haeresis snare
+- ui: a false altar offers one attack action, not one per tile next to the player
 - ui: alien ship part names take the right article in log lines
 - ui: Ballistospores shows its paralysis time instead of a panic time
-- ui: Forma's Esc key label is translated
 - ui: German and French translation fixes
 - ui: news of what became of a former host is translated
+- ui: Forma's Esc key label is translated
 - ui: one missing system font no longer stops the other fallback fonts from scaling
 - ui: ordeal names stand out again in the pedia's cult articles
 - ui: save slot labels show the area in the current language
