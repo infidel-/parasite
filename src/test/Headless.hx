@@ -657,7 +657,7 @@ class Headless
 
 // harness start step `safe-habitat`: the fixture's habitat moved to the nearest region tile the Group
 // cannot reach (RegionGame.isSafeHabitat), the habitat itself kept as it was
-  static function safeHabitat()
+  public static function safeHabitat()
     {
       var hab = game.region.getHabitatsList()[0];
       var old = hab.parent;

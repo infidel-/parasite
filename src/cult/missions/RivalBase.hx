@@ -191,9 +191,10 @@ class RivalBase extends Mission
       if (garrison.length > size)
         garrison.resize(size);
 
-      // the leader stands by the altar with the best gear
+      // the leader stands by the altar with the best gear (a rival with its roster gone has none)
       var spot = game.area.findEmptyLocationNear(guardX, guardY, 2);
-      if (spot != null)
+      if (spot != null &&
+          rival.members.length > 0)
         spawnRivalDefender(rival.members[0], spot.x, spot.y, guardX, guardY, 3);
       for (data in garrison)
         {

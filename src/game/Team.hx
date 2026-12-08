@@ -64,7 +64,8 @@ class Team extends FSM<_TeamState, _TeamFlag>
       // an ambush laid before the base grew (or the final team): the team turns on Cor Nefandum
       // instead, and waits while another attack on it runs
       if (state == TEAM_AMBUSH &&
-          game.cults[0].base != null)
+          game.cults[0].base != null &&
+          !isBaseSafe())
         {
           spawnBaseDefenseOrdeal();
           return;
@@ -83,6 +84,13 @@ class Team extends FSM<_TeamState, _TeamFlag>
               base.activeDefenseMissionID < 0)
             game.group.deactivateTeam(0);
         }
+    }
+
+// is the cult base in a safe habitat the team cannot reach (RegionGame.isSafeHabitat)
+  function isBaseSafe(): Bool
+    {
+      return game.region.isSafeHabitat(
+        game.region.get(game.cults[0].base.areaID).parent);
     }
 
 // spawns team attack as a cult base defense ordeal
@@ -110,7 +118,9 @@ class Team extends FSM<_TeamState, _TeamFlag>
   function spawnAmbush()
     {
       // if player has cult base, spawn base defense ordeal instead of regular ambush
-      if (game.cults[0].base != null)
+      // (a base in a safe habitat is out of reach: the regular ambush then)
+      if (game.cults[0].base != null &&
+          !isBaseSafe())
         {
           spawnBaseDefenseOrdeal();
           return;

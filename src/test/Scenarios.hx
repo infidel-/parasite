@@ -136,6 +136,10 @@ class Scenarios
       start: BASE,
       run: ambushBase,
     },
+    'ambush-safe-base' => {
+      start: BASE,
+      run: ambushSafeBase,
+    },
     'load-habitat-fight' => {
       start: 's22',
       run: loadHabitatFight,
@@ -2370,6 +2374,28 @@ class Scenarios
         return [ 'the team is ' + team.state + ' after its ambush met the base, not attacking it' ];
       Saver.save(game, SLOT);
       game.load(SLOT);
+      return [];
+    }
+
+// a team ready to ambush a cult base in a safe habitat (RegionGame.isSafeHabitat) does not attack it:
+// no base defense starts and the team keeps to the regular ambush
+  static function ambushSafeBase(game: Game, bot: Bot): Array<String>
+    {
+      var base = game.cults[0].base;
+      if (base == null)
+        return [ 'the fixture has no cult base' ];
+      game.setLocation(LOCATION_REGION);
+      Headless.safeHabitat();
+      var team = new Team(game);
+      team.state = TEAM_AMBUSH;
+      team.timer = 1;
+      game.group.team = team;
+      for (i in 0...3)
+        if (!bot.pressAction('skipTurn'))
+          return [ 'no Wait on the region map' ];
+      if (team.state == TEAM_BASE_DEFENSE ||
+          base.activeDefenseMissionID >= 0)
+        return [ 'the team attacks the base in a safe habitat' ];
       return [];
     }
 

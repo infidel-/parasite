@@ -138,7 +138,8 @@ ones that call it.
 - Priority comes from AreaManager law and backup calls, RegionManager host and body discovery,
   area alertness above 25, team member despawn, the GroupInterference and BuryTheFile ordeals.
 - Out: goals, area, cults[0] (`Team.spawnBaseDefenseOrdeal`: also from `Team.turn` for a team already in
-  `TEAM_AMBUSH` when a base exists), player (habitat shock).
+  `TEAM_AMBUSH` when a base exists; never for a base in a safe habitat, `RegionGame.isSafeHabitat`: the
+  regular ambush instead), player (habitat shock).
 - Pedia: group, groupBasics, groupPriority, teamAmbush, teamBasics, teamDeactivation,
   impFalseMemories, groupNeutralize, msgWatching. Hidden: priority spillover from alertness; a team
   wipe makes the next team start at 1.5× distance.

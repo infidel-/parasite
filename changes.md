@@ -40,6 +40,7 @@
 - cult: Nidus Murium can focus its rats on flesh, blood or bone
 - cult: non-combat rival cults raise heresies against the player's cult
 - cult: Reap the Unwary costs money or two powers, and needs a working Cadaverum to finish
+- cult: the Group no longer attacks a cult base in a safe habitat
 - cult: the Manipulators replace The Choir Below among the haereses
 - cult: the Metamorphosis ordeals are open again
 - cult: the base is now the Sanctum Carnis and the rival cults are the haereses
@@ -80,6 +81,7 @@
 - cult: a base defense stores only its own corpses and clears them off the floor
 - cult: haeresis lair defenders carry no radios, so a fallen altar's guards no longer call the police
 - cult: a rival base falls only once its defenders are dead too, and it pays out its remains
+- cult: a raid on a haeresis with no members left no longer crashes the game
 - cult: a profane ordeal running out of time no longer makes the next ordeal skip its turn
 - cult: a summoned cultist taken over by the parasite grows organs on its own body
 - cult: a team ambush set before the base grew no longer burns the base habitat
