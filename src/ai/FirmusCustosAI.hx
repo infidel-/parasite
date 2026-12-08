@@ -34,6 +34,12 @@ class FirmusCustosAI extends BaseCustosAI
       maxEnergy = 240;
     }
 
+// no nerves to stun: a stun never takes hold
+  public override function stunResistChance(): Int
+    {
+      return 100;
+    }
+
 // the slam: 1-4 damage
   public override function getCurrentWeaponItemInfo(): ItemInfo
     {

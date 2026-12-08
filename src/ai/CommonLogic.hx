@@ -297,7 +297,26 @@ class CommonLogic
 
       // stun damage on ai - stun the host
       // if target is parasite, works as regular damage
+      // a stunproof target (custodes) shakes the stun off by its own chance
+      var shrug = false;
       if (weapon.type == WEAPON_STUN &&
+          target.type == TARGET_AI &&
+          target.ai.stunResistChance() > 0)
+        {
+          var resist = target.ai.stunResistChance();
+          var roll = Std.random(100);
+          shrug = (roll < resist);
+          game.info('Stun resist: ' + resist + '% (roll: ' + roll + ') = ' +
+            (shrug ? 'success' : 'fail') + '.');
+        }
+      if (shrug)
+        {
+          attacker.log(Loc.fmt(T('{target:The} shrugs off the stun.'), {
+            target: target,
+          }));
+          target.onDamage(0);
+        }
+      else if (weapon.type == WEAPON_STUN &&
           target.type == TARGET_AI)
         {
           var mods: Array<_DamageBonus> = [];

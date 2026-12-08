@@ -34,6 +34,7 @@
 - cult: Cor Nefandum rises out of the floor when the base is born
 - cult: Cull the Heretics sends members against a haeresis's people in the city
 - cult: custodes have their own slam and bite, Firmus is tougher, and they heal while the player stays in the base
+- cult: custodes resist stuns: Firmus always, Mordax sometimes
 - cult: each rival cult acts on its own and slowly recruits
 - cult: false altar raids scale with the haeresis, its leader guards the altar, fighting cults reinforce; a raid survives the death of the cult's leader
 - cult: haeresis lairs have wards and snares
@@ -72,6 +73,7 @@
 - cult: a base defense whose attackers vanished without dying sends a fresh wave instead of never ending
 - cult: a cult destroyed during a base defense no longer freezes the base and the team attacking it
 - cult: base attackers no longer get stuck on a corner between two walls
+- cult: base attackers no longer stall behind a defender holding a corridor, or stun one forever
 - cult: a custos landing a hit no longer crashes the game
 - cult: a Kill or Persuade target no longer wanders off and returns elsewhere
 - cult: Cor Nefandum no longer grows over the habitat's growths

@@ -51,7 +51,12 @@ class BlackopsAI extends HumanAI
           if (Std.random(100) < 75)
             inventory.addID(
               Std.random(100) < 75 ? 'assaultRifle' : 'combatShotgun');
-          else inventory.addID('stunRifle');
+          else
+            {
+              // a stun rifle comes with a lethal sidearm for a target already down
+              inventory.addID('stunRifle');
+              inventory.addID('pistol');
+            }
           skills.addID(SKILL_RIFLE, 70 + Std.random(25));
           skills.addID(SKILL_SHOTGUN, 70 + Std.random(25));
           skills.addID(SKILL_PISTOL, 70 + Std.random(25));
@@ -66,7 +71,12 @@ class BlackopsAI extends HumanAI
           if (Std.random(100) < 50)
             inventory.addID(
               Std.random(100) < 75 ? 'assaultRifle' : 'combatShotgun');
-          else inventory.addID('stunRifle');
+          else
+            {
+              // a stun rifle comes with a lethal sidearm for a target already down
+              inventory.addID('stunRifle');
+              inventory.addID('pistol');
+            }
           skills.addID(SKILL_RIFLE, 70 + Std.random(25));
           skills.addID(SKILL_SHOTGUN, 70 + Std.random(25));
           skills.addID(SKILL_PISTOL, 70 + Std.random(25));

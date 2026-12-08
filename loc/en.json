@@ -832,6 +832,18 @@
    "field": "text"
   },
   {
+   "s": "{target:The} shrugs off the stun.",
+   "kind": "T",
+   "loc": [
+    "src/ai/CommonLogic.hx"
+   ],
+   "vars": [
+    "target"
+   ],
+   "where": "CommonLogic.melee",
+   "field": "fmt"
+  },
+  {
    "s": "You're losing control.",
    "kind": "T",
    "loc": [

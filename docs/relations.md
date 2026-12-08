@@ -191,11 +191,13 @@ ones that call it.
   thugs only when none lives; `startDefense` registers the ordeal, mission id, timer and
   `defenseFirstBodyID` (only bodies made since count). `BaseDefenseLogic` routes attackers to Cor Nefandum
   through the organs on the way, hitting each only from a tile with a strict line to it (never across two
-  closed corners: `canHitOrgan`). `Team.turn` turns a `TEAM_AMBUSH` into a base defense while a base
+  closed corners: `canHitOrgan`). A defender on the route that leaves no path (the pathing will not pass an
+  AI) is attacked; a stun weapon gives way to a lethal one on a paralysed target (`getAttacker`; stun-rifle
+  blackops carry a pistol). `Team.turn` turns a `TEAM_AMBUSH` into a base defense while a base
   exists; the final team after the director's death does the same.
 - Defense organs (Murus, Porta, Turris, Tardans) have 3 levels; a working Murus or Porta blocks sight.
   Custodes heal +1 per cult turn (live in the base, records elsewhere, none during a defense) and never
-  target the host.
+  target the host. A stun hit rolls `AI.stunResistChance()` first (Firmus 100, Mordax 30, others 0).
 - Saved fields added with no compat shim (the base was unreachable before): organ `focus`,
   `defenseFirstBodyID`; Forma's cursor state and `income` are `_ignoredFields`.
 - Each base action has ONE refusal function returning its reason ('' = OK): `validateBuild`,

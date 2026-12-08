@@ -983,6 +983,56 @@ class Scenarios
         errs.push('a custos picked the player host');
       if (target != thug)
         errs.push('a custos does not pick the thug in sight');
+      return errs.concat(custosStun(game, firmus, mordax, thug));
+    }
+
+// a stun never holds a Firmus and holds a Mordax seven times in ten; a base attacker with a stun rifle
+// turns to its pistol on a stunned defender
+  static function custosStun(game: Game, firmus: ai.AI, mordax: ai.AI, thug: ai.AI): Array<String>
+    {
+      var errs = [];
+      for (item in [ for (item in thug.inventory) item ])
+        thug.inventory.removeItem(item);
+      thug.inventory.addID('stunRifle');
+      thug.inventory.addID('pistol');
+      var rifle = const.ItemsConst.getInfo('stunRifle');
+      var shoot = function(target: ai.AI, n: Int): Int
+        {
+          var stunned = 0;
+          for (i in 0...n)
+            {
+              var loc = game.area.findEmptyLocationNear(target.x, target.y, 1);
+              thug.setPosition(loc.x, loc.y);
+              ai.CommonLogic.logicAttack(new Attacker(game, ATTACKER_AI, thug, null, rifle, rifle.weapon, 99, true), {
+                game: game,
+                type: TARGET_AI,
+                ai: target,
+              });
+              if (target.effects.has(EFFECT_PARALYSIS))
+                {
+                  stunned++;
+                  target.effects.decrease(EFFECT_PARALYSIS, 1000, target);
+                }
+            }
+          return stunned;
+        };
+      var n = shoot(firmus, 20);
+      if (n > 0)
+        errs.push('a Firmus was stunned ' + n + ' times in 20');
+      n = shoot(mordax, 60);
+      if (n < 30 ||
+          n > 54)
+        errs.push('a Mordax was stunned ' + n + ' times in 60, not about 42');
+
+      // the sidearm comes out only against a defender already down
+      var weapon = @:privateAccess cult.missions.BaseDefenseLogic.getAttacker(game, thug, mordax).weapon;
+      if (weapon.type != WEAPON_STUN)
+        errs.push('a stun rifleman drew a ' + weapon.type + ' on a Mordax on its feet');
+      mordax.onEffect(new effects.Paralysis(game, 3));
+      weapon = @:privateAccess cult.missions.BaseDefenseLogic.getAttacker(game, thug, mordax).weapon;
+      if (weapon.type == WEAPON_STUN)
+        errs.push('a stun rifleman kept stunning a stunned Mordax');
+      mordax.effects.decrease(EFFECT_PARALYSIS, 1000, mordax);
       return errs;
     }
 

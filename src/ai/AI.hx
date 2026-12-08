@@ -1723,6 +1723,10 @@ public function show()
   public dynamic function onNotice()
     {}
 
+// the chance in percent that a stun hit does not stun this AI at all
+  public function stunResistChance(): Int
+    { return 0; }
+
 // event hook: pre-attach capability check
 // NOTE: returns true if attachment is allowed
   public dynamic function canAttach(): Bool

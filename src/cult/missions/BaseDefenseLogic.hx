@@ -10,6 +10,8 @@ typedef BaseDefenseAttackTarget = {
   var obj: BaseOrganObject;
   var x: Int;
   var y: Int;
+  // the first defender standing on the route before its next organ (null when none)
+  @:optional var blocker: AI;
 }
 
 class BaseDefenseLogic
@@ -42,7 +44,7 @@ class BaseDefenseLogic
       if (enemy != null)
         {
           ai.traceAI('BaseDefenseLogic', 'engage target');
-          CommonLogic.logicAttack(Attacker.fromAI(game, ai, false), enemy);
+          CommonLogic.logicAttack(getAttacker(game, ai, enemy.ai), enemy);
           return;
         }
 
@@ -66,6 +68,19 @@ class BaseDefenseLogic
         }
       if (ai.state != AI_STATE_ALERT)
         ai.setState(AI_STATE_ALERT);
+      // no way to walk there: the pathing will not pass an AI, so a defender holding a narrow way is cut down
+      if (step.blocker != null &&
+          game.area.getPath(ai.x, ai.y, step.x, step.y) == null)
+        {
+          ai.traceAI('BaseDefenseLogic', 'attack the defender in the way');
+          ai.addEnemy(step.blocker);
+          CommonLogic.logicAttack(getAttacker(game, ai, step.blocker), {
+            game: game,
+            type: TARGET_AI,
+            ai: step.blocker
+          });
+          return;
+        }
       ai.traceAI('BaseDefenseLogic', 'move along the route');
       ai.logicMoveTo(step.x, step.y);
     }
@@ -138,14 +153,11 @@ class BaseDefenseLogic
       for (other in game.area.getAllAI())
         {
           if (other == ai ||
-              other.state == AI_STATE_DEAD ||
-              other.state == AI_STATE_PRESERVED ||
-              ai.isSameCult(other) ||
-              !(other.isCustos ||
-                (other.isCultist &&
-                 other.cultID == game.cults[0].id) ||
-                other.isPlayerHost() ||
-                Lambda.has(ai.enemies, other.id)) ||
+              !(isDefender(game, ai, other) ||
+                (other.state != AI_STATE_DEAD &&
+                 other.state != AI_STATE_PRESERVED &&
+                 !ai.isSameCult(other) &&
+                 Lambda.has(ai.enemies, other.id))) ||
               !ai.seesPosition(other.x, other.y))
             continue;
           var dist = Const.distanceSquared(ai.x, ai.y, other.x, other.y);
@@ -163,6 +175,36 @@ class BaseDefenseLogic
         type: TARGET_AI,
         ai: best
       };
+    }
+
+// true when the AI is one of the base's defenders: a custos, a cultist of the player's cult or the player's
+// host, alive and not preserved
+  static function isDefender(game: Game, ai: AI, other: AI): Bool
+    {
+      return other.state != AI_STATE_DEAD &&
+        other.state != AI_STATE_PRESERVED &&
+        !ai.isSameCult(other) &&
+        (other.isCustos ||
+         (other.isCultist &&
+          other.cultID == game.cults[0].id) ||
+         other.isPlayerHost());
+    }
+
+// the attacker's weapon against a defender: a stun weapon gives way to a lethal one on a target already
+// stunned, so a stun never holds a defender down forever
+  static function getAttacker(game: Game, ai: AI, target: AI): Attacker
+    {
+      var attacker = Attacker.fromAI(game, ai, false);
+      if (target == null ||
+          attacker.weapon.type != WEAPON_STUN ||
+          !target.effects.has(EFFECT_PARALYSIS))
+        return attacker;
+      for (item in ai.inventory)
+        if (item.info.weapon != null &&
+            item.info.weapon.type != WEAPON_STUN)
+          return new Attacker(game, ATTACKER_AI, ai, null, item.info, item.info.weapon,
+            ai.skills.getLevel(item.info.weapon.skill), false, false);
+      return attacker;
     }
 
 // finds the next move toward Cor Nefandum along the cheapest route, where a working organ in the way
@@ -240,12 +282,20 @@ class BaseDefenseLogic
         return getOrganHit(game, heart, ai);
 
       // the first organ on the route is hit when next to the attacker, else walked up to
+      var blocker: AI = null;
       for (i in 1...route.length)
         {
           var x = route[i] % w;
           var y = Std.int(route[i] / w);
           if (area.isWalkable(x, y))
-            continue;
+            {
+              var other = area.getAI(x, y);
+              if (blocker == null &&
+                  other != null &&
+                  isDefender(game, ai, other))
+                blocker = other;
+              continue;
+            }
           if (i == 1)
             {
               var organ = base.getOrganAt(x, y);
@@ -258,13 +308,15 @@ class BaseDefenseLogic
           return {
             obj: null,
             x: route[i - 1] % w,
-            y: Std.int(route[i - 1] / w)
+            y: Std.int(route[i - 1] / w),
+            blocker: blocker,
           };
         }
       return {
         obj: null,
         x: goal % w,
-        y: Std.int(goal / w)
+        y: Std.int(goal / w),
+        blocker: blocker,
       };
     }
 

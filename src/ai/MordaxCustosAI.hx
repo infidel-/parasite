@@ -34,6 +34,12 @@ class MordaxCustosAI extends BaseCustosAI
       maxEnergy = 190;
     }
 
+// a stun shaken off three times in ten
+  public override function stunResistChance(): Int
+    {
+      return 30;
+    }
+
 // the bite: 3-8 damage
   public override function getCurrentWeaponItemInfo(): ItemInfo
     {
