@@ -1312,7 +1312,7 @@ class BotL2
 
 // the next thing the base grows with what its stockpile holds, in this order: a Nidus Murium (the stockpile has
 // no bone income else), a turret, a second Nidus, the other turrets, the Porta across the attackers' way (or,
-// with bot-walls, the ribwall ring round the heart), the Tardans pools, the heart's second level, a Caldarium,
+// with bot-walls, the ribwall ring round the heart), the Tardans pools, the heart's second level, the turrets' second (piercing), a Caldarium,
 // custodes to its cap, the heart's third level, then the upgrades; null when nothing is to grow or the
 // stockpile cannot pay for the next one yet
   function buildPlan(): _Build
@@ -1383,6 +1383,10 @@ class BotL2
       // the heart's second level, saved up for: 20 more health to lose before the base falls
       if (heart.level < 2)
         return upgrade(base, heart);
+      // the turrets to level 2, where a spine pierces worn armor (the Group's kevlar), saved up for
+      for (t in turrets)
+        if (t.level < 2)
+          return upgrade(base, t);
       // the ring of cells touching the heart walled off, a ribwall at a time
       if (walls)
         {
@@ -2017,6 +2021,7 @@ class BotL2
         'ribwalls_working' => [ for (o in base.organs) if (o.type == RIBWALL && o.isWorking()) o ].length,
         'gate' => [ for (o in base.organs) if (o.type == RIBGATE && o.isWorking()) o ].length,
         'traps' => [ for (o in base.organs) if (o.type == BLOOD_TRAP && o.isWorking()) o ].length,
+        'gate_level' => Lambda.fold(base.organs, function(o, sum) return sum + (o.type == RIBGATE ? o.level : 0), 0),
         'ring1_free' => [ for (x in base.getHeart().x - 1...base.getHeart().x + 3) for (y in base.getHeart().y - 1...base.getHeart().y + 3) if (ring(base.getHeart(), x, y) == 1 && base.getOrganAt(x, y) == null) x ].length,
         'custos_out' => [ for (ai in game.area.getAllAI()) if (ai.isCustos && ai.state != AI_STATE_DEAD && ai.guardTargetX >= 0 && ring(base.getHeart(), ai.guardTargetX, ai.guardTargetY) >= RING_MIN) ai ].length,
         'way_tiles' => Lambda.count(attackWay(base.getHeart())),

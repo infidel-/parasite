@@ -17,4 +17,5 @@ typedef WeaponInfo = {
   @:optional var spawnBlood: Bool;
   @:optional var projectile: String;
   var canConceal: Bool;
+  @:optional var piercesArmor: Bool; // worn armor does not soak its damage (the Turris Spinarum from level 2)
 };

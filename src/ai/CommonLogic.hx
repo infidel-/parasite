@@ -392,7 +392,8 @@ class CommonLogic
 
               // armor
               var clothing = target.ai.inventory.clothing.info;
-              if (clothing.armor.damage != 0)
+              if (clothing.armor.damage != 0 &&
+                  weapon.piercesArmor != true)
                 mods.push({
                   name: clothing.name,
                   val: - clothing.armor.damage
