@@ -246,8 +246,8 @@ class CultBaseConst
     {
       return [
         { min: 2, max: 5 },
-        { min: 3, max: 7 },
         { min: 4, max: 9 },
+        { min: 6, max: 12 },
       ][level - 1];
     }
 

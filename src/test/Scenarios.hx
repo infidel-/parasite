@@ -746,6 +746,32 @@ class Scenarios
           for (i in 0...3)
             thugs[i].health = 500;
         }
+      // worn armor soaks a level 1 spine and not a level 2 one, over 10 shots each (one shot can fall in both ranges)
+      thugs[0].inventory.addID('kevlarArmor', true);
+      var armor = thugs[0].inventory.clothing.info.armor.damage;
+      for (level in [ 1, 2 ])
+        {
+          turret.level = level;
+          var dmg = CultBaseConst.turretDamage(level);
+          var lo = (level >= 2 ? dmg.min : 0);
+          var hi = (level >= 2 ? dmg.max : dmg.max - armor);
+          var shots = [];
+          for (i in 0...10)
+            {
+              turret.health = turret.maxHealth();
+              thugs[0].health = 500;
+              obj.turn();
+              shots.push(500 - thugs[0].health);
+            }
+          for (h in shots)
+            if (h < lo ||
+                h > hi)
+              {
+                errs.push('a level ' + level + ' turret did ' + shots.join('/') + ' through armor ' + armor + ', not ' + lo + '-' + hi);
+                break;
+              }
+        }
+      thugs[0].health = 500;
       // the player host and a preserved host stand in line and are never shot, the foe behind them is
       var host = game.player.host;
       var keep = { x: host.x, y: host.y, health: host.health };
