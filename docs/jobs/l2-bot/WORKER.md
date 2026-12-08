@@ -1,6 +1,6 @@
 # L2 balancing bot (worker brief)
 
-**Status: Phase 4 now.** Phases done: 3 + 3b (BotL2 Phase I/II, f4f9de6a; ~9/20 reach PHASE2), 2 (harness), 0 (a40c874b), 1 (fixtures `l2-strong-t1-v1.2`, `l2-lean-t1-v1.2` in `tests/saves`, by the controller). (The controller updates this line at each phase boundary.)
+**Status: Phase 4b now.** Phases done: 4 (7b632011: loop, raids, defenses, per-fight stats; every PHASE2 run lost to the first base defense), 3 + 3b (BotL2 Phase I/II, f4f9de6a; ~9/20 reach PHASE2), 2 (harness), 0 (a40c874b), 1 (fixtures `l2-strong-t1-v1.2`, `l2-lean-t1-v1.2` in `tests/saves`, by the controller). (The controller updates this line at each phase boundary.)
 
 **Controller:** session `parasite-2 [a7871d]` (`ListAgents`; there is another `parasite-2`, so send to the `[a7871d]`
 ref). You are the worker: read `docs/worker-loop.md` § Worker first. **You never use CDP** (no `mcp__chrome-devtools__*`,
@@ -156,6 +156,25 @@ Files: `src/test/BotL2.hx`, `src/test/Headless.hx` (stats), `tools/test.mjs` (re
 - Check: `node tools/test.mjs --suite l2 --count 10 --report <scratch>` on both fixtures: runs past PHASE2 reach RAZE /
   RAID_IN / ALTAR_DOWN / WIPED_<combat id>; per-fight `@stat` lines in the report; every stall explained in the log.
   `cd src && make` passes.
+## Phase 4b: prepare for the first defense, and three game fixes
+Files: `src/test/BotL2.hx`, `src/test/Scenarios.hx`, `tests/README.md`, `docs/jobs/l2-bot/LOG.md`, plus the game files
+each fix needs (`changes.md` Fixes line each, `docs/relations.md` row when it adds an invariant).
+- **The bot prepares like a careful player** (the user: "rely on cult members and weapons"). Between PHASE2 and the
+  first defense, with the cult's money and power: build the base's defense organs in Forma (turrets, custodes, whatever
+  the base offers; see `Scenarios` `base-build`, `base-tend`, `base-custos`), fill the roster (recruit), arm the
+  followers from BazaarNet (guns and armour), and keep the research going. Order it by what the numbers say defends the
+  heart. Log a `prep` stat line at the first defense: organs built, members, armed members, money and power left.
+  No constant changes: if a fresh base still can't hold, that is the finding.
+- **Game fixes** (one scenario each where cheap, else say why not):
+  1. a member that died as the player's host stays on a base defense attacker's `enemies` (lean seed 9 invariant).
+  2. a member under `CMD_LEAVE_AREA` can be attached to and then despawns under the player: the attach (or invade)
+     cancels its leave order.
+  3. the Phase II heart can grow over the player's cell in an alcove and wall the player in: the growth never covers
+     the player's cell, or the player is moved to a free cell next to it.
+  (callHelp summoning the leader goes to the user; leave it.)
+- Check: `--suite l2 --count 10` on both fixtures; report first-defense win rate per fixture, the prep lines, how far
+  runs get past it (RAZE / RAID_IN / ALTAR_DOWN / WIPED_*). `cd src && make` passes.
+
 ## Phase 5: both rivals and the endgame
 ## Phase 6: report plumbing
 (Detailed at each boundary.)
