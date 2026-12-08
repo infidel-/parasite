@@ -896,10 +896,6 @@ class Headless
               }
             else all = false;
           }
-        // Phase 3 ends the run at the second metamorphosis (BotL2.stopAtPhase2)
-        if (BotL2.stopAtPhase2 &&
-            reached.exists('PHASE2'))
-          stopRun = true;
         if (Lambda.count(rivals) >= 2 &&
             all)
           {
@@ -937,9 +933,6 @@ class Headless
       var outcome = 'cap';
       if (reached.exists('WIPED_ALL'))
         outcome = 'wiped_all';
-      else if (BotL2.stopAtPhase2 &&
-          reached.exists('PHASE2'))
-        outcome = 'phase2';
       else if (game.state == GAMESTATE_FINISH)
         {
           var reason = 'unknown';
@@ -955,6 +948,8 @@ class Headless
       else if (res.step < steps)
         outcome = 'stalled';
       var c = game.cults[0];
+      // the fight in hand when the run ended
+      BotL2.flush(game.state == GAMESTATE_FINISH);
       // --log N: the last N lines of the game log, for reading a run
       if (has('--log'))
         log(logTail(intArg('--log', 40)).join('\n'));
@@ -978,8 +973,7 @@ class Headless
       stat('run', 'members_end', c.members.length);
       for (r in rivals)
         stat('run', (r.rivalTactic == RIVAL_COMBAT ? 'rival_combat' : 'rival_noncombat'), r.rivalInfoID);
-      if (outcome == 'wiped_all' ||
-          outcome == 'phase2')
+      if (outcome == 'wiped_all')
         {
           exit(0);
           return;
@@ -993,7 +987,7 @@ class Headless
 
 // one balancing number of an l2 run, for the runner's report: kind (run, raid, defense, strike, heresy,
 // library), key (the rival's info id inside it where it applies) and a number or word
-  static function stat(kind: String, key: String, value: Any)
+  public static function stat(kind: String, key: String, value: Any)
     log('@stat ' + kind + ' ' + key + ' ' + value);
 
 // play a few random steps from a start point, then save, load that save and save again: anything

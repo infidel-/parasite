@@ -14,16 +14,49 @@ package test;
 import game.Game;
 import test.Bot;
 
+// the numbers of one fight in a mission area, printed as @stat lines when it ends
+typedef _Fight = {
+  var mission: cult.Mission; // the mission whose area it is
+  var areaID: Int; // the area it is fought in
+  var kind: String; // raid, defense, heresy, strike, library
+  var rival: String; // the rival's info id ('' when none)
+  var turn0: Int; // the turn it began on
+  var hp: Int; // the health the hosts lost
+  var hostsLost: Int; // the hosts that died
+  var rebirths: Int; // the parasite's own deaths
+  var membersIn: Int; // the most followers in the area at once
+  var membersLost: Int; // the followers that died
+  var killsOurs: Int; // the enemies that died
+  var altarFrom: Int; // the turn the altar was first hit (-1: not yet)
+  var altarTurns: Int; // the turns from the first hit to its fall (-1: not yet)
+  var host: ai.AI; // the host of the last step
+  var hostHP: Int; // its health then
+  var rebirthing: Bool; // a rebirth under way
+  var foes: Map<Int, ai.AI>; // the enemies seen alive
+  var gone: Map<Int, Bool>; // the dead ones already counted, ours and theirs
+}
+
 class BotL2
 {
-  // Phase 3 stops the run at PHASE2; Phase 4 takes it from there and removes this
-  public static var stopAtPhase2 = true;
+  // the policy of the run in play, for Headless to flush the last fight's numbers
+  public static var current: BotL2 = null;
   // a host under this energy is swapped for a fresh one before anything else
   static inline var SWAP_ENERGY = 25;
   // a region trip needs this much host energy per cell of distance (the wilderness costs 10 a step), plus
   // what the area at the other end takes
   static inline var TRIP_PER_CELL = 10;
   static inline var TRIP_BASE = 40;
+  // the combat rival is culled once the base's pressure reaches this
+  static inline var CULL_PRESSURE = 20;
+  // a raid waits for the free members to heal to this percent, or this many steps of rest
+  static inline var REST_HEALTH = 85;
+  static inline var REST_STEPS = 60;
+  // the steps a leaving host waits for followers still fighting
+  static inline var LEAVE_WAIT = 12;
+  // the turns an AI the parasite could not attach to is left alone
+  static inline var BAD_TURNS = 30;
+  // the turns between calls of the faithful for want of a host
+  static inline var RE_MUSTER = 20;
 
   var bot: Bot;
   var game: Game;
@@ -38,11 +71,24 @@ class BotL2
   var rTurn = -1; // the turn targeting was last rotated in
   var rCount = 0; // the rotations in that turn
   var waited = 0; // the steps spent waiting for them
+  var leaveWait = 0; // the steps spent waiting to leave for a follower still fighting
+  var areaID = -1; // the area of the last step (the muster starts again in a new one)
+  var fight: _Fight = null; // the fight under way in a mission area
+  var culled = false; // the combat rival was struck once already
+  var rested = 0; // the steps spent resting before a raid
+  var reMuster = -100; // the turn the faithful were last called again for want of a host
+  var bad = new Map<Int, Int>(); // the AIs the parasite failed to attach to (clothing it cannot pierce), by the turn
+  var aTurn = -1; // the turn attachHost was last chosen in
+  var aID = -1; // and the AI it was for
+  var dismissing = false; // the command menu is opened to send the followers away, not at a target
+  var dismissTurn = -100; // the turn they were last sent away
+  var spot: { x: Int, y: Int } = null; // the open cell the habitat ritual is channelled on (null: not chosen yet)
 
   public function new(b: Bot, g: Game)
     {
       bot = b;
       game = g;
+      current = this;
     }
 
 // one step of the policy, or null for the random fallback
@@ -50,6 +96,7 @@ class BotL2
     {
       var ui = game.ui;
       var c = game.cults[0];
+      track();
       for (o in list)
         if (o.kind == 'answer')
           return o;
@@ -63,7 +110,11 @@ class BotL2
         return null;
       // the command menu, opened on a target: the followers are sent at it
       if (ui.hud.state == HUD_COMMAND_MENU)
-        return first(list, 'command.attack', 'escape');
+        {
+          var leaving = dismissing;
+          dismissing = false;
+          return (leaving ? first(list, 'command.leaveArea', 'escape') : first(list, 'command.attack', 'escape'));
+        }
       if (ui.hud.state == HUD_TARGETING)
         return (foe != null && foe.state != AI_STATE_DEAD ? strike(list, foe) : bot.find(list, 'escape'));
       if (ui.hud.state == HUD_PICKUP_MENU)
@@ -133,6 +184,9 @@ class BotL2
                 else if (callIDs.indexOf(x.action.obj.memberID) >= 0)
                   {
                     callIDs.remove(x.action.obj.memberID);
+                    // one already here (the call for help brought it) is not called again
+                    if (game.area.getAIByID(x.action.obj.memberID) != null)
+                      return bot.find(list, 'escape');
                     called++;
                     return x;
                   }
@@ -141,6 +195,8 @@ class BotL2
             return root;
           return bot.find(list, 'escape');
         }
+      if (st == 'done')
+        return loopCult(list);
       if (st == 'start1')
         o = first(list, 'metamorphosisPhaseI', 'initiateOrdeal');
       else if (st == 'start2')
@@ -239,8 +295,6 @@ class BotL2
       if (pr.target != null)
         return follow('follow region path');
       var st = stage();
-      if (st == 'done')
-        return null;
       // a host that cannot make the trip, a bare parasite, the leader: into the nearest calm area, where
       // a fresh host is found (Bot.region picks it and enters)
       var spent = (p.state != PLR_STATE_HOST ||
@@ -248,6 +302,8 @@ class BotL2
         onLeader());
       if (spent)
         return bot.region(list);
+      if (st == 'done')
+        return loopRegion(list);
       // the cult window opens Metamorphosis I wherever the player is
       if (st == 'start1')
         {
@@ -257,6 +313,14 @@ class BotL2
       var goal = (st == 'library' ? libraryCell() : habitatCell());
       if (goal == null)
         return null;
+      return trip(list, goal, st);
+    }
+
+// a trip to a region cell and into its area: a fresh host first when the one in hand cannot make it
+  function trip(list: Array<_BotOption>, goal: { x: Int, y: Int }, label: String): _BotOption
+    {
+      var p = game.player;
+      var pr = game.playerRegion;
       // the trip's cost against the host's energy: a fresh host first
       var dist = Std.int(Math.max(Math.abs(goal.x - pr.x), Math.abs(goal.y - pr.y)));
       if (p.host.energy < TRIP_BASE + TRIP_PER_CELL * dist &&
@@ -274,7 +338,7 @@ class BotL2
         }
       return {
         kind: 'move',
-        label: 'travel ' + goal.x + ',' + goal.y + ' (' + st + ')',
+        label: 'travel ' + goal.x + ',' + goal.y + ' (' + label + ')',
         f: function() pr.setTarget(goal.x, goal.y),
       };
     }
@@ -293,12 +357,19 @@ class BotL2
   function libraryCell(): { x: Int, y: Int }
     {
       var o = ordeal(cult.ordeals.MetamorphosisPhaseI);
-      if (o == null)
-        return null;
-      var m = o.missions[0];
+      return (o != null ? missionCell(o.missions[0]) : null);
+    }
+
+// the region cell a mission's marker stands on: its marker area (a habitat's own area counts), else its
+// own coordinates
+  function missionCell(m: cult.Mission): { x: Int, y: Int }
+    {
       for (a in game.region)
         if (a.x >= 0 &&
             (a.id == m.markerAreaID ||
+             (m.markerAreaID >= 0 &&
+              a.hasHabitat &&
+              a.habitatAreaID == m.markerAreaID) ||
              (m.markerAreaID < 0 &&
               a.x == m.x &&
               a.y == m.y)))
@@ -332,8 +403,13 @@ class BotL2
       if (bot.walkFailed)
         {
           bot.walkFailed = false;
-          return bot.find(list, 'skipTurn');
+          return wait(list, 'walk failed at ' + game.playerArea.x + ',' + game.playerArea.y);
         }
+      // a host put to sleep or paralysed (a Pharaonic Slumber altar's eye) refuses every action: the turn passes
+      if (p.state == PLR_STATE_HOST &&
+          (p.host.effects.has(EFFECT_SLEEP) ||
+           p.host.effects.has(EFFECT_PARALYSIS)))
+        return wait(list, 'host held');
       if (pa.path != null)
         return follow('follow path');
       // no host, or one in the grip: a host is taken first
@@ -359,8 +435,14 @@ class BotL2
           if (o != null)
             return o;
         }
+      // a mission area after the metamorphoses is fought in; once it is won (or anywhere else) the way on
+      // is the generic one below: a fresh host, out
       if (st == 'done')
-        return null;
+        {
+          var m = game.cults[0].ordeals.getAreaMission(game.area);
+          if (m != null)
+            return fightMission(list, m);
+        }
       // the library: the keeper killed, the book taken, the stairs
       if (game.area.typeID == AREA_LIBRARY &&
           st == 'library')
@@ -396,9 +478,19 @@ class BotL2
           if (st == 'start2' ||
               st == 'channel')
             {
+              // the heart grows beside the player: an open cell first, a corner would wall the player in
+              if (spot == null)
+                spot = openSpot();
+              if (spot != null &&
+                  (pa.x != spot.x ||
+                   pa.y != spot.y) &&
+                  ordeal(cult.ordeals.MetamorphosisPhaseII) == null)
+                return bot.walk(spot.x, spot.y);
               var o = bot.openOnce(list, UISTATE_CULT);
               return (o != null ? o : bot.find(list, 'skipTurn'));
             }
+          if (st == 'done')
+            return restInBase(list);
           return leaveArea(list);
         }
       if (st == 'start1')
@@ -414,10 +506,13 @@ class BotL2
 // guards; a member is fine, and the one the bot picked
   function takeable(ai: ai.AI): Bool
     {
-      return ai == want ||
-        (ai.id != game.cults[0].members[0].id &&
-         ai != prev &&
-         ai.canAttach());
+      return (!bad.exists(ai.id) ||
+         game.turns - bad[ai.id] >= BAD_TURNS) &&
+        ai.command.type != CMD_LEAVE_AREA &&
+        (ai == want ||
+         (ai.id != game.cults[0].members[0].id &&
+          ai != prev &&
+          ai.canAttach()));
     }
 
 // how well an AI would carry the library fight: a gun counts most, then health
@@ -473,6 +568,7 @@ class BotL2
   function parasite(list: Array<_BotOption>): _BotOption
     {
       var pa = game.playerArea;
+      var p0 = game.player;
       if (want != null &&
           (want.state == AI_STATE_DEAD ||
            game.area.getAIByID(want.id) == null))
@@ -487,10 +583,36 @@ class BotL2
           takeable(here) &&
           (human == null ||
            here.isHuman))
-        return o;
+        {
+          // the same attach refused twice in a turn (its clothing): not that one
+          if (aTurn == game.turns &&
+              aID == here.id)
+            bad.set(here.id, game.turns);
+          else
+            {
+              aTurn = game.turns;
+              aID = here.id;
+              return o;
+            }
+        }
       var ai = (human != null ? human : bot.nearestAI(false, takeable));
       if (ai == null)
-        return leaveArea(list);
+        {
+          if (!p0.inMissionArea())
+            return leaveArea(list);
+          // nobody left to ride in a fight: the faithful are called again, every so often
+          if (game.turns - reMuster >= RE_MUSTER &&
+              (callIDs == null ||
+               callIDs.length == 0))
+            {
+              reMuster = game.turns;
+              callIDs = null;
+              called = 0;
+              waited = 0;
+            }
+          var su = summon(list);
+          return (su != null ? su : wait(list, 'no host to take'));
+        }
       return bot.walk(ai.x, ai.y);
     }
 
@@ -534,12 +656,548 @@ class BotL2
 // cult, and an alerted follower left behind is lost one time in ten (Cult.leavePre)
   function leaveArea(list: Array<_BotOption>): _BotOption
     {
+      // a habitat is left with no outsiders in it: the followers are sent away first
+      if (game.area.isHabitat &&
+          followersHere() > 0)
+        return dismiss(list);
       for (ai in game.area.getAllAI())
         if (ai.isPlayerCultist() &&
             ai != game.player.host &&
-            ai.state == AI_STATE_ALERT)
-          return bot.find(list, 'skipTurn');
-      return bot.leave(list);
+            ai.state == AI_STATE_ALERT &&
+            leaveWait++ < LEAVE_WAIT)
+          return wait(list, 'alerted follower');
+      // the way out on offer (beside its object): taken; else the walk to beside the exit object, which
+      // is no cell to stand on (a habitat's ladder, a sewer hatch)
+      if (bot.first(list, [ 'leaveArea', 'enterSewers', 'learnObject' ]) != null)
+        {
+          var o = bot.leave(list);
+          return (o != null ? o : wait(list, 'leave refused'));
+        }
+      var exit = bot.nearestObject(game.area.isHabitat ? 'habitat_exit' : game.area.info.exit);
+      if (exit == null)
+        return wait(list, 'no way out');
+      var w = (game.area.isWalkable(exit.x, exit.y) ? bot.walk(exit.x, exit.y) : bot.walkNear(exit.x, exit.y));
+      return (w != null ? w : wait(list, 'beside the exit'));
+    }
+
+// ============================================================================================
+// after the metamorphoses: research, cull, raze, heresies and base defenses
+
+// the combat rival still standing, or null
+  function combatRival(): cult.RivalCult
+    {
+      for (r in game.getRivalCults(true))
+        if (r.rivalTactic == RIVAL_COMBAT)
+          return r;
+      return null;
+    }
+
+// the rival an ordeal is about, -1 when it is about none
+  function rivalIDOf(o: cult.Ordeal): Int
+    {
+      if (Std.isOfType(o, cult.ordeals.RivalResearch))
+        return cast(o, cult.ordeals.RivalResearch).rivalCultID;
+      if (Std.isOfType(o, cult.ordeals.RivalStrike))
+        return cast(o, cult.ordeals.RivalStrike).rivalCultID;
+      if (Std.isOfType(o, cult.ordeals.RivalAttack))
+        return cast(o, cult.ordeals.RivalAttack).rivalCultID;
+      if (Std.isOfType(o, cult.ordeals.HereticalOrdeal))
+        return cast(o, cult.ordeals.HereticalOrdeal).rivalCultID;
+      if (Std.isOfType(o, cult.ordeals.BaseDefense))
+        return cast(o, cult.ordeals.BaseDefense).cultID;
+      return -1;
+    }
+
+// is an ordeal of this class running against the rival?
+  function running(cls: Class<cult.Ordeal>, r: cult.RivalCult): Bool
+    {
+      for (o in game.cults[0].ordeals.list)
+        if (Std.isOfType(o, cls) &&
+            rivalIDOf(o) == r.id)
+          return true;
+      return false;
+    }
+
+// are the free members healed enough for a raid (or has the wait run its length)?
+  function isRested(): Bool
+    {
+      var c = game.cults[0];
+      for (id in c.getFreeMembers(1))
+        {
+          var m = c.getMemberByID(id);
+          if (m.health * 100 < m.maxHealth * REST_HEALTH)
+            return rested >= REST_STEPS;
+        }
+      return true;
+    }
+
+// the ordeal the loop starts next, as the id of its Initiate entry (research the combat rival to its base,
+// cull it once under pressure, raze it), or null
+  function initiateWant(): String
+    {
+      var r = combatRival();
+      if (r == null)
+        return null;
+      var base = game.cults[0].base;
+      if (r.rivalRevealedLevel < 3 &&
+          !running(cult.ordeals.RivalResearch, r))
+        return 'rivalResearch';
+      if (!culled &&
+          base.attackPressure >= CULL_PRESSURE &&
+          r.rivalRevealedLevel >= 1 &&
+          r.members.length >= 2 &&
+          !running(cult.ordeals.RivalStrike, r))
+        return 'rivalStrike';
+      if (r.rivalRevealedLevel >= 3 &&
+          !running(cult.ordeals.RivalAttack, r) &&
+          isRested())
+        return 'rivalAttack';
+      return null;
+    }
+
+// an ordeal the loop pays for (a heresy, the combat rival's research) that the cult can pay now, or null
+  function payable(): cult.Ordeal
+    {
+      var r = combatRival();
+      for (o in game.cults[0].ordeals.list)
+        if (Std.isOfType(o, cult.ordeals.HereticalOrdeal) ||
+            (Std.isOfType(o, cult.ordeals.RivalResearch) &&
+             r != null &&
+             rivalIDOf(o) == r.id))
+          for (a in o.getActions())
+            if (StringTools.startsWith(a.id, 'spend.'))
+              return o;
+      return null;
+    }
+
+// the Cult window after the metamorphoses: an ordeal's page pays its price (power before money), the root
+// opens the ordeal that can be paid, else starts the one the loop wants
+  function loopCult(list: Array<_BotOption>): _BotOption
+    {
+      var money: _BotOption = null;
+      for (x in list)
+        if (x.id != null &&
+            StringTools.startsWith(x.id, 'spend.'))
+          {
+            if (x.id == 'spend.money')
+              money = x;
+            else return x;
+          }
+      if (money != null)
+        return money;
+      var o = payable();
+      if (o != null)
+        for (x in list)
+          if (x.id != null &&
+              StringTools.startsWith(x.id, 'ordeal_') &&
+              x.action.obj.ordeal == o)
+            return x;
+      var want = initiateWant();
+      if (want != null)
+        {
+          for (x in list)
+            if (x.id == want &&
+                x.action.obj.rivalCultID == combatRival().id)
+              {
+                if (want == 'rivalStrike')
+                  culled = true;
+                return x;
+              }
+          var i = bot.find(list, 'initiateOrdeal');
+          if (i != null)
+            return i;
+        }
+      return bot.find(list, 'escape');
+    }
+
+// the region map after the metamorphoses: the Cult window when it has business, the next mission's area,
+// else a turn of rest
+  function loopRegion(list: Array<_BotOption>): _BotOption
+    {
+      if (initiateWant() != null ||
+          payable() != null)
+        {
+          var o = bot.openOnce(list, UISTATE_CULT);
+          if (o != null)
+            return o;
+        }
+      var m = nextMission();
+      var cell = (m == null ? null :
+        Std.isOfType(m, cult.missions.BaseDefense) ? habitatCell() : missionCell(m));
+      if (cell != null)
+        return trip(list, cell, 'mission');
+      // nothing to do: home, to rest in the base
+      var home = habitatCell();
+      if (home != null)
+        return trip(list, home, 'home');
+      rested++;
+      return bot.find(list, 'skipTurn');
+    }
+
+// the mission to run next: a base defense under way, a heresy that cannot be paid, a cull, the raid (once
+// the cult is rested)
+  function nextMission(): cult.Mission
+    {
+      var c = game.cults[0];
+      if (c.base != null &&
+          c.base.activeDefenseMissionID >= 0)
+        {
+          var d = c.ordeals.getMissionByID(c.base.activeDefenseMissionID);
+          if (d != null)
+            return d;
+        }
+      var pay = payable();
+      var classes: Array<Class<cult.Ordeal>> = [ cult.ordeals.HereticalOrdeal, cult.ordeals.RivalStrike, cult.ordeals.RivalAttack ];
+      for (cls in classes)
+        for (o in c.ordeals.list)
+          if (Std.isOfType(o, cls) &&
+              o != pay &&
+              o.missions.length > 0 &&
+              !o.missions[0].isCompleted &&
+              (cls != cult.ordeals.RivalAttack ||
+               isRested()))
+            return o.missions[0];
+      return null;
+    }
+
+// the enemies of a mission still alive in its area: the raid's defenders, the marked targets, a base
+// defense's attackers
+  function enemies(m: cult.Mission): Array<ai.AI>
+    {
+      var foes = [];
+      var p = game.player;
+      var raid: cult.missions.RivalBase = (Std.isOfType(m, cult.missions.RivalBase) ? cast m : null);
+      for (ai in game.area.getAllAI())
+        if (ai.state != AI_STATE_DEAD &&
+            ai.state != AI_STATE_PRESERVED &&
+            ai != p.host &&
+            !ai.isPlayerCultist() &&
+            (raid != null ? (ai.isCultist && ai.cultID == raid.rivalCultID) :
+             Std.isOfType(m, cult.missions.BaseDefense) ? ai.isAggressive :
+             m.isTarget(ai)))
+          foes.push(ai);
+      return foes;
+    }
+
+// the nearest of the raid's altar parts still standing, or null
+  function altarObject(): objects.base.RivalBaseOrganObject
+    {
+      var pa = game.playerArea;
+      var best: objects.base.RivalBaseOrganObject = null;
+      var bestD = 0;
+      for (o in game.area.getObjects())
+        if (o.type == 'rival_base_organ')
+          {
+            var part: objects.base.RivalBaseOrganObject = cast o;
+            var d = Std.int(Math.max(Math.abs(o.x - pa.x), Math.abs(o.y - pa.y)));
+            if (part.organType == RIVAL_SANCTUM &&
+                !part.destroyed &&
+                (best == null ||
+                 d < bestD))
+              {
+                best = part;
+                bestD = d;
+              }
+          }
+      return best;
+    }
+
+// a step in a mission area: the muster, what the host carries learned, the nearest enemy (shot from where
+// it is seen, else closed in on), then the raid's altar; a turn passes while nothing shows
+  function fightMission(list: Array<_BotOption>, m: cult.Mission): _BotOption
+    {
+      var p = game.player;
+      var pa = game.playerArea;
+      rested = 0;
+      var mu = muster(list);
+      if (mu != null)
+        return mu;
+      if (unlearned())
+        {
+          var o = bot.openOnce(list, UISTATE_BODY);
+          if (o != null)
+            return o;
+        }
+      var near: ai.AI = null;
+      var nearD = 0;
+      for (ai in enemies(m))
+        {
+          var d = Std.int(Math.max(Math.abs(ai.x - pa.x), Math.abs(ai.y - pa.y)));
+          if (near == null ||
+              d < nearD)
+            {
+              near = ai;
+              nearD = d;
+            }
+        }
+      if (near != null)
+        {
+          foe = near;
+          if (nearD <= 1 ||
+              (p.host.inventory.getCurrentRangedWeapon() != null &&
+               game.area.isVisible(pa.x, pa.y, near.x, near.y)))
+            return engage(list, near);
+          var w = bot.walkNear(near.x, near.y);
+          return (w != null ? w : wait(list, 'beside ' + near.type + ' ' + near.id));
+        }
+      if (Std.isOfType(m, cult.missions.RivalBase))
+        {
+          var altar = altarObject();
+          if (altar != null)
+            {
+              var a = bot.find(list, 'attackRivalBaseOrgan');
+              if (a != null)
+                return a;
+              var w = bot.walkNear(altar.x, altar.y);
+              return (w != null ? w : wait(list, 'beside the altar'));
+            }
+        }
+      return wait(list, 'no enemy in ' + m.name);
+    }
+
+// a turn passes, the reason in the trail
+  function wait(list: Array<_BotOption>, why: String): _BotOption
+    {
+      var o = bot.find(list, 'skipTurn');
+      return (o == null ? null : {
+        kind: o.kind,
+        label: o.label + ' (' + why + ')',
+        f: o.f,
+        id: o.id,
+      });
+    }
+
+// the habitat cell with the most walkable cells round it (the ritual's heart grows beside the player, and
+// a corner or a corridor would be walled in), nearest first; null when the habitat has none
+  function openSpot(): { x: Int, y: Int }
+    {
+      var pa = game.playerArea;
+      var best: { x: Int, y: Int } = null;
+      var bestScore = 0;
+      for (x in 0...game.area.width)
+        for (y in 0...game.area.height)
+          if (game.area.isWalkable(x, y) &&
+              !game.area.hasObjectAt(x, y) &&
+              game.area.getAI(x, y) == null)
+            {
+              var n = 0;
+              for (dx in -3...4)
+                for (dy in -3...4)
+                  if (game.area.isWalkable(x + dx, y + dy) &&
+                      !game.area.hasObjectAt(x + dx, y + dy))
+                    n++;
+              // nearer cells win a tie
+              var score = n * 100 - Std.int(Math.max(Math.abs(x - pa.x), Math.abs(y - pa.y)));
+              if (best == null ||
+                  score > bestScore)
+                {
+                  best = { x: x, y: y };
+                  bestScore = score;
+                }
+            }
+      return best;
+    }
+
+// the base habitat between fights: the Cult window's business done, out for a mission elsewhere, the armed
+// members called up (the attackers kill the heart in a few turns), a turn of rest
+  function restInBase(list: Array<_BotOption>): _BotOption
+    {
+      if (initiateWant() != null ||
+          payable() != null)
+        {
+          var o = bot.openOnce(list, UISTATE_CULT);
+          if (o != null)
+            return o;
+        }
+      var m = nextMission();
+      if (m != null &&
+          !Std.isOfType(m, cult.missions.BaseDefense))
+        return leaveArea(list);
+      var mu = muster(list);
+      if (mu != null)
+        return mu;
+      rested++;
+      return wait(list, 'resting in the base');
+    }
+
+// ============================================================================================
+// the numbers of each fight
+
+// one step's watch on the mission area the player is in: a new fight when it is a new area, its counters
+// moved on, the fight closed when the player is gone
+  function track()
+    {
+      if (game.area != null &&
+          game.area.id != areaID)
+        {
+          areaID = game.area.id;
+          callIDs = null;
+          called = 0;
+          waited = 0;
+          leaveWait = 0;
+          want = null;
+          spot = null;
+        }
+      var m = (game.location == LOCATION_AREA && game.area != null && game.player.inMissionArea() ?
+        game.cults[0].ordeals.getAreaMission(game.area) : null);
+      // out of the area (or its mission won and the player on the way out): the fight is over
+      if (fight != null &&
+          (game.location != LOCATION_AREA ||
+           game.area == null ||
+           game.area.id != fight.areaID))
+        endFight(fight.mission.isCompleted ? 'won' : 'fled');
+      if (fight == null &&
+          m != null)
+        beginFight(m);
+      if (fight == null)
+        return;
+      var f = fight;
+      var p = game.player;
+      // the hosts' health lost, and the hosts that died
+      if (f.host != null &&
+          f.host.state == AI_STATE_DEAD)
+        {
+          f.hostsLost++;
+          f.host = null;
+        }
+      if (p.state == PLR_STATE_HOST)
+        {
+          if (p.host == f.host)
+            f.hp += Std.int(Math.max(0, f.hostHP - p.host.health));
+          f.host = p.host;
+          f.hostHP = p.host.health;
+        }
+      if (game.state == GAMESTATE_REBIRTH &&
+          !f.rebirthing)
+        f.rebirths++;
+      f.rebirthing = (game.state == GAMESTATE_REBIRTH);
+      // the followers that fell, the enemies that fell, and the most followers at once
+      f.membersIn = Std.int(Math.max(f.membersIn, followersHere()));
+      for (ai in game.area.getAllAI())
+        {
+          if (ai.isPlayerCultist())
+            {
+              if (ai.state == AI_STATE_DEAD &&
+                  !f.gone.exists(ai.id) &&
+                  ai != p.host)
+                {
+                  f.gone[ai.id] = true;
+                  f.membersLost++;
+                }
+            }
+          else if (ai.state != AI_STATE_DEAD &&
+              ai != p.host &&
+              (ai.isAggressive ||
+               f.mission.isTarget(ai)))
+            f.foes[ai.id] = ai;
+        }
+      for (id in f.foes.keys())
+        if (f.foes[id].state == AI_STATE_DEAD &&
+            !f.gone.exists(id))
+          {
+            f.gone[id] = true;
+            f.killsOurs++;
+          }
+      // the altar: the turn it was first hit, the turns to its fall
+      if (Std.isOfType(f.mission, cult.missions.RivalBase))
+        for (organ in cast(f.mission, cult.missions.RivalBase).organs)
+          if (organ.type == RIVAL_SANCTUM)
+            {
+              if (organ.health < organ.maxHealth &&
+                  f.altarFrom < 0)
+                f.altarFrom = game.turns;
+              if (organ.destroyed &&
+                  f.altarTurns < 0)
+                f.altarTurns = game.turns - f.altarFrom;
+            }
+    }
+
+// a fight begins: the kind and the rival from the ordeal the mission belongs to
+  function beginFight(m: cult.Mission)
+    {
+      var kind = 'raid';
+      var rival = '';
+      for (o in game.cults[0].ordeals.list)
+        if (o.missions.indexOf(m) >= 0)
+          {
+            kind = (Std.isOfType(o, cult.ordeals.RivalAttack) ? 'raid' :
+              Std.isOfType(o, cult.ordeals.RivalStrike) ? 'strike' :
+              Std.isOfType(o, cult.ordeals.HereticalOrdeal) ? 'heresy' :
+              Std.isOfType(o, cult.ordeals.BaseDefense) ? 'defense' : 'library');
+            var r = game.getRivalCultByID(rivalIDOf(o));
+            if (r != null)
+              rival = r.rivalInfoID;
+          }
+      fight = {
+        mission: m,
+        areaID: game.area.id,
+        kind: kind,
+        rival: rival,
+        turn0: game.turns,
+        hp: 0,
+        hostsLost: 0,
+        rebirths: 0,
+        membersIn: 0,
+        membersLost: 0,
+        killsOurs: 0,
+        altarFrom: -1,
+        altarTurns: -1,
+        host: null,
+        hostHP: 0,
+        rebirthing: false,
+        foes: new Map<Int, ai.AI>(),
+        gone: new Map<Int, Bool>(),
+      };
+    }
+
+// the fight is over: its @stat lines, the rival's info id in each key
+  function endFight(outcome: String)
+    {
+      var f = fight;
+      fight = null;
+      var k = f.kind;
+      var pre = (f.rival == '' ? '' : f.rival + '_');
+      var n = [
+        'turns' => game.turns - f.turn0,
+        'host_hp_lost' => f.hp,
+        'hosts_lost' => f.hostsLost,
+        'rebirths' => f.rebirths,
+        'members_in' => f.membersIn,
+        'members_lost' => f.membersLost,
+        'kills_ours' => f.killsOurs,
+        'kills_theirs' => f.membersLost + f.hostsLost,
+        'won' => (outcome == 'won' ? 1 : 0),
+      ];
+      if (Std.isOfType(f.mission, cult.missions.RivalBase))
+        {
+          n['altar_turns'] = f.altarTurns;
+          n['waves'] = cast(f.mission, cult.missions.RivalBase).wavesSent;
+        }
+      for (key in n.keys())
+        Headless.stat(k, pre + key, n[key]);
+      Headless.stat(k, pre + 'outcome', outcome);
+    }
+
+// the run is over (the game lost, or the step cap): the fight in hand is closed as lost or left open
+  public static function flush(lost: Bool)
+    {
+      if (current != null &&
+          current.fight != null)
+        current.endFight(lost ? 'lost' : 'open');
+    }
+
+// the followers told to leave the area (command menu, "Leave us!"), once in ten turns; a turn passes meanwhile
+  function dismiss(list: Array<_BotOption>): _BotOption
+    {
+      var o = bot.find(list, 'commandMenu');
+      if (o != null &&
+          game.turns - dismissTurn >= 10)
+        {
+          dismissTurn = game.turns;
+          dismissing = true;
+          return o;
+        }
+      return wait(list, 'followers leaving');
     }
 
 // ============================================================================================
@@ -565,43 +1223,9 @@ class BotL2
           if (o != null)
             return o;
         }
-      // the armed members summoned first, and waited for: a careful player brings muscle to the library
-      if (callIDs == null)
-        {
-          callIDs = muscle();
-        }
-      // one summon at a time: the next waits until the last member has arrived
-      if (callIDs.length > 0)
-        {
-          var o = (game.cults[0].canCallHelp() ? bot.openOnce(list, UISTATE_CULT) : null);
-          return (o != null ? o : bot.find(list, 'skipTurn'));
-        }
-      if (called > 0 &&
-          waited < 40 &&
-          followersHere() < called)
-        {
-          waited++;
-          return bot.find(list, 'skipTurn');
-        }
-      // the hardiest summoned member as the host for the fight: the sign burns 2 a turn
-      var best: ai.AI = null;
-      for (ai in game.area.getAllAI())
-        if (ai.isPlayerCultist() &&
-            ai.state != AI_STATE_DEAD &&
-            ai != p.host &&
-            (best == null ||
-             fightScore(ai) > fightScore(best)))
-          best = ai;
-      if (best != null &&
-          fightScore(best) >= fightScore(p.host) + 3)
-        {
-          want = best;
-          var d = Std.int(Math.max(Math.abs(best.x - pa.x), Math.abs(best.y - pa.y)));
-          if (d > 1)
-            return bot.walk(best.x, best.y);
-          prev = p.host;
-          return bot.find(list, 'leaveHost');
-        }
+      var mu = muster(list);
+      if (mu != null)
+        return mu;
       // the keeper first: its sign burns the host within reach and the parasite cannot attach to it
       var keeper: ai.AI = null;
       for (ai in game.area.getAllAI())
@@ -634,6 +1258,61 @@ class BotL2
         return o;
       var w = bot.walkNear(l.x, l.y);
       return (w != null ? w : bot.find(list, 'skipTurn'));
+    }
+
+// the armed members summoned first, and waited for: a careful player brings muscle to a fight; then the
+// hardiest of them is ridden (the sign burns 2 a turn, a raid garrison shoots). null once it is done
+  function summon(list: Array<_BotOption>): _BotOption
+    {
+      if (callIDs == null)
+        {
+          callIDs = muscle();
+        }
+      // one summon at a time: the next waits until the last member has arrived
+      if (callIDs.length > 0)
+        {
+          var o = (game.cults[0].canCallHelp() ? bot.openOnce(list, UISTATE_CULT) : null);
+          return (o != null ? o : wait(list, 'summons'));
+        }
+      if (called > 0 &&
+          waited < 40 &&
+          followersHere() < called)
+        {
+          waited++;
+          return wait(list, 'followers arriving');
+        }
+      return null;
+    }
+
+// the muster, then the hardiest of the members ridden
+  function muster(list: Array<_BotOption>): _BotOption
+    {
+      var p = game.player;
+      var pa = game.playerArea;
+      var s = summon(list);
+      if (s != null)
+        return s;
+      // the hardiest summoned member as the host for the fight: the sign burns 2 a turn
+      var best: ai.AI = null;
+      for (ai in game.area.getAllAI())
+        if (ai.isPlayerCultist() &&
+            ai.state != AI_STATE_DEAD &&
+            ai != p.host &&
+            ai.command.type != CMD_LEAVE_AREA &&
+            (best == null ||
+             fightScore(ai) > fightScore(best)))
+          best = ai;
+      if (best != null &&
+          fightScore(best) >= fightScore(p.host) + 3)
+        {
+          want = best;
+          var d = Std.int(Math.max(Math.abs(best.x - pa.x), Math.abs(best.y - pa.y)));
+          if (d > 1)
+            return bot.walk(best.x, best.y);
+          prev = p.host;
+          return bot.find(list, 'leaveHost');
+        }
+      return null;
     }
 
 // the free members to summon: every armed one (a gun in the pocket), else the three hardiest; never the
