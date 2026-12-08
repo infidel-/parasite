@@ -1,6 +1,6 @@
 # L2 balancing bot (worker brief)
 
-**Status: Phase 4b now.** Phases done: 4 (7b632011: loop, raids, defenses, per-fight stats; every PHASE2 run lost to the first base defense), 3 + 3b (BotL2 Phase I/II, f4f9de6a; ~9/20 reach PHASE2), 2 (harness), 0 (a40c874b), 1 (fixtures `l2-strong-t1-v1.2`, `l2-lean-t1-v1.2` in `tests/saves`, by the controller). (The controller updates this line at each phase boundary.)
+**Status: Phase 5 now.** Phases done: 4b (98efb9d7: base prep, 5 game fixes; first defense lean 2/4, strong 5/6, every later defense lost; library bell now calls security once, 9d86979f), 4 (7b632011: loop, raids, defenses, per-fight stats; every PHASE2 run lost to the first base defense), 3 + 3b (BotL2 Phase I/II, f4f9de6a; ~9/20 reach PHASE2), 2 (harness), 0 (a40c874b), 1 (fixtures `l2-strong-t1-v1.2`, `l2-lean-t1-v1.2` in `tests/saves`, by the controller). (The controller updates this line at each phase boundary.)
 
 **Controller:** session `parasite-2 [a7871d]` (`ListAgents`; there is another `parasite-2`, so send to the `[a7871d]`
 ref). You are the worker: read `docs/worker-loop.md` § Worker first. **You never use CDP** (no `mcp__chrome-devtools__*`,
@@ -176,6 +176,17 @@ each fix needs (`changes.md` Fixes line each, `docs/relations.md` row when it ad
   runs get past it (RAZE / RAID_IN / ALTAR_DOWN / WIPED_*). `cd src && make` passes.
 
 ## Phase 5: both rivals and the endgame
+Files: `src/test/BotL2.hx`, `src/test/Headless.hx` (stats), `tests/README.md`, `docs/jobs/l2-bot/LOG.md`. Game code only
+with the controller's yes.
+- **Between defenses first:** every PHASE2 run loses a LATER defense. Find out why from the logs (the heart left
+  unrepaired? organs not rebuilt? members dead and not replaced? pressure climbing faster after a win?) and make the
+  bot do what a careful player does between defenses: repair the heart, rebuild what fell, recruit and re-arm, grow
+  custodes once the Caldarium is affordable. Log a `prep` line before EVERY defense (index 1, 2, 3...), not only the
+  first. If the base still can't hold, say which number runs out.
+- **Both rivals:** combat rival first, then the non-combat one (heresies answered as now). The Pharaonic Slumber eye:
+  hit the sleeping ally awake or wait it out. `WIPED_ALL` ends the run.
+- Check: `--suite l2 --count 10` on both fixtures: defenses won per index, how far past the first defense, all four rival
+  ids in the rival table across the batch (raise `--count` if a rival never comes up). `cd src && make` passes.
 ## Phase 6: report plumbing
 (Detailed at each boundary.)
 
