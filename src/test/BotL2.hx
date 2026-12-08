@@ -11,6 +11,8 @@
 
 package test;
 
+import const.Bazaar;
+import const.CultBaseConst;
 import game.Game;
 import test.Bot;
 
@@ -36,6 +38,15 @@ typedef _Fight = {
   var gone: Map<Int, Bool>; // the dead ones already counted, ours and theirs
 }
 
+// one thing the base grows in Forma: an organ (with the way a turret faces) or a custos
+typedef _Build = {
+  var organ: _CultBaseOrganType; // the organ to grow (ignored for a custos)
+  var custos: String; // the custos type to craft, null for an organ
+  var x: Int; // the tile
+  var y: Int;
+  var dir: Int; // the way a turret faces: 0 north, 1 east, 2 south, 3 west
+}
+
 class BotL2
 {
   // the policy of the run in play, for Headless to flush the last fight's numbers
@@ -46,8 +57,10 @@ class BotL2
   // what the area at the other end takes
   static inline var TRIP_PER_CELL = 10;
   static inline var TRIP_BASE = 40;
-  // the combat rival is culled once the base's pressure reaches this
-  static inline var CULL_PRESSURE = 20;
+  // research, a cull and a recruit are started only below this base pressure (a defense at 30 finds the
+  // followers locked in them else), and an unpaid one is annulled from the second on, or in a defense
+  static inline var HOLD_PRESSURE = 12;
+  static inline var ANNUL_PRESSURE = 22;
   // a raid waits for the free members to heal to this percent, or this many steps of rest
   static inline var REST_HEALTH = 85;
   static inline var REST_STEPS = 60;
@@ -57,6 +70,17 @@ class BotL2
   static inline var BAD_TURNS = 30;
   // the turns between calls of the faithful for want of a host
   static inline var RE_MUSTER = 20;
+  // the turrets the base grows round its heart, the free ring left round it, and how far out they stand
+  static inline var TURRETS = 4;
+  static inline var RING_MIN = 2;
+  static inline var RING_MAX = 4;
+  // a Caldarium and custodes are grown too, once the base has turrets round the heart
+  static inline var CUSTODES = true;
+  // the steps one purchase or recruit may take in the Cult window before it is given up on
+  static inline var PREP_STEPS = 14;
+  // the Seek the pure price (RecruitFollower): money and combat power
+  static inline var RECRUIT_MONEY = 10000;
+  static inline var RECRUIT_COMBAT = 2;
 
   var bot: Bot;
   var game: Game;
@@ -83,6 +107,14 @@ class BotL2
   var dismissing = false; // the command menu is opened to send the followers away, not at a target
   var dismissTurn = -100; // the turn they were last sent away
   var spot: { x: Int, y: Int } = null; // the open cell the habitat ritual is channelled on (null: not chosen yet)
+  var equipFor = -1; // the follower the Bazaar's equip list is open for
+  var prepTries = new Map<String, Int>(); // the Cult window steps spent on each purchase or recruit, by plan key
+  var bought = 0; // the Bazaar items bought
+  var recruited = 0; // the followers sought
+  var built = 0; // the organs and custodes grown in Forma
+  var badBuild = new Map<String, Bool>(); // the Forma tiles a build did not take on, by type and tile
+  var firstDefense = true; // the next base defense is the first of the run
+  var annulPage: cult.Ordeal = null; // the ordeal whose page was opened to annul it
 
   public function new(b: Bot, g: Game)
     {
@@ -125,6 +157,8 @@ class BotL2
               return o;
           return bot.find(list, 'pickupMenu.abort');
         }
+      if (ui.hud.state == HUD_BASE_BUILDING)
+        return forma(list);
       if (ui.hud.state != HUD_DEFAULT)
         return bot.find(list, 'escape');
       if (game.location == LOCATION_REGION)
@@ -535,6 +569,7 @@ class BotL2
         if (ai.state == AI_STATE_ALERT &&
             ai.isAggressive &&
             !ai.isPlayerCultist() &&
+            !ai.isCustos &&
             ai != p.host)
           {
             var d = Std.int(Math.max(Math.abs(ai.x - pa.x), Math.abs(ai.y - pa.y)));
@@ -559,6 +594,7 @@ class BotL2
         return true;
       for (ai in game.area.getAllAI())
         if (ai.isAggressive &&
+            !ai.isCustos &&
             ai.state == AI_STATE_ALERT)
           return true;
       return false;
@@ -739,11 +775,13 @@ class BotL2
       if (r == null)
         return null;
       var base = game.cults[0].base;
+      var quiet = quiet();
       if (r.rivalRevealedLevel < 3 &&
+          quiet &&
           !running(cult.ordeals.RivalResearch, r))
         return 'rivalResearch';
       if (!culled &&
-          base.attackPressure >= CULL_PRESSURE &&
+          quiet &&
           r.rivalRevealedLevel >= 1 &&
           r.members.length >= 2 &&
           !running(cult.ordeals.RivalStrike, r))
@@ -755,12 +793,40 @@ class BotL2
       return null;
     }
 
+// is the base quiet: no defense under way and its pressure low, so an ordeal started now is paid before the next
+  function quiet(): Bool
+    {
+      var base = game.cults[0].base;
+      return base.activeDefenseMissionID < 0 &&
+        base.attackPressure < HOLD_PRESSURE;
+    }
+
+// an unpaid ordeal to annul so its followers are free for a defense close at hand or under way, or null
+  function annulTarget(): cult.Ordeal
+    {
+      var c = game.cults[0];
+      if (c.base == null ||
+          (c.base.activeDefenseMissionID < 0 &&
+           c.base.attackPressure < ANNUL_PRESSURE))
+        return null;
+      var pay = payable();
+      for (o in c.ordeals.list)
+        if ((Std.isOfType(o, cult.ordeals.RivalResearch) ||
+             Std.isOfType(o, cult.ordeals.RecruitFollower) ||
+             Std.isOfType(o, cult.ordeals.RivalStrike)) &&
+            o != pay &&
+            o.getLockedCultists().length > 0)
+          return o;
+      return null;
+    }
+
 // an ordeal the loop pays for (a heresy, the combat rival's research) that the cult can pay now, or null
   function payable(): cult.Ordeal
     {
       var r = combatRival();
       for (o in game.cults[0].ordeals.list)
         if (Std.isOfType(o, cult.ordeals.HereticalOrdeal) ||
+            Std.isOfType(o, cult.ordeals.RecruitFollower) ||
             (Std.isOfType(o, cult.ordeals.RivalResearch) &&
              r != null &&
              rivalIDOf(o) == r.id))
@@ -792,6 +858,26 @@ class BotL2
               StringTools.startsWith(x.id, 'ordeal_') &&
               x.action.obj.ordeal == o)
             return x;
+      // an unpaid ordeal that holds the followers a defense needs: its page, then Annul
+      var an = annulTarget();
+      if (an != null)
+        {
+          var a = bot.find(list, 'annul');
+          if (a != null &&
+              annulPage == an)
+            {
+              annulPage = null;
+              return a;
+            }
+          for (x in list)
+            if (x.id != null &&
+                StringTools.startsWith(x.id, 'ordeal_') &&
+                x.action.obj.ordeal == an)
+              {
+                annulPage = an;
+                return x;
+              }
+        }
       var want = initiateWant();
       if (want != null)
         {
@@ -807,6 +893,12 @@ class BotL2
           if (i != null)
             return i;
         }
+      // the preparation: followers armed from BazaarNet, a follower sought
+      var plan = equipPlan();
+      if (plan != null)
+        return bazaar(list, plan);
+      if (recruitWanted())
+        return recruit(list);
       return bot.find(list, 'escape');
     }
 
@@ -815,7 +907,9 @@ class BotL2
   function loopRegion(list: Array<_BotOption>): _BotOption
     {
       if (initiateWant() != null ||
-          payable() != null)
+          payable() != null ||
+          annulTarget() != null ||
+          prepWants())
         {
           var o = bot.openOnce(list, UISTATE_CULT);
           if (o != null)
@@ -872,6 +966,7 @@ class BotL2
             ai.state != AI_STATE_PRESERVED &&
             ai != p.host &&
             !ai.isPlayerCultist() &&
+            !ai.isCustos &&
             (raid != null ? (ai.isCultist && ai.cultID == raid.rivalCultID) :
              Std.isOfType(m, cult.missions.BaseDefense) ? ai.isAggressive :
              m.isTarget(ai)))
@@ -998,14 +1093,337 @@ class BotL2
       return best;
     }
 
+// ============================================================================================
+// the preparation: what the cult buys, seeks and grows before the first base defense
+
+// the follower the BazaarNet equips next and with what (everyone a rifle, then everyone armour), or null
+// when none is lacking or the cult cannot pay
+  function equipPlan(): { memberID: Int, itemID: String }
+    {
+      var c = game.cults[0];
+      for (item in [ 'assaultRifle', 'kevlarArmor' ])
+        {
+          var price = Bazaar.bazaarPrices.get(item);
+          if (c.resources.money < price.money ||
+              c.resources.combat < price.combat)
+            continue;
+          for (m in c.members)
+            if (m != c.members[0] &&
+                c.getMemberStatus(m.id) == '' &&
+                (prepTries.get(m.id + '/' + item) == null ||
+                 prepTries.get(m.id + '/' + item) <= PREP_STEPS) &&
+                (item == 'kevlarArmor' ?
+                  (m.inventory.clothing == null ||
+                   m.inventory.clothing.id != item) :
+                  m.inventory.getCurrentRangedWeapon() == null))
+              return {
+                memberID: m.id,
+                itemID: item,
+              };
+        }
+      return null;
+    }
+
+// is a follower worth seeking (a combat one): the roster has room, a free member to send, the price in hand,
+// everyone armed already, none being sought
+  function recruitWanted(): Bool
+    {
+      var c = game.cults[0];
+      if (c.members.length >= c.maxSize() ||
+          !quiet() ||
+          c.getFreeMembers(1).length == 0 ||
+          c.resources.money < RECRUIT_MONEY ||
+          c.resources.combat < RECRUIT_COMBAT ||
+          equipPlan() != null ||
+          (prepTries.get('recruit/' + c.members.length) != null &&
+           prepTries.get('recruit/' + c.members.length) > PREP_STEPS))
+        return false;
+      for (o in c.ordeals.list)
+        if (Std.isOfType(o, cult.ordeals.RecruitFollower))
+          return false;
+      return true;
+    }
+
+// has the preparation business in the Cult window
+  function prepWants(): Bool
+    {
+      return equipPlan() != null ||
+        recruitWanted();
+    }
+
+// one step towards buying the planned item: BazaarNet, Equip member, the member, the item
+  function bazaar(list: Array<_BotOption>, plan: { memberID: Int, itemID: String }): _BotOption
+    {
+      var key = plan.memberID + '/' + plan.itemID;
+      prepTries[key] = (prepTries.exists(key) ? prepTries[key] : 0) + 1;
+      var buy = bot.find(list, 'bazaarBuy.' + plan.itemID);
+      if (buy != null)
+        {
+          // the list opened for another follower: back to the member list
+          if (equipFor != plan.memberID)
+            return bot.first(list, [ 'back', 'escape' ]);
+          bought++;
+          return buy;
+        }
+      for (x in list)
+        if (x.id == 'bazaarMember' &&
+            x.action.obj.memberID == plan.memberID)
+          {
+            equipFor = plan.memberID;
+            return x;
+          }
+      return bot.first(list, [ 'bazaarEquip', 'bazaar', 'back', 'escape' ]);
+    }
+
+// one step towards seeking a combat follower: Initiate, Seek the pure, Combat
+  function recruit(list: Array<_BotOption>): _BotOption
+    {
+      var key = 'recruit/' + game.cults[0].members.length;
+      prepTries[key] = (prepTries.exists(key) ? prepTries[key] : 0) + 1;
+      for (x in list)
+        if (x.id == 'recruit' &&
+            x.action.obj != null &&
+            x.action.obj.type == 'combat')
+          {
+            recruited++;
+            return x;
+          }
+      for (x in list)
+        if (x.id == 'recruit')
+          return x;
+      return bot.first(list, [ 'initiateOrdeal', 'escape' ]);
+    }
+
+// the next thing the base grows with what its stockpile holds, in this order: a Nidus Murium (the stockpile has
+// no bone income else), a turret, a second Nidus, the other turrets, a Caldarium, custodes to its cap; null
+// when nothing is to grow or the stockpile cannot pay for the next one yet
+  function buildPlan(): _Build
+    {
+      var base = game.cults[0].base;
+      if (base == null ||
+          game.area == null ||
+          game.area.id != base.areaID)
+        return null;
+      var turrets = [ for (o in base.organs) if (o.type == SPINE_TURRET) o ];
+      var nests = [ for (o in base.organs) if (o.type == RAT_NEST) o ].length;
+      var afford = function(type: _CultBaseOrganType) return base.resources.canAfford(CultBaseConst.buildCost(type));
+      if (nests == 0)
+        return (afford(RAT_NEST) ? ringSpot(base, RAT_NEST, RING_MIN) : null);
+      if (turrets.length == 0)
+        return (afford(SPINE_TURRET) ? turretSpot(base, turrets) : null);
+      if (nests == 1)
+        return (afford(RAT_NEST) ? ringSpot(base, RAT_NEST, RING_MIN) : null);
+      if (turrets.length < TURRETS)
+        return (afford(SPINE_TURRET) ? turretSpot(base, turrets) : null);
+      if (!CUSTODES)
+        return null;
+      if (!base.hasWorkingOrgan(CAULDRON))
+        return (afford(CAULDRON) ? ringSpot(base, CAULDRON, RING_MIN) : null);
+      if (base.custodes.length < base.custosCap() &&
+          base.resources.canAfford(CultBaseConst.custosCost))
+        {
+          var b = ringSpot(base, null, 1);
+          if (b != null)
+            b.custos = (base.custodes.length % 2 == 0 ? 'firmus' : 'mordax');
+          return b;
+        }
+      return null;
+    }
+
+// can a build be tried on the tile: the base's own check, the player's cell, a tile not given up on
+  function buildable(base: cult.base.CultBase, type: _CultBaseOrganType, x: Int, y: Int): Bool
+    {
+      var pa = game.playerArea;
+      return base.canUseCursorTile(x, y) &&
+        !badBuild.exists(type + '/' + x + '/' + y) &&
+        (x != pa.x ||
+         y != pa.y) &&
+        (type == null ?
+          base.validateCustos(x, y) == '' :
+          base.validateBuild(type, x, y) == '');
+    }
+
+// the way from the heart to a tile, as a turret faces it (0 north, 1 east, 2 south, 3 west)
+  function outward(heart: cult.base.CultBaseOrgan, x: Int, y: Int): Int
+    {
+      var dx = x - (heart.x + 0.5);
+      var dy = y - (heart.y + 0.5);
+      if (Math.abs(dx) >= Math.abs(dy))
+        return (dx > 0 ? 1 : 3);
+      return (dy > 0 ? 2 : 0);
+    }
+
+// how far a tile is from the heart's footprint, in rings (1 is the cells touching it)
+  function ring(heart: cult.base.CultBaseOrgan, x: Int, y: Int): Int
+    {
+      return Std.int(Math.max(Math.max(heart.x - x, x - (heart.x + 1)), Math.max(heart.y - y, y - (heart.y + 1))));
+    }
+
+// where the next turret goes: a tile in the ring round the heart whose outward line runs longest through
+// open floor, on the side that has the fewest turrets so far
+  function turretSpot(base: cult.base.CultBase, turrets: Array<cult.base.CultBaseOrgan>): _Build
+    {
+      var heart = base.getHeart();
+      var best: _Build = null;
+      var bestScore = -1000;
+      for (x in heart.x - RING_MAX...heart.x + 2 + RING_MAX)
+        for (y in heart.y - RING_MAX...heart.y + 2 + RING_MAX)
+          {
+            // the free ring beside the heart stays free: its repairs and the way round it
+            var r = ring(heart, x, y);
+            if (r < RING_MIN ||
+                r > RING_MAX ||
+                !buildable(base, SPINE_TURRET, x, y))
+              continue;
+            var dir = outward(heart, x, y);
+            var dx = [ 0, 1, 0, -1 ][dir];
+            var dy = [ -1, 0, 1, 0 ][dir];
+            var line = 0;
+            while (line < 10 &&
+                game.area.canSeeThrough(x + dx * (line + 1), y + dy * (line + 1)))
+              line++;
+            var same = 0;
+            for (t in turrets)
+              if (t.direction == dir)
+                same++;
+            var score = line * 10 - same * 40 - r;
+            if (score > bestScore)
+              {
+                bestScore = score;
+                best = {
+                  organ: SPINE_TURRET,
+                  custos: null,
+                  x: x,
+                  y: y,
+                  dir: dir,
+                };
+              }
+          }
+      return best;
+    }
+
+// the free tile nearest the heart, at least this many rings out, for a 2x2 organ or a custos (null type)
+  function ringSpot(base: cult.base.CultBase, type: _CultBaseOrganType, min: Int): _Build
+    {
+      var heart = base.getHeart();
+      var best: _Build = null;
+      var bestDist = 999999;
+      for (x in heart.x - RING_MAX...heart.x + 2 + RING_MAX)
+        for (y in heart.y - RING_MAX...heart.y + 2 + RING_MAX)
+          if (ring(heart, x, y) >= min &&
+              buildable(base, type, x, y))
+            {
+              var d = Const.distanceSquared(x, y, heart.x, heart.y);
+              if (d < bestDist)
+                {
+                  bestDist = d;
+                  best = {
+                    organ: type,
+                    custos: null,
+                    x: x,
+                    y: y,
+                    dir: 0,
+                  };
+                }
+            }
+      return best;
+    }
+
+// Forma, open: the next build is placed through the tray and a click on the tile, as the player does it;
+// out again when nothing more is to grow
+  function forma(list: Array<_BotOption>): _BotOption
+    {
+      var b = buildPlan();
+      if (b == null)
+        return bot.first(list, [ 'baseExit', 'escape' ]);
+      return {
+        kind: 'act',
+        label: 'forma ' + (b.custos != null ? b.custos : Std.string(b.organ)) + ' ' + b.x + ',' + b.y,
+        id: 'forma.build',
+        f: function() {
+          var base = game.cults[0].base;
+          var n = base.organs.length + base.custodes.length;
+          if (b.custos != null)
+            game.ui.hud.forma.pick(b.custos, false);
+          else
+            {
+              game.ui.hud.forma.pick(b.organ, false);
+              base.selectedDirection = b.dir;
+            }
+          game.ui.hud.forma.onMapClick(b.x, b.y);
+          if (base.organs.length + base.custodes.length == n)
+            badBuild[b.organ + '/' + b.x + '/' + b.y] = true;
+          else
+            {
+              built++;
+              // the first Nidus turns its rats to bone (the turrets cost most of it), the second to blood
+              if (b.organ == RAT_NEST)
+                base.setFocus(base.getOrganAt(b.x, b.y), (base.organs.filter(function(o) return o.type == RAT_NEST).length == 1 ? BONE : BLOOD));
+            }
+        },
+      };
+    }
+
+// the numbers of the preparation, printed when the first base defense begins
+  function prepStat()
+    {
+      var c = game.cults[0];
+      var base = c.base;
+      var armed = 0;
+      var armored = 0;
+      for (m in c.members)
+        {
+          if (m == c.members[0])
+            continue;
+          if (m.inventory.getCurrentRangedWeapon() != null)
+            armed++;
+          if (m.inventory.clothing != null &&
+              m.inventory.clothing.id == 'kevlarArmor')
+            armored++;
+        }
+      var n = [
+        'turrets' => [ for (o in base.organs) if (o.type == SPINE_TURRET) o ].length,
+        'caldarium' => (base.hasWorkingOrgan(CAULDRON) ? 1 : 0),
+        'custodes' => base.custodes.length,
+        'organs' => base.organs.length,
+        'members' => c.members.length,
+        'free' => c.getFreeMembers(1).length,
+        'armed' => armed,
+        'armored' => armored,
+        'bought' => bought,
+        'recruited' => recruited,
+        'built' => built,
+        'money' => c.resources.money,
+        'combat' => c.resources.combat,
+        'flesh' => base.resources.flesh,
+        'blood' => base.resources.blood,
+        'bone' => base.resources.bone,
+        'turn' => game.turns,
+      ];
+      for (key in n.keys())
+        Headless.stat('prep', key, n[key]);
+      // the ordeals running, which hold the free members
+      for (o in c.ordeals.list)
+        Headless.stat('prep', 'ordeal_' + Type.getClassName(Type.getClass(o)).split('.').pop(), o.getLockedCultists().length);
+    }
+
 // the base habitat between fights: the Cult window's business done, out for a mission elsewhere, the armed
 // members called up (the attackers kill the heart in a few turns), a turn of rest
   function restInBase(list: Array<_BotOption>): _BotOption
     {
       if (initiateWant() != null ||
-          payable() != null)
+          payable() != null ||
+          annulTarget() != null ||
+          prepWants())
         {
           var o = bot.openOnce(list, UISTATE_CULT);
+          if (o != null)
+            return o;
+        }
+      // the base grows what it can pay for
+      if (buildPlan() != null)
+        {
+          var o = bot.find(list, 'forma');
           if (o != null)
             return o;
         }
@@ -1087,6 +1505,7 @@ class BotL2
             }
           else if (ai.state != AI_STATE_DEAD &&
               ai != p.host &&
+              !ai.isCustos &&
               (ai.isAggressive ||
                f.mission.isTarget(ai)))
             f.foes[ai.id] = ai;
@@ -1128,6 +1547,9 @@ class BotL2
             if (r != null)
               rival = r.rivalInfoID;
           }
+      if (kind == 'defense' &&
+          firstDefense)
+        prepStat();
       fight = {
         mission: m,
         areaID: game.area.id,
@@ -1176,6 +1598,12 @@ class BotL2
       for (key in n.keys())
         Headless.stat(k, pre + key, n[key]);
       Headless.stat(k, pre + 'outcome', outcome);
+      if (k == 'defense' &&
+          firstDefense)
+        {
+          firstDefense = false;
+          Headless.stat('prep', 'first_won', n['won']);
+        }
     }
 
 // the run is over (the game lost, or the step cap): the fight in hand is closed as lost or left open

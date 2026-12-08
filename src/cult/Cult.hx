@@ -489,8 +489,9 @@ class Cult extends _SaveObject
 // call for help
   function callHelpAction(action: _PlayerAction): Bool
     {
-      // find what cultists are available
+      // find what cultists are available: the call never reaches the leader
       var free = getFreeMembers(1);
+      free.remove(leader.id);
       if (free.length == 0)
         {
           game.actionFailed(T('There are no more faithful available.'));
@@ -560,8 +561,9 @@ class Cult extends _SaveObject
       // if no memberID specified, pick a random free cultist
       if (memberID == -1)
         {
-          // find what cultists are still available
+          // find what cultists are still available: a call for help never summons the leader
           var freeIDs = getFreeMembers(1);
+          freeIDs.remove(leader.id);
           if (freeIDs.length == 0)
             return;
 

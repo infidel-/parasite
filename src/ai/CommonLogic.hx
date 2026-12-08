@@ -15,8 +15,10 @@ class CommonLogic
 // runs post-hit weapon hook
   static function logicAttackPost(attacker: Attacker, target: AttackTarget)
     {
+      // a custos or a bare-handed AI wields no items.Weapon: it has no post-hit hook
       if (attacker.weaponInfo == null ||
-          attacker.ai == null)
+          attacker.ai == null ||
+          !Std.isOfType(attacker.weaponInfo, items.Weapon))
         return;
       var weaponItem: items.Weapon = cast attacker.weaponInfo;
       weaponItem.logicAttackPost(attacker.ai, target, attacker.isPlayer);

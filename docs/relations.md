@@ -524,6 +524,7 @@ body).
 | a custos is never a host | host-death paths skip the custodes | `BaseCustosAI.canAttach` | no (structural) |
 | a mission area can't be left until its mission completes | mission targets never die on the region map | `AreaGame.canLeave` (not `Game.beginRebirth`) | no (structural) |
 | a rebirth never leaves a mission area | a raid garrison and a base defense wave outlive the player's death | `Game.beginRebirth` (`player.inMissionArea()` stays put at `AreaGame.entryLocation()`) | yes (`rebirth-mission`) |
+| an AI removed from an area takes no turn in it | a body killed mid-pass doesn't attack as a ghost and re-add its id to cleaned `enemies` lists | `AreaGame.turn` (skips `ai.entity == null`) | yes (`ghost-turn`) |
 | the player cult is `cults[0]`; only it has a base, ordeals and missions | enter/leave notify only `cults[0]` | `Game.init`, `MetamorphosisPhaseII` | no |
 | every id counter is above every live id; mission ids are unique across all cults | lookups by id (`Ordeals.getMissionByID`, `AreaGame.getAIByID`, the base defense) | `Game.restartPre` resets, each `loadPost` raises, `Loader.rebuildAIDataMaxID` runs last | yes |
 | mission ids start at 1, so 0 is never a mission | `CultBase.initPost` reads a defense id of 0 as none | `Mission._maxID`, `Game.restartPre` | no |

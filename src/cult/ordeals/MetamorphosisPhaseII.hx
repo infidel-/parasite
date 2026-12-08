@@ -200,7 +200,8 @@ class MetamorphosisPhaseII extends Ordeal
 
 // the heart's anchor nearest the player whose whole footprint is walkable and holds no object or AI,
 // the build rules (CultBase.validateBuild) minus the tileset lookup: isWalkable already counts a solid
-// growth like biomineral. the player's own cell counts as free, the heart grows under it
+// growth like biomineral. the footprint never covers the player's own cell (a heart grown over it walls
+// the player in an alcove)
   function heartSpot(): { x: Int, y: Int }
     {
       var area = game.area;
@@ -215,10 +216,11 @@ class MetamorphosisPhaseII extends Ordeal
                 continue;
               var free = true;
               for (pt in CultBaseConst.footprint(COR_NEFANDUM, px + dx, py + dy))
-                if (!(pt.x == px && pt.y == py) &&
-                    (!area.isWalkable(pt.x, pt.y) ||
-                     area.hasObjectAt(pt.x, pt.y) ||
-                     area.hasAI(pt.x, pt.y)))
+                if ((pt.x == px &&
+                     pt.y == py) ||
+                    !area.isWalkable(pt.x, pt.y) ||
+                    area.hasObjectAt(pt.x, pt.y) ||
+                    area.hasAI(pt.x, pt.y))
                   {
                     free = false;
                     break;
@@ -229,7 +231,7 @@ class MetamorphosisPhaseII extends Ordeal
                   y: py + dy,
                 };
             }
-      // ponytail: a habitat packed solid round the player keeps the old spot, overlap and all
+      // ponytail: a habitat packed solid round the player keeps the player's spot, overlap and all
       return {
         x: px,
         y: py,

@@ -30,6 +30,7 @@
 - cult: base walls and gates block line of sight
 - cult: base walls and gates can run north-south as well as east-west
 - cult: Cadaverum can drain a stored body into blood
+- cult: Call Help no longer summons the cult leader
 - cult: Cor Nefandum rises out of the floor when the base is born
 - cult: Cull the Heretics sends members against a haeresis's people in the city
 - cult: custodes have their own slam and bite, Firmus is tougher, and they heal while the player stays in the base
@@ -68,8 +69,10 @@
 - boot: a damaged language file starts the game in English instead of not at all
 - cult: a base defense whose attackers vanished without dying sends a fresh wave instead of never ending
 - cult: a cult destroyed during a base defense no longer freezes the base and the team attacking it
+- cult: a custos landing a hit no longer crashes the game
 - cult: a Kill or Persuade target no longer wanders off and returns elsewhere
 - cult: Cor Nefandum no longer grows over the habitat's growths
+- cult: Cor Nefandum no longer grows over the player
 - cult: base organ actions are listed once, not once per tile of a large organ
 - cult: a load no longer lets a new cult mission take an id already in use
 - cult: a mission target keeps its marker after a load
@@ -82,10 +85,12 @@
 - cult: custodes and spine turrets no longer attack the player's host or preserved hosts
 - cult: custodes no longer keep the player inside the base habitat
 - cult: followers with a job name shared by two jobs no longer count at the wrong level
+- cult: a follower ordered out of an area no longer despawns under the parasite riding it
 - cult: followers leaving an area no longer keep its enemies
 - cult: the Group's final team attacks the cult base instead of a habitat
 - cult: the second metamorphosis performed outside a habitat is refused instead of used up
 - game: a despawned AI no longer stays the attack target
+- game: an AI killed by another in the same turn no longer takes its own turn
 - game: a former NPC host reported dead after getting away stays dead
 - game: a host grown into a habitat organ no longer comes back as its NPC
 - game: a missed attack no longer costs a whole turn

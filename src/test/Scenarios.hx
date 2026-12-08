@@ -176,6 +176,14 @@ class Scenarios
       start: 'new',
       run: jobNames,
     },
+    'ghost-turn' => {
+      start: BASE + RECRUITS,
+      run: ghostTurn,
+    },
+    'leave-attach' => {
+      start: BASE + RECRUITS,
+      run: leaveAttach,
+    },
   ];
   // the fixture with a cult base, standing in its habitat
   static inline var BASE = 'save/habitat-cult-base-t108-v0.21.json.gz';
@@ -883,6 +891,21 @@ class Scenarios
               !ai.isCustos)
             errs.push('custos ' + id + ' did not come back with the player');
         }
+      // a custos landing a hit must not crash: its attack is a plain ItemInfo, not an items.Weapon
+      var custos = game.area.getAIByID(base.custodes[0].id);
+      var loc = game.area.findEmptyLocationNear(custos.x, custos.y, 2);
+      var thug = game.area.spawnAI('thug', loc.x, loc.y);
+      thug.maxHealth = 100000;
+      thug.health = thug.maxHealth;
+      for (t in 0...30)
+        ai.CommonLogic.logicAttack(Attacker.fromAI(game, custos, false), {
+          game: game,
+          type: TARGET_AI,
+          ai: thug,
+        });
+      if (thug.health == thug.maxHealth)
+        errs.push('a custos never hurt the thug in 30 attacks');
+      game.area.removeAI(thug);
       return errs;
     }
 
@@ -2273,9 +2296,15 @@ class Scenarios
         {
           var heart = c.base.organs[0];
           for (pt in heart.footprint())
-            for (ob in game.area.getObjectsAt(pt.x, pt.y))
-              if (ob.type != 'base_organ')
-                errs.push('the heart grew over ' + ob.type + ' at ' + pt.x + ',' + pt.y);
+            {
+              for (ob in game.area.getObjectsAt(pt.x, pt.y))
+                if (ob.type != 'base_organ')
+                  errs.push('the heart grew over ' + ob.type + ' at ' + pt.x + ',' + pt.y);
+              // the player stands where the ritual was channelled: the heart never walls the player in
+              if (pt.x == game.playerArea.x &&
+                  pt.y == game.playerArea.y)
+                errs.push('the heart grew over the player at ' + pt.x + ',' + pt.y);
+            }
         }
       if (c.level != 2)
         errs.push('the cult is level ' + c.level + ' after the ritual');
@@ -2540,6 +2569,79 @@ class Scenarios
             return [];
         }
       return [ 'no 3 misses in 500 attacks' ];
+    }
+
+// an AI killed by another during the area's AI pass takes no turn: a follower ordered to attack would swing
+// as a ghost and put its id back on the enemies of the AIs the removal had just cleaned
+  static function ghostTurn(game: Game, bot: Bot): Array<String>
+    {
+      var c = game.cults[0];
+      var members = [ for (x in c.members) if (x.id != game.player.host.id) x ];
+      if (members.length == 0)
+        return [ 'the fixture has no follower' ];
+      for (m in members)
+        {
+          // the thug comes first in the AI list and kills the follower, which sits at 1 health
+          var loc = game.area.findEmptyLocationNear(game.playerArea.x, game.playerArea.y, 4);
+          var thug = game.area.spawnAI('thug', loc.x, loc.y);
+          var loc2 = game.area.findEmptyLocationNear(loc.x, loc.y, 1);
+          var ai = game.area.spawnAI(m.type, loc2.x, loc2.y, false);
+          ai.updateData(m, 'on spawn');
+          game.area.addAI(ai);
+          ai.maxHealth = 1;
+          ai.health = 1;
+          thug.maxHealth = 100000;
+          thug.health = thug.maxHealth;
+          thug.addEnemy(ai);
+          ai.command.type = CMD_ATTACK;
+          ai.command.attackTargetType = TARGET_AI;
+          ai.command.attackTargetID = thug.id;
+          for (t in 0...10)
+            {
+              bot.pressAction('skipTurn');
+              if (ai.state == AI_STATE_DEAD)
+                break;
+            }
+          if (ai.state != AI_STATE_DEAD)
+            {
+              game.area.removeAI(ai);
+              game.area.removeAI(thug);
+              continue;
+            }
+          if (Lambda.has(thug.enemies, ai.id))
+            return [ 'dead follower ' + ai.id + ' is on the enemies of AI ' + thug.id ];
+          return [];
+        }
+      return [ 'no follower was killed' ];
+    }
+
+// a follower ordered out of the area and then attached to by the parasite drops the order: it does not
+// walk off and despawn under its rider
+  static function leaveAttach(game: Game, bot: Bot): Array<String>
+    {
+      var c = game.cults[0];
+      var m = null;
+      for (x in c.members)
+        if (x.id != game.player.host.id)
+          {
+            m = x;
+            break;
+          }
+      if (m == null)
+        return [ 'the fixture has no follower' ];
+      var loc = game.area.findEmptyLocationNear(game.playerArea.x, game.playerArea.y, 3);
+      var ai = game.area.spawnAI(m.type, loc.x, loc.y, false);
+      ai.updateData(m, 'on spawn');
+      game.area.addAI(ai);
+      ai.command.type = CMD_LEAVE_AREA;
+      // out of the host and onto the follower
+      bot.pressAction('leaveHost');
+      game.playerArea.moveTo(ai.x, ai.y);
+      if (!bot.pressAction('attachHost'))
+        return [ 'no way to attach to the follower' ];
+      if (ai.command.type != CMD_NONE)
+        return [ 'the follower still holds ' + ai.command.type + ' with the parasite on it' ];
+      return [];
     }
 
 // no job name sits in two job blocks, nor twice in one: the name map keeps the last block holding a name

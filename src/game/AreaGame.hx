@@ -2312,6 +2312,10 @@ class AreaGame extends _SaveObject
       // AI logic
       for (ai in _ai)
         {
+          // removed earlier this turn (killed or despawned by another AI): no turn, or it acts as a ghost
+          // and puts its id back on the enemies of the AIs removeAI had just cleaned
+          if (ai.entity == null)
+            continue;
           ai.turnInternal();
           if (game.isInputLocked())
             return;

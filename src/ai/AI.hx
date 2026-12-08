@@ -1149,6 +1149,8 @@ public function show()
       // set AI state
       parasiteAttached = true;
       wasAttached = true; // mark as touched by parasite
+      // a follower's order is cancelled: one leaving the area would despawn under the parasite
+      command.init();
       setState(AI_STATE_ALERT, REASON_ATTACH);
       updateMask(Const.FRAME_MASK_ATTACHED);
     }
