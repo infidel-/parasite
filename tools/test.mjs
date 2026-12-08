@@ -83,9 +83,12 @@ const l2Parse = (stats) => {
   const spend = new Map();
   const econ = new Map();
   const run = new Map();
+  const group = [];
   for (const { kind, key, value } of stats) {
     const v = isNaN(+value) || value.trim() == '' ? value : +value;
-    if (kind == 'run')
+    if (kind == 'group')
+      group.push([key, v]);
+    else if (kind == 'run')
       run.set(key, v);
     else if (kind == 'spend')
       spend.set(key, v);
@@ -109,7 +112,7 @@ const l2Parse = (stats) => {
       }
     }
   }
-  return { fights, prep, spend, econ, run };
+  return { fights, prep, spend, econ, run, group };
 };
 
 // the l2 balancing report (markdown). Per fixture: the funnel, the defenses by index, the fights by kind and
@@ -187,6 +190,38 @@ const l2Report = (runs) => {
           p90(fs.map((f) => f.turns).filter((x) => typeof x == 'number')), c('host_hp_lost'), c('hosts_lost'), c('rebirths'), c('members_lost'), c('kills_ours'), c('kills_theirs')];
       })));
     out.push('`kills theirs` is the followers and hosts we lost; a fight cut off by the end of the run counts as lost (or open at the step cap).', '');
+
+    // the Group: its priority over time, the teams that formed, what raised the priority
+    out.push('### Group', '');
+    const gv = (r, key) => r.p.group.filter(([k]) => k == key).map(([, v]) => v);
+    const gBuckets = [...new Set(rs.flatMap((r) => r.p.group.map(([k]) => k).filter((k) => k.startsWith('priority_t')).map((k) => +k.slice(10))))].sort((a, b) => a - b);
+    out.push('Rows with fewer than 3 runs left out.', '');
+    out.push(...table(['turn', 'runs', 'median priority', 'p90'], gBuckets.filter((t) => rs.flatMap((r) => gv(r, 'priority_t' + t)).length >= 3).map((t) => {
+      const xs = rs.flatMap((r) => gv(r, 'priority_t' + t));
+      return [t, xs.length, med(xs), p90(xs)];
+    })));
+    const teams = rs.flatMap((r) => gv(r, 'team_level').map((level, i) => ({ level, priority: gv(r, 'team_priority')[i], turn: gv(r, 'team_turn')[i], timeout: gv(r, 'team_timeout')[i] })));
+    const dLevel = rs.flatMap((r) => gv(r, 'defense_team_level'));
+    const dSize = rs.flatMap((r) => gv(r, 'defense_team_size'));
+    out.push(...table(['teams formed', 'runs with one', 'level at creation', 'median priority then', 'median turn formed', 'p90 turn', 'median teamTimeout then', 'defense team level', 'defense team size'], [[
+      teams.length, rs.filter((r) => gv(r, 'team_level').length > 0).length, counts(teams.map((t) => 'L' + t.level)),
+      med(teams.map((t) => t.priority)), med(teams.map((t) => t.turn)), p90(teams.map((t) => t.turn)), med(teams.map((t) => t.timeout)),
+      counts(dLevel.map((l) => 'L' + l)), med(dSize)]]));
+    const srcs = new Map();
+    for (const r of rs)
+      for (const [k, v] of r.p.group) {
+        const m = /^src_(.*)_(calls|pts)$/.exec(k);
+        if (!m)
+          continue;
+        if (!srcs.has(m[1]))
+          srcs.set(m[1], { calls: 0, pts: 0, runs: 0 });
+        const x = srcs.get(m[1]);
+        x[m[2]] += v;
+        if (m[2] == 'calls')
+          x.runs++;
+      }
+    out.push(...table(['caller', 'runs', 'calls', 'net priority change'], [...srcs].sort((a, b) => b[1].pts - a[1].pts).map(([k, x]) => [k, x.runs, x.calls, Math.round(10 * x.pts) / 10])));
+    out.push('`net priority change` is the sum of the Group priority changes made by the caller (raisePriority is named by ITS caller; 0 while a team is out, the call lowers the team\'s distance instead; a negative number is a lowering). `AreaGame.set_alertness<X` is the alertness bleed, with what raised the alertness after the `<`. `Group.onTeamMemberDeath` is +10 per team member killed, `Group.onRepelAmbush` +15.', '');
 
     // economy
     out.push('### Economy', '');

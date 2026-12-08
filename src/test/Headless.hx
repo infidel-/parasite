@@ -833,10 +833,74 @@ class Headless
         {
           return p.combat + p.media + p.lawfare + p.corporate + p.political + p.occult;
         };
+      // the Group's priority: sampled every 100 turns, each team's level when it forms, and what changed it by
+      // caller (raisePriority and changeOnlyPriority wrapped on the instance: the harness' own, no game code)
+      var srcCalls = new Map<String, Int>();
+      var srcPts = new Map<String, Float>();
+      var wrapped: game.Group = null;
+      var prioBucket = -1;
+      var teamSeen = false;
       onStep = function() {
         var c = game.cults[0];
         if (begun == null)
           begun = { turn: game.turns, money: c.resources.money, power: powerOf(c.power), res: powerOf(c.resources) };
+
+        // the Group: the wrapper, the priority samples, a team forming
+        var g = game.group;
+        if (wrapped != g)
+          {
+            wrapped = g;
+            // the caller's name from the stack: [0] Error, [1] this closure, [2] the wrapper, [3] the caller (an alertness
+            // bleed is named by what raised the alertness too)
+            var caller = function(): String
+              {
+                var frames: Array<String> = (js.Syntax.code('(new Error()).stack') : String).split('\n');
+                var name = function(i: Int): String
+                  {
+                    var m = ~/at (?:new )?([\w.$]+)/;
+                    return (frames.length > i && m.match(frames[i]) ? m.matched(1) : '?');
+                  };
+                var who = name(3);
+                if (who.indexOf('alertness') >= 0)
+                  who += '<' + name(4);
+                return who;
+              };
+            var via = '';
+            var raise = Reflect.field(g, 'raisePriority');
+            var change = Reflect.field(g, 'changeOnlyPriority');
+            // raisePriority: the call counted, and named for the priority change it makes
+            Reflect.setField(g, 'raisePriority', function(mod: Float)
+              {
+                via = caller();
+                srcCalls[via] = (srcCalls.exists(via) ? srcCalls[via] : 0) + 1;
+                Reflect.callMethod(g, raise, [ mod ]);
+                via = '';
+              });
+            // every priority change (raised, lowered, a team member dead): its net points under who made it
+            Reflect.setField(g, 'changeOnlyPriority', function(mod: Float)
+              {
+                var who = (via != '' ? via : caller());
+                if (via == '')
+                  srcCalls[who] = (srcCalls.exists(who) ? srcCalls[who] : 0) + 1;
+                var before = g.priority;
+                Reflect.callMethod(g, change, [ mod ]);
+                srcPts[who] = (srcPts.exists(who) ? srcPts[who] : 0) + (g.priority - before);
+              });
+          }
+        if (Std.int(game.turns / 100) != prioBucket)
+          {
+            prioBucket = Std.int(game.turns / 100);
+            stat('group', 'priority_t' + (prioBucket * 100), Math.round(g.priority * 10) / 10);
+          }
+        if (g.team != null &&
+            !teamSeen)
+          {
+            stat('group', 'team_level', g.team.level);
+            stat('group', 'team_priority', Math.round(g.priority * 10) / 10);
+            stat('group', 'team_turn', game.turns);
+            stat('group', 'team_timeout', g.teamTimeout);
+          }
+        teamSeen = (g.team != null);
 
         // the metamorphoses: an ordeal up, the library entered, the ordeal done
         for (o in c.ordeals.list)
@@ -956,6 +1020,11 @@ class Headless
       var c = game.cults[0];
       // the fight in hand when the run ended
       BotL2.flush(game.state == GAMESTATE_FINISH);
+      for (who in srcCalls.keys())
+        {
+          stat('group', 'src_' + who + '_calls', srcCalls[who]);
+          stat('group', 'src_' + who + '_pts', Math.round((srcPts.exists(who) ? srcPts[who] : 0) * 10) / 10);
+        }
       // --log N: the last N lines of the game log, for reading a run
       if (has('--log'))
         log(logTail(intArg('--log', 40)).join('\n'));

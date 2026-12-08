@@ -1755,6 +1755,13 @@ class BotL2
         {
           defenses++;
           prepStat();
+          // the Group's team that hits the base: its level and size
+          if (rival == 'group' &&
+              game.group.team != null)
+            {
+              Headless.stat('group', 'defense_team_level', game.group.team.level);
+              Headless.stat('group', 'defense_team_size', game.group.team.size);
+            }
         }
       fight = {
         mission: m,
