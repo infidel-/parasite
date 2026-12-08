@@ -982,7 +982,7 @@ class BotL2
         }
       var m = nextMission();
       var cell = (m == null ? null :
-        Std.isOfType(m, cult.missions.BaseDefense) ? habitatCell() : missionCell(m));
+        isDefense(m) ? habitatCell() : missionCell(m));
       if (cell != null)
         return trip(list, cell, 'mission');
       // nothing to do: home, to rest in the base
@@ -1019,6 +1019,13 @@ class BotL2
       return null;
     }
 
+// is the mission a base defense: a rival's attackers or the Group's team
+  function isDefense(m: cult.Mission): Bool
+    {
+      return Std.isOfType(m, cult.missions.BaseDefense) ||
+        Std.isOfType(m, cult.missions.TeamBaseDefense);
+    }
+
 // the enemies of a mission still alive in its area: the raid's defenders, the marked targets, a base
 // defense's attackers
   function enemies(m: cult.Mission): Array<ai.AI>
@@ -1033,7 +1040,7 @@ class BotL2
             !ai.isPlayerCultist() &&
             !ai.isCustos &&
             (raid != null ? (ai.isCultist && ai.cultID == raid.rivalCultID) :
-             Std.isOfType(m, cult.missions.BaseDefense) ? ai.isAggressive :
+             isDefense(m) ? ai.isAggressive :
              m.isTarget(ai)))
           foes.push(ai);
       return foes;
@@ -1069,9 +1076,28 @@ class BotL2
       var p = game.player;
       var pa = game.playerArea;
       rested = 0;
-      var mu = muster(list);
-      if (mu != null)
-        return mu;
+      var foes = enemies(m);
+      // a defense under fire is fought with the host at hand: the summons go out (the Cult window costs no
+      // turn), but no turn is spent waiting for them or changing hosts while the heart is shot at
+      if (isDefense(m) &&
+          foes.length > 0)
+        {
+          if (callIDs == null)
+            callIDs = muscle();
+          if (callIDs.length > 0 &&
+              game.cults[0].canCallHelp())
+            {
+              var o = bot.openOnce(list, UISTATE_CULT);
+              if (o != null)
+                return o;
+            }
+        }
+      else
+        {
+          var mu = muster(list);
+          if (mu != null)
+            return mu;
+        }
       if (unlearned())
         {
           var o = bot.openOnce(list, UISTATE_BODY);
@@ -1080,7 +1106,7 @@ class BotL2
         }
       var near: ai.AI = null;
       var nearD = 0;
-      for (ai in enemies(m))
+      for (ai in foes)
         {
           var d = Std.int(Math.max(Math.abs(ai.x - pa.x), Math.abs(ai.y - pa.y)));
           if (near == null ||
@@ -1750,7 +1776,7 @@ class BotL2
         }
       var m = nextMission();
       if (m != null &&
-          !Std.isOfType(m, cult.missions.BaseDefense))
+          !isDefense(m))
         return leaveArea(list);
       var mu = muster(list);
       if (mu != null)
