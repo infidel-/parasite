@@ -86,6 +86,8 @@ class BotL2
   static inline var TURRETS = 4;
   static inline var RING_MIN = 2;
   static inline var RING_MAX = 4;
+  // how far out a turret may stand to cover the attackers' way in
+  static inline var RING_FAR = 8;
   // a Caldarium and custodes are grown too, once the base has turrets round the heart
   static inline var CUSTODES = true;
   // the steps one purchase or recruit may take in the Cult window before it is given up on
@@ -1436,64 +1438,134 @@ class BotL2
       return seen;
     }
 
-// the way from the heart to a tile, as a turret faces it (0 north, 1 east, 2 south, 3 west)
-  function outward(heart: cult.base.CultBaseOrgan, x: Int, y: Int): Int
-    {
-      var dx = x - (heart.x + 0.5);
-      var dy = y - (heart.y + 0.5);
-      if (Math.abs(dx) >= Math.abs(dy))
-        return (dx > 0 ? 1 : 3);
-      return (dy > 0 ? 2 : 0);
-    }
-
 // how far a tile is from the heart's footprint, in rings (1 is the cells touching it)
   function ring(heart: cult.base.CultBaseOrgan, x: Int, y: Int): Int
     {
       return Std.int(Math.max(Math.max(heart.x - x, x - (heart.x + 1)), Math.max(heart.y - y, y - (heart.y + 1))));
     }
 
-// where the next turret goes: a tile in the ring round the heart whose outward line runs longest through
-// open floor, on the side that has the fewest turrets so far
+// where the next turret goes: the tile and facing whose line covers the most of the attackers' way in (the
+// tiles on a shortest walk from the exit they arrive by to the heart) that no turret covers yet, never on
+// that way itself so the way stays as it is
   function turretSpot(base: cult.base.CultBase, turrets: Array<cult.base.CultBaseOrgan>): _Build
     {
       var heart = base.getHeart();
+      var way = attackWay(heart);
+      // the way's tiles already in a turret's line count for less
+      var covered = new Map<Int, Bool>();
+      for (t in turrets)
+        for (k in lineOf(t.x, t.y, t.direction))
+          covered[k] = true;
       var best: _Build = null;
-      var bestScore = -1000;
-      for (x in heart.x - RING_MAX...heart.x + 2 + RING_MAX)
-        for (y in heart.y - RING_MAX...heart.y + 2 + RING_MAX)
+      var bestScore = 0;
+      for (x in heart.x - RING_FAR...heart.x + 2 + RING_FAR)
+        for (y in heart.y - RING_FAR...heart.y + 2 + RING_FAR)
           {
             // the free ring beside the heart stays free: its repairs and the way round it
             var r = ring(heart, x, y);
             if (r < RING_MIN ||
-                r > RING_MAX ||
+                r > RING_FAR ||
+                way.exists(x * 1000 + y) ||
                 !buildable(base, SPINE_TURRET, x, y))
               continue;
-            var dir = outward(heart, x, y);
-            var dx = [ 0, 1, 0, -1 ][dir];
-            var dy = [ -1, 0, 1, 0 ][dir];
-            var line = 0;
-            while (line < 10 &&
-                game.area.canSeeThrough(x + dx * (line + 1), y + dy * (line + 1)))
-              line++;
-            var same = 0;
-            for (t in turrets)
-              if (t.direction == dir)
-                same++;
-            var score = line * 10 - same * 40 - r;
-            if (score > bestScore)
+            for (dir in 0...4)
               {
-                bestScore = score;
-                best = {
-                  organ: SPINE_TURRET,
-                  custos: null,
-                  x: x,
-                  y: y,
-                  dir: dir,
-                  tend: -1,
-                };
+                var score = -r;
+                for (k in lineOf(x, y, dir))
+                  if (way.exists(k))
+                    score += (covered.exists(k) ? 3 : 10);
+                if (score > bestScore)
+                  {
+                    bestScore = score;
+                    best = {
+                      organ: SPINE_TURRET,
+                      custos: null,
+                      x: x,
+                      y: y,
+                      dir: dir,
+                      tend: -1,
+                    };
+                  }
               }
           }
       return best;
+    }
+
+// the tiles a turret at x, y facing dir shoots down, up to what blocks its sight (keys x * 1000 + y)
+  function lineOf(x: Int, y: Int, dir: Int): Array<Int>
+    {
+      var dx = [ 0, 1, 0, -1 ][dir];
+      var dy = [ -1, 0, 1, 0 ][dir];
+      var keys = [];
+      var tx = x + dx;
+      var ty = y + dy;
+      while (game.area.canSeeThrough(tx, ty))
+        {
+          keys.push(tx * 1000 + ty);
+          tx += dx;
+          ty += dy;
+        }
+      return keys;
+    }
+
+// the floor tiles on any shortest walk from the habitat exit nearest the heart (where a base defense
+// spawns its attackers) to a tile touching the heart (keys x * 1000 + y)
+  function attackWay(heart: cult.base.CultBaseOrgan): Map<Int, Bool>
+    {
+      var a = game.area;
+      var exit: objects.AreaObject = null;
+      for (o in a.getObjects())
+        if (o.type == 'habitat_exit' &&
+            (exit == null ||
+             Const.distanceSquared(o.x, o.y, heart.x, heart.y) <
+             Const.distanceSquared(exit.x, exit.y, heart.x, heart.y)))
+          exit = o;
+      var goals = [ for (x in heart.x - 1...heart.x + 3) for (y in heart.y - 1...heart.y + 3) if (ring(heart, x, y) == 1) { x: x, y: y } ];
+      var fromExit = walkDist([ { x: exit.x, y: exit.y } ]);
+      var toHeart = walkDist(goals);
+      var best = 999999;
+      for (g in goals)
+        if (fromExit.exists(g.x * 1000 + g.y) &&
+            fromExit[g.x * 1000 + g.y] < best)
+          best = fromExit[g.x * 1000 + g.y];
+      var way = new Map<Int, Bool>();
+      for (k in fromExit.keys())
+        if (toHeart.exists(k) &&
+            fromExit[k] + toHeart[k] == best)
+          way[k] = true;
+      return way;
+    }
+
+// the steps from the nearest of the start tiles to every floor tile reached on foot (keys x * 1000 + y)
+  function walkDist(starts: Array<_Point>): Map<Int, Int>
+    {
+      var a = game.area;
+      var dist = new Map<Int, Int>();
+      var queue = [];
+      for (p in starts)
+        if (a.isWalkable(p.x, p.y))
+          {
+            dist[p.x * 1000 + p.y] = 0;
+            queue.push(p);
+          }
+      var i = 0;
+      while (i < queue.length)
+        {
+          var c = queue[i++];
+          var d = dist[c.x * 1000 + c.y] + 1;
+          for (dx in -1...2)
+            for (dy in -1...2)
+              {
+                var nx = c.x + dx;
+                var ny = c.y + dy;
+                if (!a.isWalkable(nx, ny) ||
+                    dist.exists(nx * 1000 + ny))
+                  continue;
+                dist[nx * 1000 + ny] = d;
+                queue.push({ x: nx, y: ny });
+              }
+        }
+      return dist;
     }
 
 // the free tile nearest the heart, at least this many rings out, for a 2x2 organ or a custos (null type)
@@ -1640,6 +1712,8 @@ class BotL2
         'heart_hp' => base.getHeart().health,
         'heart_level' => base.getHeart().level,
         'ribwalls_working' => [ for (o in base.organs) if (o.type == RIBWALL && o.isWorking()) o ].length,
+        'way_tiles' => Lambda.count(attackWay(base.getHeart())),
+        'way_inline' => [ for (k in attackWay(base.getHeart()).keys()) if (inTurretLine(Std.int(k / 1000), k % 1000)) k ].length,
         'turrets_working' => [ for (o in base.organs) if (o.type == SPINE_TURRET && o.isWorking()) o ].length,
         'turret_levels' => Lambda.fold(base.organs, function(o, sum) return sum + (o.type == SPINE_TURRET ? o.level : 0), 0),
         'broken' => [ for (o in base.organs) if (o.broken) o ].length,
@@ -1899,18 +1973,8 @@ class BotL2
           if (o.type != SPINE_TURRET ||
               !o.isWorking())
             continue;
-          var dx = [ 0, 1, 0, -1 ][o.direction];
-          var dy = [ -1, 0, 1, 0 ][o.direction];
-          var tx = o.x + dx;
-          var ty = o.y + dy;
-          while (game.area.canSeeThrough(tx, ty))
-            {
-              if (tx == x &&
-                  ty == y)
-                return true;
-              tx += dx;
-              ty += dy;
-            }
+          if (lineOf(o.x, o.y, o.direction).indexOf(x * 1000 + y) >= 0)
+            return true;
         }
       return false;
     }
