@@ -90,6 +90,12 @@ class BotL2
   static inline var RING_FAR = 8;
   // a Caldarium and custodes are grown too, once the base has turrets round the heart
   static inline var CUSTODES = true;
+  // the Tardans pools laid on the attackers' way, and the level the heart is raised to
+  static inline var TRAPS = 2;
+  static inline var HEART_LEVEL = 3;
+  // the members kept free for a defense while research and culls run, and the members each of those takes
+  static inline var GARRISON = 0;
+  static inline var ORDEAL_MEMBERS = 2;
   // the steps one purchase or recruit may take in the Cult window before it is given up on
   static inline var PREP_STEPS = 14;
   // the Seek the pure price (RecruitFollower): money and combat power
@@ -842,10 +848,12 @@ class BotL2
       var quiet = quiet();
       if (r.rivalRevealedLevel < 3 &&
           quiet &&
+          keepsGarrison() &&
           !running(cult.ordeals.RivalResearch, r))
         return 'rivalResearch';
       if (!culled.exists(r.id) &&
           quiet &&
+          keepsGarrison() &&
           r.rivalRevealedLevel >= 1 &&
           r.members.length >= 2 &&
           !running(cult.ordeals.RivalStrike, r))
@@ -855,6 +863,15 @@ class BotL2
           isRested())
         return 'rivalAttack';
       return null;
+    }
+
+// would the free members left once a research or a cull takes its own still hold the garrison: 3 besides the
+// leader, or as many as a small roster can spare beside the ordeal
+  function keepsGarrison(): Bool
+    {
+      var c = game.cults[0];
+      var free = [ for (id in c.getFreeMembers(1)) if (id != c.members[0].id) id ].length;
+      return free - ORDEAL_MEMBERS >= Std.int(Math.min(GARRISON, c.members.length - 1 - ORDEAL_MEMBERS));
     }
 
 // is the base quiet: no defense under way and its pressure low, so an ordeal started now is paid before the next
@@ -1287,8 +1304,10 @@ class BotL2
     }
 
 // the next thing the base grows with what its stockpile holds, in this order: a Nidus Murium (the stockpile has
-// no bone income else), a turret, a second Nidus, the other turrets, a Caldarium, custodes to its cap; null
-// when nothing is to grow or the stockpile cannot pay for the next one yet
+// no bone income else), a turret, a second Nidus, the other turrets, the Porta across the attackers' way (or,
+// with bot-walls, the ribwall ring round the heart), the Tardans pools, the heart's second level, a Caldarium,
+// custodes to its cap, the heart's third level, then the upgrades; null when nothing is to grow or the
+// stockpile cannot pay for the next one yet
   function buildPlan(): _Build
     {
       var base = game.cults[0].base;
@@ -1321,10 +1340,45 @@ class BotL2
         return (afford(RAT_NEST) ? ringSpot(base, RAT_NEST, RING_MIN) : null);
       if (turrets.length < TURRETS)
         return (afford(SPINE_TURRET) ? turretSpot(base, turrets) : null);
+      var heart = base.getHeart();
+      // the passage Porta: a ribwall cut across the attackers' way, paid for only with the gate's price beside
+      // it, and the gate grown over it the step after (a ribwall out past the first ring is only ever this one)
+      if (!walls)
+        {
+          for (o in base.organs)
+            if (o.type == RIBWALL &&
+                ring(heart, o.x, o.y) >= 2 &&
+                !badBuild.exists('tend/' + o.id + '/' + o.health + '/' + o.level))
+              return (afford(RIBGATE) ? {
+                organ: RIBGATE,
+                custos: null,
+                x: o.x,
+                y: o.y,
+                dir: 0,
+                tend: 2,
+              } : null);
+          if (!base.hasWorkingOrgan(RIBGATE))
+            {
+              var g = gateSpot(base, turrets);
+              var wall = CultBaseConst.buildCost(RIBWALL);
+              var gate = CultBaseConst.buildCost(RIBGATE);
+              if (g != null)
+                return (base.resources.canAfford(new cult.base.CultBaseResources(wall.flesh + gate.flesh, wall.blood + gate.blood, wall.bone + gate.bone)) ? g : null);
+            }
+        }
+      // the Tardans pools where the turrets' lines cross the way
+      if ([ for (o in base.organs) if (o.type == BLOOD_TRAP) o ].length < TRAPS)
+        {
+          var t = trapSpot(base, turrets);
+          if (t != null)
+            return (afford(BLOOD_TRAP) ? t : null);
+        }
+      // the heart's second level, saved up for: 20 more health to lose before the base falls
+      if (heart.level < 2)
+        return upgrade(base, heart);
       // the ring of cells touching the heart walled off, a ribwall at a time
       if (walls)
         {
-          var heart = base.getHeart();
           for (x in heart.x - 1...heart.x + 3)
             for (y in heart.y - 1...heart.y + 3)
               if (ring(heart, x, y) == 1 &&
@@ -1345,7 +1399,7 @@ class BotL2
       if (base.custodes.length < base.custosCap() &&
           base.resources.canAfford(CultBaseConst.custosCost))
         {
-          var b = ringSpot(base, null, 1);
+          var b = custosSpot(base, turrets);
           if (b != null)
             {
               b.custos = (base.custodes.length % 2 == 0 ? 'firmus' : 'mordax');
@@ -1373,6 +1427,9 @@ class BotL2
               tend: 0,
             };
         }
+      // the heart's third level, saved up for
+      if (heart.level < HEART_LEVEL)
+        return upgrade(base, heart);
       // the turrets hit harder, from what the stockpile holds above a heart's mending
       for (t in turrets)
         {
@@ -1390,12 +1447,41 @@ class BotL2
               tend: 0,
             };
         }
+      // the Porta bites and the Tardans clings harder
+      for (o in base.organs)
+        if (o.type == RIBGATE ||
+            o.type == BLOOD_TRAP)
+          {
+            var b = upgrade(base, o);
+            if (b != null)
+              return b;
+          }
       return null;
     }
 
+// the organ's next level as a Forma tend, when the stockpile pays it above a heart's mending; else null
+  function upgrade(base: cult.base.CultBase, o: cult.base.CultBaseOrgan): _Build
+    {
+      var cost = o.upgradeCost();
+      if (!o.isWorking() ||
+          base.validateUpgrade(o) != '' ||
+          badBuild.exists('tend/' + o.id + '/' + o.health + '/' + o.level) ||
+          !base.resources.canAfford(new cult.base.CultBaseResources(cost.flesh + 10, cost.blood + 8, cost.bone + 8)))
+        return null;
+      return {
+        organ: o.type,
+        custos: null,
+        x: o.x,
+        y: o.y,
+        dir: 0,
+        tend: 0,
+      };
+    }
+
 // can a build be tried on the tile: the base's own check, the player's cell, a tile not given up on, and a habitat
-// that stays whole (an organ that cuts the room in two, or the exit off, is the player's own wall)
-  function buildable(base: cult.base.CultBase, type: _CultBaseOrganType, x: Int, y: Int): Bool
+// that stays whole (an organ that cuts the room in two, or the exit off, is the player's own wall; cut skips that
+// for a Tardans, walked over, and the passage Porta's ribwall, opened again by the gate grown over it)
+  function buildable(base: cult.base.CultBase, type: _CultBaseOrganType, x: Int, y: Int, ?cut = false): Bool
     {
       var pa = game.playerArea;
       return base.canUseCursorTile(x, y) &&
@@ -1405,7 +1491,8 @@ class BotL2
         (type == null ?
           base.validateCustos(x, y) == '' :
           base.validateBuild(type, x, y) == '') &&
-        keepsOpen(type, x, y);
+        (cut ||
+         keepsOpen(type, x, y));
     }
 
 // true when the floor reached from the exit loses nothing but the footprint of a build laid on it
@@ -1538,16 +1625,9 @@ class BotL2
 // spawns its attackers) to a tile touching the heart (keys x * 1000 + y)
   function attackWay(heart: cult.base.CultBaseOrgan): Map<Int, Bool>
     {
-      var a = game.area;
-      var exit: objects.AreaObject = null;
-      for (o in a.getObjects())
-        if (o.type == 'habitat_exit' &&
-            (exit == null ||
-             Const.distanceSquared(o.x, o.y, heart.x, heart.y) <
-             Const.distanceSquared(exit.x, exit.y, heart.x, heart.y)))
-          exit = o;
+      var exit = arrivalExit(heart);
       var goals = [ for (x in heart.x - 1...heart.x + 3) for (y in heart.y - 1...heart.y + 3) if (ring(heart, x, y) == 1) { x: x, y: y } ];
-      var fromExit = walkDist([ { x: exit.x, y: exit.y } ]);
+      var fromExit = walkDist([ exit ]);
       var toHeart = walkDist(goals);
       var best = 999999;
       for (g in goals)
@@ -1560,6 +1640,183 @@ class BotL2
             fromExit[k] + toHeart[k] == best)
           way[k] = true;
       return way;
+    }
+
+// the habitat exit nearest the heart, where a base defense spawns its attackers
+  function arrivalExit(heart: cult.base.CultBaseOrgan): _Point
+    {
+      var exit: objects.AreaObject = null;
+      for (o in game.area.getObjects())
+        if (o.type == 'habitat_exit' &&
+            (exit == null ||
+             Const.distanceSquared(o.x, o.y, heart.x, heart.y) <
+             Const.distanceSquared(exit.x, exit.y, heart.x, heart.y)))
+          exit = o;
+      return {
+        x: exit.x,
+        y: exit.y,
+      };
+    }
+
+// where the passage Porta goes: the way tile that the fewest way tiles share its step from the exit with (at best
+// one every shortest walk passes), whose front tile a turret line covers and whose ribwall cuts no turret's line
+// (a working gate blocks sight), two rings out at least; null when no way tile is buildable
+  function gateSpot(base: cult.base.CultBase, turrets: Array<cult.base.CultBaseOrgan>): _Build
+    {
+      var heart = base.getHeart();
+      var way = attackWay(heart);
+      var fromExit = walkDist([ arrivalExit(heart) ]);
+      var width = new Map<Int, Int>();
+      for (k in way.keys())
+        width[fromExit[k]] = (width.exists(fromExit[k]) ? width[fromExit[k]] : 0) + 1;
+      var lines = [ for (t in turrets) lineOf(t.x, t.y, t.direction) ];
+      var best: _Build = null;
+      var bestScore = -999999;
+      for (k in way.keys())
+        {
+          var x = Std.int(k / 1000);
+          var y = k % 1000;
+          if (ring(heart, x, y) < RING_MIN ||
+              !buildable(base, RIBWALL, x, y, true))
+            continue;
+          var d = fromExit[k];
+          var score = -20 * width[d];
+          for (line in lines)
+            {
+              if (line.indexOf(k) >= 0)
+                score -= 10;
+              for (f in line)
+                if (way.exists(f) &&
+                    fromExit[f] == d - 1 &&
+                    Math.abs(Std.int(f / 1000) - x) <= 1 &&
+                    Math.abs(f % 1000 - y) <= 1)
+                  {
+                    score += 10;
+                    break;
+                  }
+            }
+          if (score > bestScore)
+            {
+              bestScore = score;
+              best = {
+                organ: RIBWALL,
+                custos: null,
+                x: x,
+                y: y,
+                dir: 0,
+                tend: -1,
+              };
+            }
+        }
+      return best;
+    }
+
+// the steps from the exit to the working Porta, -1 when there is none
+  function gateStep(base: cult.base.CultBase, fromExit: Map<Int, Int>): Int
+    {
+      for (o in base.organs)
+        if (o.type == RIBGATE &&
+            o.isWorking() &&
+            fromExit.exists(o.x * 1000 + o.y))
+          return fromExit[o.x * 1000 + o.y];
+      return -1;
+    }
+
+// where the next Tardans goes: the way tile in the most turret lines, never the Porta's step nor the one before it
+// (a foe biting at the gate stands still anyway, and slime there only saves it bites), two rings out; null when no
+// way tile is in a line
+  function trapSpot(base: cult.base.CultBase, turrets: Array<cult.base.CultBaseOrgan>): _Build
+    {
+      var heart = base.getHeart();
+      var way = attackWay(heart);
+      var fromExit = walkDist([ arrivalExit(heart) ]);
+      var gateD = gateStep(base, fromExit);
+      var lines = [ for (t in turrets) lineOf(t.x, t.y, t.direction) ];
+      var best: _Build = null;
+      var bestScore = 0;
+      for (k in way.keys())
+        {
+          var x = Std.int(k / 1000);
+          var y = k % 1000;
+          if (ring(heart, x, y) < RING_MIN ||
+              (gateD >= 0 &&
+               (fromExit[k] == gateD ||
+                fromExit[k] == gateD - 1)) ||
+              !buildable(base, BLOOD_TRAP, x, y, true))
+            continue;
+          var score = 0;
+          for (line in lines)
+            if (line.indexOf(k) >= 0)
+              score += 10;
+          if (score > bestScore)
+            {
+              bestScore = score;
+              best = {
+                organ: BLOOD_TRAP,
+                custos: null,
+                x: x,
+                y: y,
+                dir: 0,
+                tend: -1,
+              };
+            }
+        }
+      return best;
+    }
+
+// where the next custos stands guard: beside the attackers' way, never on it (a custos in a corridor blocks the
+// cult's own walk), in the most turret lines, two rings out, past the Porta on the heart's side when one stands;
+// the old post beside the heart when no tile fits
+  function custosSpot(base: cult.base.CultBase, turrets: Array<cult.base.CultBaseOrgan>): _Build
+    {
+      var heart = base.getHeart();
+      var way = attackWay(heart);
+      var fromExit = walkDist([ arrivalExit(heart) ]);
+      var gateD = gateStep(base, fromExit);
+      var lines = [ for (t in turrets) lineOf(t.x, t.y, t.direction) ];
+      var best: _Build = null;
+      var bestScore = -999999;
+      for (x in heart.x - RING_FAR...heart.x + 2 + RING_FAR)
+        for (y in heart.y - RING_FAR...heart.y + 2 + RING_FAR)
+          {
+            var k = x * 1000 + y;
+            var r = ring(heart, x, y);
+            if (r < RING_MIN ||
+                r > RING_FAR ||
+                way.exists(k) ||
+                !fromExit.exists(k) ||
+                fromExit[k] <= gateD ||
+                !besideWay(way, x, y) ||
+                !buildable(base, null, x, y))
+              continue;
+            var score = -r;
+            for (line in lines)
+              if (line.indexOf(k) >= 0)
+                score += 10;
+            if (score > bestScore)
+              {
+                bestScore = score;
+                best = {
+                  organ: null,
+                  custos: null,
+                  x: x,
+                  y: y,
+                  dir: 0,
+                  tend: -1,
+                };
+              }
+          }
+      return (best != null ? best : ringSpot(base, null, 1));
+    }
+
+// does the tile touch a tile of the way
+  function besideWay(way: Map<Int, Bool>, x: Int, y: Int): Bool
+    {
+      for (dx in -1...2)
+        for (dy in -1...2)
+          if (way.exists((x + dx) * 1000 + y + dy))
+            return true;
+      return false;
     }
 
 // the steps from the nearest of the start tiles to every floor tile reached on foot (keys x * 1000 + y)
@@ -1594,15 +1851,28 @@ class BotL2
       return dist;
     }
 
-// the free tile nearest the heart, at least this many rings out, for a 2x2 organ or a custos (null type)
+// the free tile nearest the heart, its whole footprint at least this many rings out, for a 2x2 organ (kept off
+// the attackers' way) or a custos (null type)
   function ringSpot(base: cult.base.CultBase, type: _CultBaseOrganType, min: Int): _Build
     {
       var heart = base.getHeart();
+      var w = (type == null ? 1 : CultBaseConst.info(type).w);
+      var h = (type == null ? 1 : CultBaseConst.info(type).h);
+      var way = (type == null ? new Map<Int, Bool>() : attackWay(heart));
+      var fits = function(x: Int, y: Int)
+        {
+          for (cx in x...x + w)
+            for (cy in y...y + h)
+              if (ring(heart, cx, cy) < min ||
+                  way.exists(cx * 1000 + cy))
+                return false;
+          return true;
+        };
       var best: _Build = null;
       var bestDist = 999999;
       for (x in heart.x - RING_MAX...heart.x + 2 + RING_MAX)
         for (y in heart.y - RING_MAX...heart.y + 2 + RING_MAX)
-          if (ring(heart, x, y) >= min &&
+          if (fits(x, y) &&
               buildable(base, type, x, y))
             {
               var d = Const.distanceSquared(x, y, heart.x, heart.y);
@@ -1738,6 +2008,10 @@ class BotL2
         'heart_hp' => base.getHeart().health,
         'heart_level' => base.getHeart().level,
         'ribwalls_working' => [ for (o in base.organs) if (o.type == RIBWALL && o.isWorking()) o ].length,
+        'gate' => [ for (o in base.organs) if (o.type == RIBGATE && o.isWorking()) o ].length,
+        'traps' => [ for (o in base.organs) if (o.type == BLOOD_TRAP && o.isWorking()) o ].length,
+        'ring1_free' => [ for (x in base.getHeart().x - 1...base.getHeart().x + 3) for (y in base.getHeart().y - 1...base.getHeart().y + 3) if (ring(base.getHeart(), x, y) == 1 && base.getOrganAt(x, y) == null) x ].length,
+        'custos_out' => [ for (ai in game.area.getAllAI()) if (ai.isCustos && ai.state != AI_STATE_DEAD && ai.guardTargetX >= 0 && ring(base.getHeart(), ai.guardTargetX, ai.guardTargetY) >= RING_MIN) ai ].length,
         'way_tiles' => Lambda.count(attackWay(base.getHeart())),
         'way_inline' => [ for (k in attackWay(base.getHeart()).keys()) if (inTurretLine(Std.int(k / 1000), k % 1000)) k ].length,
         'turrets_working' => [ for (o in base.organs) if (o.type == SPINE_TURRET && o.isWorking()) o ].length,
@@ -1983,6 +2257,33 @@ class BotL2
             dealt['kill_' + by] = (dealt.exists('kill_' + by) ? dealt['kill_' + by] : 0) + 1;
           return ret;
         });
+      // the Porta's bites (a foe held at the gate) and the Tardans' clings (gate_bites, trap_slimes)
+      var kinds: Array<{ cls: Class<objects.base.BaseOrganObject>, key: String }> = [
+        {
+          cls: cast objects.base.Ribgate,
+          key: 'gate_bites',
+        },
+        {
+          cls: cast objects.base.BloodTrap,
+          key: 'trap_slimes',
+        },
+      ];
+      for (pair in kinds)
+        {
+          var gp = Reflect.field(pair.cls, 'prototype');
+          var frob = Reflect.field(gp, 'frob');
+          Reflect.setField(gp, 'frob', function(isPlayer: Bool, who: ai.AI)
+            {
+              var self: objects.base.BaseOrganObject = js.Lib.nativeThis;
+              var hp = (self.getOrgan() == null ? 0 : self.getOrgan().health);
+              var ret = Reflect.callMethod(self, frob, [ isPlayer, who ]);
+              if (dealt != null &&
+                  self.getOrgan() != null &&
+                  self.getOrgan().health < hp)
+                count(pair.key);
+              return ret;
+            });
+        }
     }
 
 // adds one to a counter of the fight in hand
