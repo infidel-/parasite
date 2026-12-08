@@ -63,6 +63,10 @@ class BotL2
   public static var caldariumLevel = 1;
   // the bot rings the heart with ribwalls once its turrets stand; the harness start step `bot-walls`
   public static var walls = false;
+  // research and culls wait while they would leave fewer than 3 free members for a defense; the harness start
+  // step `bot-garrison` sets it (off by default: measured, it slowed the reveals 3x and freed no one, as the
+  // other ordeals hold the members)
+  public static var garrison = false;
   // a host under this energy is swapped for a fresh one before anything else
   static inline var SWAP_ENERGY = 25;
   // a region trip needs this much host energy per cell of distance (the wilderness costs 10 a step), plus
@@ -93,8 +97,9 @@ class BotL2
   // the Tardans pools laid on the attackers' way, and the level the heart is raised to
   static inline var TRAPS = 2;
   static inline var HEART_LEVEL = 3;
-  // the members kept free for a defense while research and culls run, and the members each of those takes
-  static inline var GARRISON = 0;
+  // the members kept free for a defense while research and culls run (with `bot-garrison`), and the members
+  // each of those takes
+  static inline var GARRISON = 3;
   static inline var ORDEAL_MEMBERS = 2;
   // the steps one purchase or recruit may take in the Cult window before it is given up on
   static inline var PREP_STEPS = 14;
@@ -869,6 +874,8 @@ class BotL2
 // leader, or as many as a small roster can spare beside the ordeal
   function keepsGarrison(): Bool
     {
+      if (!garrison)
+        return true;
       var c = game.cults[0];
       var free = [ for (id in c.getFreeMembers(1)) if (id != c.members[0].id) id ].length;
       return free - ORDEAL_MEMBERS >= Std.int(Math.min(GARRISON, c.members.length - 1 - ORDEAL_MEMBERS));
@@ -2409,7 +2416,11 @@ class BotL2
             return o;
         }
       var l = gen.library.LibraryGen.lectern(game.area.getCells());
-      var o = bot.first(list, [ 'get', 'pickupMenu', 'learnObject' ]);
+      // the pickup submenu only over the book: a pile of loot beside the lectern opened and aborted forever
+      var o = bot.first(list, [ 'get', 'learnObject' ]);
+      if (o == null &&
+          bot.itemUnderfoot('necronomicon'))
+        o = bot.find(list, 'pickupMenu');
       if (o != null &&
           Math.max(Math.abs(l.x - pa.x), Math.abs(l.y - pa.y)) <= 1)
         return o;

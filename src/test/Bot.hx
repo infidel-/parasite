@@ -614,8 +614,12 @@ class Bot
               if (o != null)
                 return o;
             }
-          // an unknown paper is learned about before it can be picked up
-          var o = first(list, [ 'get', 'pickupMenu', 'learnObject' ]);
+          // an unknown paper is learned about before it can be picked up; the pickup submenu only when a
+          // paper lies underfoot (any other pile beside a desk opened and aborted it forever)
+          var o = first(list, [ 'get', 'learnObject' ]);
+          if (o == null &&
+              itemUnderfoot('paper'))
+            o = find(list, 'pickupMenu');
           if (o != null)
             return o;
           // a paper on a desk is picked up from beside it (Document.canActivateNear): nobody stands
@@ -1281,6 +1285,19 @@ class Bot
         game.goals.has(GOAL_LEARN_NPC) ||
         game.goals.has(GOAL_PROGRESS_TIMELINE) ||
         game.goals.has(SCENARIO_ALIEN_FIND_SHIP);
+    }
+
+// does an item of this id lie on the player's tile
+  public function itemUnderfoot(id: String): Bool
+    {
+      var pa = game.playerArea;
+      for (o in game.area.getObjects())
+        if (o.type == 'pickup' &&
+            o.item.id == id &&
+            o.x == pa.x &&
+            o.y == pa.y)
+          return true;
+      return false;
     }
 
 // does the goal policy want a computer search: for the computer goal, and past it whenever no

@@ -641,6 +641,7 @@ class Headless
       var parts = [ for (x in start.split('+')) x.split('_').join(' ') ];
       BotL2.caldariumLevel = 1;
       BotL2.walls = false;
+      BotL2.garrison = false;
       if (parts[0] == '-')
         {}
       else if (parts[0].indexOf('save/') == 0)
@@ -658,6 +659,8 @@ class Headless
           BotL2.caldariumLevel = 3;
         else if (cmd == 'bot-walls')
           BotL2.walls = true;
+        else if (cmd == 'bot-garrison')
+          BotL2.garrison = true;
         else game.console.run(cmd);
     }
 
