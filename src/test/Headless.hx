@@ -650,7 +650,36 @@ class Headless
             game.console.run(parts[0]);
         }
       for (cmd in parts.slice(1))
-        game.console.run(cmd);
+        if (cmd == 'safe-habitat')
+          safeHabitat();
+        else game.console.run(cmd);
+    }
+
+// harness start step `safe-habitat`: the fixture's habitat moved to the nearest region tile the Group
+// cannot reach (RegionGame.isSafeHabitat), the habitat itself kept as it was
+  static function safeHabitat()
+    {
+      var hab = game.region.getHabitatsList()[0];
+      var old = hab.parent;
+      var best: game.AreaGame = null;
+      var bestDist = 1000000;
+      for (a in game.region)
+        {
+          var d = (a.x - old.x) * (a.x - old.x) + (a.y - old.y) * (a.y - old.y);
+          if (a.x >= 0 &&
+              !a.hasHabitat &&
+              d < bestDist &&
+              game.region.isSafeHabitat(a))
+            {
+              best = a;
+              bestDist = d;
+            }
+        }
+      old.hasHabitat = false;
+      best.hasHabitat = true;
+      best.habitatAreaID = hab.id;
+      hab.parentID = best.id;
+      log('safe-habitat: ' + old.x + ',' + old.y + ' -> ' + best.x + ',' + best.y);
     }
 
 // one scripted lifecycle scenario (test.Scenarios): its start, its steps through the player's entry
