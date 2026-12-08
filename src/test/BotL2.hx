@@ -58,6 +58,9 @@ class BotL2
   // between fights); filled by the harness's own wrap of AI.onDamage, no game code
   static var dealt: Map<String, Int> = null;
   static var wrapped = false;
+  // the level the bot raises its Caldarium to (2 custodes a level); the harness start step
+  // `bot-caldarium3` sets 3
+  public static var caldariumLevel = 1;
   // a host under this energy is swapped for a fresh one before anything else
   static inline var SWAP_ENERGY = 25;
   // a region trip needs this much host energy per cell of distance (the wilderness costs 10 a step), plus
@@ -1302,8 +1305,28 @@ class BotL2
               return b;
             }
         }
-      // the turrets hit harder, from what the stockpile holds above a heart's mending
+      // the Caldarium raised to the bot's target level, ahead of the turrets, from what the stockpile
+      // holds above a heart's mending
       var reserve = new cult.base.CultBaseResources(10, 8, 8);
+      for (o in base.organs)
+        {
+          if (o.type != CAULDRON ||
+              o.level >= caldariumLevel ||
+              !o.isWorking() ||
+              base.validateUpgrade(o) != '')
+            continue;
+          var cost = o.upgradeCost();
+          if (base.resources.canAfford(new cult.base.CultBaseResources(cost.flesh + reserve.flesh, cost.blood + reserve.blood, cost.bone + reserve.bone)))
+            return {
+              organ: CAULDRON,
+              custos: null,
+              x: o.x,
+              y: o.y,
+              dir: 0,
+              tend: 0,
+            };
+        }
+      // the turrets hit harder, from what the stockpile holds above a heart's mending
       for (t in turrets)
         {
           var cost = t.upgradeCost();

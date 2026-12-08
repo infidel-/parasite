@@ -639,6 +639,7 @@ class Headless
   static function begin(start: String, seed: Int)
     {
       var parts = [ for (x in start.split('+')) x.split('_').join(' ') ];
+      BotL2.caldariumLevel = 1;
       if (parts[0] == '-')
         {}
       else if (parts[0].indexOf('save/') == 0)
@@ -652,6 +653,8 @@ class Headless
       for (cmd in parts.slice(1))
         if (cmd == 'safe-habitat')
           safeHabitat();
+        else if (cmd == 'bot-caldarium3')
+          BotL2.caldariumLevel = 3;
         else game.console.run(cmd);
     }
 

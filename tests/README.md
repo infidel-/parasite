@@ -14,7 +14,7 @@ states, broken invariants and saves that do not survive a load.
 Arguments are `--suite all|smoke|fuzz|compat|roundtrip|continue|loc|tutorial|timeline|endgame|cult|l2|scenario`, `--start new,s1,save/<file>`
 (a start is `new`, `sandbox`, `mods`, a preset or a fixture, then console commands chained with `+`,
 `_` for a space: `s1+cult_stage_level1`, `new+cult_stage_level2-rival-attack`; `cult stage` runs whatever earlier
-stage is missing, so one command reaches any cult state; the harness's own step `safe-habitat` moves the fixture's habitat to the nearest tile the Group cannot reach, `--suite l2 --start save/l2-strong-t1-v1.2.json.gz+safe-habitat`),
+stage is missing, so one command reaches any cult state; the harness's own step `safe-habitat` moves the fixture's habitat to the nearest tile the Group cannot reach, `--suite l2 --start save/l2-strong-t1-v1.2.json.gz+safe-habitat`; `bot-caldarium3` has the l2 bot raise its Caldarium to level 3, 6 custodes, ahead of the turret upgrades),
 `--seed N`, `--count N`, `--steps N`, `--report FILE` (the l2 suite's markdown tables), and for the tutorial `--goal GOAL_X` (default
 `SCENARIO_ALIEN_FIND_SHIP`, quick `GOAL_TRAVEL_EVENT`) and `--reach GOAL=N,...` (`kind:GOAL=N`
 counts that kind's runs alone, as `timeline:PROGRESS_TIMELINE=1`), `--save-at GOAL`
