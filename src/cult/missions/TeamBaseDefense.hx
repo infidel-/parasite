@@ -39,6 +39,13 @@ class TeamBaseDefense extends Mission
           targetIDs = [];
           spawned = false;
         }
+      // the team was wiped elsewhere, or called off (Group.team cleared): no one is left to send
+      if (!spawned &&
+          game.group.team == null)
+        {
+          success();
+          return;
+        }
       if (!spawned)
         spawnAttackers();
     }
@@ -85,7 +92,9 @@ class TeamBaseDefense extends Mission
       base.defensesSurvived++;
       BaseDefenseLogic.calmAreaAI(game);
       BaseDefenseLogic.loadBodiesIntoStorage(game);
-      game.group.onRepelAmbush();
+      // a team already gone was paid for where it went (Group.onTeamMemberDeath, deactivateTeam)
+      if (game.group.team != null)
+        game.group.onRepelAmbush();
     }
 
 // spawns team blackops from sewer-style arrival points

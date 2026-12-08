@@ -72,6 +72,7 @@
 - boot: a damaged language file starts the game in English instead of not at all
 - cult: a base defense whose attackers vanished without dying sends a fresh wave instead of never ending
 - cult: a cult destroyed during a base defense no longer freezes the base and the team attacking it
+- cult: a Group attack on the base no longer crashes when its team was wiped elsewhere
 - cult: base attackers no longer get stuck on a corner between two walls
 - cult: base attackers no longer stall behind a defender holding a corridor, or stun one forever
 - cult: a custos landing a hit no longer crashes the game

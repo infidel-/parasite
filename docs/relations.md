@@ -194,7 +194,8 @@ ones that call it.
   closed corners: `canHitOrgan`). A defender on the route that leaves no path (the pathing will not pass an
   AI) is attacked; a stun weapon gives way to a lethal one on a paralysed target (`getAttacker`; stun-rifle
   blackops carry a pistol). `Team.turn` turns a `TEAM_AMBUSH` into a base defense while a base
-  exists; the final team after the director's death does the same.
+  exists; the final team after the director's death does the same. A Group defense whose team is cleared
+  (`Group.team` null: wiped elsewhere, called off) ends won on its next spawn instead of sending a wave.
 - Defense organs (Murus, Porta, Turris, Tardans) have 3 levels; a working Murus or Porta blocks sight.
   Custodes heal +1 per cult turn (live in the base, records elsewhere, none during a defense) and never
   target the host. A stun hit rolls `AI.stunResistChance()` first (Firmus 100, Mordax 30, others 0).

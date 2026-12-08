@@ -359,6 +359,14 @@ class Scenarios
       bot.pressAction('skipTurn');
       if (!Lambda.exists(m.targetIDs, function(id) return area.getAIByID(id) != null))
         return [ 'no fresh wave after the first one vanished' ];
+
+      // the team wiped elsewhere while its wave is away: the defense is won, no wave from a team that is gone
+      game.group.team = null;
+      game.setLocation(LOCATION_REGION);
+      game.setLocation(LOCATION_AREA, area);
+      bot.pressAction('skipTurn');
+      if (base.activeDefenseMissionID >= 0)
+        return [ 'the defense still runs with its team gone' ];
       return [];
     }
 
