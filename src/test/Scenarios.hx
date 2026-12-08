@@ -2111,6 +2111,28 @@ class Scenarios
       var e = takeBook(game, bot);
       if (e != null)
         return errs.concat([ e ]);
+      // the bell calls security once: taking the book again rings nothing, and a guard struck after it
+      // radios for no one
+      var arrivals = function()
+        {
+          return Lambda.count(game.managerArea.getList(), function(ev) return ev.type == AREAEVENT_ARRIVE_BACKUP);
+        };
+      var rung = arrivals();
+      if (rung == 0)
+        errs.push('the bell called no security');
+      for (item in game.player.host.inventory)
+        if (item.id == 'necronomicon')
+          item.info.onPickup(item);
+      if (arrivals() != rung)
+        errs.push('the bell rang again for the same book');
+      for (ai in game.area.getAllAI())
+        if (ai.type == 'security')
+          {
+            ai.onAttack();
+            if (game.managerArea.hasAI(ai, AREAEVENT_CALL_BACKUP))
+              errs.push('a guard struck after the bell radioed for backup');
+            break;
+          }
       if (!leaveByStairs(game))
         return errs.concat([ 'the library kept the player in with the book' ]);
       // a save names areas through the region's list: an area dropped from it cannot be loaded back

@@ -66,6 +66,8 @@ class LibraryAreaGenerator
             (cast o: objects.Pickup).item.id == 'necronomicon')
           return;
       var l = LibraryGen.lectern(cells);
+      // a book laid anew is a theft to come: its bell rings again
+      area.bellRung = false;
       area.addItem(l.x, l.y, const.ItemsConst.spawnItem(game, 'necronomicon'), Const.FRAME_BOOK,
         true);
     }

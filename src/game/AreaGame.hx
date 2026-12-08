@@ -91,6 +91,7 @@ class AreaGame extends _SaveObject
   // gate()) and a saved copy would only be a second answer to disagree with
   var _boothX: Int = -1;
   var _boothY: Int = -1;
+  public var bellRung: Bool; // the library's bell has rung for the book: it calls campus security once
   public var generatorInfo: _GeneratorInfo;
   // the generation tree this area was built from, and the seed that dealt it. TRANSIENT BY
   // DESIGN, both of them: gen._GenNode is in-memory only on the grounds that nothing downstream
@@ -144,6 +145,7 @@ class AreaGame extends _SaveObject
       width = -1;
       height = -1;
       _alertness = 0;
+      bellRung = false;
       alertnessMod = 0;
       habitatAreaID = 0;
       turns = 0;

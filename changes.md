@@ -87,6 +87,7 @@
 - cult: followers with a job name shared by two jobs no longer count at the wrong level
 - cult: a follower ordered out of an area no longer despawns under the parasite riding it
 - cult: followers leaving an area no longer keep its enemies
+- cult: the library's bell calls campus security once
 - cult: the Group's final team attacks the cult base instead of a habitat
 - cult: the second metamorphosis performed outside a habitat is refused instead of used up
 - game: a despawned AI no longer stays the attack target

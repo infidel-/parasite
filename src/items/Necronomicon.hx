@@ -25,11 +25,15 @@ class Necronomicon extends ItemInfo
 
 // taking it raises the floor: the librarian and every guard on it turn on the thief, and the bell
 // calls campus security in through the stacks next door to the lectern (AreaManager's backup
-// arrival, heading for the cell it was taken from; they despawn once calm)
+// arrival, heading for the cell it was taken from; they despawn once calm). Once only: after it the
+// guards radio for no more (SecurityAI.onAttack)
   public override function onPickup(item: _Item)
     {
-      if (game.area.typeID != AREA_LIBRARY)
+      // the bell rings once a theft: taking the book back off a dead host rings nothing
+      if (game.area.typeID != AREA_LIBRARY ||
+          game.area.bellRung)
         return;
+      game.area.bellRung = true;
       game.log(T('A shrill bell rings through the stacks as the book leaves the lectern.'),
         COLOR_ALERT);
       game.scene.sounds.play('library/bell');

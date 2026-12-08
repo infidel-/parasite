@@ -61,6 +61,9 @@ class SecurityAI extends HumanAI
     {
       if (!canCallForHelp())
         return;
+      // the library's bell was the call: after it its guards radio for no one
+      if (game.area.bellRung)
+        return;
 
       // if this ai has not called for backup yet
       // try it on next turn if not struggling with parasite
