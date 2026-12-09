@@ -1348,8 +1348,13 @@ class BotL2
         return (afford(SPINE_TURRET) ? turretSpot(base, turrets) : null);
       if (nests == 1)
         return (afford(RAT_NEST) ? ringSpot(base, RAT_NEST, RING_MIN) : null);
+      // (no tile left whose line adds to the way's cover, a short way: the turrets it has, and on to the rest)
       if (turrets.length < TURRETS)
-        return (afford(SPINE_TURRET) ? turretSpot(base, turrets) : null);
+        {
+          var t = turretSpot(base, turrets);
+          if (t != null)
+            return (afford(SPINE_TURRET) ? t : null);
+        }
       var heart = base.getHeart();
       // the passage Porta: a ribwall cut across the attackers' way, paid for only with the gate's price beside
       // it, and the gate grown over it the step after (a ribwall out past the first ring is only ever this one)
