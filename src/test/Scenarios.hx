@@ -2681,6 +2681,14 @@ class Scenarios
         return [ 'no way into the raid area from the region map' ];
       var area = game.area;
       var mission: cult.missions.RivalBase = cast game.cults[0].ordeals.getAreaMission(area);
+      // (and a Group priority rise counts half in a mission area)
+      var g = game.group;
+      g.priority = 20;
+      var before = (g.team != null ? g.team.distance : g.priority);
+      g.raisePriority(10);
+      var moved = Math.abs((g.team != null ? g.team.distance : g.priority) - before);
+      if (moved != 5)
+        return [ 'a Group priority rise of 10 moved ' + moved + ' in a raid area, not 5' ];
       // the garrison spawns on the area's first turn
       bot.pressAction('skipTurn');
       var garrison = @:privateAccess mission.rivalBaseDefenders().length;

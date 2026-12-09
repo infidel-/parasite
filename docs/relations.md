@@ -136,9 +136,10 @@ ones that call it.
 - Owns priority, intel, isKnown, isNeutralized, director fields; team level/size/distance/state
   (S). At `game.group`, `game.group.team`.
 - Priority comes from AreaManager law and backup calls, RegionManager host and body discovery,
-  area alertness above 25, team member despawn, the GroupInterference and BuryTheFile ordeals. No rise
-  (nor team distance drop) while the player is in a cult mission or base defense area
-  (`Player.inMissionArea`, checked in `Group.raisePriority` / `changeOnlyPriority`); drops still apply.
+  area alertness above 25, team member despawn, the GroupInterference and BuryTheFile ordeals. A rise
+  (or team distance drop) counts half while the player is in a cult mission area and not at all in a base
+  defense (`Group.cutRise`: `raisePriority`, a team member killed, a defense won; checked by `rebirth-mission`
+  and `defense-wave-gone`); drops still apply.
 - Out: goals, area, cults[0] (`Team.spawnBaseDefenseOrdeal`: also from `Team.turn` for a team already in
   `TEAM_AMBUSH` when a base exists; never for a base in a safe habitat, `RegionGame.isSafeHabitat`: the
   regular ambush instead), player (habitat shock).

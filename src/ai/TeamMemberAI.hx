@@ -120,7 +120,6 @@ class TeamMemberAI extends HumanAI
             {
               isBackupSkipped = true;
               traceAI('TeamMemberAI', 'npc trouble, no team backup call');
-              game.group.skipPriority(5);
             }
           return;
         }
@@ -157,10 +156,6 @@ class TeamMemberAI extends HumanAI
           game.group.raisePriority(10);
           return;
         }
-
-      // alerted by NPC fights only: nothing to report on the parasite
-      if (wasAlerted)
-        game.group.skipPriority(10);
 
       // team member was noticed but never alerted, raise distance instead
       if (wasNoticed)

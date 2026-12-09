@@ -23,6 +23,7 @@ class Group extends _SaveObject
   public var directorAlert: Bool; // alarm raised on the director's base: leaving is blocked
   static inline var TEAM_VERY_CLOSE = 10.0; // team distance under which the hud group mark pulses and warns
   static inline var REOPEN_PRIORITY = 100.0; // priority at which a neutralized group reopens the file
+  static inline var MISSION_RISE = 0.5; // share of a priority rise that counts in a cult mission area (none in a base defense)
 
   public function new(g: Game)
     {
@@ -211,15 +212,9 @@ class Group extends _SaveObject
 // if the team is active, lower distance instead
   public function raisePriority(mod: Float)
     {
+      mod = cutRise(mod);
       if (mod == 0)
         return;
-      // frozen in a cult mission or base defense area
-      if (game.player.inMissionArea())
-        {
-          game.info('Cult mission, group not told: ' +
-            (team != null ? 'Team distance -' : 'Group priority +') + mod);
-          return;
-        }
 
       if (team != null)
         team.distance -= mod;
@@ -234,24 +229,23 @@ class Group extends _SaveObject
     }
 
 
-// extended info on a raisePriority() skipped because NPCs were fighting each other
-  public function skipPriority(mod: Float)
+// a priority rise (or team distance drop) cut to the share that counts where the player is: none in a base
+// defense, MISSION_RISE in another cult mission area, all elsewhere
+  function cutRise(mod: Float): Float
     {
-      game.info('NPC fight, group not told: ' +
-        (team != null ? 'Team distance -' : 'Group priority +') + mod);
+      var m = (game.player.inMissionArea() ? game.area.getAreaMission() : null);
+      if (m == null ||
+          mod <= 0)
+        return mod;
+      var defense = (Std.isOfType(m, cult.missions.BaseDefense) ||
+        Std.isOfType(m, cult.missions.TeamBaseDefense));
+      return (defense ? 0 : mod * MISSION_RISE);
     }
 
 
 // specifically raise priority, without team distance logic
-// (a rise is frozen in a cult mission or base defense area: team members killed, a defense won)
   function changeOnlyPriority(mod: Float)
     {
-      if (mod > 0 &&
-          game.player.inMissionArea())
-        {
-          game.info('Cult mission, group not told: Group priority +' + mod);
-          return;
-        }
       priority += mod;
       priority = Const.clampFloat(priority, 0, 100.0);
       game.infoChange('Group priority', mod, priority);
@@ -312,7 +306,7 @@ class Group extends _SaveObject
       team.size--;
 
       // team dead, raise priority
-      changeOnlyPriority(10);
+      changeOnlyPriority(cutRise(10));
 
       if (team.size > 0)
         return;
@@ -342,7 +336,7 @@ class Group extends _SaveObject
   public function onRepelAmbush()
     {
       // attack team dead, raise priority (larger)
-      changeOnlyPriority(15);
+      changeOnlyPriority(cutRise(15));
 
       // larger timeout and reset starting distance
       teamStartDistance = 100.0;

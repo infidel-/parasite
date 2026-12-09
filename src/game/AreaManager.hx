@@ -302,9 +302,8 @@ class AreaManager extends _SaveObject
         '. Dispatching units to the location.');
 
       // raise group priority, an NPC fight is not the parasite's doing
-      if (e.details == '' + REASON_NPC_FIGHT)
-        game.group.skipPriority(pts);
-      else game.group.raisePriority(pts);
+      if (e.details != '' + REASON_NPC_FIGHT)
+        game.group.raisePriority(pts);
 
       if (game.playerArea.hears(e.ai.x, e.ai.y))
         {
@@ -402,9 +401,8 @@ class AreaManager extends _SaveObject
 
       // an NPC fight is not the parasite's doing
       var isNPCFight = e.ai.isNPCTrouble;
-      if (isNPCFight)
-        game.group.skipPriority(1);
-      else game.group.raisePriority(1);
+      if (!isNPCFight)
+        game.group.raisePriority(1);
 
       // increase area alertness
       area.alertness += 20;
