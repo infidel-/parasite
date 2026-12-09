@@ -213,6 +213,13 @@ class Group extends _SaveObject
     {
       if (mod == 0)
         return;
+      // frozen in a cult mission or base defense area
+      if (game.player.inMissionArea())
+        {
+          game.info('Cult mission, group not told: ' +
+            (team != null ? 'Team distance -' : 'Group priority +') + mod);
+          return;
+        }
 
       if (team != null)
         team.distance -= mod;
@@ -236,8 +243,15 @@ class Group extends _SaveObject
 
 
 // specifically raise priority, without team distance logic
+// (a rise is frozen in a cult mission or base defense area: team members killed, a defense won)
   function changeOnlyPriority(mod: Float)
     {
+      if (mod > 0 &&
+          game.player.inMissionArea())
+        {
+          game.info('Cult mission, group not told: Group priority +' + mod);
+          return;
+        }
       priority += mod;
       priority = Const.clampFloat(priority, 0, 100.0);
       game.infoChange('Group priority', mod, priority);

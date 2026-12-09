@@ -354,6 +354,14 @@ class Scenarios
       bot.pressAction('skipTurn');
       if (m.targetIDs.length == 0)
         return [ 'no wave spawned in the base' ];
+      // Group priority and team distance frozen in the defense: a law call, an attacker killed
+      var priority = game.group.priority;
+      var distance = game.group.team.distance;
+      game.group.raisePriority(5);
+      area.getAIByID(m.targetIDs[0]).die();
+      if (game.group.priority != priority ||
+          game.group.team.distance != distance)
+        return [ 'the Group priority or team distance moved in a defense' ];
       game.setLocation(LOCATION_REGION);
       game.setLocation(LOCATION_AREA, area);
       bot.pressAction('skipTurn');
