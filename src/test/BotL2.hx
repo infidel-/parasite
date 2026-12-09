@@ -89,17 +89,18 @@ class BotL2
   static inline var BAD_TURNS = 30;
   // the turns between calls of the faithful for want of a host
   static inline var RE_MUSTER = 20;
-  // the turrets the base grows round its heart, the free ring left round it, and how far out they stand
+  // the turrets the base grows round its heart, and the free ring left round it
   static inline var TURRETS = 4;
   static inline var RING_MIN = 2;
-  static inline var RING_MAX = 4;
-  // how far out a turret may stand to cover the attackers' way in
+  // how far out a turret (or any organ) may stand
   static inline var RING_FAR = 8;
   // a Caldarium and custodes are grown too, once the base has turrets round the heart
   static inline var CUSTODES = true;
   // the Tardans pools laid on the attackers' way, and the level the heart is raised to
   static inline var TRAPS = 2;
   static inline var HEART_LEVEL = 3;
+  // the steps from every habitat exit the ritual (the heart) is held at least, where the habitat has them
+  static inline var EXIT_WALK = 8;
   // the members kept free for a defense while research and culls run (with `bot-garrison`), and the members
   // each of those takes
   static inline var GARRISON = 3;
@@ -1180,13 +1181,16 @@ class BotL2
       });
     }
 
-// the habitat cell with the most walkable cells round it (the ritual's heart grows beside the player, and
-// a corner or a corridor would be walled in), nearest first; null when the habitat has none
+// the habitat cell for the ritual (the heart grows beside the player): the most open (a corner or a corridor
+// would be walled in) of those at least EXIT_WALK steps from every habitat exit, so the attackers have a way in
+// for the turrets to cover (the farthest walk when none is that far), nearer the player on a tie; null when the
+// habitat has none
   function openSpot(): { x: Int, y: Int }
     {
-      var pa = game.playerArea;
-      var best: { x: Int, y: Int } = null;
-      var bestScore = 0;
+      var exits: Array<_Point> = [ for (o in game.area.getObjects()) if (o.type == 'habitat_exit') { x: o.x, y: o.y } ];
+      var fromExit = walkDist(exits);
+      // each free cell's openness: the walkable cells round it
+      var cells = [];
       for (x in 0...game.area.width)
         for (y in 0...game.area.height)
           if (game.area.isWalkable(x, y) &&
@@ -1199,15 +1203,31 @@ class BotL2
                   if (game.area.isWalkable(x + dx, y + dy) &&
                       !game.area.hasObjectAt(x + dx, y + dy))
                     n++;
-              // nearer cells win a tie
-              var score = n * 100 - Std.int(Math.max(Math.abs(x - pa.x), Math.abs(y - pa.y)));
-              if (best == null ||
-                  score > bestScore)
-                {
-                  best = { x: x, y: y };
-                  bestScore = score;
-                }
+              cells.push({ x: x, y: y, n: n });
             }
+      var far = 0;
+      for (c in cells)
+        if (fromExit.exists(c.x * 1000 + c.y) &&
+            fromExit[c.x * 1000 + c.y] > far)
+          far = fromExit[c.x * 1000 + c.y];
+      var need = (far < EXIT_WALK ? far : EXIT_WALK);
+      // the most open of the cells far enough out
+      var pa = game.playerArea;
+      var best: { x: Int, y: Int } = null;
+      var bestScore = 0;
+      for (c in cells)
+        {
+          var d = fromExit.get(c.x * 1000 + c.y);
+          var score = c.n * 1000 - Std.int(Math.max(Math.abs(c.x - pa.x), Math.abs(c.y - pa.y)));
+          if (d != null &&
+              d >= need &&
+              (best == null ||
+               score > bestScore))
+            {
+              best = { x: c.x, y: c.y };
+              bestScore = score;
+            }
+        }
       return best;
     }
 
@@ -1344,17 +1364,16 @@ class BotL2
       var afford = function(type: _CultBaseOrganType) return base.resources.canAfford(CultBaseConst.buildCost(type));
       if (nests == 0)
         return (afford(RAT_NEST) ? ringSpot(base, RAT_NEST, RING_MIN) : null);
-      if (turrets.length == 0)
-        return (afford(SPINE_TURRET) ? turretSpot(base, turrets) : null);
-      if (nests == 1)
-        return (afford(RAT_NEST) ? ringSpot(base, RAT_NEST, RING_MIN) : null);
-      // (no tile left whose line adds to the way's cover, a short way: the turrets it has, and on to the rest)
-      if (turrets.length < TURRETS)
-        {
-          var t = turretSpot(base, turrets);
-          if (t != null)
-            return (afford(SPINE_TURRET) ? t : null);
-        }
+      // (a spot not found, a short way's cover full or a cramped heart: on to the rest, never stalled there)
+      var t = (turrets.length < TURRETS ? turretSpot(base, turrets) : null);
+      if (turrets.length == 0 &&
+          t != null)
+        return (afford(SPINE_TURRET) ? t : null);
+      var n = (nests == 1 ? ringSpot(base, RAT_NEST, RING_MIN) : null);
+      if (n != null)
+        return (afford(RAT_NEST) ? n : null);
+      if (t != null)
+        return (afford(SPINE_TURRET) ? t : null);
       var heart = base.getHeart();
       // the passage Porta: a ribwall cut across the attackers' way, paid for only with the gate's price beside
       // it, and the gate grown over it the step after (a ribwall out past the first ring is only ever this one)
@@ -1419,8 +1438,13 @@ class BotL2
         }
       if (!CUSTODES)
         return null;
+      // (no room for it: no custodes, on to the rest)
       if (!base.hasWorkingOrgan(CAULDRON))
-        return (afford(CAULDRON) ? ringSpot(base, CAULDRON, RING_MIN) : null);
+        {
+          var c = ringSpot(base, CAULDRON, RING_MIN);
+          if (c != null)
+            return (afford(CAULDRON) ? c : null);
+        }
       if (base.custodes.length < base.custosCap() &&
           base.resources.canAfford(CultBaseConst.custosCost))
         {
@@ -1876,8 +1900,8 @@ class BotL2
       return dist;
     }
 
-// the free tile nearest the heart, its whole footprint at least this many rings out, for a 2x2 organ (kept off
-// the attackers' way) or a custos (null type)
+// the free tile nearest the heart (out to RING_FAR), its whole footprint at least this many rings out, for a 2x2
+// organ (kept off the attackers' way) or a custos (null type)
   function ringSpot(base: cult.base.CultBase, type: _CultBaseOrganType, min: Int): _Build
     {
       var heart = base.getHeart();
@@ -1893,28 +1917,20 @@ class BotL2
                 return false;
           return true;
         };
-      var best: _Build = null;
-      var bestDist = 999999;
-      for (x in heart.x - RING_MAX...heart.x + 2 + RING_MAX)
-        for (y in heart.y - RING_MAX...heart.y + 2 + RING_MAX)
-          if (fits(x, y) &&
-              buildable(base, type, x, y))
-            {
-              var d = Const.distanceSquared(x, y, heart.x, heart.y);
-              if (d < bestDist)
-                {
-                  bestDist = d;
-                  best = {
-                    organ: type,
-                    custos: null,
-                    x: x,
-                    y: y,
-                    dir: 0,
-                    tend: -1,
-                  };
-                }
-            }
-      return best;
+      // the fitting tiles nearest first, and the first buildable of them (buildable walks the habitat: the costly test)
+      var spots = [ for (x in heart.x - RING_FAR...heart.x + 2 + RING_FAR) for (y in heart.y - RING_FAR...heart.y + 2 + RING_FAR) if (fits(x, y)) { x: x, y: y } ];
+      spots.sort(function(a, b) return Const.distanceSquared(a.x, a.y, heart.x, heart.y) - Const.distanceSquared(b.x, b.y, heart.x, heart.y));
+      for (p in spots)
+        if (buildable(base, type, p.x, p.y))
+          return {
+            organ: type,
+            custos: null,
+            x: p.x,
+            y: p.y,
+            dir: 0,
+            tend: -1,
+          };
+      return null;
     }
 
 // Forma, open: the next build is placed through the tray and a click on the tile, as the player does it;
