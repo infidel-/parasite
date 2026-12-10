@@ -24,7 +24,7 @@ class Group extends _SaveObject
   static inline var TEAM_VERY_CLOSE = 10.0; // team distance under which the hud group mark pulses and warns
   static inline var REOPEN_PRIORITY = 100.0; // priority at which a neutralized group reopens the file
   static inline var MISSION_RISE = 0.5; // share of a priority rise that counts in a cult mission area (none in a raid or base defense)
-  static inline var DEFENSE_RISE = 5.0; // priority rise per team level when a base defense is won
+  static inline var REPEL_DROP = 5.0; // priority drop per team level when an ambush or a base defense is repelled
 
   public function new(g: Game)
     {
@@ -334,11 +334,11 @@ class Group extends _SaveObject
       });
     }
 
-// on repelling an ambush (or winning a base defense: the rise grows with the team's level)
-  public function onRepelAmbush(?isDefense = false)
+// on repelling an ambush or winning a base defense: the Group backs off, the more for a stronger team
+  public function onRepelAmbush()
     {
-      // attack team dead, raise priority (larger; never cut, the fight is over)
-      changeOnlyPriority(isDefense ? DEFENSE_RISE * team.level : 15);
+      // attack team dead, lower priority
+      changeOnlyPriority(-REPEL_DROP * team.level);
 
       // larger timeout and reset starting distance
       teamStartDistance = 100.0;

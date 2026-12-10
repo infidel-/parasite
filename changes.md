@@ -38,7 +38,7 @@
 - cult: custodes resist stuns: Firmus always, Mordax sometimes
 - cult: each rival cult acts on its own and slowly recruits
 - cult: false altar raids scale with the haeresis, its leader guards the altar, fighting cults reinforce; a raid survives the death of the cult's leader
-- cult: Group priority rises half as fast during cult missions, not at all in raids and base defenses; a won defense raises it by the team's level
+- cult: Group priority rises half as fast during cult missions, not at all in raids and base defenses
 - cult: haeresis lairs have wards and snares
 - cult: Nidus Murium can focus its rats on flesh, blood or bone
 - cult: non-combat rival cults raise heresies against the player's cult
@@ -58,6 +58,7 @@
 - game: a parasite reborn after its final habitat shock leaves its host behind
 - game: a sleep effect: a sleeping host cannot act until it is struck or wakes up
 - game: the host's status effects keep running on the region map
+- game: repelling a Group ambush or base attack lowers Group priority, more for a stronger team
 - mods: `ai:die-region` event when the host dies on the region map
 - region: the city has a university library
 - ui: [beta] German translation
