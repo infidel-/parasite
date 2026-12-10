@@ -94,7 +94,7 @@ class TeamBaseDefense extends Mission
       BaseDefenseLogic.loadBodiesIntoStorage(game);
       // a team already gone was paid for where it went (Group.onTeamMemberDeath, deactivateTeam)
       if (game.group.team != null)
-        game.group.onRepelAmbush();
+        game.group.onRepelAmbush(true);
     }
 
 // spawns team blackops from sewer-style arrival points

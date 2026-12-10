@@ -38,7 +38,7 @@
 - cult: custodes resist stuns: Firmus always, Mordax sometimes
 - cult: each rival cult acts on its own and slowly recruits
 - cult: false altar raids scale with the haeresis, its leader guards the altar, fighting cults reinforce; a raid survives the death of the cult's leader
-- cult: Group priority rises half as fast during cult missions and not at all in base defenses
+- cult: Group priority rises half as fast during cult missions, not at all in raids and base defenses; a won defense raises it by the team's level
 - cult: haeresis lairs have wards and snares
 - cult: Nidus Murium can focus its rats on flesh, blood or bone
 - cult: non-combat rival cults raise heresies against the player's cult

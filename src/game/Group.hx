@@ -23,7 +23,8 @@ class Group extends _SaveObject
   public var directorAlert: Bool; // alarm raised on the director's base: leaving is blocked
   static inline var TEAM_VERY_CLOSE = 10.0; // team distance under which the hud group mark pulses and warns
   static inline var REOPEN_PRIORITY = 100.0; // priority at which a neutralized group reopens the file
-  static inline var MISSION_RISE = 0.5; // share of a priority rise that counts in a cult mission area (none in a base defense)
+  static inline var MISSION_RISE = 0.5; // share of a priority rise that counts in a cult mission area (none in a raid or base defense)
+  static inline var DEFENSE_RISE = 5.0; // priority rise per team level when a base defense is won
 
   public function new(g: Game)
     {
@@ -229,17 +230,18 @@ class Group extends _SaveObject
     }
 
 
-// a priority rise (or team distance drop) cut to the share that counts where the player is: none in a base
-// defense, MISSION_RISE in another cult mission area, all elsewhere
+// a priority rise (or team distance drop) cut to the share that counts where the player is: none in a raid
+// on a rival base or a base defense, MISSION_RISE in another cult mission area, all elsewhere
   function cutRise(mod: Float): Float
     {
       var m = (game.player.inMissionArea() ? game.area.getAreaMission() : null);
       if (m == null ||
           mod <= 0)
         return mod;
-      var defense = (Std.isOfType(m, cult.missions.BaseDefense) ||
+      var frozen = (Std.isOfType(m, cult.missions.RivalBase) ||
+        Std.isOfType(m, cult.missions.BaseDefense) ||
         Std.isOfType(m, cult.missions.TeamBaseDefense));
-      return (defense ? 0 : mod * MISSION_RISE);
+      return (frozen ? 0 : mod * MISSION_RISE);
     }
 
 
@@ -332,11 +334,11 @@ class Group extends _SaveObject
       });
     }
 
-// on repelling an ambush
-  public function onRepelAmbush()
+// on repelling an ambush (or winning a base defense: the rise grows with the team's level)
+  public function onRepelAmbush(?isDefense = false)
     {
-      // attack team dead, raise priority (larger)
-      changeOnlyPriority(cutRise(15));
+      // attack team dead, raise priority (larger; never cut, the fight is over)
+      changeOnlyPriority(isDefense ? DEFENSE_RISE * team.level : 15);
 
       // larger timeout and reset starting distance
       teamStartDistance = 100.0;

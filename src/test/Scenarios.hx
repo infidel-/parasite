@@ -368,8 +368,13 @@ class Scenarios
       if (!Lambda.exists(m.targetIDs, function(id) return area.getAIByID(id) != null))
         return [ 'no fresh wave after the first one vanished' ];
 
-      // the team wiped elsewhere while its wave is away: the defense is won, no wave from a team that is gone
-      game.group.team = null;
+      // the team gone while its wave is away: the defense is won, no wave from a team that is gone (and the
+      // priority rises 5 a team level, never cut in the defense)
+      var level = game.group.team.level;
+      priority = game.group.priority;
+      game.group.onRepelAmbush(true);
+      if (game.group.priority != Math.min(100, priority + 5 * level))
+        return [ 'a won defense against a level ' + level + ' team moved the priority ' + priority + ' -> ' + game.group.priority ];
       game.setLocation(LOCATION_REGION);
       game.setLocation(LOCATION_AREA, area);
       bot.pressAction('skipTurn');
@@ -2576,6 +2581,14 @@ class Scenarios
         return [ 'the Kill target did not spawn in its area' ];
       if (!marked(ai))
         return [ 'the Kill target has no mission mark' ];
+      // (a Group priority rise counts half in a mission area)
+      var g = game.group;
+      g.priority = 20;
+      var before = (g.team != null ? g.team.distance : g.priority);
+      g.raisePriority(10);
+      var moved = Math.abs((g.team != null ? g.team.distance : g.priority) - before);
+      if (moved != 5)
+        return [ 'a Group priority rise of 10 moved ' + moved + ' in a Kill mission area, not 5' ];
       // idle, calm and out of sight for longer than AI.checkDespawn waits
       var loc = game.area.findUnseenEmptyLocation();
       if (loc.x >= 0)
@@ -2681,14 +2694,14 @@ class Scenarios
         return [ 'no way into the raid area from the region map' ];
       var area = game.area;
       var mission: cult.missions.RivalBase = cast game.cults[0].ordeals.getAreaMission(area);
-      // (and a Group priority rise counts half in a mission area)
+      // (and a Group priority rise counts for nothing in a raid area)
       var g = game.group;
       g.priority = 20;
       var before = (g.team != null ? g.team.distance : g.priority);
       g.raisePriority(10);
       var moved = Math.abs((g.team != null ? g.team.distance : g.priority) - before);
-      if (moved != 5)
-        return [ 'a Group priority rise of 10 moved ' + moved + ' in a raid area, not 5' ];
+      if (moved != 0)
+        return [ 'a Group priority rise of 10 moved ' + moved + ' in a raid area, not 0' ];
       // the garrison spawns on the area's first turn
       bot.pressAction('skipTurn');
       var garrison = @:privateAccess mission.rivalBaseDefenders().length;
