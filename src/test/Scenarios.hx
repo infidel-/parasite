@@ -369,11 +369,11 @@ class Scenarios
         return [ 'no fresh wave after the first one vanished' ];
 
       // the team gone while its wave is away: the defense is won, no wave from a team that is gone (and the
-      // priority drops 5 a team level)
+      // priority rises 5 a team level)
       var level = game.group.team.level;
       game.group.priority = priority = 50;
       game.group.onRepelAmbush();
-      if (game.group.priority != priority - 5 * level)
+      if (game.group.priority != priority + 5 * level)
         return [ 'a won defense against a level ' + level + ' team moved the priority ' + priority + ' -> ' + game.group.priority ];
       game.setLocation(LOCATION_REGION);
       game.setLocation(LOCATION_AREA, area);

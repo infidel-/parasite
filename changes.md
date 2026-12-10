@@ -58,7 +58,7 @@
 - game: a parasite reborn after its final habitat shock leaves its host behind
 - game: a sleep effect: a sleeping host cannot act until it is struck or wakes up
 - game: the host's status effects keep running on the region map
-- game: repelling a Group ambush or base attack lowers Group priority, more for a stronger team
+- game: repelling a Group ambush or base attack raises Group priority by the team's level, not a flat amount
 - mods: `ai:die-region` event when the host dies on the region map
 - region: the city has a university library
 - ui: [beta] German translation

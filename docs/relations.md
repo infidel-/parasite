@@ -139,8 +139,8 @@ ones that call it.
   area alertness above 25, team member despawn, the GroupInterference and BuryTheFile ordeals. A rise
   (or team distance drop) counts half while the player is in a cult mission area and not at all in a raid on a
   rival base or a base defense (`Group.cutRise`: `raisePriority`, a team member killed; checked by `kill-target`,
-  `rebirth-mission`, `defense-wave-gone`); drops still apply. A repelled ambush or a won Group base defense lowers it 5
-  a team level (`onRepelAmbush`, checked by `defense-wave-gone`).
+  `rebirth-mission`, `defense-wave-gone`); drops still apply. A repelled ambush (street or habitat) or a won Group base
+  defense raises it 5 a team level, uncut (`onRepelAmbush`, checked by `defense-wave-gone`).
 - Out: goals, area, cults[0] (`Team.spawnBaseDefenseOrdeal`: also from `Team.turn` for a team already in
   `TEAM_AMBUSH` when a base exists; never for a base in a safe habitat, `RegionGame.isSafeHabitat`: the
   regular ambush instead), player (habitat shock).
