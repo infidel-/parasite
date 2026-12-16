@@ -759,6 +759,22 @@ class Cult extends UIWindow
           var ordealActions = currentOrdeal.getActions();
           for (action in ordealActions)
             addPlayerAction(action);
+          // debug: complete the ordeal through its own success
+          if (Const.isDebug)
+            {
+              var o = currentOrdeal;
+              addPlayerAction({
+                id: 'debugComplete',
+                type: ACTION_CULT,
+                name: 'Complete ' + Const.smallgray('[DEBUG]'),
+                energy: 0,
+                f: function() {
+                  o.success();
+                  setMenuState(STATE_ROOT);
+                  game.ui.updateWindow();
+                }
+              });
+            }
         }
     }
 

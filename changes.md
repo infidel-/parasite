@@ -54,6 +54,7 @@
 - cult: razing a false altar shows its own event
 - cult: your own cult members no longer keep you from leaving the habitat
 - debug: an object's debug tooltip shows a cult or lair structure's health
+- debug: an ordeal's menu has a Complete action
 - game: a parasite dying in a mission is reborn at the mission area's entrance
 - game: a parasite reborn after its final habitat shock leaves its host behind
 - game: a sleep effect: a sleeping host cannot act until it is struck or wakes up
