@@ -279,6 +279,7 @@ class CultBase extends _SaveObject
         direction);
       organs.push(organ);
       createOrganObject(organ);
+      fx3D(organ, GROW);
       game.log(T('You shape {organ}.', { organ: Loc.tr(CultBaseConst.name(type)) }));
       game.updateHUD();
       return true;
@@ -501,6 +502,14 @@ class CultBase extends _SaveObject
         'on custos creation');
       custodes.push(data);
       game.area.addAI(ai);
+      // it takes shape out of the floor in a spray of blood, fading in
+      game.scene.propFx({
+        col: cursorX,
+        row: cursorY,
+        w: 1,
+        h: 1,
+        kind: GROW,
+      });
       game.log(T('A new Custos takes shape.'));
       game.profile.addPediaArticle('cultCustodes');
       game.updateHUD();

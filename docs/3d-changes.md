@@ -761,3 +761,25 @@ The user wanted the mask's split to open onto the beyond like the summoning port
 
 Verdict: landed. Live in a staged Blooded Mask raid: the split is a violet star window in its jagged
 shape, and the stars slide against the mask when the camera pans.
+
+## Forma grow: organs and custodes rise out of the floor in blood (2026-12-17)
+
+The user: a Forma build "just pops out". `buildSelected` made the organ object and the props were
+rebuilt at once; `createCustos` popped its sprite the same way.
+- `OrganFxKind.GROW` reuses the heart's BIRTH pose: ease-out-back rise from nothing, width 0.3 → 1,
+  REPAIR sinews + glow. 8 BASE_MS instead of 9, no quake (that stays the heart's).
+- On the way up it throws 3 radial `BloodDrop3D.burst`s, one every 2 BASE_MS, each from a random
+  footprint cell, 20 drops each.
+- Only the first 2 drops of the 60 keep their SPLAT. The user wanted "just a couple lasting splats so
+  that not a lot of decoration is added immediately". `BloodDrop3D` gained `splat` (false = vanish on
+  landing) and `burst` now returns its drops, instead of an 11th positional argument.
+- A custos has no prop at its cell, so the pose touches nothing; the constructor calls
+  `Actors.seedFadeIn` on the AI's entity instead. `createCustos` plays it through `propFx` on a 1×1 cell
+  before its `scene.draw()`, which is what creates the actor: seeded first, so it starts at op 0.
+- Measured live: a turret build added 1 SPLAT (18 → 19; a drop that lands off the walkable floor leaves
+  none). No new programs: the drops and sinews are existing ones.
+- Trap: blood flight is 260 ms of RAW time, not scaled by `ANIM_SPEED`. Captures 0.6 s apart at
+  ANIM_SPEED 0.25 caught the rise but never a drop, and 12 drops a spray looked like nothing. A
+  back-to-back capture at speed 1 showed them; 20 a spray reads as a spray on the dark base floor.
+
+Verdict: landed. Live: turret and Caldarium rise with blood flying, a Firmus fades in inside its spray.

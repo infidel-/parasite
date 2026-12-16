@@ -16,6 +16,7 @@ class BloodDrop3D extends Particle3D {
   var ix:Int; var iy:Int;                               // blood atlas cell for the landed splat
   var prevCol:Int; var prevRow:Int;                     // last open cell flown through (wall-face pick)
   var hitWall:Bool = false;                             // died entering a solid cell -> splat its face
+  public var splat:Bool = true;                         // lands as a SPLAT decoration; false vanishes on landing
 
   public function new(game:Game, x:Float, y:Float, z:Float, vx:Float, vy:Float, vz:Float, floor:Float, ix:Int, iy:Int)
     {
@@ -32,13 +33,14 @@ class BloodDrop3D extends Particle3D {
 // throw a burst of drops from a target cell, biased away from the attacker (a zero away vector
 // scatters each drop in a random direction instead — bleeding drips with no attacker); each arcs
 // then lands as a SPLAT decal. bloodRow/bloodFirstCol pick the blood variant by type; drops <= 0
-// falls back to the full combat count
-  public static function burst(particles:Particles3D, game:Game, tgtCol:Int, tgtRow:Int, awayX:Float, awayZ:Float, bloodRow:Int, bloodFirstCol:Int, drops:Int = 0):Void
+// falls back to the full combat count. returns the drops, so a caller can keep some from splatting
+  public static function burst(particles:Particles3D, game:Game, tgtCol:Int, tgtRow:Int, awayX:Float, awayZ:Float, bloodRow:Int, bloodFirstCol:Int, drops:Int = 0):Array<BloodDrop3D>
     {
       var origin = CityConfig.cellToWorld(tgtCol, tgtRow);
       var floor = WorldCtx.floorY(tgtCol, tgtRow);
       if (drops <= 0)
         drops = RenderConfig.BLOOD.drops;
+      var list = [];
       // normalize the away-from-attacker direction (zero = unbiased, random per drop)
       var len = Math.sqrt(awayX * awayX + awayZ * awayZ);
       var biased = len >= 0.001;
@@ -66,13 +68,16 @@ class BloodDrop3D extends Particle3D {
               dirZ = Math.sin(a);
             }
           var spd = RenderConfig.BLOOD.speed * CityConfig.CELL * (0.4 + Math.random());
-          particles.add(new BloodDrop3D(game,
+          var dr = new BloodDrop3D(game,
             origin.x, floor + Sprites.SIZE * 0.4, origin.z,
             dirX * spd, RenderConfig.BLOOD.up * (0.6 + 0.8 * Math.random()), dirZ * spd,
             floor,
             bloodFirstCol + Std.random(5), // SPLAT_NUM variants
-            bloodRow));
+            bloodRow);
+          particles.add(dr);
+          list.push(dr);
         }
+      return list;
     }
 
 // integrate one frame of ballistic flight; return false once it hits the ground
@@ -119,6 +124,8 @@ class BloodDrop3D extends Particle3D {
 // on landing, write the drop as a persisted SPLAT tile decoration (cell + sub-cell offset)
   override public function onDeath():Void
     {
+      if (!splat)
+        return;
       var colF = x / CityConfig.CELL + CityConfig.GRID / 2 - 0.5;
       var rowF = z / CityConfig.CELL + CityConfig.GRID / 2 - 0.5;
       var col = Math.round(colF), row = Math.round(rowF);

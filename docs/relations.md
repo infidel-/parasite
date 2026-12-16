@@ -212,8 +212,9 @@ ones that call it.
 - 3D: an organ's prop key (`BaseOrganObject.getModelKey`) carries its direction and its broken state
   (the `_broken` ruin rows, `ObjModels.withRuins`). `CultBase.refresh3D` rebuilds the props after a
   break, repair, upgrade or turn, the only changes that change a key; `CultDetail` lays the ruin decals (and
-  fades one back out on repair). `CultBase.fx3D` plays the destroy/repair/mend/upgrade animation
-  (`OrganFxKind` → `GameScene.organFx` → `render.particles.OrganFx3D`); a DESTROY plays INSTEAD of
+  fades one back out on repair). `CultBase.fx3D` plays the destroy/repair/mend/upgrade animation, and the GROW
+  rise of a Forma build (`buildSelected`; `createCustos` plays it on its cell through `propFx`, fading the
+  custos in) (`OrganFxKind` → `GameScene.organFx` → `render.particles.OrganFx3D`); a DESTROY plays INSTEAD of
   `refresh3D` and rebuilds the props itself when its slump lands (falls back to `refresh3D` off screen).
   `CultBase.birth` (from `MetamorphosisPhaseII.onSuccess`) runs `refresh3D` + a BIRTH fx with an
   `onDone`: the heart's object is made inside the `CultBase` constructor, before `cult.base` is set, so

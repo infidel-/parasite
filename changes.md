@@ -7,6 +7,7 @@
 - art: broken cult base buildings slump into grey, dead ruins
 - art: cult base buildings animate when destroyed, repaired or upgraded
 - art: cult base buildings are now 3D
+- art: cult base buildings and custodes rise out of the floor in a spray of blood when grown
 - art: false altars and haeresis lairs are 3D
 - art: false altars glow in their haeresis's colour; snares ripple, wards pulse in the dark
 - art: false altars spark when struck and collapse with a quake; wards flare, kick and turn to shoot ember thorns

@@ -9,6 +9,7 @@ enum OrganFxKind
   MEND;     // a damaged one only takes the sinew
   UPGRADE;  // one heartbeat swell, a glow at its crown and a ring across the floor
   BIRTH;    // Cor Nefandum tears up out of the floor as the base is born, the place quaking
+  GROW;     // an organ or custos grown in Forma rises out of the floor in sprays of blood
   HIT;      // a blow lands: a short shudder and chips and sparks off the struck face
   COLLAPSE; // a false altar falls: shudders, the place quakes, slumps to its ruin in a spray of chips
   FIRE;     // a heretic ward shoots: its texture flares, then it kicks back with a flare out of its slit

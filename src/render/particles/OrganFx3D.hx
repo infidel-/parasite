@@ -25,6 +25,8 @@ class OrganFx3D extends Particle3D {
   static inline var KNIT_T = 4.0;       // the sinews reach the organ by
   static inline var UPGRADE_T = 6.0;    // the heartbeat swell
   public static inline var BIRTH_T = 9.0;      // the heart's rise out of the floor
+  static inline var GROW_T = 8.0;       // an organ's or custos's rise out of the floor in Forma
+  static inline var GROW_BEAT = 2.0;    // between its blood sprays: breaking the floor, rising, overshooting
   static inline var HIT_T = 2.0;        // a struck organ's shudder
   public static inline var CHARGE_T = 1.5;     // a ward's flare before its thorn leaves (PROJECTILE.thorn.delay)
   static inline var FIRE_T = 4.0;       // the whole shot: charge, kick, settle
@@ -39,6 +41,9 @@ class OrganFx3D extends Particle3D {
   static inline var SINEWS = 8;         // streaks knitting into a mended organ
   static inline var BLOOD_DROPS = 14;   // the burst a destroyed organ bleeds
   static inline var BIRTH_WIDTH = 0.3;  // a newborn heart's width as it breaks the floor, of its own
+  static inline var GROW_SPRAYS = 3;    // blood sprays a growing organ throws
+  static inline var GROW_DROPS = 20;    // drops in each
+  static inline var GROW_SPLATS = 2;    // of all those, how many stay on the floor as splats
   static inline var HIT_AMP = 0.04;     // a struck organ's knock along the blow, of a cell
   static inline var HIT_BURSTS = 3;     // spark sprays fanned off the struck face
   static inline var HIT_FLASH_T = 1.0;  // the impact glow over the struck side
@@ -91,6 +96,7 @@ class OrganFx3D extends Particle3D {
   var t:Float = 0.0;
   var dur:Float;
   var bled:Bool = false;
+  var sprays:Int = 0;                   // a GROW's blood sprays thrown so far
   var held:Bool;                        // waiting for the blow's impact beat
   var holdLeft:Float;                   // how long it waits at most, BASE_MS units
   var w:Int;                            // its footprint, cells
@@ -145,6 +151,7 @@ class OrganFx3D extends Particle3D {
           case REPAIR | MEND: REPAIR_T;
           case UPGRADE: UPGRADE_T;
           case BIRTH: BIRTH_T;
+          case GROW: GROW_T;
           case HIT: HIT_T;
           case FIRE: FIRE_T;
           case RAY: RAY_T;
@@ -152,6 +159,14 @@ class OrganFx3D extends Particle3D {
         };
       if (kind == BIRTH)
         game.scene.view3d.playQuake();
+      // a custos grown in Forma has no prop to raise: its sprite fades in inside the spray instead
+      if (kind == GROW)
+        {
+          var ai = game.area.getAI(col, row);
+          if (ai != null &&
+              ai.entity != null)
+            actors.seedFadeIn(ai.entity);
+        }
     }
 
 // a blow landed (Actors.releaseDamage): play if it is on one of its cells. true once it waits no more
@@ -286,12 +301,17 @@ class OrganFx3D extends Particle3D {
           // one heartbeat
           case UPGRADE:
             sx = sy = 1 + SWELL * Math.sin(Math.PI * t / UPGRADE_T);
-          // tear up from nothing past full height and back (an ease-out-back), swelling out from a stalk
-          case BIRTH:
-            var u = t / BIRTH_T - 1;
+          // tear up from nothing past full height and back (an ease-out-back), swelling out from a stalk;
+          // a GROW throws its blood sprays on the way up
+          case BIRTH | GROW:
+            var u = t / dur - 1;
             var c = 1.70158;
             sy = 1 + (c + 1) * u * u * u + c * u * u;
             sx = 1 - (1 - BIRTH_WIDTH) * u * u;
+            if (kind == GROW &&
+                sprays < GROW_SPRAYS &&
+                t >= sprays * GROW_BEAT)
+              spray();
         }
       pose(sx, sy, jx, jz);
       return true;
@@ -345,6 +365,18 @@ class OrganFx3D extends Particle3D {
         base: base,
       });
       return base;
+    }
+
+// a GROW's blood spray out of a random footprint cell, all round; only the first GROW_SPLATS drops of
+// the whole rise stay as splats, so a build does not paint the base
+  function spray():Void
+    {
+      var ic = Const.bloodIcon('red');
+      var drops = BloodDrop3D.burst(particles, game, col + Std.random(w), row + Std.random(d), 0, 0,
+        ic.row, ic.col, GROW_DROPS);
+      for (i in 0...drops.length)
+        drops[i].splat = (sprays * GROW_DROPS + i < GROW_SPLATS);
+      sprays++;
     }
 
 // spark sprays off the organ: one off the struck face toward the attacker (n 1), or n round it
@@ -493,7 +525,7 @@ class OrganFx3D extends Particle3D {
               paint.sparks.glowQuad(cx - dirX * big * cell * 0.2, floor + h * 1.05,
                 cz - dirZ * big * cell * 0.2, cell * 0.6, color, 0.9 * (1 - t / HIT_FLASH_T));
           // flesh-pink sinews spiralling in, then one soft glow where they met
-          case REPAIR | MEND | BIRTH:
+          case REPAIR | MEND | BIRTH | GROW:
             var p = Math.min(1.0, t / KNIT_T);
             if (p < 1)
               for (i in 0...SINEWS)
