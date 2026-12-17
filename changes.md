@@ -4,10 +4,6 @@
 
 ### Changes
 - art: a raided lair's wards and snares go grey, its candles out
-- art: broken cult base buildings slump into grey, dead ruins
-- art: cult base buildings animate when destroyed, repaired or upgraded
-- art: cult base buildings are now 3D
-- art: cult base buildings and custodes rise out of the floor in a spray of blood when grown
 - art: cult pedia articles have pictures
 - art: false altars and haeresis lairs are 3D
 - art: false altars glow in their haeresis's colour; snares ripple, wards pulse in the dark
@@ -16,43 +12,28 @@
 - art: the Cultus Ferri altar glows under a column of teal light, sparkles falling through it
 - art: the Pharaonic Slumber altar pulses green, faint eyes circling it open and close
 - art: the university library is 3D, with its own furniture, librarian and region mark
-- art: the cult base grows flesh and pulsing vessels across its habitat floor
-- art: a habitat turns a cult pink once its base starts
-- audio: altars, wards, snares and base organs sound when struck and destroyed
-- audio: custodes have voices
+- audio: altars, wards and snares sound when struck and destroyed
 - audio: the Blooded Mask altar's blood arc and the flesh it tears have their own sounds
-- audio: the metamorphosis ritual stages and Forma growth have their own sounds
+- audio: the metamorphosis ritual stages have their own sounds
 - audio: the Pharaonic Slumber altar's sleep ray has its own sound
 - audio: the university library has its own room sounds
 - console: `cult stage` sets up any cult stage in one command; `cu` is now `cult`, with readable subcommands (debug build)
 - cult: -redacted- in the university library
 - cult: a level 2 cult holds 15 members, up to 5 at level 2 and 2 at level 3
 - cult: a member's death fails any ordeal it is locked in, profane ones too
-- cult: base attackers head for Cor Nefandum and fight its defenders on sight
-- cult: base attacks come from the rival cults, armed by member level
-- cult: base defenses grow to level 3; turrets hit harder and can be turned, gates make foes bleed, Tardans slows
-- cult: base turrets pass through half of worn armor from level 2, and upgraded gates bite harder
-- cult: base walls and gates block line of sight
-- cult: base walls and gates can run north-south as well as east-west
-- cult: Cadaverum can drain a stored body into blood
 - cult: Call Help no longer summons the cult leader
-- cult: Cor Nefandum rises out of the floor when the base is born
 - cult: Cull the Heretics sends members against a haeresis's people in the city
-- cult: custodes have their own slam and bite, Firmus is tougher, and they heal while the player stays in the base
-- cult: custodes resist stuns: Firmus always, Mordax sometimes
 - cult: each rival cult acts on its own and slowly recruits
 - cult: false altar raids scale with the haeresis, its leader guards the altar, fighting cults reinforce; a raid survives the death of the cult's leader
 - cult: Group priority rises half as fast during cult missions, not at all in raids and base defenses
 - cult: haeresis lairs have wards and snares
-- cult: Nidus Murium can focus its rats on flesh, blood or bone
 - cult: non-combat rival cults raise heresies against the player's cult
-- cult: Reap the Unwary costs money or two powers, and needs a working Cadaverum to finish
-- cult: the Group no longer attacks a cult base in a safe habitat
 - cult: the Manipulators replace The Choir Below among the haereses
 - cult: the Metamorphosis ordeals are open again
-- cult: the base is now the Sanctum Carnis and the rival cults are the haereses
+- cult: the rival cults are now the haereses
 - cult: the first metamorphosis sends a follower for the Necronomicon in the university library, past a librarian's elder sign
 - cult: the second metamorphosis is a three-stage ritual with a vision at each stage
+- cult: the second metamorphosis grows the Sanctum Carnis, a living cult base with its own organs, defenders and raids against it
 - cult: the Blooded Mask altar feeds blood to a nearby defender every few turns, healing it and hardening its blows
 - cult: the Pharaonic Slumber altar's eye puts a nearby foe to sleep every few turns
 - cult: razing a false altar shows its own event
@@ -67,9 +48,8 @@
 - mods: `ai:die-region` event when the host dies on the region map
 - region: the city has a university library
 - ui: [beta] German translation
-- ui: Forma has its own build screen
 - ui: occasio hints fade out and its image shimmers smoothly instead of in steps
-- ui: pedia articles on the Sanctum Carnis, custodes and the haereses
+- ui: a pedia article on the haereses
 - ui: targeting a structure frames its whole footprint
 - ui: the end screen and main menu link the Steam reviews and discussions
 
@@ -78,32 +58,18 @@
 - art: a falling altar no longer stands back up before it fades into its ruin
 - art: no sewer puddle shows through a haeresis lair's floor sigil
 - boot: a damaged language file starts the game in English instead of not at all
-- cult: a base defense whose attackers vanished without dying sends a fresh wave instead of never ending
-- cult: a cult destroyed during a base defense no longer freezes the base and the team attacking it
-- cult: a Group attack on the base no longer crashes when its team was wiped elsewhere
-- cult: base attackers no longer get stuck on a corner between two walls
-- cult: base attackers no longer stall behind a defender holding a corridor, or stun one forever
-- cult: a custos landing a hit no longer crashes the game
 - cult: a Kill or Persuade target no longer wanders off and returns elsewhere
-- cult: Cor Nefandum no longer grows over the habitat's growths
-- cult: Cor Nefandum no longer grows over the player
-- cult: base organ actions are listed once, not once per tile of a large organ
 - cult: a load no longer lets a new cult mission take an id already in use
 - cult: a mission target keeps its marker after a load
-- cult: a base defense stores only its own corpses and clears them off the floor
 - cult: haeresis lair defenders carry no radios, so a fallen altar's guards no longer call the police
 - cult: a rival base falls only once its defenders are dead too, and it pays out its remains
 - cult: a raid on a haeresis with no members left no longer crashes the game
 - cult: a profane ordeal running out of time no longer makes the next ordeal skip its turn
 - cult: a summoned cultist taken over by the parasite grows organs on its own body
-- cult: a team ambush set before the base grew no longer burns the base habitat
-- cult: custodes and spine turrets no longer attack the player's host or preserved hosts
-- cult: custodes no longer keep the player inside the base habitat
 - cult: followers with a job name shared by two jobs no longer count at the wrong level
 - cult: a follower ordered out of an area no longer despawns under the parasite riding it
 - cult: followers leaving an area no longer keep its enemies
 - cult: the library's bell calls campus security once
-- cult: the Group's final team attacks the cult base instead of a habitat
 - cult: the second metamorphosis performed outside a habitat is refused instead of used up
 - cult: "Leave us!" sends followers out of the habitat
 - game: a despawned AI no longer stays the attack target
@@ -130,7 +96,6 @@
 - ui: Ballistospores shows its paralysis time instead of a panic time
 - ui: German and French translation fixes
 - ui: news of what became of a former host is translated
-- ui: Forma's Esc key label is translated
 - ui: one missing system font no longer stops the other fallback fonts from scaling
 - ui: ordeal names stand out again in the pedia's cult articles
 - ui: save slot labels show the area in the current language
