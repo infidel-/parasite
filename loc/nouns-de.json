@@ -335,6 +335,13 @@
   "s": "Blut",
   "gen": "Blutes"
  },
+ "blood-fed": {
+  "g": "n",
+  "s": "blutgesättigt",
+  "acc": "blutgesättigt",
+  "dat": "blutgesättigt",
+  "gen": "blutgesättigt"
+ },
  "body": {
   "g": "f",
   "s": "Leiche"
@@ -1073,6 +1080,11 @@
   "s": "Vertragsanwalt",
   "fs": "Vertragsanwältin"
  },
+ "contracts paralegal": {
+  "g": "m",
+  "s": "Vertragssachbearbeiter",
+  "fs": "Vertragssachbearbeiterin"
+ },
  "convent director": {
   "g": "m",
   "s": "Klosterleiter",
@@ -1159,6 +1171,18 @@
   "g": "f",
   "s": "Kurtisane"
  },
+ "covert operations director": {
+  "g": "m",
+  "s": "Direktor für verdeckte Operationen",
+  "fs": "Direktorin für verdeckte Operationen",
+  "gen": "Direktors für verdeckte Operationen"
+ },
+ "covert operations officer": {
+  "g": "m",
+  "s": "Offizier für verdeckte Operationen",
+  "fs": "Offizierin für verdeckte Operationen",
+  "gen": "Offiziers für verdeckte Operationen"
+ },
  "covert operative": {
   "g": "m",
   "s": "Geheimagent",
@@ -1221,6 +1245,12 @@
   "g": "m",
   "s": "Spurensicherer",
   "fs": "Spurensichererin"
+ },
+ "criminal intelligence chief": {
+  "g": "m",
+  "s": "Chef der Kriminalaufklärung",
+  "fs": "Chefin der Kriminalaufklärung",
+  "gen": "Chefs der Kriminalaufklärung"
  },
  "criminal mastermind": {
   "g": "n",
@@ -1641,6 +1671,12 @@
   "s": "Exekutivdirektor",
   "fs": "Exekutivdirektorin"
  },
+ "executive legal secretary": {
+  "g": "m",
+  "s": "Chefsekretär einer Kanzlei",
+  "fs": "Chefsekretärin einer Kanzlei",
+  "gen": "Chefsekretärs einer Kanzlei"
+ },
  "executive officer": {
   "g": "m",
   "s": "Vizekommandeur",
@@ -1686,6 +1722,10 @@
   "g": "m",
   "s": "Fakultätsmentor",
   "fs": "Fakultätsmentorin"
+ },
+ "false altar": {
+  "g": "m",
+  "s": "Götzenaltar"
  },
  "family caretaker": {
   "g": "m",
@@ -1734,6 +1774,11 @@
   "acc": "Feldagenten",
   "dat": "Feldagenten",
   "gen": "Feldagenten"
+ },
+ "field agent supervisor": {
+  "g": "m",
+  "s": "Feldagentenleiter",
+  "fs": "Feldagentenleiterin"
  },
  "field commander": {
   "g": "m",
@@ -2120,6 +2165,14 @@
   "g": "m",
   "s": "Helpdesk-Mitarbeiter",
   "fs": "Helpdesk-Mitarbeiterin"
+ },
+ "heretic snare": {
+  "g": "f",
+  "s": "Häretikerschlinge"
+ },
+ "heretic ward": {
+  "g": "n",
+  "s": "Häretikerbollwerk"
  },
  "heritage archivist": {
   "g": "m",
@@ -2734,6 +2787,11 @@
   "dat": "Mikrobiologen",
   "gen": "Mikrobiologen"
  },
+ "military intelligence officer": {
+  "g": "m",
+  "s": "Nachrichtenoffizier",
+  "fs": "Nachrichtenoffizierin"
+ },
  "military strategist": {
   "g": "m",
   "s": "Militärstratege",
@@ -3038,6 +3096,10 @@
   "s": "Kommissionierer",
   "fs": "Kommissioniererin"
  },
+ "organ": {
+  "g": "n",
+  "s": "Organ"
+ },
  "organizer": {
   "g": "m",
   "s": "Terminplaner"
@@ -3243,6 +3305,11 @@
   "g": "m",
   "s": "Polizeichef",
   "fs": "Polizeichefin"
+ },
+ "police colonel": {
+  "g": "m",
+  "s": "Polizeioberst",
+  "fs": "Polizeioberstin"
  },
  "police officer": {
   "g": "m",
@@ -3883,6 +3950,11 @@
   "s": "Polier",
   "fs": "Polierin"
  },
+ "site security supervisor": {
+  "g": "m",
+  "s": "Objektschutzleiter",
+  "fs": "Objektschutzleiterin"
+ },
  "site supervisor": {
   "g": "m",
   "s": "Bauleiter",
@@ -3892,6 +3964,10 @@
   "g": "m",
   "s": "Steward",
   "fs": "Stewardess"
+ },
+ "sleep": {
+  "g": "m",
+  "s": "Schlaf"
  },
  "slime": {
   "g": "m",
@@ -4291,6 +4367,14 @@
   "g": "m",
   "s": "Hilfslehrer",
   "fs": "Hilfslehrerin"
+ },
+ "teaching assistant": {
+  "g": "m",
+  "s": "Lehrassistent",
+  "fs": "Lehrassistentin",
+  "acc": "Lehrassistenten",
+  "dat": "Lehrassistenten",
+  "gen": "Lehrassistenten"
  },
  "team leader": {
   "g": "m",

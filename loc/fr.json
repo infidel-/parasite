@@ -76291,11 +76291,2209 @@
      "t": null
     }
    ]
+  },
+  "adef7526f0f6e88a": {
+   "s": "{cult} drives heathens toward the Sanctum.",
+   "loc": [
+    "src/cult/RivalCult.hx"
+   ],
+   "where": "RivalCult.turn",
+   "field": "logsg",
+   "vars": [
+    "cult"
+   ],
+   "kind": "T",
+   "t": "{cult:Def} pousse des païens vers le Sanctum.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Def} pousse des païens vers le Sanctum."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "72d76d6bce736df3": {
+   "s": "Sanctum income: {income}.",
+   "loc": [
+    "src/cult/base/CultBase.hx"
+   ],
+   "where": "CultBase.turn",
+   "field": "logsg",
+   "vars": [
+    "income"
+   ],
+   "kind": "T",
+   "t": "Revenus du Sanctum : {income}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Revenus du Sanctum : {income}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3a1e028d46e0a92c": {
+   "s": "Heretics close on Cor Nefandum. Defend the Sanctum before the timer expires.",
+   "loc": [
+    "src/cult/base/CultBase.hx"
+   ],
+   "where": "CultBase.addPressure",
+   "field": "text",
+   "kind": "T",
+   "t": "Des hérétiques se rapprochent de Cor Nefandum. Défendez le Sanctum avant la fin du compte à rebours.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Des hérétiques se rapprochent de Cor Nefandum. Défendez le Sanctum avant la fin du compte à rebours."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "5e5fe5d6a6a653e1": {
+   "s": "Not enough flesh, blood or bone.",
+   "loc": [
+    "src/cult/base/CultBase.hx",
+    "src/ui/hud/FormaHud.hx"
+   ],
+   "where": "CultBase.buildSelected",
+   "field": "actionFailed",
+   "kind": "T",
+   "t": "Pas assez de chair, de sang ou d’os.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Pas assez de chair, de sang ou d’os."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d8238f09f8743500": {
+   "s": "No organ at cursor.",
+   "loc": [
+    "src/cult/base/CultBase.hx"
+   ],
+   "where": "CultBase.upgradeAtCursor",
+   "field": "actionFailed",
+   "kind": "T",
+   "t": "Aucun organe sous le curseur.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Aucun organe sous le curseur."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d6961505f7c0bdf2": {
+   "s": "Level 2, area {area}",
+   "loc": [
+    "src/cult/base/CultBase.hx"
+   ],
+   "where": "CultBase.statusText",
+   "vars": [
+    "area"
+   ],
+   "kind": "T",
+   "t": "Niveau 2, zone {area}",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Niveau 2, zone {area}"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "c025d1ef63b7ab3b": {
+   "s": "Sanctum defense timer: {timer}",
+   "loc": [
+    "src/cult/base/CultBase.hx"
+   ],
+   "where": "CultBase.statusText",
+   "vars": [
+    "timer"
+   ],
+   "kind": "T",
+   "t": "Compte à rebours de défense du Sanctum : {timer}",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Compte à rebours de défense du Sanctum : {timer}"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "4a7d56d069e6bcce": {
+   "s": "Tile already holds an organ.",
+   "loc": [
+    "src/cult/base/CultBase.hx"
+   ],
+   "where": "CultBase.validateBuild",
+   "kind": "T",
+   "t": "Cette case contient déjà un organe.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Cette case contient déjà un organe."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "28d889d201908ea0": {
+   "s": "false altar",
+   "loc": [
+    "src/cult/base/RivalBaseOrgan.hx",
+    "src/cult/missions/RivalBase.hx",
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "where": "RivalBaseOrgan.init",
+   "field": "name",
+   "kind": "N",
+   "t": "faux autel",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "faux autel"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d874d3569e3e2ffe": {
+   "s": "Sanctum Defense",
+   "loc": [
+    "src/cult/missions/BaseDefense.hx"
+   ],
+   "where": "BaseDefense.init",
+   "field": "name",
+   "kind": "N",
+   "t": "Défense du Sanctum",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Défense du Sanctum"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "402f179fc79ef589": {
+   "s": "{cult} attackers enter the Sanctum.",
+   "loc": [
+    "src/cult/missions/BaseDefense.hx"
+   ],
+   "where": "BaseDefense.spawnAttackers",
+   "field": "logsg",
+   "vars": [
+    "cult"
+   ],
+   "kind": "T",
+   "t": "Des attaquants {cult:de} pénètrent dans le Sanctum.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Des attaquants {cult:de} pénètrent dans le Sanctum."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "bf0f297c2ccaa83a": {
+   "s": "Attackers enter the Sanctum.",
+   "loc": [
+    "src/cult/missions/BaseDefense.hx"
+   ],
+   "where": "BaseDefense.spawnAttackers",
+   "field": "logsg",
+   "kind": "T",
+   "t": "Des attaquants pénètrent dans le Sanctum.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Des attaquants pénètrent dans le Sanctum."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6ab078d1927c8b86": {
+   "s": "Marked Heretics",
+   "loc": [
+    "src/cult/missions/CombatTargetsWithGuards.hx"
+   ],
+   "where": "CombatTargetsWithGuards.initRival",
+   "field": "name",
+   "kind": "N",
+   "t": "Hérétiques marqués",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Hérétiques marqués"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "90f7fe4dd71124f4": {
+   "s": "Kill the marked heretics.",
+   "loc": [
+    "src/cult/missions/CombatTargetsWithGuards.hx"
+   ],
+   "where": "CombatTargetsWithGuards.initRival",
+   "field": "note",
+   "kind": "N",
+   "t": "Tuez les hérétiques marqués.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Tuez les hérétiques marqués."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "232780ae6ae6fce4": {
+   "s": "False Altar",
+   "loc": [
+    "src/cult/missions/RivalBase.hx"
+   ],
+   "where": "RivalBase.init",
+   "field": "name",
+   "kind": "N",
+   "t": "Faux autel",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Faux autel"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2243f2331ad98bb0": {
+   "s": "Destroy the false altar and kill its defenders.",
+   "loc": [
+    "src/cult/missions/RivalBase.hx",
+    "src/cult/ordeals/RivalAttack.hx"
+   ],
+   "where": "RivalBase.init",
+   "field": "note",
+   "kind": "N",
+   "t": "Détruisez le faux autel et tuez ses défenseurs.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Détruisez le faux autel et tuez ses défenseurs."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "fe2db7a5dc581ffa": {
+   "s": "heretic ward",
+   "loc": [
+    "src/cult/missions/RivalBase.hx"
+   ],
+   "where": "RivalBase.spawnDefense",
+   "kind": "N",
+   "t": "égide hérétique",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "égide hérétique"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "aea06ab60c46ed4b": {
+   "s": "heretic snare",
+   "loc": [
+    "src/cult/missions/RivalBase.hx"
+   ],
+   "where": "RivalBase.spawnDefense",
+   "kind": "N",
+   "t": "piège hérétique",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "piège hérétique"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "35d56383dbf73045": {
+   "s": "{cult} reinforcements pour into the lair.",
+   "loc": [
+    "src/cult/missions/RivalBase.hx"
+   ],
+   "where": "RivalBase.sendWaves",
+   "field": "log",
+   "vars": [
+    "cult"
+   ],
+   "kind": "T",
+   "t": "Des renforts {cult:de} affluent dans le repaire.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Des renforts {cult:de} affluent dans le repaire."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "83cd56b99fcc5405": {
+   "s": "The heretic ward crumbles.",
+   "loc": [
+    "src/cult/missions/RivalBase.hx"
+   ],
+   "where": "RivalBase.damageOrgan",
+   "field": "log",
+   "kind": "T",
+   "t": "L’égide hérétique s’effrite.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "L’égide hérétique s’effrite."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e9043babb2005c62": {
+   "s": "The heretic snare dries up.",
+   "loc": [
+    "src/cult/missions/RivalBase.hx"
+   ],
+   "where": "RivalBase.damageOrgan",
+   "field": "log",
+   "kind": "T",
+   "t": "Le piège hérétique se dessèche.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Le piège hérétique se dessèche."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "500b9a3feda19147": {
+   "s": "The false altar shudders.",
+   "loc": [
+    "src/cult/missions/RivalBase.hx"
+   ],
+   "where": "RivalBase.damageOrgan",
+   "field": "log",
+   "kind": "T",
+   "t": "Le faux autel frémit.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Le faux autel frémit."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "7ebb304f0a6dcdcd": {
+   "s": "The false altar collapses.",
+   "loc": [
+    "src/cult/missions/RivalBase.hx"
+   ],
+   "where": "RivalBase.damageOrgan",
+   "field": "log",
+   "kind": "T",
+   "t": "Le faux autel s’effondre.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Le faux autel s’effondre."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3679e66feb024546": {
+   "s": "The raid brings {loot} to the Sanctum.",
+   "loc": [
+    "src/cult/missions/RivalBase.hx"
+   ],
+   "where": "RivalBase.onSuccess",
+   "field": "logsg",
+   "vars": [
+    "loot"
+   ],
+   "kind": "T",
+   "t": "Le raid rapporte {loot} au Sanctum.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Le raid rapporte {loot} au Sanctum."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2a7f955f122b0e7f": {
+   "s": "Sanctum Defense (Group)",
+   "loc": [
+    "src/cult/missions/TeamBaseDefense.hx"
+   ],
+   "where": "TeamBaseDefense.init",
+   "field": "name",
+   "kind": "N",
+   "t": "Défense du Sanctum (Groupe)",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Défense du Sanctum (Groupe)"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e9bd3e02bad280a1": {
+   "s": "The team breaches the Sanctum.",
+   "loc": [
+    "src/cult/missions/TeamBaseDefense.hx"
+   ],
+   "where": "TeamBaseDefense.spawnAttackers",
+   "field": "logsg",
+   "kind": "T",
+   "t": "L’équipe force l’entrée du Sanctum.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "L’équipe force l’entrée du Sanctum."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "7df7615977f11c32": {
+   "s": "Anonymous feeds trade photographs of your initiates leaving the same doors. A haeresis hands out the captions.",
+   "loc": [
+    "src/cult/ordeals/HereticalOrdeal.hx"
+   ],
+   "where": "HereticalOrdeal.infos",
+   "field": "note",
+   "kind": "N",
+   "t": "Des fils anonymes s’échangent des photos de vos initiés sortant par les mêmes portes. Une haeresis fournit les légendes.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Des fils anonymes s’échangent des photos de vos initiés franchissant les mêmes portes. Une haeresis fournit les légendes."
+    },
+    {
+     "pass": 2,
+     "t": "Des fils anonymes s’échangent des photos de vos initiés sortant par les mêmes portes. Une haeresis fournit les légendes."
+    }
+   ],
+   "doubt": "« feeds » est rendu par « fils » (fils d’actualité). « Des comptes anonymes » serait plus clair si le sens visé est celui des comptes sur les réseaux. Laissé tel quel. Seul « franchissant » a été corrigé, car il perdait le sens de « leaving »."
+  },
+  "4eafc97b971286a4": {
+   "s": "A haeresis files petitions against your front companies, one filing for each of your names.",
+   "loc": [
+    "src/cult/ordeals/HereticalOrdeal.hx"
+   ],
+   "where": "HereticalOrdeal.infos",
+   "field": "note",
+   "kind": "N",
+   "t": "Une haeresis dépose des requêtes contre vos sociétés-écrans, une procédure pour chacun de vos noms.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Une haeresis dépose des requêtes contre vos sociétés-écrans, une procédure pour chacun de vos noms."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "4664a1d6335cb988": {
+   "s": "Sworn statements place your initiates at scenes they never visited. The heretics' lawyers keep the originals.",
+   "loc": [
+    "src/cult/ordeals/HereticalOrdeal.hx"
+   ],
+   "where": "HereticalOrdeal.infos",
+   "field": "note",
+   "kind": "N",
+   "t": "Des déclarations sous serment placent vos initiés sur des lieux où ils ne sont jamais allés. Les avocats des hérétiques gardent les originaux.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Des déclarations sous serment placent vos initiés sur des lieux où ils ne sont jamais allés. Les avocats des hérétiques gardent les originaux."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "42681b5ffbb5b1fe": {
+   "s": "The affidavits are discredited. The heretics' lawyers are reassigned to cases elsewhere.",
+   "loc": [
+    "src/cult/ordeals/HereticalOrdeal.hx"
+   ],
+   "where": "HereticalOrdeal.infos",
+   "field": "success",
+   "kind": "N",
+   "t": "Les déclarations sous serment sont discréditées. Les avocats des hérétiques sont réaffectés à d’autres dossiers.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Les déclarations sous serment sont discréditées. Les avocats des hérétiques sont réaffectés à d’autres dossiers."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "ea35b090bf95fbe9": {
+   "s": "A haeresis buys the debts of your suppliers and calls them in on the same morning.",
+   "loc": [
+    "src/cult/ordeals/HereticalOrdeal.hx"
+   ],
+   "where": "HereticalOrdeal.infos",
+   "field": "note",
+   "kind": "N",
+   "t": "Une haeresis rachète les dettes de vos fournisseurs et en exige le remboursement le même matin.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Une haeresis rachète les dettes de vos fournisseurs et en exige le remboursement le même matin."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "c800e809265bb560": {
+   "s": "The suppliers fold. Shipments for the Sanctum are lost in the shuffle.",
+   "loc": [
+    "src/cult/ordeals/HereticalOrdeal.hx"
+   ],
+   "where": "HereticalOrdeal.infos",
+   "field": "fail",
+   "kind": "N",
+   "t": "Les fournisseurs font faillite. Les livraisons destinées au Sanctum se perdent dans la confusion.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Les fournisseurs font faillite. Les livraisons destinées au Sanctum se perdent dans la confusion."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d93ee8b4598c90eb": {
+   "s": "Orders go missing, invoices come back wrong, and a haeresis has a hand in every clerical error.",
+   "loc": [
+    "src/cult/ordeals/HereticalOrdeal.hx"
+   ],
+   "where": "HereticalOrdeal.infos",
+   "field": "note",
+   "kind": "N",
+   "t": "Des commandes disparaissent, des factures reviennent erronées, et une haeresis trempe dans chaque erreur administrative.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Des commandes disparaissent, des factures reviennent erronées, et une haeresis trempe dans chaque erreur administrative."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "73195cc44e554a6a": {
+   "s": "A council committee meets behind closed doors to discuss your cult. A haeresis wrote the agenda.",
+   "loc": [
+    "src/cult/ordeals/HereticalOrdeal.hx"
+   ],
+   "where": "HereticalOrdeal.infos",
+   "field": "note",
+   "kind": "N",
+   "t": "Une commission du conseil municipal se réunit à huis clos pour discuter de votre culte. Une haeresis en a rédigé l’ordre du jour.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Une commission du conseil municipal se réunit à huis clos pour discuter de votre culte. Une haeresis en a rédigé l’ordre du jour."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "22b56f36dda6c2d7": {
+   "s": "The committee finds against you. Police officers begin asking about the Sanctum.",
+   "loc": [
+    "src/cult/ordeals/HereticalOrdeal.hx"
+   ],
+   "where": "HereticalOrdeal.infos",
+   "field": "fail",
+   "kind": "N",
+   "t": "La commission se prononce contre vous. Des policiers commencent à poser des questions sur le Sanctum.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "La commission se prononce contre vous. Des policiers commencent à poser des questions sur le Sanctum."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2c407394f91674ca": {
+   "s": "A haeresis counts the votes it owns and the votes it can buy. All of them are meant for you.",
+   "loc": [
+    "src/cult/ordeals/HereticalOrdeal.hx"
+   ],
+   "where": "HereticalOrdeal.infos",
+   "field": "note",
+   "kind": "N",
+   "t": "Une haeresis compte les voix qu’elle possède et celles qu’elle peut acheter. Toutes vous visent.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Une haeresis compte les voix qu’elle possède et celles qu’elle peut acheter. Toutes vous visent."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"All of them are meant for you\" is read as \"aimed against you\": « Toutes vous visent. »"
+  },
+  "4e4ecde94bc7703b": {
+   "s": "The votes drift away. The haeresis is out of favours.",
+   "loc": [
+    "src/cult/ordeals/HereticalOrdeal.hx"
+   ],
+   "where": "HereticalOrdeal.infos",
+   "field": "success",
+   "kind": "N",
+   "t": "Les voix se dispersent. La haeresis n’a plus de faveurs à accorder.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Les voix se dispersent. La haeresis n’a plus de faveurs à accorder."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "ed5c4b3b35958fd0": {
+   "s": "Raze the False Altar",
+   "loc": [
+    "src/cult/ordeals/RivalAttack.hx"
+   ],
+   "where": "RivalAttack.init",
+   "field": "name",
+   "kind": "N",
+   "t": "Raser le faux autel",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Raser le faux autel"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "76bdd54a3dd8dfbc": {
+   "s": "Raze {cult}",
+   "loc": [
+    "src/cult/ordeals/RivalAttack.hx"
+   ],
+   "where": "RivalAttack.initiateAction",
+   "field": "name",
+   "vars": [
+    "cult"
+   ],
+   "kind": "T",
+   "t": "Raser {cult:def}",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Raser {cult:def}"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2b0f228ab349b151": {
+   "s": "The False Altar Razed",
+   "loc": [
+    "src/cult/ordeals/RivalAttack.hx"
+   ],
+   "where": "RivalAttack.onSuccess",
+   "field": "title",
+   "kind": "T",
+   "t": "Le faux autel rasé",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Le faux autel rasé"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "832d0f90f3ee5b59": {
+   "s": "The false altar lies in ruins, its candles out and its heretics dead or scattered. The haeresis is broken, and its spoils go to the Sanctum.",
+   "loc": [
+    "src/cult/ordeals/RivalAttack.hx"
+   ],
+   "where": "RivalAttack.onSuccess",
+   "field": "text",
+   "kind": "T",
+   "t": "Le faux autel gît en ruine, ses cierges éteints, ses hérétiques morts ou dispersés. La haeresis est brisée, et son butin revient au Sanctum.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Le faux autel gît en ruine, ses cierges éteints, ses hérétiques morts ou dispersés. La haeresis est brisée, et son butin revient au Sanctum."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "62f520cefec3a0b1": {
+   "s": "Unmask the Heretics",
+   "loc": [
+    "src/cult/ordeals/RivalResearch.hx"
+   ],
+   "where": "RivalResearch.init",
+   "field": "name",
+   "kind": "N",
+   "t": "Démasquer les hérétiques",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Démasquer les hérétiques"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "1a29bfd9ce6dc26c": {
+   "s": "Find names, habits, and finally the false altar.",
+   "loc": [
+    "src/cult/ordeals/RivalResearch.hx"
+   ],
+   "where": "RivalResearch.init",
+   "field": "note",
+   "kind": "N",
+   "t": "Trouvez des noms, des habitudes et, enfin, le faux autel.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Trouvez des noms, des habitudes et, enfin, le faux autel."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6a8e3b1a2c4498d4": {
+   "s": "Unmask {cult}",
+   "loc": [
+    "src/cult/ordeals/RivalResearch.hx"
+   ],
+   "where": "RivalResearch.initiateAction",
+   "field": "name",
+   "vars": [
+    "cult"
+   ],
+   "kind": "T",
+   "t": "Démasquer {cult:def}",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Démasquer {cult:def}"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "9e9d8cdb938307f2": {
+   "s": "Cull the Heretics",
+   "loc": [
+    "src/cult/ordeals/RivalStrike.hx"
+   ],
+   "where": "RivalStrike.init",
+   "field": "name",
+   "kind": "N",
+   "t": "Décimer les hérétiques",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Décimer les hérétiques"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "52ba0e9045a3bbfc": {
+   "s": "Kill the marked heretics in the city.",
+   "loc": [
+    "src/cult/ordeals/RivalStrike.hx"
+   ],
+   "where": "RivalStrike.init",
+   "field": "note",
+   "kind": "N",
+   "t": "Tuez les hérétiques marqués dans la ville.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Tuez les hérétiques marqués dans la ville."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "33bc4c2cbaa8e1c8": {
+   "s": "Cull {cult}",
+   "loc": [
+    "src/cult/ordeals/RivalStrike.hx"
+   ],
+   "where": "RivalStrike.initiateAction",
+   "field": "name",
+   "vars": [
+    "cult"
+   ],
+   "kind": "T",
+   "t": "Décimer {cult:def}",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Décimer {cult:def}"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "402d9a5cfe44dab7": {
+   "s": "blood-fed",
+   "loc": [
+    "src/effects/BloodFed.hx"
+   ],
+   "where": "BloodFed.init",
+   "field": "name",
+   "kind": "N",
+   "t": "gorgé de sang",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "gorgé de sang"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "c3ca5f787365eae0": {
+   "s": "sleep",
+   "loc": [
+    "src/effects/Sleep.hx"
+   ],
+   "where": "Sleep.init",
+   "field": "name",
+   "kind": "N",
+   "t": "sommeil",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "sommeil"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3870e9e6785d8db9": {
+   "s": "Your host wakes up.",
+   "loc": [
+    "src/effects/Sleep.hx"
+   ],
+   "where": "Sleep.onRemove",
+   "field": "log",
+   "kind": "T",
+   "t": "Votre hôte se réveille.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Votre hôte se réveille."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "ce90b4ab1c603db9": {
+   "s": "Some strange power compels you to hold on to the book.",
+   "loc": [
+    "src/game/Inventory.hx"
+   ],
+   "where": "Inventory.dropAction",
+   "field": "itemFailed",
+   "kind": "T",
+   "t": "Une force étrange vous oblige à garder le livre.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Une force étrange vous oblige à garder le livre."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "aed76837541e7436": {
+   "s": "Your host is asleep.",
+   "loc": [
+    "src/game/PlayerArea.hx"
+   ],
+   "where": "PlayerArea.hostHeld",
+   "field": "actionFailed",
+   "kind": "T",
+   "t": "Votre hôte est endormi.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Votre hôte est endormi."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "87e88eff09802a8b": {
+   "s": "The team closes on Cor Nefandum. Defend the Sanctum before the timer expires.",
+   "loc": [
+    "src/game/Team.hx"
+   ],
+   "where": "Team.spawnBaseDefenseOrdeal",
+   "field": "text",
+   "kind": "T",
+   "t": "L’équipe se rapproche de Cor Nefandum. Défendez le Sanctum avant la fin du compte à rebours.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "L’équipe se rapproche de Cor Nefandum. Défendez le Sanctum avant la fin du compte à rebours."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "71cc510616659b45": {
+   "s": "Klaatu, verata, n... It is unreadable.",
+   "loc": [
+    "src/items/Necronomicon.hx"
+   ],
+   "where": "Necronomicon.action",
+   "field": "narrative",
+   "kind": "T",
+   "t": "Klaatu, verata, n… C’est illisible.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Klaatu, verata, n… C’est illisible."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e5d645528b57597c": {
+   "s": "{attacker:The} tries to shoot a thorn at {target:the}, but misses.",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "where": "RivalBaseOrganObject.turn",
+   "field": "textMiss",
+   "vars": [
+    "attacker",
+    "target"
+   ],
+   "kind": "T",
+   "t": "{attacker:Def} décoche une épine vers {target:def}, mais rate sa cible.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{attacker:Def} décoche une épine vers {target:def}, mais rate sa cible."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "99b3eb271f2311bf": {
+   "s": "{attacker:The} tries to shoot a thorn at you, but misses.",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "where": "RivalBaseOrganObject.turn",
+   "field": "textMissYou",
+   "vars": [
+    "attacker"
+   ],
+   "kind": "T",
+   "t": "{attacker:Def} décoche une épine vers vous, mais rate sa cible.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{attacker:Def} décoche une épine vers vous, mais rate sa cible."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2756d61890214337": {
+   "s": "{attacker:The} shoots a thorn at {target:the} for {damage} damage.",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "where": "RivalBaseOrganObject.turn",
+   "field": "textHit",
+   "vars": [
+    "attacker",
+    "target",
+    "damage"
+   ],
+   "kind": "T",
+   "t": "{attacker:Def} touche {target:def} d’une épine (dégâts : {damage}).",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{attacker:Def} touche {target:def} d’une épine (dégâts : {damage})."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "151df8a02e600ff2": {
+   "s": "{attacker:The} shoots a thorn at you for {damage} damage.",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "where": "RivalBaseOrganObject.turn",
+   "field": "textHitYou",
+   "vars": [
+    "attacker",
+    "damage"
+   ],
+   "kind": "T",
+   "t": "{attacker:Def} vous touche d’une épine (dégâts : {damage}).",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{attacker:Def} vous touche d’une épine (dégâts : {damage})."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a726f7381e18b8e5": {
+   "s": "The eye on the false altar opens and turns to you.",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "where": "RivalBaseOrganObject.slumberTurn",
+   "kind": "T",
+   "t": "L’œil du faux autel s’ouvre et se tourne vers vous.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "L’œil du faux autel s’ouvre et se tourne vers vous."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "8177d679e4437a5f": {
+   "s": "The eye on the false altar opens and turns to {ai:the}.",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "where": "RivalBaseOrganObject.slumberTurn",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "L’œil du faux autel s’ouvre et se tourne vers {ai:def}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "L’œil du faux autel s’ouvre et se tourne vers {ai:def}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "915ae2562dd31eea": {
+   "s": "The eye on the false altar closes.",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "where": "RivalBaseOrganObject.slumberTurn",
+   "field": "log",
+   "kind": "T",
+   "t": "L’œil du faux autel se ferme.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "L’œil du faux autel se ferme."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2fd850d002e57b6e": {
+   "s": "A ray from the eye on the false altar puts your host to sleep.",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "where": "RivalBaseOrganObject.slumberTurn",
+   "kind": "T",
+   "t": "Un rayon émis par l’œil du faux autel endort votre hôte.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Un rayon émis par l’œil du faux autel endort votre hôte."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "09f55718ce668e28": {
+   "s": "A ray from the eye on the false altar puts {ai:the} to sleep.",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "where": "RivalBaseOrganObject.slumberTurn",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "Un rayon émis par l’œil du faux autel endort {ai:def}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Un rayon émis par l’œil du faux autel endort {ai:def}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "30a1f08c032efa14": {
+   "s": "Blood arcs out of the false altar and tears into {ai:the}, knitting the wounds shut as it feeds.",
+   "loc": [
+    "src/objects/base/RivalBaseOrganObject.hx"
+   ],
+   "where": "RivalBaseOrganObject.bloodTurn",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "Du sang jaillit en arc du faux autel et déchire {ai:def}, refermant les plaies à mesure qu’il se nourrit.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Du sang jaillit en arc du faux autel et déchire {ai:def}, refermant les plaies à mesure qu’il se nourrit."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "It is unclear whose wounds close (most likely the altar's, which heals as it feeds). I kept the ambiguity: « refermant les plaies à mesure qu’il se nourrit »."
+  },
+  "390741825013c9e8": {
+   "s": "<p>The Sanctum feeds on flesh, blood and bone, a stock of its own apart from cult power. Every cult turn its growth organs add to it: <span class=window-cult-ordeals-title>Quadrum</span> grows flesh, the rats of <span class=window-cult-ordeals-title>Nidus Murium</span> bring a little of everything and more of whatever they are set to focus on, <span class=window-cult-ordeals-title>Fractor</span> grinds stored bodies into bone, and <span class=window-cult-ordeals-title>Cumulus</span> rots them into flesh. Higher levels yield more, and whatever does not fit in the stockpile is lost.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>Le Sanctum se nourrit de chair, de sang et d’os, un stock qui lui est propre, distinct du pouvoir du culte. À chaque tour du culte, ses organes de croissance l’alimentent : <span class=window-cult-ordeals-title>Quadrum</span> fait pousser de la chair, les rats de <span class=window-cult-ordeals-title>Nidus Murium</span> rapportent un peu de tout, et davantage de ce sur quoi on les fait se concentrer, <span class=window-cult-ordeals-title>Fractor</span> broie les corps stockés en os, et <span class=window-cult-ordeals-title>Cumulus</span> les fait pourrir en chair. Les niveaux supérieurs rapportent davantage, et tout ce qui ne tient pas dans la réserve est perdu.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Le Sanctum se nourrit de chair, de sang et d’os, un stock qui lui est propre, distinct du pouvoir du culte. À chaque tour du culte, ses organes de croissance l’alimentent : <span class=window-cult-ordeals-title>Quadrum</span> fait pousser de la chair, les rats de <span class=window-cult-ordeals-title>Nidus Murium</span> rapportent un peu de tout, et davantage de ce sur quoi on les fait se concentrer, <span class=window-cult-ordeals-title>Fractor</span> broie les corps stockés en os, et <span class=window-cult-ordeals-title>Cumulus</span> les fait pourrir en chair. Les niveaux supérieurs rapportent davantage, et tout ce qui ne tient pas dans la réserve est perdu.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "beb1cec252856c47": {
+   "s": "<p>Bodies are kept in <span class=window-cult-ordeals-title>Cadaverum</span>, which can also drain one for blood at once. They come from the Reap the Unwary ordeal and from the dead left behind when you defend the Sanctum or raze a false altar.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>Les corps sont conservés dans <span class=window-cult-ordeals-title>Cadaverum</span>, qui peut aussi en saigner un sur-le-champ. Ils proviennent de l’épreuve Moissonner les imprudents et des morts laissés derrière lorsque vous défendez le Sanctum ou rasez un faux autel.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Les corps sont conservés dans <span class=window-cult-ordeals-title>Cadaverum</span>, qui peut aussi en saigner un sur-le-champ. Ils proviennent de l’épreuve Moissonner les imprudents et des morts laissés derrière lorsque vous défendez le Sanctum ou rasez un faux autel.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The ordeal name « Moissonner les imprudents » (Reap the Unwary) needs checking against the ordeal's own title string elsewhere, so the pedia and the cult window use the same wording."
+  },
+  "a2949cdb9955bdc1": {
+   "s": "<p>Four organs defend the Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> is a wall of ribs that blocks movement and sight. <span class=window-cult-ordeals-title>Porta Costarum</span> grows over a wall: your own walk through, while foes who step in are bitten and bleed. <span class=window-cult-ordeals-title>Turris Spinarum</span> fires down the line it faces and can be turned from its tend menu; from level 2 its spines pass through half of worn armor. <span class=window-cult-ordeals-title>Tardans</span> is a pool of grasping hands that slows foes down. Gates and pools wear down a little every time they bite.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>Quatre organes défendent le Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> est un mur de côtes qui bloque le passage et la vue. <span class=window-cult-ordeals-title>Porta Costarum</span> pousse sur un mur : les vôtres le traversent, tandis que les ennemis qui y pénètrent sont mordus et saignent. <span class=window-cult-ordeals-title>Turris Spinarum</span> tire droit dans la direction qu’elle regarde et peut être réorientée depuis son menu d’entretien ; à partir du niveau 2, ses épines traversent la moitié de l’armure portée. <span class=window-cult-ordeals-title>Tardans</span> est un bassin de mains agrippantes qui ralentit les ennemis. Les portes et les bassins s’usent un peu à chaque morsure.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Quatre organes défendent le Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> est un mur de côtes qui bloque le passage et la vue. <span class=window-cult-ordeals-title>Porta Costarum</span> pousse sur un mur : les vôtres le traversent, tandis que les ennemis qui y pénètrent sont mordus et saignent. <span class=window-cult-ordeals-title>Turris Spinarum</span> tire droit dans la direction qu’elle regarde et peut être réorientée depuis son menu d’entretien ; à partir du niveau 2, ses épines traversent la moitié de l’armure portée. <span class=window-cult-ordeals-title>Tardans</span> est un bassin de mains agrippantes qui ralentit les ennemis. Les portes et les bassins s’usent un peu à chaque morsure.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "c23264c543bd6e60": {
+   "s": "<p>The Sanctum draws heretics. Pressure on it builds every cult turn, faster with a stronger heart, and the haereses add their own. When it boils over, the profane ordeal <span class=window-cult-ordeals-title>Defend Cor Nefandum</span> begins: attackers enter the Sanctum and make for the heart, cutting down any defender they see and tearing through the organs in their way. Kill them all before the timer runs out, or the heart is destroyed. A Group team that would ambush you attacks the Sanctum the same way, unless the Sanctum lies in a safe habitat.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>Le Sanctum attire les hérétiques. La pression qui s’exerce sur lui monte à chaque tour du culte, plus vite si le cœur est plus fort, et les haereses y ajoutent la leur. Quand elle déborde, l’épreuve profane <span class=window-cult-ordeals-title>Défendre Cor Nefandum</span> commence : des attaquants pénètrent dans le Sanctum et foncent vers le cœur, abattant tout défenseur qu’ils voient et déchiquetant les organes sur leur passage. Tuez-les tous avant la fin du compte à rebours, sinon le cœur est détruit. Une équipe du Groupe qui vous tendrait une embuscade attaque le Sanctum de la même façon, sauf si le Sanctum se trouve dans un habitat sûr.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Le Sanctum attire les hérétiques. La pression qui s’exerce sur lui monte à chaque tour du culte, plus vite si le cœur est plus fort, et les haereses y ajoutent la leur. Quand elle déborde, l’épreuve profane <span class=window-cult-ordeals-title>Défendre Cor Nefandum</span> commence : des attaquants pénètrent dans le Sanctum et foncent vers le cœur, abattant tout défenseur qu’ils voient et déchiquetant les organes sur leur passage. Tuez-les tous avant la fin du compte à rebours, sinon le cœur est détruit. Une équipe du Groupe qui vous tendrait une embuscade attaque le Sanctum de la même façon, sauf si le Sanctum se trouve dans un habitat sûr.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "ec00631a2767b53f": {
+   "s": "<p>An organ brought to zero health is broken and does nothing until it is repaired, from its tend menu or by standing next to it. A repair costs a fraction of the organ's price, and an upgrade mends it as well.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>Un organe réduit à zéro point de vie est brisé et ne fait plus rien tant qu’il n’est pas réparé, depuis son menu d’entretien ou en vous tenant à côté de lui. Une réparation coûte une fraction du prix de l’organe, et le faire monter de niveau le répare également.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Un organe réduit à zéro point de vie est brisé et ne fait plus rien tant qu’il n’est pas réparé, depuis son menu d’entretien ou en vous tenant à côté de lui. Une réparation coûte une fraction du prix de l’organe, et le faire monter de niveau le répare également.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a5a35389ea9ceafd": {
+   "s": "<p>The Forma ledger tracks how close the Sanctum is to becoming the <span class=cult>Corpus Basilica</span>: a stronger heart, more and higher organs, defenses, body storage, a Caldarium, and attacks survived.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>Le registre Forma mesure à quel point le Sanctum est proche de devenir la <span class=cult>Corpus Basilica</span> : un cœur plus fort, des organes plus nombreux et de plus haut niveau, des défenses, de quoi stocker des corps, un Caldarium et les attaques repoussées.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Le registre Forma mesure à quel point le Sanctum est proche de devenir la <span class=cult>Corpus Basilica</span> : un cœur plus fort, des organes plus nombreux et de plus haut niveau, des défenses, de quoi stocker des corps, un Caldarium et les attaques repoussées.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "Corpus Basilica is given the feminine article (« la »), after « basilique ». Use « le » if the cult batch treats it as masculine."
+  },
+  "cb2c8d573cedd052": {
+   "s": "<p>Custodes are guardians of flesh grown in the Sanctum. They need a working <span class=window-cult-ordeals-title>Caldarium</span>, and every level of it supports more of them. In Forma, pick a custos and place it on a free tile, which becomes its post.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "<p>Les custodes sont des gardiens de chair cultivés dans le Sanctum. Ils exigent un <span class=window-cult-ordeals-title>Caldarium</span> en état de marche, et chacun de ses niveaux permet d’en entretenir davantage. Dans Forma, choisissez un custos et placez-le sur une case libre, qui devient son poste.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Les custodes sont des gardiens de chair cultivés dans le Sanctum. Ils exigent un <span class=window-cult-ordeals-title>Caldarium</span> en état de marche, et chacun de ses niveaux permet d’en entretenir davantage. Dans Forma, choisissez un custos et placez-le sur une case libre, qui devient son poste.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e5b448d28d372c41": {
+   "s": "<p><span class=window-cult-ordeals-title>Firmus</span> is a sturdy guard that slams its foes and takes a beating. <span class=window-cult-ordeals-title>Mordax</span> is a savage one with a vicious bite: it hits harder but falls sooner. Stuns never take hold of a Firmus, and a Mordax sometimes shakes one off.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p><span class=window-cult-ordeals-title>Firmus</span> est un garde robuste qui percute ses ennemis et encaisse les coups. <span class=window-cult-ordeals-title>Mordax</span> est un garde sauvage à la morsure féroce : il frappe plus fort mais tombe plus vite. Les étourdissements n’ont jamais prise sur un Firmus, et un Mordax s’en libère parfois.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p><span class=window-cult-ordeals-title>Firmus</span> est un garde robuste qui percute ses ennemis et encaisse les coups. <span class=window-cult-ordeals-title>Mordax</span> est un garde sauvage à la morsure féroce : il frappe plus fort mais tombe plus vite. Les étourdissements n’ont jamais prise sur un Firmus, et un Mordax s’en libère parfois.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e582f1e46e397b86": {
+   "s": "<p>Custodes do not follow you. They hold their posts, attack any intruder they see, and rush to the heart when it is wounded. The parasite cannot attach to them. They heal slowly between attacks, but a custos that dies is gone for good.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>Les custodes ne vous suivent pas. Ils tiennent leur poste, attaquent tout intrus qu’ils voient et se précipitent vers le cœur quand il est blessé. Le parasite ne peut pas s’attacher à eux. Ils guérissent lentement entre les attaques, mais un custos qui meurt est perdu à jamais.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Les custodes ne vous suivent pas. Ils tiennent leur poste, attaquent tout intrus qu’ils voient et se précipitent vers le cœur quand il est blessé. Le parasite ne peut pas s’attacher à eux. Ils guérissent lentement entre les attaques, mais un custos qui meurt est perdu à jamais.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "83011bd396ffe378": {
+   "s": "Haereses",
+   "loc": [
+    "src/const/PediaConst.hx",
+    "src/ui/Cult.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "name",
+   "kind": "T",
+   "t": "Haereses",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Haereses"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "457137e66d59fd8a": {
+   "s": "<p><span class=cult>Cultus Carnis</span> is not the only faith in the city. When Cor Nefandum is born, multiple haereses rise against it, some work through violence and some through subtler means. Every so often each of them grows and moves against the Sanctum: a violent haeresis drives heathens at it, while a subtle one raises heresies against the cult or adds to the pressure. The attackers that come for the Sanctum are mostly the haeresis's own members, so every heretic you kill is one fewer at your gates.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "<p>Le <span class=cult>Cultus Carnis</span> n’est pas la seule foi de la ville. Quand Cor Nefandum naît, plusieurs haereses se dressent contre lui, certaines par la violence, d’autres par des moyens plus subtils. Régulièrement, chacune d’elles grandit et s’en prend au Sanctum : une haeresis violente lance des païens contre lui, tandis qu’une haeresis subtile suscite des hérésies contre le culte ou accroît la pression. Les attaquants qui viennent pour le Sanctum sont surtout les propres membres de l’haeresis : chaque hérétique que vous tuez, c’est un de moins à vos portes.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Le <span class=cult>Cultus Carnis</span> n’est pas la seule foi de la ville. Quand Cor Nefandum naît, plusieurs haereses se dressent contre lui, certaines par la violence, d’autres par des moyens plus subtils. Régulièrement, chacune d’elles grandit et s’en prend au Sanctum : une haeresis violente lance des païens contre lui, tandis qu’une haeresis subtile suscite des hérésies contre le culte ou accroît la pression. Les attaquants qui viennent pour le Sanctum sont surtout les propres membres de l’haeresis : chaque hérétique que vous tuez, c’est un de moins à vos portes.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "c93b1c38169320fa": {
+   "s": "<p><span class=window-cult-ordeals-title>Unmask the Heretics</span> reveals more about a haeresis each time it succeeds. The first success lets you cull its members, and the third finds its false altar. The cult window shows how much you have learnt about each haeresis.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p><span class=window-cult-ordeals-title>Démasquer les hérétiques</span> en révèle davantage sur une haeresis à chaque réussite. La première réussite vous permet d’éliminer ses membres, et la troisième découvre son faux autel. La fenêtre du culte indique ce que vous avez appris sur chaque haeresis.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p><span class=window-cult-ordeals-title>Démasquer les hérétiques</span> en révèle davantage sur une haeresis à chaque réussite. La première réussite vous permet d’éliminer ses membres, et la troisième découvre son faux autel. La fenêtre du culte indique ce que vous avez appris sur chaque haeresis.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "ce34aa78075e1545": {
+   "s": "<p><span class=window-cult-ordeals-title>Cull the Heretics</span> marks members of a haeresis in the city. Killing them removes them for good and eases the pressure on the Sanctum.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p><span class=window-cult-ordeals-title>Éliminer les hérétiques</span> désigne des membres d’une haeresis dans la ville. Les tuer les retire définitivement et réduit la pression sur le Sanctum.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p><span class=window-cult-ordeals-title>Éliminer les hérétiques</span> désigne des membres d’une haeresis dans la ville. Les tuer les retire définitivement et réduit la pression sur le Sanctum.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2de96eebc2594b16": {
+   "s": "<p><span class=window-cult-ordeals-title>Raze the False Altar</span> sends you into the sewers under the haeresis's lair. The lair is guarded and has to be cleansed: destroy the altar and kill every defender to wipe the haeresis out and carry its spoils back to the Sanctum. A haeresis also falls when its leader dies. Once fallen, a haeresis is gone for good.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p><span class=window-cult-ordeals-title>Raser le faux autel</span> vous envoie dans les égouts sous le repaire de l’haeresis. Le repaire est gardé et doit être purifié : détruisez l’autel et tuez chaque défenseur pour anéantir l’haeresis et rapporter son butin au Sanctum. Une haeresis tombe aussi quand son chef meurt. Une fois tombée, une haeresis disparaît pour de bon.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p><span class=window-cult-ordeals-title>Raser le faux autel</span> vous envoie dans les égouts sous le repaire de l’haeresis. Le repaire est gardé et doit être purifié : détruisez l’autel et tuez chaque défenseur pour anéantir l’haeresis et rapporter son butin au Sanctum. Une haeresis tombe aussi quand son chef meurt. Une fois tombée, une haeresis disparaît pour de bon.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "578de0badaf3c98b": {
+   "s": "<p>Subtle haereses raise heresies against the cult: profane ordeals shaped by the haeresis's strongest power, which do not count toward the usual limit. Any one of three things ends a heresy: spending power, spending money, or killing the heretics it marks. If it fails, the cult suffers a burden and the haeresis turns on the Sanctum.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>Les haereses subtiles suscitent des hérésies contre le culte : des épreuves profanes façonnées par le pouvoir le plus fort de l’haeresis, qui ne comptent pas dans la limite habituelle. Une seule de ces trois choses suffit à mettre fin à une hérésie : dépenser du pouvoir, dépenser de l’argent ou tuer les hérétiques qu’elle désigne. En cas d’échec, le culte subit un fardeau et l’haeresis se retourne contre le Sanctum.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Les haereses subtiles suscitent des hérésies contre le culte : des épreuves profanes façonnées par le pouvoir le plus fort de l’haeresis, qui ne comptent pas dans la limite habituelle. Une seule de ces trois choses suffit à mettre fin à une hérésie : dépenser du pouvoir, dépenser de l’argent ou tuer les hérétiques qu’elle désigne. En cas d’échec, le culte subit un fardeau et l’haeresis se retourne contre le Sanctum.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"If it fails\" is ambiguous (the heresy as an ordeal, or the player's effort). I chose the neutral « En cas d’échec »."
+  },
+  "d2840ea5b4792681": {
+   "s": "{target:The} shrugs off the stun.",
+   "loc": [
+    "src/ai/CommonLogic.hx"
+   ],
+   "where": "CommonLogic.melee",
+   "field": "fmt",
+   "vars": [
+    "target"
+   ],
+   "kind": "T",
+   "t": "{target:Def} résiste à l’étourdissement.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{target:Def} résiste à l’étourdissement."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "10464c526b16d325": {
+   "s": "The heart of the Sanctum.",
+   "loc": [
+    "src/const/CultBaseConst.hx"
+   ],
+   "where": "CultBaseConst.info",
+   "kind": "N",
+   "t": "Le cœur du Sanctum.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Le cœur du Sanctum."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e42c0bcf36c095bb": {
+   "s": "Manipulators",
+   "loc": [
+    "src/const/CultConst.hx"
+   ],
+   "where": "CultConst.infos",
+   "field": "name",
+   "kind": "N",
+   "t": "Manipulateurs",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Manipulateurs"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "« Manipulators » is a cult-related group name, plural in English. I kept the plural « Manipulateurs » even though stored names are normally singular."
+  },
+  "5b96407d68803448": {
+   "s": "teaching assistant",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "where": "Jobs.initJobTable",
+   "kind": "N",
+   "t": "assistant d’enseignement",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "assistant d’enseignement"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "« assistant d’enseignement » is correct. « assistant pédagogique » may be the more usual term. I left it unchanged."
+  },
+  "75e1bca2e31ed762": {
+   "s": "contracts paralegal",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "where": "Jobs.initJobTable",
+   "kind": "N",
+   "t": "assistant juridique en droit des contrats",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "assistant juridique en droit des contrats"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "119598ca69b4fe9c": {
+   "s": "executive legal secretary",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "where": "Jobs.initJobTable",
+   "kind": "N",
+   "t": "secrétaire juridique de direction",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "secrétaire juridique de direction"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d39c9d7c6e696757": {
+   "s": "police colonel",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "where": "Jobs.initJobTable",
+   "kind": "N",
+   "t": "colonel de police",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "colonel de police"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "65b702c8b51b1694": {
+   "s": "criminal intelligence chief",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "where": "Jobs.initJobTable",
+   "kind": "N",
+   "t": "chef du renseignement criminel",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "chef du renseignement criminel"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e0d34b1e64bd4b8d": {
+   "s": "site security supervisor",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "where": "Jobs.initJobTable",
+   "kind": "N",
+   "t": "superviseur de la sécurité du site",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "superviseur de la sécurité du site"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6599255535f8c6b0": {
+   "s": "covert operations officer",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "where": "Jobs.initJobTable",
+   "kind": "N",
+   "t": "officier des opérations clandestines",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "officier des opérations clandestines"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "51d4ded0cca71d82": {
+   "s": "field agent supervisor",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "where": "Jobs.initJobTable",
+   "kind": "N",
+   "t": "superviseur des agents de terrain",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "superviseur des agents de terrain"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "47f87967414baa6a": {
+   "s": "covert operations director",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "where": "Jobs.initJobTable",
+   "kind": "N",
+   "t": "directeur des opérations clandestines",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "directeur des opérations clandestines"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "de51c0b490fb1289": {
+   "s": "chief of the general staff",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "where": "Jobs.initJobTable",
+   "kind": "N",
+   "t": "chef d’état-major général",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "chef d’état-major général"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b6465a8388ffc68c": {
+   "s": "military intelligence officer",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "where": "Jobs.initJobTable",
+   "kind": "N",
+   "t": "officier du renseignement militaire",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "officier du renseignement militaire"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "1fb23400d6aa1ca8": {
+   "s": "<p>After you evolve the Parthenogenesis improvement, the parasite gains access to the rebirth process. Normally, if it dies, it's game over but if you have the rebirth set up, the parasite will just move on to the \"next life\" with some losses. The first thing you need is to create the ovum object in region mode. It is a process similar to the microhabitat spawning. Go to the nearest sewers, pick a good spot on region map and activate the \"Create ovum\" action. Pick the place carefully because you will need to travel there to change settings and the parasite will be reborn there each time. The ovum itself is not in any danger from the antagonists at the moment and you can only build one.</p>\n\n<p>Once the ovum is created, stepping on its tile will show you the info about its level and what improvements are marked for rebirth. There are two actions available. \"Set improvements\" opens the interface to lock and unlock which of the basic improvements you want to be reborn with. The second action, \"Nurture ovum\", allows you to feed your current host to the ovum, adding points to the next level. Each new level requires more points and there is a maximum ovum level. Different types of hosts will give you different amount of points. In general, the more dangerous the host type is, the more points the ovum will receive.</p>\n\n<p>The rebirth process happens automatically on parasite death. At this point a new parasite will appear on the ovum location. If the parasite dies during a mission, it is reborn at the entrance of the mission area instead and the mission goes on. The ovum level will be reduced by one. If the current ovum level is zero, it is the final death and game over. The basic improvements that were locked will stay with you, the rest will be discarded and you will receive another set of starting improvements. The basic improvements are the ones that can be received when you first open the evolution process in tutorial. All the ones that you've acquired during the gameplay after that will not be discarded. However, there is a large chance that some of them will degrade by one level to a minimum of one. Any evolution points that you've gained over the current improvement level will also be reset.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "<p>Une fois l’amélioration Parthénogenèse acquise, le parasite accède au processus de renaissance. Normalement, si le parasite meurt, la partie est terminée. Si vous avez mis en place la renaissance, il passe simplement à sa « prochaine vie » en subissant quelques pertes. Vous devez d’abord créer l’objet ovum en mode région. Le processus ressemble à la création d’un microhabitat. Rendez-vous dans les égouts les plus proches, choisissez un bon endroit sur la carte de la région et activez l’action « Créer l’ovum ». Choisissez le lieu avec soin, car vous devrez vous y rendre pour modifier les réglages et le parasite y renaîtra à chaque fois. Pour l’instant, l’ovum ne court aucun danger face aux antagonistes, et vous ne pouvez en créer qu’un seul.</p>\n\n<p>Une fois l’ovum créé, marcher sur sa case affiche des informations sur son niveau et sur les améliorations retenues pour la renaissance. Deux actions sont disponibles. « Définir les améliorations » ouvre l’interface qui permet de verrouiller ou de déverrouiller les améliorations de base avec lesquelles vous voulez renaître. La seconde action, « Nourrir l’ovum », vous permet de donner votre hôte actuel en pâture à l’ovum, ce qui ajoute des points pour le niveau suivant. Chaque nouveau niveau demande davantage de points, et le niveau de l’ovum est plafonné. Les différents types d’hôtes rapportent des quantités de points différentes. En général, plus le type d’hôte est dangereux, plus l’ovum reçoit de points.</p>\n\n<p>La renaissance se déclenche automatiquement à la mort du parasite. Un nouveau parasite apparaît alors à l’endroit où se trouve l’ovum. Si le parasite meurt pendant une mission, il renaît plutôt à l’entrée de la zone de mission et la mission continue. Le niveau de l’ovum diminue de un. Si le niveau actuel de l’ovum est de zéro, c’est la mort définitive et la fin de la partie. Les améliorations de base verrouillées restent acquises. Les autres sont abandonnées et vous recevez un nouvel ensemble d’améliorations de départ. Les améliorations de base sont celles que vous pouvez recevoir lorsque vous ouvrez pour la première fois le processus d’évolution dans le tutoriel. Toutes celles que vous avez acquises ensuite au cours de la partie sont conservées. Cependant, il y a de fortes chances que certaines d’entre elles perdent un niveau, sans descendre en dessous du niveau 1. Tous les points d’évolution accumulés au-delà du niveau actuel d’une amélioration sont également remis à zéro.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Une fois l’amélioration Parthénogenèse acquise, le parasite accède au processus de renaissance. Normalement, si le parasite meurt, la partie est terminée. Si vous avez mis en place la renaissance, il passe simplement à sa « prochaine vie » en subissant quelques pertes. Vous devez d’abord créer l’objet ovum en mode région. Le processus ressemble à la création d’un microhabitat. Rendez-vous dans les égouts les plus proches, choisissez un bon endroit sur la carte de la région et activez l’action « Créer l’ovum ». Choisissez le lieu avec soin, car vous devrez vous y rendre pour modifier les réglages et le parasite y renaîtra à chaque fois. Pour l’instant, l’ovum ne court aucun danger face aux antagonistes, et vous ne pouvez en créer qu’un seul.</p>\n\n<p>Une fois l’ovum créé, marcher sur sa case affiche des informations sur son niveau et sur les améliorations retenues pour la renaissance. Deux actions sont disponibles. « Définir les améliorations » ouvre l’interface qui permet de verrouiller ou de déverrouiller les améliorations de base avec lesquelles vous voulez renaître. La seconde action, « Nourrir l’ovum », vous permet de donner votre hôte actuel en pâture à l’ovum, ce qui ajoute des points pour le niveau suivant. Chaque nouveau niveau demande davantage de points, et le niveau de l’ovum est plafonné. Les différents types d’hôtes rapportent des quantités de points différentes. En général, plus le type d’hôte est dangereux, plus l’ovum reçoit de points.</p>\n\n<p>La renaissance se déclenche automatiquement à la mort du parasite. Un nouveau parasite apparaît alors à l’endroit où se trouve l’ovum. Si le parasite meurt pendant une mission, il renaît plutôt à l’entrée de la zone de mission et la mission continue. Le niveau de l’ovum diminue de un. Si le niveau actuel de l’ovum est de zéro, c’est la mort définitive et la fin de la partie. Les améliorations de base verrouillées restent acquises. Les autres sont abandonnées et vous recevez un nouvel ensemble d’améliorations de départ. Les améliorations de base sont celles que vous pouvez recevoir lorsque vous ouvrez pour la première fois le processus d’évolution dans le tutoriel. Toutes celles que vous avez acquises ensuite au cours de la partie sont conservées. Cependant, il y a de fortes chances que certaines d’entre elles perdent un niveau, sans descendre en dessous du niveau 1. Tous les points d’évolution accumulés au-delà du niveau actuel d’une amélioration sont également remis à zéro.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The action names « Créer l’ovum », « Définir les améliorations » and « Nourrir l’ovum » must match the translated action labels in the game. Check them against the strings for those actions."
+  },
+  "4b8051d0c433f5f7": {
+   "s": "The Group is a government conspiracy dedicated to protecting the ordinary citizens from all sorts of unconventional threats: extraterrestrial, paranormal, Mythos, etc. The main game parameter of the Group is \"priority\". That is the priority of parasite threat. Since there are a lot of other threats that the Group has to deal with and its resources are limited (contrary to popular belief), the priority is low at start. Right from the beginning of the game some of the player's actions will raise the priority. The examples of such actions are: someone sees the parasite and alerts the police, body with anomalies was found or the former host runs away and tells everybody that they were possessed by an alien creature. The severity of each action is different but the priority rises. While your cult is busy with one of its missions, the Group hears only half of it, and nothing at all while the cult raids a rival's base or defends its own Sanctum. Beating a Group team raises the priority too.",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "Le Groupe est une conspiration gouvernementale qui protège les citoyens ordinaires contre toutes sortes de menaces non conventionnelles : extraterrestres, paranormales, liées au Mythe, etc. Le principal paramètre de jeu du Groupe est la « priorité », c’est-à-dire la priorité accordée à la menace parasite. Le Groupe doit faire face à bien d’autres menaces et ses ressources sont limitées (contrairement à la croyance populaire). La priorité est donc faible au départ. Dès le début de la partie, certaines de vos actions font monter la priorité. Par exemple : quelqu’un voit le parasite et prévient la police, un corps présentant des anomalies est découvert, ou un ancien hôte s’enfuit et raconte à tout le monde qu’il a été possédé par une créature extraterrestre. La gravité de chaque action varie, mais la priorité augmente. Tant que votre culte est occupé par l’une de ses missions, le Groupe n’en a vent qu’à moitié. Il n’en sait rien du tout lorsque le culte attaque la base d’un rival ou défend son propre Sanctum. Vaincre une équipe du Groupe fait aussi monter la priorité.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Le Groupe est une conspiration gouvernementale qui protège les citoyens ordinaires contre toutes sortes de menaces non conventionnelles : extraterrestres, paranormales, liées au Mythe, etc. Le principal paramètre de jeu du Groupe est la « priorité », c’est-à-dire la priorité accordée à la menace parasite. Le Groupe doit faire face à bien d’autres menaces et ses ressources sont limitées (contrairement à la croyance populaire). La priorité est donc faible au départ. Dès le début de la partie, certaines de vos actions font monter la priorité. Par exemple : quelqu’un voit le parasite et prévient la police, un corps présentant des anomalies est découvert, ou un ancien hôte s’enfuit et raconte à tout le monde qu’il a été possédé par une créature extraterrestre. La gravité de chaque action varie, mais la priorité augmente toujours. Tant que votre culte est occupé par l’une de ses missions, le Groupe n’en a vent qu’à moitié. Il n’en sait rien du tout lorsque le culte attaque la base d’un rival ou défend son propre Sanctum. Vaincre une équipe du Groupe fait aussi monter la priorité."
+    },
+    {
+     "pass": 2,
+     "t": "Le Groupe est une conspiration gouvernementale qui protège les citoyens ordinaires contre toutes sortes de menaces non conventionnelles : extraterrestres, paranormales, liées au Mythe, etc. Le principal paramètre de jeu du Groupe est la « priorité », c’est-à-dire la priorité accordée à la menace parasite. Le Groupe doit faire face à bien d’autres menaces et ses ressources sont limitées (contrairement à la croyance populaire). La priorité est donc faible au départ. Dès le début de la partie, certaines de vos actions font monter la priorité. Par exemple : quelqu’un voit le parasite et prévient la police, un corps présentant des anomalies est découvert, ou un ancien hôte s’enfuit et raconte à tout le monde qu’il a été possédé par une créature extraterrestre. La gravité de chaque action varie, mais la priorité augmente. Tant que votre culte est occupé par l’une de ses missions, le Groupe n’en a vent qu’à moitié. Il n’en sait rien du tout lorsque le culte attaque la base d’un rival ou défend son propre Sanctum. Vaincre une équipe du Groupe fait aussi monter la priorité."
+    }
+   ],
+   "doubt": "« the Group hears only half of it » means the priority increase is halved. I rendered it as « n’en a vent qu’à moitié ». « Mythos » became « le Mythe », the usual French name for the Lovecraft mythos."
+  },
+  "5420fb012cf2f296": {
+   "s": "<p>Once Metamorphosis takes the cult into its second form, these limits rise to 15 members in all, five of them at level 2 and two at level 3.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>Une fois que la Métamorphose a fait passer le culte à sa seconde forme, ces limites passent à 15 membres au total, dont cinq de niveau 2 et deux de niveau 3.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Une fois que la Métamorphose a fait passer le culte à sa seconde forme, ces limites passent à 15 membres au total, dont cinq de niveau 2 et deux de niveau 3.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6802718b1b44491b": {
+   "s": "<p><span class=window-cult-ordeals-title>Metamorphosis, Phase I</span> and <span class=window-cult-ordeals-title>Metamorphosis, Phase II</span> use your level 3 member to take the cult into its second form and grow its Sanctum.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p><span class=window-cult-ordeals-title>Métamorphose, phase I</span> et <span class=window-cult-ordeals-title>Métamorphose, phase II</span> font appel à votre membre de niveau 3 pour faire passer le culte à sa seconde forme et faire croître son Sanctum.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p><span class=window-cult-ordeals-title>Métamorphose, phase I</span> et <span class=window-cult-ordeals-title>Métamorphose, phase II</span> font appel à votre membre de niveau 3 pour faire passer le culte à sa seconde forme et faire croître son Sanctum.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "62f9e1bba25c0a80": {
+   "s": "<p><span class=window-cult-ordeals-title>Reap the Unwary</span> sends two level 1 members to gather 4 bodies for the Cadaverum of the Sanctum. Costs 100,000 money or 2 power in each of two types. See the Sanctum Carnis article.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p><span class=window-cult-ordeals-title>Moissonner les imprudents</span> envoie deux membres de niveau 1 rassembler 4 corps pour le Cadaverum du Sanctum. Coûte 100 000 en argent ou 2 de pouvoir dans chacun de deux types. Consultez l’article Sanctum Carnis.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p><span class=window-cult-ordeals-title>Moissonner les imprudents</span> envoie deux membres de niveau 1 rassembler 4 corps pour le Cadaverum du Sanctum. Coûte 100 000 d’argent ou 2 de pouvoir dans chacun de deux types. Consultez l’article Sanctum Carnis.</p>"
+    },
+    {
+     "pass": 2,
+     "t": "<p><span class=window-cult-ordeals-title>Moissonner les imprudents</span> envoie deux membres de niveau 1 rassembler 4 corps pour le Cadaverum du Sanctum. Coûte 100 000 en argent ou 2 de pouvoir dans chacun de deux types. Consultez l’article Sanctum Carnis.</p>"
+    }
+   ]
+  },
+  "2299f863e8a4d0ac": {
+   "s": "<p><span class=window-cult-ordeals-title>Unmask the Heretics</span>, <span class=window-cult-ordeals-title>Cull the Heretics</span> and <span class=window-cult-ordeals-title>Raze the False Altar</span> are the ordeals against the haereses. Unmasking needs 2 members and costs 2 power of one type or 40,000 money, a cull needs 2 members, and razing needs no members, only the raid itself. See the Haereses article.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p><span class=window-cult-ordeals-title>Démasquer les hérétiques</span>, <span class=window-cult-ordeals-title>Décimer les hérétiques</span> et <span class=window-cult-ordeals-title>Raser le faux autel</span> sont les épreuves dirigées contre les haereses. Démasquer demande 2 membres et coûte 2 de pouvoir d’un même type ou 40 000 en argent. Décimer demande 2 membres. Raser ne demande aucun membre, seulement le raid lui-même. Consultez l’article Haereses.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p><span class=window-cult-ordeals-title>Démasquer les hérétiques</span>, <span class=window-cult-ordeals-title>Décimer les hérétiques</span> et <span class=window-cult-ordeals-title>Raser le faux autel</span> sont les épreuves dirigées contre les haereses. Démasquer demande 2 membres et coûte 2 de pouvoir d’un même type ou 40 000 d’argent. Décimer demande 2 membres. Raser ne demande aucun membre, seulement le raid lui-même. Consultez l’article Haereses.</p>"
+    },
+    {
+     "pass": 2,
+     "t": "<p><span class=window-cult-ordeals-title>Démasquer les hérétiques</span>, <span class=window-cult-ordeals-title>Décimer les hérétiques</span> et <span class=window-cult-ordeals-title>Raser le faux autel</span> sont les épreuves dirigées contre les haereses. Démasquer demande 2 membres et coûte 2 de pouvoir d’un même type ou 40 000 en argent. Décimer demande 2 membres. Raser ne demande aucun membre, seulement le raid lui-même. Consultez l’article Haereses.</p>"
+    }
+   ]
+  },
+  "d0fc69743f8a0aed": {
+   "s": "<p>Once the cult has its Sanctum, two more kinds of profane ordeal appear. <span class=window-cult-ordeals-title>Defend Cor Nefandum</span> begins when heretics or a Group team attack the Sanctum (see the Sanctum Carnis article). Heresies are raised by the haereses and do not count toward the limit above, and any one payment or the mission ends them (see the Haereses article).</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>Une fois que le culte possède son Sanctum, deux nouveaux types d’épreuve profane apparaissent. <span class=window-cult-ordeals-title>Défendre Cor Nefandum</span> commence lorsque des hérétiques ou une équipe du Groupe attaquent le Sanctum (voir l’article Sanctum Carnis). Les hérésies sont suscitées par les haereses et ne comptent pas dans la limite ci-dessus. Un seul paiement, quel qu’il soit, ou la mission y met fin (voir l’article Haereses).</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Une fois que le culte possède son Sanctum, deux nouveaux types d’épreuve profane apparaissent. <span class=window-cult-ordeals-title>Défendre Cor Nefandum</span> commence lorsque des hérétiques ou une équipe du Groupe attaquent le Sanctum (voir l’article Sanctum Carnis). Les hérésies sont suscitées par les haereses et ne comptent pas dans la limite ci-dessus. Un seul paiement, quel qu’il soit, ou la mission y met fin (voir l’article Haereses).</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "16cfb4609751e0ae": {
+   "s": "Sanctum Carnis",
+   "loc": [
+    "src/const/PediaConst.hx",
+    "src/ui/Cult.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "name",
+   "kind": "T",
+   "t": "Sanctum Carnis",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Sanctum Carnis"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b71f112e640bb5f3": {
+   "s": "<p>When Metamorphosis is complete, the cult grows its <span class=cult>Sanctum Carnis</span> in the habitat where the ritual was channelled. At its centre beats <span class=cult>Cor Nefandum</span>, the Forbidden Heart. If the heart is destroyed, all is lost. A stronger heart lets the Sanctum hoard more, but it also draws more attention.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "<p>Une fois la Métamorphose achevée, le culte fait croître son <span class=cult>Sanctum Carnis</span> dans l’habitat où le rituel a été canalisé. En son centre bat <span class=cult>Cor Nefandum</span>, le Cœur interdit. Si le cœur est détruit, tout est perdu. Un cœur plus fort permet au Sanctum d’amasser davantage, mais il attire aussi davantage l’attention.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Une fois la Métamorphose achevée, le culte fait croître son <span class=cult>Sanctum Carnis</span> dans l’habitat où le rituel a été canalisé. En son centre bat <span class=cult>Cor Nefandum</span>, le Cœur interdit. Si le cœur est détruit, tout est perdu. Un cœur plus fort permet au Sanctum d’amasser davantage, mais il attire aussi davantage l’attention.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "4f00bd69ab62ad4c": {
+   "s": "<p>The Sanctum is shaped through Forma, opened with the F key while you stand in its habitat, though not while it is under attack. In Forma you pick an organ or a custos, turn it, and grow it on free floor. Picking an organ that is already there opens its tend menu: upgrade, repair, and whatever else that organ can do.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>Le Sanctum se façonne dans Forma. Vous l’ouvrez avec la touche F lorsque vous vous trouvez dans son habitat, sauf quand il est attaqué. Dans Forma, vous choisissez un organe ou un custos, vous l’orientez et vous le faites croître sur un sol libre. Choisir un organe déjà présent ouvre son menu d’entretien : améliorer, réparer, et tout ce que cet organe sait faire d’autre.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Le Sanctum se façonne dans Forma. Vous l’ouvrez avec la touche F lorsque vous vous trouvez dans son habitat, sauf quand il est attaqué. Dans Forma, vous choisissez un organe ou un custos, vous l’orientez et vous le faites croître sur un sol libre. Choisir un organe déjà présent ouvre son menu d’entretien : améliorer, réparer, et tout ce que cet organe sait faire d’autre.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 168,
-  "input": 1821039,
-  "output": 570460
+  "calls": 175,
+  "input": 1895829,
+  "output": 597707
  }
 }

@@ -287,6 +287,10 @@
   "g": "m",
   "s": "sang"
  },
+ "blood-fed": {
+  "g": "m",
+  "s": "gorgé de sang"
+ },
  "body": {
   "g": "m",
   "s": "corps"
@@ -954,6 +958,11 @@
   "s": "avocat en droit des contrats",
   "fs": "avocate en droit des contrats"
  },
+ "contracts paralegal": {
+  "g": "m",
+  "s": "assistant juridique en droit des contrats",
+  "fs": "assistante juridique en droit des contrats"
+ },
  "convent director": {
   "g": "m",
   "s": "directeur du couvent",
@@ -1033,6 +1042,16 @@
   "s": "gigolo",
   "fs": "courtisane"
  },
+ "covert operations director": {
+  "g": "m",
+  "s": "directeur des opérations clandestines",
+  "fs": "directrice des opérations clandestines"
+ },
+ "covert operations officer": {
+  "g": "m",
+  "s": "officier des opérations clandestines",
+  "fs": "officière des opérations clandestines"
+ },
  "covert operative": {
   "g": "m",
   "s": "agent clandestin",
@@ -1087,6 +1106,11 @@
   "g": "m",
   "s": "technicien de scène de crime",
   "fs": "technicienne de scène de crime"
+ },
+ "criminal intelligence chief": {
+  "g": "m",
+  "s": "chef du renseignement criminel",
+  "fs": "cheffe du renseignement criminel"
  },
  "criminal mastermind": {
   "g": "m",
@@ -1438,6 +1462,11 @@
   "s": "directeur exécutif",
   "fs": "directrice exécutive"
  },
+ "executive legal secretary": {
+  "g": "m",
+  "s": "secrétaire juridique de direction",
+  "fs": "secrétaire juridique de direction"
+ },
  "executive officer": {
   "g": "m",
   "s": "commandant en second",
@@ -1477,6 +1506,10 @@
   "g": "m",
   "s": "tuteur pédagogique",
   "fs": "tutrice pédagogique"
+ },
+ "false altar": {
+  "g": "m",
+  "s": "faux autel"
  },
  "family caretaker": {
   "g": "m",
@@ -1521,6 +1554,11 @@
   "g": "m",
   "s": "agent de terrain",
   "fs": "agente de terrain"
+ },
+ "field agent supervisor": {
+  "g": "m",
+  "s": "superviseur des agents de terrain",
+  "fs": "superviseuse des agents de terrain"
  },
  "field commander": {
   "g": "m",
@@ -1860,6 +1898,14 @@
   "g": "m",
   "s": "agent d’assistance",
   "fs": "agente d’assistance"
+ },
+ "heretic snare": {
+  "g": "m",
+  "s": "piège hérétique"
+ },
+ "heretic ward": {
+  "g": "f",
+  "s": "égide hérétique"
  },
  "heritage archivist": {
   "g": "m",
@@ -2401,6 +2447,11 @@
   "s": "microbiologiste",
   "fs": "microbiologiste"
  },
+ "military intelligence officer": {
+  "g": "m",
+  "s": "officier du renseignement militaire",
+  "fs": "officière du renseignement militaire"
+ },
  "military strategist": {
   "g": "m",
   "s": "stratège militaire",
@@ -2657,6 +2708,10 @@
   "s": "préparateur de commandes",
   "fs": "préparatrice de commandes"
  },
+ "organ": {
+  "g": "m",
+  "s": "organe"
+ },
  "organizer": {
   "g": "m",
   "s": "agenda"
@@ -2823,6 +2878,11 @@
   "g": "m",
   "s": "chef de la police",
   "fs": "cheffe de la police"
+ },
+ "police colonel": {
+  "g": "m",
+  "s": "colonel de police",
+  "fs": "colonelle de police"
  },
  "police officer": {
   "g": "m",
@@ -3392,6 +3452,11 @@
   "s": "chef de chantier",
   "fs": "cheffe de chantier"
  },
+ "site security supervisor": {
+  "g": "m",
+  "s": "superviseur de la sécurité du site",
+  "fs": "superviseuse de la sécurité du site"
+ },
  "site supervisor": {
   "g": "m",
   "s": "chef de chantier",
@@ -3401,6 +3466,10 @@
   "g": "m",
   "s": "steward",
   "fs": "hôtesse"
+ },
+ "sleep": {
+  "g": "m",
+  "s": "sommeil"
  },
  "slime": {
   "g": "m",
@@ -3720,6 +3789,11 @@
   "g": "m",
   "s": "aide-enseignant",
   "fs": "aide-enseignante"
+ },
+ "teaching assistant": {
+  "g": "m",
+  "s": "assistant d’enseignement",
+  "fs": "assistante d’enseignement"
  },
  "team leader": {
   "g": "m",

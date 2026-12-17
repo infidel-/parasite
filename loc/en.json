@@ -13001,7 +13001,7 @@
    "field": "name"
   },
   {
-   "s": "The Group is a government conspiracy dedicated to protecting the ordinary citizens from all sorts of unconventional threats: extraterrestrial, paranormal, Mythos, etc. The main game parameter of the Group is \"priority\". That is the priority of parasite threat. Since there are a lot of other threats that the Group has to deal with and its resources are limited (contrary to popular belief), the priority is low at start. Right from the beginning of the game some of the player's actions will raise the priority. The examples of such actions are: someone sees the parasite and alerts the police, body with anomalies was found or the former host runs away and tells everybody that they were possessed by an alien creature. The severity of each action is different but the priority rises.",
+   "s": "The Group is a government conspiracy dedicated to protecting the ordinary citizens from all sorts of unconventional threats: extraterrestrial, paranormal, Mythos, etc. The main game parameter of the Group is \"priority\". That is the priority of parasite threat. Since there are a lot of other threats that the Group has to deal with and its resources are limited (contrary to popular belief), the priority is low at start. Right from the beginning of the game some of the player's actions will raise the priority. The examples of such actions are: someone sees the parasite and alerts the police, body with anomalies was found or the former host runs away and tells everybody that they were possessed by an alien creature. The severity of each action is different but the priority rises. While your cult is busy with one of its missions, the Group hears only half of it, and nothing at all while the cult raids a rival's base or defends its own Sanctum. Beating a Group team raises the priority too.",
    "kind": "T",
    "loc": [
     "src/const/PediaConst.hx"
@@ -13588,7 +13588,7 @@
    "where": "PediaConst.builtinContents"
   },
   {
-   "s": "<p>Four organs defend the Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> is a wall of ribs that blocks movement and sight. <span class=window-cult-ordeals-title>Porta Costarum</span> grows over a wall: your own walk through, while foes who step in are bitten and bleed. <span class=window-cult-ordeals-title>Turris Spinarum</span> fires down the line it faces and can be turned from its tend menu. <span class=window-cult-ordeals-title>Tardans</span> is a pool of grasping hands that slows foes down. Gates and pools wear down a little every time they bite.</p>",
+   "s": "<p>Four organs defend the Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> is a wall of ribs that blocks movement and sight. <span class=window-cult-ordeals-title>Porta Costarum</span> grows over a wall: your own walk through, while foes who step in are bitten and bleed. <span class=window-cult-ordeals-title>Turris Spinarum</span> fires down the line it faces and can be turned from its tend menu; from level 2 its spines pass through half of worn armor. <span class=window-cult-ordeals-title>Tardans</span> is a pool of grasping hands that slows foes down. Gates and pools wear down a little every time they bite.</p>",
    "kind": "T",
    "loc": [
     "src/const/PediaConst.hx"
@@ -13674,7 +13674,7 @@
    "field": "name"
   },
   {
-   "s": "<p>Cultus Carnis is not the only faith in the city. When Cor Nefandum is born, multiple <span class=cult>haereses</span> rise against it, some work through violence and some through subtler means. Every so often each of them grows and moves against the Sanctum: a violent haeresis drives heathens at it, while a subtle one raises heresies against the cult or adds to the pressure. The attackers that come for the Sanctum are mostly the haeresis's own members, so every heretic you kill is one fewer at your gates.</p>",
+   "s": "<p><span class=cult>Cultus Carnis</span> is not the only faith in the city. When Cor Nefandum is born, multiple haereses rise against it, some work through violence and some through subtler means. Every so often each of them grows and moves against the Sanctum: a violent haeresis drives heathens at it, while a subtle one raises heresies against the cult or adds to the pressure. The attackers that come for the Sanctum are mostly the haeresis's own members, so every heretic you kill is one fewer at your gates.</p>",
    "kind": "T",
    "loc": [
     "src/const/PediaConst.hx"
