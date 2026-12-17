@@ -113,7 +113,7 @@ class SoundConst
       {
         text: T('*HRMM*'),
         kind: 'bark',
-        file: 'firmus-hrmm',
+        file: 'custos/firmus-hrmm',
         radius: 2,
         alertness: 5,
         params: null
@@ -121,7 +121,7 @@ class SoundConst
       {
         text: T('*HURR*'),
         kind: 'bark',
-        file: 'firmus-hurr',
+        file: 'custos/firmus-hurr',
         radius: 2,
         alertness: 5,
         params: null
@@ -129,7 +129,7 @@ class SoundConst
       {
         text: T('*HRRGH*'),
         kind: 'bark',
-        file: 'firmus-hrrgh',
+        file: 'custos/firmus-hrrgh',
         radius: 3,
         alertness: 5,
         params: null
@@ -139,7 +139,7 @@ class SoundConst
       {
         text: T('*HRMM*'),
         kind: 'bark',
-        file: 'firmus-hrmm',
+        file: 'custos/firmus-hrmm',
         radius: 2,
         alertness: 5,
         params: { minAlertness: 25 }
@@ -149,7 +149,7 @@ class SoundConst
       {
         text: T('*HURR*'),
         kind: 'bark',
-        file: 'firmus-hurr',
+        file: 'custos/firmus-hurr',
         radius: 5,
         alertness: 10,
         params: null
@@ -159,7 +159,7 @@ class SoundConst
       {
         text: T('*hrmm*'),
         kind: 'bark',
-        file: 'firmus-hrmm',
+        file: 'custos/firmus-hrmm',
         radius: 2,
         alertness: 3,
         params: null
@@ -167,7 +167,7 @@ class SoundConst
       {
         text: T('*hurr*'),
         kind: 'bark',
-        file: 'firmus-hurr',
+        file: 'custos/firmus-hurr',
         radius: 2,
         alertness: 3,
         params: null
@@ -177,7 +177,7 @@ class SoundConst
       {
         text: T('*hrrgh*'),
         kind: 'bark',
-        file: 'firmus-die',
+        file: 'custos/firmus-die',
         radius: 2,
         alertness: 3,
         params: null
@@ -191,7 +191,7 @@ class SoundConst
       {
         text: T('*CHUMP*'),
         kind: 'bark',
-        file: 'mordax-chump',
+        file: 'custos/mordax-chump',
         radius: 2,
         alertness: 5,
         params: null
@@ -199,7 +199,7 @@ class SoundConst
       {
         text: T('*CHORR*'),
         kind: 'bark',
-        file: 'mordax-chorr',
+        file: 'custos/mordax-chorr',
         radius: 2,
         alertness: 5,
         params: null
@@ -207,7 +207,7 @@ class SoundConst
       {
         text: T('*CHOMP*'),
         kind: 'bark',
-        file: 'mordax-chomp',
+        file: 'custos/mordax-chomp',
         radius: 3,
         alertness: 5,
         params: null
@@ -217,7 +217,7 @@ class SoundConst
       {
         text: T('*CHORR*'),
         kind: 'bark',
-        file: 'mordax-chorr',
+        file: 'custos/mordax-chorr',
         radius: 2,
         alertness: 5,
         params: { minAlertness: 25 }
@@ -227,7 +227,7 @@ class SoundConst
       {
         text: T('*CHOMP*'),
         kind: 'bark',
-        file: 'mordax-chomp',
+        file: 'custos/mordax-chomp',
         radius: 5,
         alertness: 10,
         params: null
@@ -237,7 +237,7 @@ class SoundConst
       {
         text: T('*chump*'),
         kind: 'bark',
-        file: 'mordax-chump',
+        file: 'custos/mordax-chump',
         radius: 2,
         alertness: 3,
         params: null
@@ -245,7 +245,7 @@ class SoundConst
       {
         text: T('*chorr*'),
         kind: 'bark',
-        file: 'mordax-chorr',
+        file: 'custos/mordax-chorr',
         radius: 2,
         alertness: 3,
         params: null
@@ -255,7 +255,7 @@ class SoundConst
       {
         text: T('*chorr*'),
         kind: 'bark',
-        file: 'mordax-die',
+        file: 'custos/mordax-die',
         radius: 2,
         alertness: 3,
         params: null

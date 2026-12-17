@@ -4151,6 +4151,257 @@
       "last_outputs": [
         "cult/grow1.mp3"
       ]
+    },
+    "custos/firmus-hrmm": {
+      "area": "custos",
+      "loop": false,
+      "variants": [
+        {
+          "file": "custos/firmus-hrmm-elevenlabs1.wav",
+          "model": "elevenlabs",
+          "endpoint": "fal-ai/elevenlabs/sound-effects/v2",
+          "prompt": "a huge lumbering beast's deep closed-mouth grunt, a low resonant hrmm rumbling from a massive chest, single event, no words, inside an organic cave, realistic close creature sound effect, no music",
+          "duration": 1.2,
+          "seed": null,
+          "cost": 0.0024,
+          "native_loop": false,
+          "generated": "2026-12-17T23:08",
+          "bakeoff": "bake-off 2026-12-17: elevenlabs/sonilo/cassette (+ clean re-rolls), losers in sounds-src/unused/custos"
+        }
+      ],
+      "last_converted": "2026-12-17T23:28:49",
+      "last_sig": "-26/128k/False/500/hp40x2",
+      "last_outputs": [
+        "custos/firmus-hrmm1.mp3"
+      ]
+    },
+    "custos/firmus-hurr": {
+      "area": "custos",
+      "loop": false,
+      "variants": [
+        {
+          "file": "custos/firmus-hurr-elevenlabs1.wav",
+          "model": "elevenlabs",
+          "endpoint": "fal-ai/elevenlabs/sound-effects/v2",
+          "prompt": "a huge lumbering beast's deep throaty warning growl, a short rolling hurr from a massive chest, single event, no words, inside an organic cave, clean realistic close creature sound effect, no distortion, no music",
+          "duration": 1.2,
+          "seed": null,
+          "cost": 0.0024,
+          "native_loop": false,
+          "generated": "2026-12-17T23:14",
+          "bakeoff": "bake-off 2026-12-17: elevenlabs/sonilo/cassette (+ clean re-rolls), losers in sounds-src/unused/custos"
+        }
+      ],
+      "last_converted": "2026-12-17T23:28:50",
+      "last_sig": "-26/128k/False/500/hp40x2",
+      "last_outputs": [
+        "custos/firmus-hurr1.mp3"
+      ]
+    },
+    "custos/firmus-hrrgh": {
+      "area": "custos",
+      "loop": false,
+      "variants": [
+        {
+          "file": "custos/firmus-hrrgh-elevenlabs1.wav",
+          "model": "elevenlabs",
+          "endpoint": "fal-ai/elevenlabs/sound-effects/v2",
+          "prompt": "a huge lumbering beast taking a heavy blow: a strained deep pained roar-groan, hrrgh, from a massive chest, single event, no words, inside an organic cave, realistic close creature sound effect, no music",
+          "duration": 1.5,
+          "seed": null,
+          "cost": 0.003,
+          "native_loop": false,
+          "generated": "2026-12-17T23:10",
+          "bakeoff": "bake-off 2026-12-17: elevenlabs/sonilo/cassette (+ clean re-rolls), losers in sounds-src/unused/custos"
+        }
+      ],
+      "last_converted": "2026-12-17T23:28:50",
+      "last_sig": "-26/128k/False/500/hp40x2",
+      "last_outputs": [
+        "custos/firmus-hrrgh1.mp3"
+      ]
+    },
+    "custos/firmus-die": {
+      "area": "custos",
+      "loop": false,
+      "lufs": -24,
+      "variants": [
+        {
+          "file": "custos/firmus-die-sonilo1.wav",
+          "model": "sonilo",
+          "endpoint": "sonilo/v1.1/text-to-sound-effects",
+          "prompt": "a huge lumbering beast dying: a long deep gurgling groan fading out as its heavy body slumps to the ground with a dull thud, single event, no words, inside an organic cave, realistic close creature sound effect, no music",
+          "duration": 2.5,
+          "seed": null,
+          "cost": 0.0045,
+          "native_loop": false,
+          "generated": "2026-12-17T23:11",
+          "bakeoff": "bake-off 2026-12-17: elevenlabs/sonilo/cassette (+ clean re-rolls), losers in sounds-src/unused/custos"
+        }
+      ],
+      "last_converted": "2026-12-17T23:28:51",
+      "last_sig": "-24/128k/False/500/hp40x2",
+      "last_outputs": [
+        "custos/firmus-die1.mp3"
+      ]
+    },
+    "custos/mordax-chump": {
+      "area": "custos",
+      "loop": false,
+      "variants": [
+        {
+          "file": "custos/mordax-chump-sonilo1.wav",
+          "model": "sonilo",
+          "endpoint": "sonilo/v1.1/text-to-sound-effects",
+          "prompt": "a savage toothy beast snapping its jaws shut with a heavy wet chump, single event, no words, inside an organic cave, realistic close creature sound effect, no music",
+          "duration": 1,
+          "seed": null,
+          "cost": 0.0018,
+          "native_loop": false,
+          "generated": "2026-12-17T23:11",
+          "bakeoff": "bake-off 2026-12-17: elevenlabs/sonilo/cassette (+ clean re-rolls), losers in sounds-src/unused/custos"
+        },
+        {
+          "file": "custos/mordax-chump-sonilo2.wav",
+          "model": "sonilo",
+          "endpoint": "sonilo/v1.1/text-to-sound-effects",
+          "prompt": "a savage toothy beast snapping its big jaws shut with a heavy wet chump and a short snort, single event, no words, inside an organic cave, clean realistic close creature sound effect, no distortion, no music",
+          "duration": 1,
+          "seed": null,
+          "cost": 0.0018,
+          "native_loop": false,
+          "generated": "2026-12-17T23:14",
+          "bakeoff": "bake-off 2026-12-17: elevenlabs/sonilo/cassette (+ clean re-rolls), losers in sounds-src/unused/custos"
+        }
+      ],
+      "last_converted": "2026-12-17T23:28:52",
+      "last_sig": "-26/128k/False/500/hp40x2",
+      "last_outputs": [
+        "custos/mordax-chump1.mp3",
+        "custos/mordax-chump2.mp3"
+      ]
+    },
+    "custos/mordax-chorr": {
+      "area": "custos",
+      "loop": false,
+      "variants": [
+        {
+          "file": "custos/mordax-chorr-elevenlabs1.wav",
+          "model": "elevenlabs",
+          "endpoint": "fal-ai/elevenlabs/sound-effects/v2",
+          "prompt": "a savage toothy beast's wet throaty gurgling snarl, a short rattling chorr deep in its throat, single event, no words, inside an organic cave, realistic close creature sound effect, no music",
+          "duration": 1.2,
+          "seed": null,
+          "cost": 0.0024,
+          "native_loop": false,
+          "generated": "2026-12-17T23:11",
+          "bakeoff": "bake-off 2026-12-17: elevenlabs/sonilo/cassette (+ clean re-rolls), losers in sounds-src/unused/custos"
+        },
+        {
+          "file": "custos/mordax-chorr-sonilo1.wav",
+          "model": "sonilo",
+          "endpoint": "sonilo/v1.1/text-to-sound-effects",
+          "prompt": "a savage toothy beast's wet throaty gurgling snarl, a short rattling chorr deep in its throat, single event, no words, inside an organic cave, realistic close creature sound effect, no music",
+          "duration": 1.2,
+          "seed": null,
+          "cost": 0.00216,
+          "native_loop": false,
+          "generated": "2026-12-17T23:12",
+          "bakeoff": "bake-off 2026-12-17: elevenlabs/sonilo/cassette (+ clean re-rolls), losers in sounds-src/unused/custos"
+        }
+      ],
+      "last_converted": "2026-12-17T23:28:53",
+      "last_sig": "-26/128k/False/500/hp40x2",
+      "last_outputs": [
+        "custos/mordax-chorr1.mp3",
+        "custos/mordax-chorr2.mp3"
+      ]
+    },
+    "custos/mordax-chomp": {
+      "area": "custos",
+      "loop": false,
+      "variants": [
+        {
+          "file": "custos/mordax-chomp-elevenlabs1.wav",
+          "model": "elevenlabs",
+          "endpoint": "fal-ai/elevenlabs/sound-effects/v2",
+          "prompt": "a savage toothy beast's vicious bite, its jaws clamping shut with a loud wet crunching chomp, single event, no words, inside an organic cave, realistic close creature sound effect, no music",
+          "duration": 1,
+          "seed": null,
+          "cost": 0.002,
+          "native_loop": false,
+          "generated": "2026-12-17T23:12",
+          "bakeoff": "bake-off 2026-12-17: elevenlabs/sonilo/cassette (+ clean re-rolls), losers in sounds-src/unused/custos"
+        },
+        {
+          "file": "custos/mordax-chomp-elevenlabs2.wav",
+          "model": "elevenlabs",
+          "endpoint": "fal-ai/elevenlabs/sound-effects/v2",
+          "prompt": "a savage toothy beast's vicious bite, its jaws clamping shut with a loud wet crunching chomp, single event, no words, inside an organic cave, realistic close creature sound effect, no music",
+          "duration": 1,
+          "seed": null,
+          "cost": 0.002,
+          "native_loop": false,
+          "generated": "2026-12-17T23:27",
+          "bakeoff": "bake-off 2026-12-17: elevenlabs/sonilo/cassette (+ clean re-rolls), losers in sounds-src/unused/custos"
+        },
+        {
+          "file": "custos/mordax-chomp-elevenlabs3.wav",
+          "model": "elevenlabs",
+          "endpoint": "fal-ai/elevenlabs/sound-effects/v2",
+          "prompt": "a savage toothy beast's vicious bite, its jaws clamping shut with a loud wet crunching chomp, single event, no words, inside an organic cave, realistic close creature sound effect, no music",
+          "duration": 1,
+          "seed": null,
+          "cost": 0.002,
+          "native_loop": false,
+          "generated": "2026-12-17T23:27",
+          "bakeoff": "bake-off 2026-12-17: elevenlabs/sonilo/cassette (+ clean re-rolls), losers in sounds-src/unused/custos"
+        }
+      ],
+      "last_converted": "2026-12-17T23:28:54",
+      "last_sig": "-26/128k/False/500/hp40x2",
+      "last_outputs": [
+        "custos/mordax-chomp1.mp3",
+        "custos/mordax-chomp2.mp3",
+        "custos/mordax-chomp3.mp3"
+      ]
+    },
+    "custos/mordax-die": {
+      "area": "custos",
+      "loop": false,
+      "lufs": -24,
+      "variants": [
+        {
+          "file": "custos/mordax-die-elevenlabs1.wav",
+          "model": "elevenlabs",
+          "endpoint": "fal-ai/elevenlabs/sound-effects/v2",
+          "prompt": "a savage toothy beast dying: a choked rattling shriek collapsing into a wet gurgle and silence, single event, no words, inside an organic cave, realistic close creature sound effect, no music",
+          "duration": 2,
+          "seed": null,
+          "cost": 0.004,
+          "native_loop": false,
+          "generated": "2026-12-17T23:13",
+          "bakeoff": "bake-off 2026-12-17: elevenlabs/sonilo/cassette (+ clean re-rolls), losers in sounds-src/unused/custos"
+        },
+        {
+          "file": "custos/mordax-die-elevenlabs2.wav",
+          "model": "elevenlabs",
+          "endpoint": "fal-ai/elevenlabs/sound-effects/v2",
+          "prompt": "a savage toothy beast dying: a choked rattling shriek collapsing into a wet gurgle and silence, single event, no words, inside an organic cave, clean realistic close creature sound effect, no distortion, no music",
+          "duration": 2,
+          "seed": null,
+          "cost": 0.004,
+          "native_loop": false,
+          "generated": "2026-12-17T23:15",
+          "bakeoff": "bake-off 2026-12-17: elevenlabs/sonilo/cassette (+ clean re-rolls), losers in sounds-src/unused/custos"
+        }
+      ],
+      "last_converted": "2026-12-17T23:28:55",
+      "last_sig": "-24/128k/False/500/hp40x2",
+      "last_outputs": [
+        "custos/mordax-die1.mp3",
+        "custos/mordax-die2.mp3"
+      ]
     }
   }
 }

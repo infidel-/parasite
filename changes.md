@@ -19,6 +19,7 @@
 - art: the cult base grows flesh and pulsing vessels across its habitat floor
 - art: a habitat turns a cult pink once its base starts
 - audio: altars, wards, snares and base organs sound when struck and destroyed
+- audio: custodes have voices
 - audio: the Blooded Mask altar's blood arc and the flesh it tears have their own sounds
 - audio: the metamorphosis ritual stages and Forma growth have their own sounds
 - audio: the Pharaonic Slumber altar's sleep ray has its own sound
