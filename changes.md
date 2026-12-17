@@ -8,6 +8,7 @@
 - art: cult base buildings animate when destroyed, repaired or upgraded
 - art: cult base buildings are now 3D
 - art: cult base buildings and custodes rise out of the floor in a spray of blood when grown
+- art: cult pedia articles have pictures
 - art: false altars and haeresis lairs are 3D
 - art: false altars glow in their haeresis's colour; snares ripple, wards pulse in the dark
 - art: false altars spark when struck and collapse with a quake; wards flare, kick and turn to shoot ember thorns
@@ -19,6 +20,7 @@
 - art: a habitat turns a cult pink once its base starts
 - audio: altars, wards, snares and base organs sound when struck and destroyed
 - audio: the Blooded Mask altar's blood arc and the flesh it tears have their own sounds
+- audio: the metamorphosis ritual stages and Forma growth have their own sounds
 - audio: the Pharaonic Slumber altar's sleep ray has its own sound
 - audio: the university library has its own room sounds
 - console: `cult stage` sets up any cult stage in one command; `cu` is now `cult`, with readable subcommands (debug build)

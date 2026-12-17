@@ -485,6 +485,7 @@ Hover over an NPC or an object - show a tooltip with what you know about it<br>"
         {
           id: 'cultCombatMissions',
           name: T('Combat Missions'),
+          img: 'pedia/cult_combat',
           text: T("<p>Combat missions are special clavis operations attached to profane ordeals. Instead of persuasion or simple interception, these tasks escalate into direct violence: you are sent to neutralize marked enemies or break a hostile process before it matures.</p>") +
             T("<p>The cult window lists these missions under active ordeals, while the region map marks where to deploy. Once you enter the mission area, you are committed until the operation is resolved. Retreat and save restrictions apply for the duration, and cult time pauses while the mission is active.</p>") +
             T("<p>In practice, combat missions reward preparation: arrive with a stable host, a well-equipped team, and an exit plan. Clearing the mission objective is only one side of success, because the parent ordeal still expects its required resources to be paid through cult actions.</p>"),
@@ -492,6 +493,7 @@ Hover over an NPC or an object - show a tooltip with what you know about it<br>"
         {
           id: 'cultBazaarNet',
           name: T('BazaarNet'),
+          img: 'pedia/cult_bazaarnet',
           text: T("<p>BazaarNet is the cult's procurement and training channel inside the Cult window. It is used to shape your followers into reliable field assets by improving their loadouts and sharpening their weapon skills.</p>") +
             T("<p><span class=window-cult-ordeals-title>Equip member</span> lets you pick a free member and purchase gear for key slots. Weapons and armor are handled as practical replacements, so a new purchase can redefine that follower's battlefield role immediately. Note that better equipment will require you to spend combat resources in addition to money.</p>") +
             T("<p><span class=window-cult-ordeals-title>Train member</span> focuses on weapon handling. Training options appear for the member's currently equipped melee and ranged weapons, then apply directly to those skill lanes. This makes equipment choices and training choices tightly linked.</p>") +
@@ -500,6 +502,7 @@ Hover over an NPC or an object - show a tooltip with what you know about it<br>"
         {
           id: 'cultCommands',
           name: T('Cultist Commands'),
+          img: 'pedia/cult_commands',
           text: T("<p>When cult followers are physically present in area mode, you can issue tactical orders through the command menu. This interface is separate from normal actions and is built for quick battlefield coordination.</p>") +
             T("<p>The command set is intentionally compact: order followers to attack the current visible target, order them to leave the area, or abort. Attack orders are refused against fellow cultists, and leave orders clear current aggression so your followers disengage and withdraw.</p>") +
             T("<p>Commanding is strongest when paired with targeting. Select or confirm a target first, then direct the squad to focus it down while you reposition. Remember that movement is blocked while the command menu is open, so issue orders deliberately and exit back to normal control.</p>"),
@@ -520,6 +523,7 @@ Hover over an NPC or an object - show a tooltip with what you know about it<br>"
         {
           id: 'cultCustodes',
           name: T('Custodes'),
+          img: 'pedia/cult_custodes',
           text: T("<p>Custodes are guardians of flesh grown in the Sanctum. They need a working <span class=window-cult-ordeals-title>Caldarium</span>, and every level of it supports more of them. In Forma, pick a custos and place it on a free tile, which becomes its post.</p>") +
             T("<p><span class=window-cult-ordeals-title>Firmus</span> is a sturdy guard that slams its foes and takes a beating. <span class=window-cult-ordeals-title>Mordax</span> is a savage one with a vicious bite: it hits harder but falls sooner. Stuns never take hold of a Firmus, and a Mordax sometimes shakes one off.</p>") +
             T("<p>Custodes do not follow you. They hold their posts, attack any intruder they see, and rush to the heart when it is wounded. The parasite cannot attach to them. They heal slowly between attacks, but a custos that dies is gone for good.</p>"),

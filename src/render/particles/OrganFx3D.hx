@@ -159,6 +159,14 @@ class OrganFx3D extends Particle3D {
         };
       if (kind == BIRTH)
         game.scene.view3d.playQuake();
+      // the flesh tears up out of the floor
+      if (kind == BIRTH ||
+          kind == GROW)
+        game.scene.sounds.play('cult/grow', {
+          x: col,
+          y: row,
+          always: true,
+        });
       // a custos grown in Forma has no prop to raise: its sprite fades in inside the spray instead
       if (kind == GROW)
         {

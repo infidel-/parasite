@@ -4055,6 +4055,102 @@
       "last_outputs": [
         "cult/flesh-tear1.mp3"
       ]
+    },
+    "cult/channel-one": {
+      "area": "cult",
+      "loop": false,
+      "lufs": -18,
+      "variants": [
+        {
+          "file": "cult/channel-one-elevenlabs1.wav",
+          "model": "elevenlabs",
+          "endpoint": "fal-ai/elevenlabs/sound-effects/v2",
+          "prompt": "a dark mystical energy swell: a deep low throb rising in strength with a slimy creaking stretch and an airy low drone, ending in one soft wet thump, single event, in a cave, realistic close sound effect, no music, no voices",
+          "duration": 2.48,
+          "seed": null,
+          "cost": 0.005,
+          "native_loop": false,
+          "generated": "2026-12-17T00:15",
+          "bakeoff": "bake-off 2026-12-17: elevenlabs/sonilo/cassette; the three channel takes became one key per ritual stage"
+        }
+      ],
+      "last_converted": "2026-12-17T22:37:37",
+      "last_sig": "-18/128k/False/500/hp40x2",
+      "last_outputs": [
+        "cult/channel-one1.mp3"
+      ]
+    },
+    "cult/channel-two": {
+      "area": "cult",
+      "loop": false,
+      "lufs": -18,
+      "variants": [
+        {
+          "file": "cult/channel-two-sonilo1.wav",
+          "model": "sonilo",
+          "endpoint": "sonilo/v1.1/text-to-sound-effects",
+          "prompt": "a deep organic ritual surge: a slow heartbeat swelling and rising under wet stretching sinews and a breathy low organic hum, building to one soft wet pulse at the end, single event, inside a fleshy organic cave, realistic close sound effect, no music, no voices",
+          "duration": 2.51,
+          "seed": null,
+          "cost": 0.0045,
+          "native_loop": false,
+          "generated": "2026-12-17T00:15",
+          "bakeoff": "bake-off 2026-12-17: elevenlabs/sonilo/cassette; the three channel takes became one key per ritual stage"
+        }
+      ],
+      "last_converted": "2026-12-17T22:37:38",
+      "last_sig": "-18/128k/False/500/hp40x2",
+      "last_outputs": [
+        "cult/channel-two1.mp3"
+      ]
+    },
+    "cult/channel-three": {
+      "area": "cult",
+      "loop": false,
+      "lufs": -18,
+      "variants": [
+        {
+          "file": "cult/channel-three-cassette1.wav",
+          "model": "cassette",
+          "endpoint": "cassetteai/sound-effects-generator",
+          "prompt": "a deep organic ritual surge: a slow heartbeat swelling and rising under wet stretching sinews and a breathy low organic hum, building to one soft wet pulse at the end, single event, inside a fleshy organic cave, realistic close sound effect, no music, no voices",
+          "duration": 3,
+          "seed": null,
+          "cost": 0.01,
+          "native_loop": false,
+          "generated": "2026-12-17T00:15",
+          "bakeoff": "bake-off 2026-12-17: elevenlabs/sonilo/cassette; the three channel takes became one key per ritual stage"
+        }
+      ],
+      "last_converted": "2026-12-17T22:37:39",
+      "last_sig": "-18/128k/False/500/hp40x2",
+      "last_outputs": [
+        "cult/channel-three1.mp3"
+      ]
+    },
+    "cult/grow": {
+      "area": "cult",
+      "loop": false,
+      "lufs": -20,
+      "variants": [
+        {
+          "file": "cult/grow-elevenlabs1.wav",
+          "model": "elevenlabs",
+          "endpoint": "fal-ai/elevenlabs/sound-effects/v2",
+          "prompt": "a wet organic mass pushing up out of the ground: a squelching rip, creaking gristle as it rises, a spatter of wet drops landing around it, single event, inside an organic cave, realistic close foley sound effect, no music, no voices",
+          "duration": 2,
+          "seed": null,
+          "cost": 0.004,
+          "native_loop": false,
+          "generated": "2026-12-17T00:15",
+          "bakeoff": "bake-off 2026-12-17: elevenlabs/sonilo/cassette, losers in sounds-src/unused/cult"
+        }
+      ],
+      "last_converted": "2026-12-17T22:37:40",
+      "last_sig": "-20/128k/False/500/hp40x2",
+      "last_outputs": [
+        "cult/grow1.mp3"
+      ]
     }
   }
 }

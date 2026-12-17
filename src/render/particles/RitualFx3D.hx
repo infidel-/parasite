@@ -53,6 +53,12 @@ class RitualFx3D extends Particle3D {
       cx = w.x;
       cz = w.z;
       floor = WorldCtx.floorY(col, row);
+      // each stage has its own surge
+      game.scene.sounds.play('cult/channel-' + ['one', 'two', 'three'][stage - 1], {
+        x: col,
+        y: row,
+        always: true,
+      });
     }
 
   override public function tick(dtMs:Float):Bool
