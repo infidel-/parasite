@@ -3,19 +3,9 @@
 ## 1.2
 
 ### Changes
-- art: a raided lair's wards and snares go grey, its candles out
 - art: cult pedia articles have pictures
-- art: false altars and haeresis lairs are 3D
-- art: false altars glow in their haeresis's colour; snares ripple, wards pulse in the dark
-- art: false altars spark when struck and collapse with a quake; wards flare, kick and turn to shoot ember thorns
-- art: the Blooded Mask altar's pool ripples, its blood flows and its mask splits open onto stars
-- art: the Cultus Ferri altar glows under a column of teal light, sparkles falling through it
-- art: the Pharaonic Slumber altar pulses green, faint eyes circling it open and close
 - art: the university library is 3D, with its own furniture, librarian and region mark
-- audio: altars, wards and snares sound when struck and destroyed
-- audio: the Blooded Mask altar's blood arc and the flesh it tears have their own sounds
 - audio: the metamorphosis ritual stages have their own sounds
-- audio: the Pharaonic Slumber altar's sleep ray has its own sound
 - audio: the university library has its own room sounds
 - console: `cult stage` sets up any cult stage in one command; `cu` is now `cult`, with readable subcommands (debug build)
 - cult: -redacted- in the university library
@@ -24,21 +14,16 @@
 - cult: Call Help no longer summons the cult leader
 - cult: Cull the Heretics sends members against a haeresis's people in the city
 - cult: each rival cult acts on its own and slowly recruits
-- cult: false altar raids scale with the haeresis, its leader guards the altar, fighting cults reinforce; a raid survives the death of the cult's leader
 - cult: Group priority rises half as fast during cult missions, not at all in raids and base defenses
-- cult: haeresis lairs have wards and snares
 - cult: non-combat rival cults raise heresies against the player's cult
+- cult: Raze the False Altar raids a haeresis's lair, each with its own altar, wards and snares
 - cult: the Manipulators replace The Choir Below among the haereses
 - cult: the Metamorphosis ordeals are open again
 - cult: the rival cults are now the haereses
 - cult: the first metamorphosis sends a follower for the Necronomicon in the university library, past a librarian's elder sign
 - cult: the second metamorphosis is a three-stage ritual with a vision at each stage
 - cult: the second metamorphosis grows the Sanctum Carnis, a living cult base with its own organs, defenders and raids against it
-- cult: the Blooded Mask altar feeds blood to a nearby defender every few turns, healing it and hardening its blows
-- cult: the Pharaonic Slumber altar's eye puts a nearby foe to sleep every few turns
-- cult: razing a false altar shows its own event
 - cult: your own cult members no longer keep you from leaving the habitat
-- debug: an object's debug tooltip shows a cult or lair structure's health
 - debug: an ordeal's menu has a Complete action
 - game: a parasite dying in a mission is reborn at the mission area's entrance
 - game: a parasite reborn after its final habitat shock leaves its host behind
@@ -50,20 +35,14 @@
 - ui: [beta] German translation
 - ui: occasio hints fade out and its image shimmers smoothly instead of in steps
 - ui: a pedia article on the haereses
-- ui: targeting a structure frames its whole footprint
 - ui: the end screen and main menu link the Steam reviews and discussions
 
 ### Fixes
 - ai: guards at facility and base doors keep their posts after a load when a door was left open
-- art: a falling altar no longer stands back up before it fades into its ruin
-- art: no sewer puddle shows through a haeresis lair's floor sigil
 - boot: a damaged language file starts the game in English instead of not at all
 - cult: a Kill or Persuade target no longer wanders off and returns elsewhere
 - cult: a load no longer lets a new cult mission take an id already in use
 - cult: a mission target keeps its marker after a load
-- cult: haeresis lair defenders carry no radios, so a fallen altar's guards no longer call the police
-- cult: a rival base falls only once its defenders are dead too, and it pays out its remains
-- cult: a raid on a haeresis with no members left no longer crashes the game
 - cult: a profane ordeal running out of time no longer makes the next ordeal skip its turn
 - cult: a summoned cultist taken over by the parasite grows organs on its own body
 - cult: followers with a job name shared by two jobs no longer count at the wrong level
@@ -90,8 +69,6 @@
 - game: the corp mission target can be placed in any office, not only the left part of the area
 - mods: a mod weapon missing some of its attack texts no longer crashes the attack
 - render: leaving an area while it is still loading no longer jams the game with errors
-- ui: a parasite without a host is no longer offered to attack a haeresis snare
-- ui: a false altar offers one attack action, not one per tile next to the player
 - ui: alien ship part names take the right article in log lines
 - ui: Ballistospores shows its paralysis time instead of a panic time
 - ui: German and French translation fixes
