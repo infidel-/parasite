@@ -161,6 +161,8 @@ class GoalsHud
 // add/remove is event-driven (playGoalEvent), so this never touches the row set
   public function update()
     {
+      // forma takes the screen, goals stay out of it
+      goals.style.display = (game.ui.hud.state == HUD_BASE_BUILDING ? 'none' : '');
       var primaryAssigned = false;
       for (g in game.goals.iteratorCurrent())
         {
