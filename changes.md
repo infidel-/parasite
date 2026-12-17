@@ -3,37 +3,23 @@
 ## 1.2
 
 ### Changes
-- art: cult pedia articles have pictures
-- art: the university library is 3D, with its own furniture, librarian and region mark
-- audio: the metamorphosis ritual stages have their own sounds
-- audio: the university library has its own room sounds
+- art: cult pedia articles images
+- art: the university library
+- audio: metamorphosis ritual, university library
 - console: `cult stage` sets up any cult stage in one command; `cu` is now `cult`, with readable subcommands (debug build)
-- cult: -redacted- in the university library
-- cult: a level 2 cult holds 15 members, up to 5 at level 2 and 2 at level 3
-- cult: a member's death fails any ordeal it is locked in, profane ones too
+- cult: level 2 cult: upgrade ritual, rivals, base building, base raiding, missions and ordeals
 - cult: Call Help no longer summons the cult leader
 - cult: Cull the Heretics sends members against a haeresis's people in the city
-- cult: each rival cult acts on its own and slowly recruits
 - cult: Group priority rises half as fast during cult missions, not at all in raids and base defenses
-- cult: non-combat rival cults raise heresies against the player's cult
-- cult: Raze the False Altar raids a haeresis's lair, each with its own altar, wards and snares
-- cult: the Manipulators replace The Choir Below among the haereses
-- cult: the Metamorphosis ordeals are open again
-- cult: the rival cults are now the haereses
-- cult: the first metamorphosis sends a follower for the Necronomicon in the university library, past a librarian's elder sign
-- cult: the second metamorphosis is a three-stage ritual with a vision at each stage
-- cult: the second metamorphosis grows the Sanctum Carnis, a living cult base with its own organs, defenders and raids against it
 - cult: your own cult members no longer keep you from leaving the habitat
 - debug: an ordeal's menu has a Complete action
-- game: a parasite dying in a mission is reborn at the mission area's entrance
-- game: a parasite reborn after its final habitat shock leaves its host behind
-- game: a sleep effect: a sleeping host cannot act until it is struck or wakes up
-- game: the host's status effects keep running on the region map
+- game: with ovum a parasite dying in a mission is reborn at the mission area's entrance
+- game: with ovum a parasite reborn after its final habitat shock leaves its host behind
+- game: sleep effect: a sleeping host cannot act until it is struck or wakes up
 - game: repelling a Group ambush or base attack raises Group priority by the team's level, not a flat amount
 - mods: `ai:die-region` event when the host dies on the region map
-- region: the city has a university library
 - ui: [beta] German translation
-- ui: occasio hints fade out and its image shimmers smoothly instead of in steps
+- ui: occasio hints fade out, image filter changed
 - ui: a pedia article on the haereses
 - ui: the end screen and main menu link the Steam reviews and discussions
 
@@ -48,8 +34,7 @@
 - cult: followers with a job name shared by two jobs no longer count at the wrong level
 - cult: a follower ordered out of an area no longer despawns under the parasite riding it
 - cult: followers leaving an area no longer keep its enemies
-- cult: the library's bell calls campus security once
-- cult: the second metamorphosis performed outside a habitat is refused instead of used up
+- cult: a member's death fails any ordeal it is locked in, profane ones too
 - cult: "Leave us!" sends followers out of the habitat
 - game: a despawned AI no longer stays the attack target
 - game: an AI killed by another in the same turn no longer takes its own turn
@@ -63,6 +48,7 @@
 - game: a second new game in one session starts its log at turn 0
 - game: an NPC host walking back into its own area no longer spawns a second copy of that NPC
 - game: an old save's never-visited city area is built at full size
+- game: the host's status effects keep running on the region map
 - game: loading or restarting during a habitat ambush no longer burns the habitat
 - game: sex workers and blackops agents spawn with their own stats, not ones a load later changes
 - game: stepping off a host into a wall no longer crashes the next action
@@ -71,7 +57,7 @@
 - render: leaving an area while it is still loading no longer jams the game with errors
 - ui: alien ship part names take the right article in log lines
 - ui: Ballistospores shows its paralysis time instead of a panic time
-- ui: German and French translation fixes
+- ui: French translation fixes
 - ui: news of what became of a former host is translated
 - ui: one missing system font no longer stops the other fallback fonts from scaling
 - ui: ordeal names stand out again in the pedia's cult articles
