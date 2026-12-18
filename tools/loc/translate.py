@@ -667,12 +667,13 @@ def apply_review(code: str, path: str | None) -> int:
 # --------------------------------------------------------------------------- store page
 
 STORE_SHORT_MAX = 300  # Steam's limit on the short description
-RE_BB = re.compile(r"\[/?\w+\]|\[\*\]")
+# a whole tag, attributes included: an [img src="…"] whose src changes must fail the check
+RE_BB = re.compile(r"\[/?\w+(?:[= ][^\]]*)?\]|\[\*\]")
 STORE_PROMPT = """You translate the Steam store page of the video game "Parasite" from English into {LANG}.
 This is marketing copy: keep its punch, rhythm and concrete images, write natural {LANG} a player
-would read on a store page, never a word-for-word gloss. Keep every BBCode tag ([b] [/b] [h2] [/h2]
-[list] [/list] [*]) exactly where its text goes, keep the two section markers `=== short ===` and
-`=== long ===` as they are, and keep the short description under """ + str(STORE_SHORT_MAX) + """ characters.
+would read on a store page, never a word-for-word gloss. Keep every BBCode tag ([p] [/p] [b] [/b]
+[h2] [/h2] [list] [/list] [*] [img src="…"] [/img]) exactly where its text goes, copy every img src
+verbatim, keep the two section markers `=== short ===` and `=== long ===` as they are, and keep the short description under """ + str(STORE_SHORT_MAX) + """ characters.
 Game names and Latin terms (Parasite, Cultus Carnis) stay as they are. Answer with the translated
 text only, both sections, nothing else.
 
@@ -697,9 +698,9 @@ def store_problem(src: str, tr: str) -> str | None:
 
 
 def store(code: str) -> int:
-    """loc/store/<code>.txt from loc/store/en.txt (fetched from the public store page and turned
-    into the Steamworks BBCode): one call, retried with the reason if the tags or the length break.
-    The result is pasted into Steamworks by hand."""
+    """loc/store/<code>.txt from loc/store/en.txt (the Steamworks editor's BBCode, copied from
+    the editor so the image refs are the real ones): one call, retried with the reason if the tags
+    or the length break. The result is pasted into Steamworks by hand."""
     src = (LOC / "store" / "en.txt").read_text(encoding="utf-8")
     style = (LOC / f"style-{code}.md").read_text(encoding="utf-8")
     system = STORE_PROMPT.replace("{LANG}", NAMES.get(code, code)) + "\n\n" + style.strip() + "\n"
