@@ -853,15 +853,20 @@ def build(code: str) -> None:
     fonts.apply(code)
 
 
-RE_QUOTED = re.compile(r"(?:\"|&quot;|“)([^\"“”&<]{2,40}?)[.!?]?(?:\"|&quot;|”)")
+RE_QUOTED = re.compile(r"(?:\"|&quot;|“)([^\"“”&<]{2,40})(?:\"|&quot;|”)")
 
 
 def quote_drift(strings: dict) -> list:
     """[(english, label)] for a quoted UI name ("Harden Grip") whose translation is not in the text
     that quotes it: batches are translated apart, so a pedia article can name a button its own way."""
     low = {k.lower(): v.rstrip(".!?") for k, v in strings.items()}
-    return [(q, low[q.lower()]) for en, tr in strings.items() for q in RE_QUOTED.findall(en)
-            if q.lower() in low and low[q.lower()].lower() not in tr.lower()]
+    out = []
+    for en, tr in strings.items():
+        for q in RE_QUOTED.findall(en):
+            label = low.get(q.lower()) or low.get(q.lower().rstrip(".!?"))
+            if label and label.lower() not in tr.lower():
+                out.append((q, label))
+    return out
 
 
 def status(code: str) -> int:
@@ -936,6 +941,7 @@ def selftest() -> int:
     assert problem("{ai:Bare} {dir}", "{ai:Bare} {dir}", "", "es") is None
     assert quote_drift({"Harden Grip": "Endurecer", "Use \"Harden Grip\".": "Usa «Afianzar»."}) == [("Harden Grip", "Endurecer")]
     assert quote_drift({"Wait": "Esperar", "Use \"Wait.\"": "Usa «Esperar»."}) == []
+    assert quote_drift({"You see.": "Ves.", "Says \"You see.\"": "Dice «Miras.»"}) == [("You see.", "Ves")]
     ks = [e["s"] for e in noun_keys([{"s": "dog", "kind": "N", "loc": ["src/ai/DogAI.hx:1"]},
 
                                      {"s": "Dog", "kind": "N", "loc": ["src/ai/DogAI.hx:2"]},

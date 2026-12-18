@@ -3,7 +3,7 @@
 ## 1.2.1
 
 ### Changes
-- ui: [beta] Spanish translation
+- ui: [beta] Spanish, Brazilian Portuguese translations
 - ui: pedia quotes action names as the buttons show them (French, German)
 
 ## 1.2
