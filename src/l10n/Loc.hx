@@ -484,7 +484,7 @@ class Loc
     }
 
 // Spanish and Portuguese forms: an article by gender (contracted with de/a/em/por), bare; names and
-// phrases take only the preposition
+// phrases take only the preposition, a phrase's explicit forms first (you: a ti, de ti)
   static function iberian(n: _LocNoun, f: String): String
     {
       // [ masculine, feminine, bare preposition ] of the form (a switch: Loc statics have no initialisers)
@@ -499,12 +499,18 @@ class Loc
           case 'por': [ 'pelo ', 'pela ', 'por ' ];
           default: [ '', '', '' ];
         };
-      if (n.kind != LOC_NOUN)
-        return arts[2] + (n.kind == LOC_NAME ? n.key : tr(n.key));
-      var e = entry(n);
-      if (e.forms != null &&
+      var e = switch (n.kind)
+        {
+          case LOC_NOUN: entry(n);
+          case LOC_PHRASE: nouns.get(n.key);
+          default: null;
+        };
+      if (e != null &&
+          e.forms != null &&
           e.forms.exists(f))
         return e.forms.get(f);
+      if (n.kind != LOC_NOUN)
+        return arts[2] + (n.kind == LOC_NAME ? n.key : tr(n.key));
       var fem = (n.gender == 'f' &&
         e.fs != null);
       return arts[(fem || e.g == 'f') ? 1 : 0] + (fem ? e.fs : e.s);

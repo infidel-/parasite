@@ -1,0 +1,4122 @@
+{
+ "abbey caretaker": {
+  "g": "f",
+  "s": "cuidadora de la abadía"
+ },
+ "academy fellow": {
+  "g": "m",
+  "s": "investigador de la academia",
+  "fs": "investigadora de la academia"
+ },
+ "academy pupil": {
+  "g": "m",
+  "s": "alumno de la academia",
+  "fs": "alumna de la academia"
+ },
+ "access control guard": {
+  "g": "m",
+  "s": "guardia de control de accesos",
+  "fs": "guardia de control de accesos"
+ },
+ "account rep": {
+  "g": "m",
+  "s": "representante de cuentas",
+  "fs": "representante de cuentas"
+ },
+ "accountant": {
+  "g": "m",
+  "s": "contable",
+  "fs": "contable"
+ },
+ "activation planner": {
+  "g": "m",
+  "s": "planificador de activaciones",
+  "fs": "planificadora de activaciones"
+ },
+ "adjutant": {
+  "g": "m",
+  "s": "ayudante",
+  "fs": "ayudante"
+ },
+ "admin assistant": {
+  "g": "m",
+  "s": "auxiliar administrativo",
+  "fs": "auxiliar administrativa"
+ },
+ "administrative assistant": {
+  "g": "m",
+  "s": "auxiliar administrativo",
+  "fs": "auxiliar administrativa"
+ },
+ "agent": {
+  "g": "m",
+  "s": "agente",
+  "fs": "agente"
+ },
+ "aide": {
+  "g": "m",
+  "s": "asistente",
+  "fs": "asistente"
+ },
+ "aircraft mechanic": {
+  "g": "m",
+  "s": "mecánico de aviones",
+  "fs": "mecánica de aviones"
+ },
+ "alderman": {
+  "g": "m",
+  "s": "concejal",
+  "fs": "concejala"
+ },
+ "algorithm engineer": {
+  "g": "m",
+  "s": "ingeniero de algoritmos",
+  "fs": "ingeniera de algoritmos"
+ },
+ "analysis": {
+  "g": "m",
+  "s": "análisis"
+ },
+ "ancient book": {
+  "g": "m",
+  "s": "libro antiguo"
+ },
+ "apprentice barber": {
+  "g": "m",
+  "s": "aprendiz de barbero",
+  "fs": "aprendiz de barbera"
+ },
+ "archive keeper": {
+  "g": "m",
+  "s": "encargado de archivo",
+  "fs": "encargada de archivo"
+ },
+ "article": {
+  "g": "m",
+  "s": "artículo"
+ },
+ "ascension facilitator": {
+  "g": "m",
+  "s": "facilitador de ascensión",
+  "fs": "facilitadora de ascensión"
+ },
+ "assault lead": {
+  "g": "m",
+  "s": "jefe de asalto",
+  "fs": "jefa de asalto"
+ },
+ "assault rifle": {
+  "g": "m",
+  "s": "fusil de asalto"
+ },
+ "assimilation cavity": {
+  "g": "f",
+  "s": "cavidad de asimilación"
+ },
+ "assistant director": {
+  "g": "m",
+  "s": "subdirector",
+  "fs": "subdirectora"
+ },
+ "atrium concierge": {
+  "g": "m",
+  "s": "conserje del atrio",
+  "fs": "conserje del atrio"
+ },
+ "attorney": {
+  "g": "m",
+  "s": "abogado",
+  "fs": "abogada"
+ },
+ "attorney general": {
+  "g": "m",
+  "s": "fiscal general",
+  "fs": "fiscal general"
+ },
+ "auction caller": {
+  "g": "m",
+  "s": "subastador",
+  "fs": "subastadora"
+ },
+ "auction spotter": {
+  "g": "m",
+  "s": "observador de pujas",
+  "fs": "observadora de pujas"
+ },
+ "audience curator": {
+  "g": "m",
+  "s": "curador de audiencias",
+  "fs": "curadora de audiencias"
+ },
+ "automotive technician": {
+  "g": "m",
+  "s": "técnico de automoción",
+  "fs": "técnica de automoción"
+ },
+ "awakening orchestrator": {
+  "g": "m",
+  "s": "orquestador del despertar",
+  "fs": "orquestadora del despertar"
+ },
+ "backup singer": {
+  "g": "m",
+  "s": "corista",
+  "fs": "corista"
+ },
+ "bailiff assistant": {
+  "g": "m",
+  "s": "ayudante de alguacil",
+  "fs": "ayudante de alguacil"
+ },
+ "ballroom usher": {
+  "g": "m",
+  "s": "acomodador de salón de baile",
+  "fs": "acomodadora de salón de baile"
+ },
+ "band frontman": {
+  "g": "m",
+  "s": "líder de banda",
+  "fs": "líder de banda"
+ },
+ "bar manager": {
+  "g": "m",
+  "s": "gerente de bar",
+  "fs": "gerente de bar"
+ },
+ "bar steward": {
+  "g": "m",
+  "s": "camarero de barra",
+  "fs": "camarera de barra"
+ },
+ "barback": {
+  "g": "m",
+  "s": "ayudante de barra",
+  "fs": "ayudante de barra"
+ },
+ "barbershop lead": {
+  "g": "m",
+  "s": "encargado de barbería",
+  "fs": "encargada de barbería"
+ },
+ "barista": {
+  "g": "m",
+  "s": "barista",
+  "fs": "barista"
+ },
+ "bartender": {
+  "g": "m",
+  "s": "barman",
+  "fs": "barman"
+ },
+ "baseball bat": {
+  "g": "m",
+  "s": "bate de béisbol"
+ },
+ "battalion commander": {
+  "g": "m",
+  "s": "comandante de batallón",
+  "fs": "comandante de batallón"
+ },
+ "beat cop": {
+  "g": "m",
+  "s": "policía de a pie",
+  "fs": "policía de a pie"
+ },
+ "bellhop": {
+  "g": "m",
+  "s": "botones",
+  "fs": "botones"
+ },
+ "berserk": {
+  "g": "m",
+  "s": "frenesí"
+ },
+ "beverage supervisor": {
+  "g": "m",
+  "s": "supervisor de bebidas",
+  "fs": "supervisora de bebidas"
+ },
+ "bike courier": {
+  "g": "m",
+  "s": "mensajero en bici",
+  "fs": "mensajera en bici"
+ },
+ "biochemist": {
+  "g": "m",
+  "s": "bioquímico",
+  "fs": "bioquímica"
+ },
+ "biomineral formation": {
+  "g": "f",
+  "s": "formación biomineral"
+ },
+ "black budget director": {
+  "g": "m",
+  "s": "director de fondos reservados",
+  "fs": "directora de fondos reservados"
+ },
+ "black ice engineer": {
+  "g": "m",
+  "s": "ingeniero de hielo negro",
+  "fs": "ingeniera de hielo negro"
+ },
+ "black noise": {
+  "g": "m",
+  "s": "ruido negro"
+ },
+ "blackops agent": {
+  "g": "m",
+  "s": "agente de operaciones encubiertas",
+  "fs": "agente de operaciones encubiertas"
+ },
+ "bleeding": {
+  "g": "f",
+  "s": "hemorragia"
+ },
+ "block kingpin": {
+  "g": "m",
+  "s": "capo del barrio",
+  "fs": "capo del barrio"
+ },
+ "blood": {
+  "g": "f",
+  "s": "sangre"
+ },
+ "blood-fed": {
+  "g": "m",
+  "s": "saciado de sangre"
+ },
+ "body": {
+  "g": "m",
+  "s": "cuerpo"
+ },
+ "bone": {
+  "g": "m",
+  "s": "hueso"
+ },
+ "book": {
+  "g": "m",
+  "s": "libro"
+ },
+ "bookkeeper": {
+  "g": "m",
+  "s": "auxiliar contable",
+  "fs": "auxiliar contable"
+ },
+ "botanical host": {
+  "g": "m",
+  "s": "guía del jardín botánico",
+  "fs": "guía del jardín botánico"
+ },
+ "bottle of alcohol": {
+  "g": "f",
+  "s": "botella de alcohol"
+ },
+ "bottle of sleeping pills": {
+  "g": "m",
+  "s": "frasco de somníferos"
+ },
+ "bouncer": {
+  "g": "m",
+  "s": "portero de discoteca",
+  "fs": "portera de discoteca"
+ },
+ "brand manager": {
+  "g": "m",
+  "s": "gerente de marca",
+  "fs": "gerente de marca"
+ },
+ "brand storyteller": {
+  "g": "m",
+  "s": "narrador de marca",
+  "fs": "narradora de marca"
+ },
+ "brass knuckles": {
+  "g": "m",
+  "s": "puño americano"
+ },
+ "brigade commander": {
+  "g": "m",
+  "s": "comandante de brigada",
+  "fs": "comandante de brigada"
+ },
+ "brigade rookie": {
+  "g": "m",
+  "s": "novato de brigada",
+  "fs": "novata de brigada"
+ },
+ "broad blade": {
+  "g": "f",
+  "s": "hoja ancha"
+ },
+ "broadcast executive": {
+  "g": "m",
+  "s": "ejecutivo de radiodifusión",
+  "fs": "ejecutiva de radiodifusión"
+ },
+ "broadcast icon": {
+  "g": "m",
+  "s": "icono televisivo"
+ },
+ "broadcast journalist": {
+  "g": "m",
+  "s": "periodista audiovisual",
+  "fs": "periodista audiovisual"
+ },
+ "budget analyst": {
+  "g": "m",
+  "s": "analista de presupuestos",
+  "fs": "analista de presupuestos"
+ },
+ "building inspector": {
+  "g": "m",
+  "s": "inspector de obras",
+  "fs": "inspectora de obras"
+ },
+ "bulky plated garment": {
+  "g": "f",
+  "s": "prenda voluminosa con placas"
+ },
+ "bum": {
+  "g": "m",
+  "s": "vagabundo",
+  "fs": "vagabunda"
+ },
+ "bum bruiser": {
+  "g": "m",
+  "s": "vagabundo matón",
+  "fs": "vagabunda matona"
+ },
+ "bum preacher": {
+  "g": "m",
+  "s": "vagabundo predicador",
+  "fs": "vagabunda predicadora"
+ },
+ "bum scavenger": {
+  "g": "m",
+  "s": "vagabundo rebuscador",
+  "fs": "vagabunda rebuscadora"
+ },
+ "bum shivman": {
+  "g": "m",
+  "s": "vagabundo navajero",
+  "fs": "vagabunda navajera"
+ },
+ "bum zealot": {
+  "g": "m",
+  "s": "vagabundo fanático",
+  "fs": "vagabunda fanática"
+ },
+ "bureaucrat": {
+  "g": "m",
+  "s": "burócrata",
+  "fs": "burócrata"
+ },
+ "burning barrel": {
+  "g": "m",
+  "s": "barril en llamas"
+ },
+ "bus driver": {
+  "g": "m",
+  "s": "conductor de autobús",
+  "fs": "conductora de autobús"
+ },
+ "business analyst lead": {
+  "g": "m",
+  "s": "jefe de analistas de negocio",
+  "fs": "jefa de analistas de negocio"
+ },
+ "business associate": {
+  "g": "m",
+  "s": "asociado comercial",
+  "fs": "asociada comercial"
+ },
+ "business development manager": {
+  "g": "m",
+  "s": "gerente de desarrollo de negocio",
+  "fs": "gerente de desarrollo de negocio"
+ },
+ "bypass circuit": {
+  "g": "m",
+  "s": "circuito de derivación"
+ },
+ "cabin attendant": {
+  "g": "m",
+  "s": "tripulante de cabina",
+  "fs": "tripulante de cabina"
+ },
+ "cabin supervisor": {
+  "g": "m",
+  "s": "jefe de cabina",
+  "fs": "jefa de cabina"
+ },
+ "cabinet powerbroker": {
+  "g": "m",
+  "s": "mandamás del gabinete",
+  "fs": "mandamás del gabinete"
+ },
+ "cafe attendant": {
+  "g": "m",
+  "s": "dependiente de cafetería",
+  "fs": "dependienta de cafetería"
+ },
+ "cafe manager": {
+  "g": "m",
+  "s": "encargado de cafetería",
+  "fs": "encargada de cafetería"
+ },
+ "cafeteria attendant": {
+  "g": "m",
+  "s": "empleado de cafetería",
+  "fs": "empleada de cafetería"
+ },
+ "call center agent": {
+  "g": "m",
+  "s": "operador de centro de llamadas",
+  "fs": "operadora de centro de llamadas"
+ },
+ "campaign manager": {
+  "g": "m",
+  "s": "jefe de campaña",
+  "fs": "jefa de campaña"
+ },
+ "campaign visionary": {
+  "g": "m",
+  "s": "visionario de campañas",
+  "fs": "visionaria de campañas"
+ },
+ "cannot tear away": {
+  "g": "m",
+  "s": "no puede soltarse"
+ },
+ "captain": {
+  "g": "m",
+  "s": "capitán",
+  "fs": "capitana"
+ },
+ "car wash attendant": {
+  "g": "m",
+  "s": "empleado de lavadero de coches",
+  "fs": "empleada de lavadero de coches"
+ },
+ "care coordinator": {
+  "g": "m",
+  "s": "coordinador de cuidados",
+  "fs": "coordinadora de cuidados"
+ },
+ "carpenter": {
+  "g": "m",
+  "s": "carpintero",
+  "fs": "carpintera"
+ },
+ "cartel leader": {
+  "g": "m",
+  "s": "líder de cártel",
+  "fs": "líder de cártel"
+ },
+ "case analyst": {
+  "g": "m",
+  "s": "analista de casos",
+  "fs": "analista de casos"
+ },
+ "case officer": {
+  "g": "m",
+  "s": "oficial de caso",
+  "fs": "oficial de caso"
+ },
+ "case researcher": {
+  "g": "m",
+  "s": "investigador de casos",
+  "fs": "investigadora de casos"
+ },
+ "case scout": {
+  "g": "m",
+  "s": "rastreador de casos",
+  "fs": "rastreadora de casos"
+ },
+ "cashier": {
+  "g": "m",
+  "s": "cajero",
+  "fs": "cajera"
+ },
+ "cathedral preacher": {
+  "g": "m",
+  "s": "predicador de la catedral",
+  "fs": "predicadora de la catedral"
+ },
+ "cave mouth": {
+  "g": "f",
+  "s": "boca de cueva"
+ },
+ "chair clipper": {
+  "g": "m",
+  "s": "barbero de sillón",
+  "fs": "barbera de sillón"
+ },
+ "charge nurse": {
+  "g": "m",
+  "s": "enfermero jefe de turno",
+  "fs": "enfermera jefa de turno"
+ },
+ "charity runner": {
+  "g": "m",
+  "s": "recadero de beneficencia",
+  "fs": "recadera de beneficencia"
+ },
+ "chef": {
+  "g": "m",
+  "s": "chef",
+  "fs": "chef"
+ },
+ "chief counsel": {
+  "g": "m",
+  "s": "asesor jurídico jefe",
+  "fs": "asesora jurídica jefa"
+ },
+ "chief editor": {
+  "g": "m",
+  "s": "redactor jefe",
+  "fs": "redactora jefa"
+ },
+ "chief financial officer": {
+  "g": "m",
+  "s": "director financiero",
+  "fs": "directora financiera"
+ },
+ "chief inspiration officer": {
+  "g": "m",
+  "s": "director de inspiración",
+  "fs": "directora de inspiración"
+ },
+ "chief judge": {
+  "g": "m",
+  "s": "juez presidente",
+  "fs": "jueza presidenta"
+ },
+ "chief of staff": {
+  "g": "m",
+  "s": "jefe de gabinete",
+  "fs": "jefa de gabinete"
+ },
+ "chief operating officer": {
+  "g": "m",
+  "s": "director operativo",
+  "fs": "directora operativa"
+ },
+ "chief prosecutor": {
+  "g": "m",
+  "s": "fiscal jefe",
+  "fs": "fiscal jefa"
+ },
+ "chief research officer": {
+  "g": "m",
+  "s": "director de investigación",
+  "fs": "directora de investigación"
+ },
+ "chief scientist": {
+  "g": "m",
+  "s": "científico jefe",
+  "fs": "científica jefa"
+ },
+ "chief security officer": {
+  "g": "m",
+  "s": "director ejecutivo de seguridad",
+  "fs": "directora ejecutiva de seguridad"
+ },
+ "chief strategy officer": {
+  "g": "m",
+  "s": "director de estrategia",
+  "fs": "directora de estrategia"
+ },
+ "chief surgeon": {
+  "g": "m",
+  "s": "cirujano jefe",
+  "fs": "cirujana jefa"
+ },
+ "childcare worker": {
+  "g": "m",
+  "s": "cuidador infantil",
+  "fs": "cuidadora infantil"
+ },
+ "choir melee": {
+  "g": "m",
+  "s": "golpe del coro"
+ },
+ "choir nun": {
+  "g": "f",
+  "s": "monja de coro"
+ },
+ "choir of discord": {
+  "g": "m",
+  "s": "coro de la discordia"
+ },
+ "choir performer": {
+  "g": "m",
+  "s": "miembro de coro",
+  "fs": "miembro de coro"
+ },
+ "circuit justice": {
+  "g": "m",
+  "s": "juez de circuito",
+  "fs": "jueza de circuito"
+ },
+ "city council member": {
+  "g": "m",
+  "s": "miembro del consejo municipal",
+  "fs": "miembro del consejo municipal"
+ },
+ "city hall worker": {
+  "g": "m",
+  "s": "empleado municipal",
+  "fs": "empleada municipal"
+ },
+ "civic reverend": {
+  "g": "m",
+  "s": "reverendo cívico",
+  "fs": "reverenda cívica"
+ },
+ "civic volunteer": {
+  "g": "m",
+  "s": "voluntario cívico",
+  "fs": "voluntaria cívica"
+ },
+ "civil service employee": {
+  "g": "m",
+  "s": "funcionario público",
+  "fs": "funcionaria pública"
+ },
+ "civilian": {
+  "g": "m",
+  "s": "civil",
+  "fs": "civil"
+ },
+ "claims adjuster": {
+  "g": "m",
+  "s": "perito de seguros",
+  "fs": "perita de seguros"
+ },
+ "clandestine agent": {
+  "g": "m",
+  "s": "agente clandestino",
+  "fs": "agente clandestina"
+ },
+ "classroom teacher": {
+  "g": "m",
+  "s": "profesor",
+  "fs": "profesora"
+ },
+ "cleaner": {
+  "g": "m",
+  "s": "limpiador",
+  "fs": "limpiadora"
+ },
+ "client coordinator": {
+  "g": "m",
+  "s": "coordinador de clientes",
+  "fs": "coordinadora de clientes"
+ },
+ "client support manager": {
+  "g": "m",
+  "s": "gerente de atención al cliente",
+  "fs": "gerente de atención al cliente"
+ },
+ "clinic nurse": {
+  "g": "m",
+  "s": "enfermero de clínica",
+  "fs": "enfermera de clínica"
+ },
+ "clinic resident": {
+  "g": "m",
+  "s": "médico residente",
+  "fs": "médica residente"
+ },
+ "clinical assistant": {
+  "g": "m",
+  "s": "asistente clínico",
+  "fs": "asistente clínica"
+ },
+ "clinical researcher": {
+  "g": "m",
+  "s": "investigador clínico",
+  "fs": "investigadora clínica"
+ },
+ "cloister attendant": {
+  "g": "m",
+  "s": "auxiliar del claustro",
+  "fs": "auxiliar del claustro"
+ },
+ "clone scientist": {
+  "g": "m",
+  "s": "científico de clonación",
+  "fs": "científica de clonación"
+ },
+ "cloning vat": {
+  "g": "f",
+  "s": "cuba de clonación"
+ },
+ "clothier": {
+  "g": "m",
+  "s": "comerciante de ropa",
+  "fs": "comerciante de ropa"
+ },
+ "clothing": {
+  "g": "f",
+  "s": "ropa"
+ },
+ "club attendant": {
+  "g": "m",
+  "s": "asistente de club",
+  "fs": "asistente de club"
+ },
+ "club barkeep": {
+  "g": "m",
+  "s": "barman de club",
+  "fs": "barman de club"
+ },
+ "club crooner": {
+  "g": "m",
+  "s": "cantante melódico de club",
+  "fs": "cantante melódica de club"
+ },
+ "club matriarch": {
+  "g": "f",
+  "s": "matriarca de club"
+ },
+ "club proprietor": {
+  "g": "m",
+  "s": "propietario de club",
+  "fs": "propietaria de club"
+ },
+ "cocktail mixer": {
+  "g": "m",
+  "s": "preparador de cócteles",
+  "fs": "preparadora de cócteles"
+ },
+ "coffee runner": {
+  "g": "m",
+  "s": "repartidor de cafés",
+  "fs": "repartidora de cafés"
+ },
+ "combat shotgun": {
+  "g": "f",
+  "s": "escopeta de combate"
+ },
+ "combat soldier": {
+  "g": "m",
+  "s": "soldado de combate",
+  "fs": "soldado de combate"
+ },
+ "command sergeant": {
+  "g": "m",
+  "s": "sargento de mando",
+  "fs": "sargento de mando"
+ },
+ "commanding officer": {
+  "g": "m",
+  "s": "oficial al mando",
+  "fs": "oficial al mando"
+ },
+ "commis chef": {
+  "g": "m",
+  "s": "ayudante de cocina",
+  "fs": "ayudante de cocina"
+ },
+ "commissioner": {
+  "g": "m",
+  "s": "comisario",
+  "fs": "comisaria"
+ },
+ "common goon": {
+  "g": "m",
+  "s": "secuaz de poca monta",
+  "fs": "secuaz de poca monta"
+ },
+ "comms equipment installer": {
+  "g": "m",
+  "s": "instalador de telecomunicaciones",
+  "fs": "instaladora de telecomunicaciones"
+ },
+ "communications director": {
+  "g": "m",
+  "s": "director de comunicación",
+  "fs": "directora de comunicación"
+ },
+ "community builder": {
+  "g": "m",
+  "s": "creador de comunidad",
+  "fs": "creadora de comunidad"
+ },
+ "community chaplain": {
+  "g": "m",
+  "s": "capellán comunitario",
+  "fs": "capellana comunitaria"
+ },
+ "community college student": {
+  "g": "m",
+  "s": "estudiante de escuela técnica",
+  "fs": "estudiante de escuela técnica"
+ },
+ "community homemaker": {
+  "g": "f",
+  "s": "ama de casa del vecindario",
+  "forms": {
+   "def": "el ama de casa del vecindario",
+   "indef": "un ama de casa del vecindario",
+   "de": "del ama de casa del vecindario",
+   "a": "al ama de casa del vecindario"
+  }
+ },
+ "community manager": {
+  "g": "m",
+  "s": "gestor de comunidad",
+  "fs": "gestora de comunidad"
+ },
+ "community officer": {
+  "g": "m",
+  "s": "agente comunitario",
+  "fs": "agente comunitaria"
+ },
+ "company sergeant": {
+  "g": "m",
+  "s": "sargento de compañía",
+  "fs": "sargento de compañía"
+ },
+ "compliance officer": {
+  "g": "m",
+  "s": "responsable de cumplimiento normativo",
+  "fs": "responsable de cumplimiento normativo"
+ },
+ "concert performer": {
+  "g": "m",
+  "s": "intérprete de conciertos",
+  "fs": "intérprete de conciertos"
+ },
+ "concierge assistant": {
+  "g": "m",
+  "s": "asistente de conserjería",
+  "fs": "asistente de conserjería"
+ },
+ "concierge manager": {
+  "g": "m",
+  "s": "jefe de conserjería",
+  "fs": "jefa de conserjería"
+ },
+ "conference planner": {
+  "g": "m",
+  "s": "organizador de congresos",
+  "fs": "organizadora de congresos"
+ },
+ "consciousness curator": {
+  "g": "m",
+  "s": "curador de conciencia",
+  "fs": "curadora de conciencia"
+ },
+ "console": {
+  "g": "f",
+  "s": "consola"
+ },
+ "conspirologist": {
+  "g": "m",
+  "s": "conspiracionista",
+  "fs": "conspiracionista"
+ },
+ "constituency aide": {
+  "g": "m",
+  "s": "asistente de circunscripción",
+  "fs": "asistente de circunscripción"
+ },
+ "construction laborer": {
+  "g": "m",
+  "s": "obrero de la construcción",
+  "fs": "obrera de la construcción"
+ },
+ "construction superintendent": {
+  "g": "m",
+  "s": "jefe de obra",
+  "fs": "jefa de obra"
+ },
+ "contact center supervisor": {
+  "g": "m",
+  "s": "supervisor de centro de contacto",
+  "fs": "supervisora de centro de contacto"
+ },
+ "containment unit": {
+  "g": "f",
+  "s": "unidad de contención"
+ },
+ "content moderator": {
+  "g": "m",
+  "s": "moderador de contenidos",
+  "fs": "moderadora de contenidos"
+ },
+ "content writer": {
+  "g": "m",
+  "s": "redactor de contenidos",
+  "fs": "redactora de contenidos"
+ },
+ "contract attorney": {
+  "g": "m",
+  "s": "abogado de contratos",
+  "fs": "abogada de contratos"
+ },
+ "contracts paralegal": {
+  "g": "m",
+  "s": "asistente jurídico de contratos",
+  "fs": "asistente jurídica de contratos"
+ },
+ "convent director": {
+  "g": "f",
+  "s": "directora del convento"
+ },
+ "copy editor": {
+  "g": "m",
+  "s": "corrector de estilo",
+  "fs": "correctora de estilo"
+ },
+ "corner hustler": {
+  "g": "m",
+  "s": "buscavidas de esquina",
+  "fs": "buscavidas de esquina"
+ },
+ "corner muscle": {
+  "g": "m",
+  "s": "matón de esquina",
+  "fs": "matona de esquina"
+ },
+ "corporate counsel": {
+  "g": "m",
+  "s": "asesor jurídico de empresa",
+  "fs": "asesora jurídica de empresa"
+ },
+ "corporate executive": {
+  "g": "m",
+  "s": "ejecutivo de empresa",
+  "fs": "ejecutiva de empresa"
+ },
+ "corporate liaison": {
+  "g": "m",
+  "s": "enlace corporativo"
+ },
+ "corporate security director": {
+  "g": "m",
+  "s": "director de seguridad corporativa",
+  "fs": "directora de seguridad corporativa"
+ },
+ "corporate strategist": {
+  "g": "m",
+  "s": "estratega corporativo",
+  "fs": "estratega corporativa"
+ },
+ "cosmetologist": {
+  "g": "m",
+  "s": "esteticista",
+  "fs": "esteticista"
+ },
+ "councilor": {
+  "g": "m",
+  "s": "concejal",
+  "fs": "concejala"
+ },
+ "councilwoman": {
+  "g": "f",
+  "s": "concejala",
+  "fs": "concejala"
+ },
+ "counterintelligence officer": {
+  "g": "m",
+  "s": "oficial de contrainteligencia",
+  "fs": "oficial de contrainteligencia"
+ },
+ "court clerk": {
+  "g": "m",
+  "s": "secretario judicial",
+  "fs": "secretaria judicial"
+ },
+ "court reporter": {
+  "g": "m",
+  "s": "taquígrafo judicial",
+  "fs": "taquígrafa judicial"
+ },
+ "courtesan": {
+  "g": "m",
+  "s": "acompañante de lujo",
+  "fs": "acompañante de lujo"
+ },
+ "covert operations director": {
+  "g": "m",
+  "s": "director de operaciones encubiertas",
+  "fs": "directora de operaciones encubiertas"
+ },
+ "covert operations officer": {
+  "g": "m",
+  "s": "oficial de operaciones encubiertas",
+  "fs": "oficial de operaciones encubiertas"
+ },
+ "covert operative": {
+  "g": "m",
+  "s": "agente clandestino",
+  "fs": "agente clandestina"
+ },
+ "covert operator": {
+  "g": "m",
+  "s": "operador encubierto",
+  "fs": "operadora encubierta"
+ },
+ "creative director": {
+  "g": "m",
+  "s": "director creativo",
+  "fs": "directora creativa"
+ },
+ "crew captain": {
+  "g": "m",
+  "s": "capitán de cuadrilla",
+  "fs": "capitana de cuadrilla"
+ },
+ "crew enforcer": {
+  "g": "m",
+  "s": "ejecutor de cuadrilla",
+  "fs": "ejecutora de cuadrilla"
+ },
+ "crew foreman": {
+  "g": "m",
+  "s": "capataz de cuadrilla",
+  "fs": "capataza de cuadrilla"
+ },
+ "crew leader": {
+  "g": "m",
+  "s": "jefe de cuadrilla",
+  "fs": "jefa de cuadrilla"
+ },
+ "crime boss": {
+  "g": "m",
+  "s": "jefe criminal",
+  "fs": "jefa criminal"
+ },
+ "crime family head": {
+  "g": "m",
+  "s": "jefe de familia criminal",
+  "fs": "jefa de familia criminal"
+ },
+ "crime lord": {
+  "g": "m",
+  "s": "señor del crimen",
+  "fs": "señora del crimen"
+ },
+ "crime scene tech": {
+  "g": "m",
+  "s": "técnico de escena del crimen",
+  "fs": "técnica de escena del crimen"
+ },
+ "criminal intelligence chief": {
+  "g": "m",
+  "s": "jefe de inteligencia criminal",
+  "fs": "jefa de inteligencia criminal"
+ },
+ "criminal mastermind": {
+  "g": "m",
+  "s": "cerebro criminal"
+ },
+ "crying": {
+  "g": "m",
+  "s": "llanto"
+ },
+ "crystal matrix": {
+  "g": "f",
+  "s": "matriz cristalina"
+ },
+ "culinary supervisor": {
+  "g": "m",
+  "s": "supervisor culinario",
+  "fs": "supervisora culinaria"
+ },
+ "cult head": {
+  "g": "m",
+  "s": "líder de la secta",
+  "fs": "líder de la secta"
+ },
+ "cultist": {
+  "g": "m",
+  "s": "sectario",
+  "fs": "sectaria"
+ },
+ "culture ambassador": {
+  "g": "m",
+  "s": "embajador cultural",
+  "fs": "embajadora cultural"
+ },
+ "curriculum director": {
+  "g": "m",
+  "s": "director de planes de estudio",
+  "fs": "directora de planes de estudio"
+ },
+ "curved knife": {
+  "g": "m",
+  "s": "cuchillo curvo"
+ },
+ "curved piece of metal": {
+  "g": "m",
+  "s": "trozo de metal curvo"
+ },
+ "customer experience lead": {
+  "g": "m",
+  "s": "responsable de experiencia del cliente",
+  "fs": "responsable de experiencia del cliente"
+ },
+ "customer service agent": {
+  "g": "m",
+  "s": "agente de atención al cliente",
+  "fs": "agente de atención al cliente"
+ },
+ "customer service rep": {
+  "g": "m",
+  "s": "agente de atención al cliente",
+  "fs": "agente de atención al cliente"
+ },
+ "customer support engineer": {
+  "g": "m",
+  "s": "ingeniero de soporte al cliente",
+  "fs": "ingeniera de soporte al cliente"
+ },
+ "custos": {
+  "g": "m",
+  "s": "custos"
+ },
+ "cyber intrusion expert": {
+  "g": "m",
+  "s": "experto en ciberintrusión",
+  "fs": "experta en ciberintrusión"
+ },
+ "data analyst": {
+  "g": "m",
+  "s": "analista de datos",
+  "fs": "analista de datos"
+ },
+ "data entry clerk": {
+  "g": "m",
+  "s": "grabador de datos",
+  "fs": "grabadora de datos"
+ },
+ "data entry specialist": {
+  "g": "m",
+  "s": "especialista en introducción de datos",
+  "fs": "especialista en introducción de datos"
+ },
+ "deadly caress": {
+  "g": "f",
+  "s": "caricia mortal"
+ },
+ "decorative sprayer": {
+  "g": "m",
+  "s": "pintor decorativo a pistola",
+  "fs": "pintora decorativa a pistola"
+ },
+ "defense lawyer": {
+  "g": "m",
+  "s": "abogado defensor",
+  "fs": "abogada defensora"
+ },
+ "delivery driver": {
+  "g": "m",
+  "s": "repartidor",
+  "fs": "repartidora"
+ },
+ "dental hygienist": {
+  "g": "m",
+  "s": "higienista dental",
+  "fs": "higienista dental"
+ },
+ "department chair": {
+  "g": "m",
+  "s": "jefe de departamento",
+  "fs": "jefa de departamento"
+ },
+ "department head": {
+  "g": "m",
+  "s": "jefe de departamento",
+  "fs": "jefa de departamento"
+ },
+ "department manager": {
+  "g": "m",
+  "s": "jefe de departamento",
+  "fs": "jefa de departamento"
+ },
+ "deputy chief": {
+  "g": "m",
+  "s": "subjefe de policía",
+  "fs": "subjefa de policía"
+ },
+ "deputy director": {
+  "g": "m",
+  "s": "director adjunto",
+  "fs": "directora adjunta"
+ },
+ "detective": {
+  "g": "m",
+  "s": "detective",
+  "fs": "detective"
+ },
+ "diary": {
+  "g": "m",
+  "s": "diario"
+ },
+ "digital content creator": {
+  "g": "m",
+  "s": "creador de contenido digital",
+  "fs": "creadora de contenido digital"
+ },
+ "diner server": {
+  "g": "m",
+  "s": "camarero de restaurante",
+  "fs": "camarera de restaurante"
+ },
+ "dining supervisor": {
+  "g": "m",
+  "s": "supervisor de comedor",
+  "fs": "supervisora de comedor"
+ },
+ "diplomatic driver": {
+  "g": "m",
+  "s": "conductor diplomático",
+  "fs": "conductora diplomática"
+ },
+ "director of protection": {
+  "g": "m",
+  "s": "director de protección",
+  "fs": "directora de protección"
+ },
+ "dishwasher": {
+  "g": "m",
+  "s": "lavaplatos",
+  "fs": "lavaplatos"
+ },
+ "dispatch operator": {
+  "g": "m",
+  "s": "operador de despacho",
+  "fs": "operadora de despacho"
+ },
+ "district attorney": {
+  "g": "m",
+  "s": "fiscal de distrito",
+  "fs": "fiscal de distrito"
+ },
+ "district coordinator": {
+  "g": "m",
+  "s": "coordinador de distrito",
+  "fs": "coordinadora de distrito"
+ },
+ "division chief": {
+  "g": "m",
+  "s": "jefe de división",
+  "fs": "jefa de división"
+ },
+ "division general": {
+  "g": "m",
+  "s": "general de división",
+  "fs": "general de división"
+ },
+ "division president": {
+  "g": "m",
+  "s": "presidente de división",
+  "fs": "presidenta de división"
+ },
+ "docket coordinator": {
+  "g": "m",
+  "s": "coordinador de agenda judicial",
+  "fs": "coordinadora de agenda judicial"
+ },
+ "document": {
+  "g": "m",
+  "s": "documento"
+ },
+ "dog": {
+  "g": "m",
+  "s": "perro"
+ },
+ "door": {
+  "g": "f",
+  "s": "puerta"
+ },
+ "dossier": {
+  "g": "m",
+  "s": "dosier"
+ },
+ "draft tender": {
+  "g": "m",
+  "s": "tirador de cerveza",
+  "fs": "tiradora de cerveza"
+ },
+ "drunk": {
+  "g": "f",
+  "s": "embriaguez"
+ },
+ "dumpster": {
+  "g": "m",
+  "s": "contenedor"
+ },
+ "elder sign": {
+  "g": "m",
+  "s": "signo primigenio"
+ },
+ "electrician": {
+  "g": "m",
+  "s": "electricista",
+  "fs": "electricista"
+ },
+ "elevator": {
+  "g": "m",
+  "s": "ascensor"
+ },
+ "elongated metallic object": {
+  "g": "m",
+  "s": "objeto metálico alargado"
+ },
+ "elongated object": {
+  "g": "m",
+  "s": "objeto alargado"
+ },
+ "embassy greeter": {
+  "g": "m",
+  "s": "recepcionista de embajada",
+  "fs": "recepcionista de embajada"
+ },
+ "emitter array": {
+  "g": "m",
+  "s": "conjunto de emisores"
+ },
+ "empowerment director": {
+  "g": "m",
+  "s": "director de empoderamiento",
+  "fs": "directora de empoderamiento"
+ },
+ "enforcer": {
+  "g": "m",
+  "s": "ejecutor",
+  "fs": "ejecutora"
+ },
+ "engagement architect": {
+  "g": "m",
+  "s": "arquitecto de interacción",
+  "fs": "arquitecta de interacción"
+ },
+ "engine core": {
+  "g": "m",
+  "s": "núcleo del motor"
+ },
+ "engine lieutenant": {
+  "g": "m",
+  "s": "teniente de autobomba",
+  "fs": "teniente de autobomba"
+ },
+ "engine operator": {
+  "g": "m",
+  "s": "operador de autobomba",
+  "fs": "operadora de autobomba"
+ },
+ "enlightenment director": {
+  "g": "m",
+  "s": "director de iluminación espiritual",
+  "fs": "directora de iluminación espiritual"
+ },
+ "enterprise architect": {
+  "g": "m",
+  "s": "arquitecto empresarial",
+  "fs": "arquitecta empresarial"
+ },
+ "escort": {
+  "g": "m",
+  "s": "acompañante",
+  "fs": "acompañante"
+ },
+ "espresso maker": {
+  "g": "m",
+  "s": "preparador de cafés",
+  "fs": "preparadora de cafés"
+ },
+ "event planner": {
+  "g": "m",
+  "s": "organizador de eventos",
+  "fs": "organizadora de eventos"
+ },
+ "evidence custodian": {
+  "g": "m",
+  "s": "custodio de pruebas",
+  "fs": "custodia de pruebas"
+ },
+ "executive aide": {
+  "g": "m",
+  "s": "ayudante ejecutivo",
+  "fs": "ayudante ejecutiva"
+ },
+ "executive assistant": {
+  "g": "m",
+  "s": "asistente de dirección",
+  "fs": "asistente de dirección"
+ },
+ "executive chef": {
+  "g": "m",
+  "s": "chef ejecutivo",
+  "fs": "chef ejecutiva"
+ },
+ "executive director": {
+  "g": "m",
+  "s": "director ejecutivo",
+  "fs": "directora ejecutiva"
+ },
+ "executive legal secretary": {
+  "g": "m",
+  "s": "secretario jurídico de dirección",
+  "fs": "secretaria jurídica de dirección"
+ },
+ "executive officer": {
+  "g": "m",
+  "s": "segundo al mando",
+  "fs": "segunda al mando"
+ },
+ "executive protection director": {
+  "g": "m",
+  "s": "director de protección ejecutiva",
+  "fs": "directora de protección ejecutiva"
+ },
+ "executive vice president": {
+  "g": "m",
+  "s": "vicepresidente ejecutivo",
+  "fs": "vicepresidenta ejecutiva"
+ },
+ "experience designer": {
+  "g": "m",
+  "s": "diseñador de experiencias",
+  "fs": "diseñadora de experiencias"
+ },
+ "express messenger": {
+  "g": "m",
+  "s": "mensajero exprés",
+  "fs": "mensajera exprés"
+ },
+ "factory assembler": {
+  "g": "m",
+  "s": "operario de montaje",
+  "fs": "operaria de montaje"
+ },
+ "factory hand": {
+  "g": "m",
+  "s": "operario de fábrica",
+  "fs": "operaria de fábrica"
+ },
+ "faculty mentor": {
+  "g": "m",
+  "s": "tutor académico",
+  "fs": "tutora académica"
+ },
+ "false altar": {
+  "g": "m",
+  "s": "altar falso"
+ },
+ "family caretaker": {
+  "g": "m",
+  "s": "cuidador familiar",
+  "fs": "cuidadora familiar"
+ },
+ "family coordinator": {
+  "g": "m",
+  "s": "coordinador familiar",
+  "fs": "coordinadora familiar"
+ },
+ "farm worker": {
+  "g": "m",
+  "s": "trabajador agrícola",
+  "fs": "trabajadora agrícola"
+ },
+ "fashion dresser": {
+  "g": "m",
+  "s": "vestidor de pasarela",
+  "fs": "vestidora de pasarela"
+ },
+ "fast food worker": {
+  "g": "m",
+  "s": "empleado de comida rápida",
+  "fs": "empleada de comida rápida"
+ },
+ "federal marshal": {
+  "g": "m",
+  "s": "alguacil federal",
+  "fs": "alguacil federal"
+ },
+ "ferry aide": {
+  "g": "m",
+  "s": "auxiliar de ferri",
+  "fs": "auxiliar de ferri"
+ },
+ "festival headliner": {
+  "g": "m",
+  "s": "cabeza de cartel de festival",
+  "fs": "cabeza de cartel de festival"
+ },
+ "field agent": {
+  "g": "m",
+  "s": "agente de campo",
+  "fs": "agente de campo"
+ },
+ "field agent supervisor": {
+  "g": "m",
+  "s": "supervisor de agentes de campo",
+  "fs": "supervisora de agentes de campo"
+ },
+ "field commander": {
+  "g": "m",
+  "s": "comandante de campo",
+  "fs": "comandante de campo"
+ },
+ "field marshal": {
+  "g": "m",
+  "s": "mariscal de campo",
+  "fs": "mariscal de campo"
+ },
+ "field observer": {
+  "g": "m",
+  "s": "observador de campo",
+  "fs": "observadora de campo"
+ },
+ "field operations director": {
+  "g": "m",
+  "s": "director de operaciones de campo",
+  "fs": "directora de operaciones de campo"
+ },
+ "field reporter": {
+  "g": "m",
+  "s": "reportero de calle",
+  "fs": "reportera de calle"
+ },
+ "field researcher": {
+  "g": "m",
+  "s": "investigador de campo",
+  "fs": "investigadora de campo"
+ },
+ "field specialist": {
+  "g": "m",
+  "s": "especialista de campo",
+  "fs": "especialista de campo"
+ },
+ "field supervisor": {
+  "g": "m",
+  "s": "supervisor de campo",
+  "fs": "supervisora de campo"
+ },
+ "file clerk": {
+  "g": "m",
+  "s": "archivero",
+  "fs": "archivera"
+ },
+ "finance manager": {
+  "g": "m",
+  "s": "gerente de finanzas",
+  "fs": "gerente de finanzas"
+ },
+ "finish specialist": {
+  "g": "m",
+  "s": "especialista en acabados",
+  "fs": "especialista en acabados"
+ },
+ "fire captain": {
+  "g": "m",
+  "s": "capitán de bomberos",
+  "fs": "capitana de bomberos"
+ },
+ "firmus": {
+  "g": "m",
+  "s": "firmus"
+ },
+ "first sergeant": {
+  "g": "m",
+  "s": "sargento primero",
+  "fs": "sargento primero"
+ },
+ "fitness trainer": {
+  "g": "m",
+  "s": "monitor de fitness",
+  "fs": "monitora de fitness"
+ },
+ "flat rectangular object": {
+  "g": "m",
+  "s": "objeto plano y rectangular"
+ },
+ "fleet coordinator": {
+  "g": "m",
+  "s": "coordinador de flota",
+  "fs": "coordinadora de flota"
+ },
+ "fleet master": {
+  "g": "m",
+  "s": "jefe de flota",
+  "fs": "jefa de flota"
+ },
+ "flesh": {
+  "g": "f",
+  "s": "carne"
+ },
+ "flight hostess": {
+  "g": "f",
+  "s": "azafata"
+ },
+ "floor drain": {
+  "g": "m",
+  "s": "sumidero"
+ },
+ "floor sentry": {
+  "g": "m",
+  "s": "vigilante de planta",
+  "fs": "vigilante de planta"
+ },
+ "flow regulator": {
+  "g": "m",
+  "s": "regulador de flujo"
+ },
+ "food worker": {
+  "g": "m",
+  "s": "trabajador de alimentación",
+  "fs": "trabajadora de alimentación"
+ },
+ "foot soldier": {
+  "g": "m",
+  "s": "soldado de a pie",
+  "fs": "soldado de a pie"
+ },
+ "forensic scientist": {
+  "g": "m",
+  "s": "científico forense",
+  "fs": "científica forense"
+ },
+ "forensics specialist": {
+  "g": "m",
+  "s": "especialista forense",
+  "fs": "especialista forense"
+ },
+ "freelance blogger": {
+  "g": "m",
+  "s": "bloguero independiente",
+  "fs": "bloguera independiente"
+ },
+ "front desk clerk": {
+  "g": "m",
+  "s": "recepcionista",
+  "fs": "recepcionista"
+ },
+ "fuel injector port": {
+  "g": "m",
+  "s": "puerto del inyector de combustible"
+ },
+ "full-body armor": {
+  "g": "f",
+  "s": "armadura de cuerpo entero"
+ },
+ "funeral director": {
+  "g": "m",
+  "s": "director de funeraria",
+  "fs": "directora de funeraria"
+ },
+ "gang boss": {
+  "g": "m",
+  "s": "jefe de banda",
+  "fs": "jefa de banda"
+ },
+ "gang coordinator": {
+  "g": "m",
+  "s": "coordinador de banda",
+  "fs": "coordinadora de banda"
+ },
+ "gang lieutenant": {
+  "g": "m",
+  "s": "lugarteniente de banda",
+  "fs": "lugarteniente de banda"
+ },
+ "gang lookout": {
+  "g": "m",
+  "s": "centinela de banda",
+  "fs": "centinela de banda"
+ },
+ "gang member": {
+  "g": "m",
+  "s": "pandillero",
+  "fs": "pandillera"
+ },
+ "gang sergeant": {
+  "g": "m",
+  "s": "sargento de banda",
+  "fs": "sargento de banda"
+ },
+ "gang unit officer": {
+  "g": "m",
+  "s": "agente de la unidad antipandillas",
+  "fs": "agente de la unidad antipandillas"
+ },
+ "gardener": {
+  "g": "m",
+  "s": "jardinero",
+  "fs": "jardinera"
+ },
+ "gas station attendant": {
+  "g": "m",
+  "s": "empleado de gasolinera",
+  "fs": "empleada de gasolinera"
+ },
+ "gate guard": {
+  "g": "m",
+  "s": "guardia de entrada",
+  "fs": "guardia de entrada"
+ },
+ "geneticist": {
+  "g": "m",
+  "s": "genetista",
+  "fs": "genetista"
+ },
+ "glass container of liquid": {
+  "g": "m",
+  "s": "recipiente de vidrio con líquido"
+ },
+ "global operations head": {
+  "g": "m",
+  "s": "jefe de operaciones globales",
+  "fs": "jefa de operaciones globales"
+ },
+ "global security head": {
+  "g": "m",
+  "s": "jefe de seguridad global",
+  "fs": "jefa de seguridad global"
+ },
+ "global spokesperson": {
+  "g": "m",
+  "s": "portavoz global",
+  "fs": "portavoz global"
+ },
+ "government auditor": {
+  "g": "m",
+  "s": "auditor gubernamental",
+  "fs": "auditora gubernamental"
+ },
+ "government clerk": {
+  "g": "m",
+  "s": "oficinista gubernamental",
+  "fs": "oficinista gubernamental"
+ },
+ "governor": {
+  "g": "m",
+  "s": "gobernador",
+  "fs": "gobernadora"
+ },
+ "graduate student": {
+  "g": "m",
+  "s": "estudiante de posgrado",
+  "fs": "estudiante de posgrado"
+ },
+ "graphic designer": {
+  "g": "m",
+  "s": "diseñador gráfico",
+  "fs": "diseñadora gráfica"
+ },
+ "grievous burdens": {
+  "g": "f",
+  "s": "cargas atroces"
+ },
+ "grocery bagger": {
+  "g": "m",
+  "s": "embolsador de supermercado",
+  "fs": "embolsadora de supermercado"
+ },
+ "grooming specialist": {
+  "g": "m",
+  "s": "especialista en estética masculina",
+  "fs": "especialista en estética masculina"
+ },
+ "ground pounder": {
+  "g": "m",
+  "s": "soldado de trinchera",
+  "fs": "soldado de trinchera"
+ },
+ "grunt": {
+  "g": "m",
+  "s": "soldado raso",
+  "fs": "soldado raso"
+ },
+ "guest services manager": {
+  "g": "m",
+  "s": "gerente de atención al cliente",
+  "fs": "gerente de atención al cliente"
+ },
+ "gun cabinet": {
+  "g": "m",
+  "s": "armario de armas"
+ },
+ "hall coordinator": {
+  "g": "m",
+  "s": "coordinador de sala",
+  "fs": "coordinadora de sala"
+ },
+ "handler": {
+  "g": "m",
+  "s": "controlador",
+  "fs": "controladora"
+ },
+ "happiness coordinator": {
+  "g": "m",
+  "s": "coordinador de felicidad",
+  "fs": "coordinadora de felicidad"
+ },
+ "harbor skipper": {
+  "g": "m",
+  "s": "patrón de puerto",
+  "fs": "patrona de puerto"
+ },
+ "head cook": {
+  "g": "m",
+  "s": "cocinero jefe",
+  "fs": "cocinera jefa"
+ },
+ "head librarian": {
+  "g": "m",
+  "s": "bibliotecario jefe",
+  "fs": "bibliotecaria jefa"
+ },
+ "head of security": {
+  "g": "m",
+  "s": "jefe de seguridad",
+  "fs": "jefa de seguridad"
+ },
+ "head server": {
+  "g": "m",
+  "s": "jefe de camareros",
+  "fs": "jefa de camareros"
+ },
+ "heavy rings": {
+  "g": "m",
+  "s": "anillos pesados"
+ },
+ "heavy truck driver": {
+  "g": "m",
+  "s": "camionero",
+  "fs": "camionera"
+ },
+ "help desk agent": {
+  "g": "m",
+  "s": "agente de soporte técnico",
+  "fs": "agente de soporte técnico"
+ },
+ "heretic snare": {
+  "g": "f",
+  "s": "trampa herética"
+ },
+ "heretic ward": {
+  "g": "f",
+  "s": "salvaguarda herética"
+ },
+ "heritage archivist": {
+  "g": "m",
+  "s": "archivero de patrimonio",
+  "fs": "archivera de patrimonio"
+ },
+ "hired muscle": {
+  "g": "m",
+  "s": "matón a sueldo",
+  "fs": "matona a sueldo"
+ },
+ "hitman": {
+  "g": "m",
+  "s": "sicario",
+  "fs": "sicaria"
+ },
+ "home health aide": {
+  "g": "m",
+  "s": "auxiliar de ayuda a domicilio",
+  "fs": "auxiliar de ayuda a domicilio"
+ },
+ "homicide detective": {
+  "g": "m",
+  "s": "detective de homicidios",
+  "fs": "detective de homicidios"
+ },
+ "hoodlum": {
+  "g": "m",
+  "s": "maleante",
+  "fs": "maleante"
+ },
+ "hose operator": {
+  "g": "m",
+  "s": "operador de manguera",
+  "fs": "operadora de manguera"
+ },
+ "hospitalist": {
+  "g": "m",
+  "s": "médico hospitalista",
+  "fs": "médica hospitalista"
+ },
+ "hospitality supervisor": {
+  "g": "m",
+  "s": "supervisor de hostelería",
+  "fs": "supervisora de hostelería"
+ },
+ "hotel clerk": {
+  "g": "m",
+  "s": "recepcionista de hotel",
+  "fs": "recepcionista de hotel"
+ },
+ "house painter": {
+  "g": "m",
+  "s": "pintor de casas",
+  "fs": "pintora de casas"
+ },
+ "house steward": {
+  "g": "m",
+  "s": "encargado del hogar",
+  "fs": "encargada del hogar"
+ },
+ "household manager": {
+  "g": "m",
+  "s": "gestor del hogar",
+  "fs": "gestora del hogar"
+ },
+ "housekeeper": {
+  "g": "m",
+  "s": "empleado doméstico",
+  "fs": "empleada doméstica"
+ },
+ "human resources manager": {
+  "g": "m",
+  "s": "gerente de recursos humanos",
+  "fs": "gerente de recursos humanos"
+ },
+ "hvac technician": {
+  "g": "m",
+  "s": "técnico de climatización",
+  "fs": "técnica de climatización"
+ },
+ "incident commander": {
+  "g": "m",
+  "s": "jefe de intervención",
+  "fs": "jefa de intervención"
+ },
+ "income boost": {
+  "g": "m",
+  "s": "aumento de ingresos"
+ },
+ "income drain": {
+  "g": "f",
+  "s": "merma de ingresos"
+ },
+ "independent escort": {
+  "g": "m",
+  "s": "escort independiente",
+  "fs": "escort independiente"
+ },
+ "infantry trooper": {
+  "g": "m",
+  "s": "soldado de infantería",
+  "fs": "soldado de infantería"
+ },
+ "infantryman": {
+  "g": "m",
+  "s": "infante",
+  "fs": "infante"
+ },
+ "inflight concierge": {
+  "g": "m",
+  "s": "asistente de a bordo",
+  "fs": "asistente de a bordo"
+ },
+ "institute director": {
+  "g": "m",
+  "s": "director de instituto",
+  "fs": "directora de instituto"
+ },
+ "insurance agent": {
+  "g": "m",
+  "s": "agente de seguros",
+  "fs": "agente de seguros"
+ },
+ "intelligence analyst": {
+  "g": "m",
+  "s": "analista de inteligencia",
+  "fs": "analista de inteligencia"
+ },
+ "intelligence chief": {
+  "g": "m",
+  "s": "jefe de inteligencia",
+  "fs": "jefa de inteligencia"
+ },
+ "intelligence director": {
+  "g": "m",
+  "s": "director de inteligencia",
+  "fs": "directora de inteligencia"
+ },
+ "intelligence officer": {
+  "g": "m",
+  "s": "oficial de inteligencia",
+  "fs": "oficial de inteligencia"
+ },
+ "internal affairs investigator": {
+  "g": "m",
+  "s": "investigador de asuntos internos",
+  "fs": "investigadora de asuntos internos"
+ },
+ "internal auditor": {
+  "g": "m",
+  "s": "auditor interno",
+  "fs": "auditora interna"
+ },
+ "investigations officer": {
+  "g": "m",
+  "s": "agente de investigación",
+  "fs": "agente de investigación"
+ },
+ "investigative agent": {
+  "g": "m",
+  "s": "agente investigador",
+  "fs": "agente investigadora"
+ },
+ "investigative journalist": {
+  "g": "m",
+  "s": "periodista de investigación",
+  "fs": "periodista de investigación"
+ },
+ "investigative reporter": {
+  "g": "m",
+  "s": "periodista de investigación",
+  "fs": "periodista de investigación"
+ },
+ "jagged red crystal": {
+  "g": "m",
+  "s": "cristal rojo dentado"
+ },
+ "janitor": {
+  "g": "m",
+  "s": "conserje",
+  "fs": "conserje"
+ },
+ "jingle singer": {
+  "g": "m",
+  "s": "cantante de jingles",
+  "fs": "cantante de jingles"
+ },
+ "journal": {
+  "g": "f",
+  "s": "libreta"
+ },
+ "journalist": {
+  "g": "m",
+  "s": "periodista",
+  "fs": "periodista"
+ },
+ "judge": {
+  "g": "m",
+  "s": "juez",
+  "fs": "jueza"
+ },
+ "junior analyst": {
+  "g": "m",
+  "s": "analista júnior",
+  "fs": "analista júnior"
+ },
+ "junior codebreaker": {
+  "g": "m",
+  "s": "descifrador júnior",
+  "fs": "descifradora júnior"
+ },
+ "karaoke host": {
+  "g": "m",
+  "s": "presentador de karaoke",
+  "fs": "presentadora de karaoke"
+ },
+ "kevlar armor": {
+  "g": "f",
+  "s": "armadura de kevlar"
+ },
+ "keycard": {
+  "g": "f",
+  "s": "tarjeta de acceso"
+ },
+ "lab security guard": {
+  "g": "m",
+  "s": "guardia de seguridad del laboratorio",
+  "fs": "guardia de seguridad del laboratorio"
+ },
+ "lab technician": {
+  "g": "m",
+  "s": "técnico de laboratorio",
+  "fs": "técnica de laboratorio"
+ },
+ "laboratory aide": {
+  "g": "m",
+  "s": "auxiliar de laboratorio",
+  "fs": "auxiliar de laboratorio"
+ },
+ "laboratory director": {
+  "g": "m",
+  "s": "director de laboratorio",
+  "fs": "directora de laboratorio"
+ },
+ "laboratory manager": {
+  "g": "m",
+  "s": "jefe de laboratorio",
+  "fs": "jefa de laboratorio"
+ },
+ "laborer": {
+  "g": "m",
+  "s": "peón",
+  "fs": "peona"
+ },
+ "ladder specialist": {
+  "g": "m",
+  "s": "especialista en autoescala",
+  "fs": "especialista en autoescala"
+ },
+ "laptop": {
+  "g": "m",
+  "s": "portátil"
+ },
+ "laundry worker": {
+  "g": "m",
+  "s": "trabajador de lavandería",
+  "fs": "trabajadora de lavandería"
+ },
+ "law clerk": {
+  "g": "m",
+  "s": "secretario judicial",
+  "fs": "secretaria judicial"
+ },
+ "lead barista": {
+  "g": "m",
+  "s": "barista jefe",
+  "fs": "barista jefa"
+ },
+ "lead programmer": {
+  "g": "m",
+  "s": "programador jefe",
+  "fs": "programadora jefa"
+ },
+ "lead scientist": {
+  "g": "m",
+  "s": "científico jefe",
+  "fs": "científica jefa"
+ },
+ "lead singer": {
+  "g": "m",
+  "s": "cantante principal",
+  "fs": "cantante principal"
+ },
+ "legal advisor": {
+  "g": "m",
+  "s": "asesor legal",
+  "fs": "asesora legal"
+ },
+ "legal assistant": {
+  "g": "m",
+  "s": "asistente legal",
+  "fs": "asistente legal"
+ },
+ "legal director": {
+  "g": "m",
+  "s": "director jurídico",
+  "fs": "directora jurídica"
+ },
+ "legal secretary": {
+  "g": "m",
+  "s": "secretario jurídico",
+  "fs": "secretaria jurídica"
+ },
+ "legislative aide": {
+  "g": "m",
+  "s": "asesor legislativo",
+  "fs": "asesora legislativa"
+ },
+ "liaison operative": {
+  "g": "m",
+  "s": "agente de enlace",
+  "fs": "agente de enlace"
+ },
+ "librarian": {
+  "g": "m",
+  "s": "bibliotecario",
+  "fs": "bibliotecaria"
+ },
+ "lieutenant": {
+  "g": "m",
+  "s": "teniente",
+  "fs": "teniente"
+ },
+ "lieutenant colonel": {
+  "g": "m",
+  "s": "teniente coronel",
+  "fs": "teniente coronel"
+ },
+ "lifeguard": {
+  "g": "m",
+  "s": "socorrista",
+  "fs": "socorrista"
+ },
+ "lifestyle consultant": {
+  "g": "m",
+  "s": "consultor de estilo de vida",
+  "fs": "consultora de estilo de vida"
+ },
+ "line cook": {
+  "g": "m",
+  "s": "cocinero de línea",
+  "fs": "cocinera de línea"
+ },
+ "line rifleman": {
+  "g": "m",
+  "s": "fusilero de línea",
+  "fs": "fusilera de línea"
+ },
+ "litigation counsel": {
+  "g": "m",
+  "s": "abogado litigante",
+  "fs": "abogada litigante"
+ },
+ "loan officer": {
+  "g": "m",
+  "s": "gestor de préstamos",
+  "fs": "gestora de préstamos"
+ },
+ "lobbyist": {
+  "g": "m",
+  "s": "lobista",
+  "fs": "lobista"
+ },
+ "locker": {
+  "g": "m",
+  "s": "casillero"
+ },
+ "logbook": {
+  "g": "f",
+  "s": "bitácora"
+ },
+ "logistics coordinator": {
+  "g": "m",
+  "s": "coordinador de logística",
+  "fs": "coordinadora de logística"
+ },
+ "logistics dispatcher": {
+  "g": "m",
+  "s": "despachador de logística",
+  "fs": "despachadora de logística"
+ },
+ "logistics officer": {
+  "g": "m",
+  "s": "oficial de logística",
+  "fs": "oficial de logística"
+ },
+ "long curved blade": {
+  "g": "f",
+  "s": "hoja larga y curva"
+ },
+ "loss prevention officer": {
+  "g": "m",
+  "s": "agente de prevención de pérdidas",
+  "fs": "agente de prevención de pérdidas"
+ },
+ "lounge barkeep": {
+  "g": "m",
+  "s": "barman de salón",
+  "fs": "barman de salón"
+ },
+ "lounge singer": {
+  "g": "m",
+  "s": "cantante de salón",
+  "fs": "cantante de salón"
+ },
+ "lounge vocalist": {
+  "g": "m",
+  "s": "cantante de salón",
+  "fs": "cantante de salón"
+ },
+ "machinery mechanic": {
+  "g": "m",
+  "s": "mecánico de maquinaria",
+  "fs": "mecánica de maquinaria"
+ },
+ "machinist": {
+  "g": "m",
+  "s": "tornero",
+  "fs": "tornera"
+ },
+ "magistrate": {
+  "g": "m",
+  "s": "magistrado",
+  "fs": "magistrada"
+ },
+ "maid": {
+  "g": "f",
+  "s": "sirvienta",
+  "fs": "sirvienta"
+ },
+ "maintenance supervisor": {
+  "g": "m",
+  "s": "supervisor de mantenimiento",
+  "fs": "supervisora de mantenimiento"
+ },
+ "major": {
+  "g": "m",
+  "s": "comandante",
+  "fs": "comandante"
+ },
+ "mall guard": {
+  "g": "m",
+  "s": "guardia de centro comercial",
+  "fs": "guardia de centro comercial"
+ },
+ "marketing director": {
+  "g": "m",
+  "s": "director de marketing",
+  "fs": "directora de marketing"
+ },
+ "marketing specialist": {
+  "g": "m",
+  "s": "especialista en marketing",
+  "fs": "especialista en marketing"
+ },
+ "massage therapist": {
+  "g": "m",
+  "s": "masajista",
+  "fs": "masajista"
+ },
+ "master barber": {
+  "g": "m",
+  "s": "maestro barbero",
+  "fs": "maestra barbera"
+ },
+ "master sergeant": {
+  "g": "m",
+  "s": "sargento mayor",
+  "fs": "sargento mayor"
+ },
+ "mayor": {
+  "g": "m",
+  "s": "alcalde",
+  "fs": "alcaldesa"
+ },
+ "meat packer": {
+  "g": "m",
+  "s": "envasador de carne",
+  "fs": "envasadora de carne"
+ },
+ "media conglomerate head": {
+  "g": "m",
+  "s": "jefe de conglomerado mediático",
+  "fs": "jefa de conglomerado mediático"
+ },
+ "media consultant": {
+  "g": "m",
+  "s": "consultor de medios",
+  "fs": "consultora de medios"
+ },
+ "media mogul": {
+  "g": "m",
+  "s": "magnate de los medios",
+  "fs": "magnate de los medios"
+ },
+ "medical director": {
+  "g": "m",
+  "s": "director médico",
+  "fs": "directora médica"
+ },
+ "medical examiner": {
+  "g": "m",
+  "s": "médico forense",
+  "fs": "médica forense"
+ },
+ "medical internist": {
+  "g": "m",
+  "s": "médico internista",
+  "fs": "médica internista"
+ },
+ "medical sonographer": {
+  "g": "m",
+  "s": "ecografista",
+  "fs": "ecografista"
+ },
+ "medium influencer": {
+  "g": "m",
+  "s": "influencer de nivel medio",
+  "fs": "influencer de nivel medio"
+ },
+ "metallic object": {
+  "g": "m",
+  "s": "objeto metálico"
+ },
+ "microbiologist": {
+  "g": "m",
+  "s": "microbiólogo",
+  "fs": "microbióloga"
+ },
+ "military intelligence officer": {
+  "g": "m",
+  "s": "oficial de inteligencia militar",
+  "fs": "oficial de inteligencia militar"
+ },
+ "military strategist": {
+  "g": "m",
+  "s": "estratega militar",
+  "fs": "estratega militar"
+ },
+ "mindfulness evangelist": {
+  "g": "m",
+  "s": "evangelista del mindfulness",
+  "fs": "evangelista del mindfulness"
+ },
+ "mission architect": {
+  "g": "m",
+  "s": "arquitecto de misiones",
+  "fs": "arquitecta de misiones"
+ },
+ "mission commander": {
+  "g": "m",
+  "s": "comandante de misión",
+  "fs": "comandante de misión"
+ },
+ "mixologist": {
+  "g": "m",
+  "s": "mixólogo",
+  "fs": "mixóloga"
+ },
+ "mob boss": {
+  "g": "m",
+  "s": "capo de la mafia",
+  "fs": "capo de la mafia"
+ },
+ "mob lieutenant": {
+  "g": "m",
+  "s": "lugarteniente de la mafia",
+  "fs": "lugarteniente de la mafia"
+ },
+ "mobile phone": {
+  "g": "m",
+  "s": "teléfono móvil"
+ },
+ "mordax": {
+  "g": "m",
+  "s": "mordax"
+ },
+ "mother superior": {
+  "g": "f",
+  "s": "madre superiora"
+ },
+ "movement architect": {
+  "g": "m",
+  "s": "arquitecto de movimientos",
+  "fs": "arquitecta de movimientos"
+ },
+ "municipal aide": {
+  "g": "m",
+  "s": "asistente municipal",
+  "fs": "asistente municipal"
+ },
+ "museum docent": {
+  "g": "m",
+  "s": "educador de museo",
+  "fs": "educadora de museo"
+ },
+ "museum guide": {
+  "g": "m",
+  "s": "guía de museo",
+  "fs": "guía de museo"
+ },
+ "musical theater lead": {
+  "g": "m",
+  "s": "protagonista de teatro musical",
+  "fs": "protagonista de teatro musical"
+ },
+ "narcotics officer": {
+  "g": "m",
+  "s": "agente de narcóticos",
+  "fs": "agente de narcóticos"
+ },
+ "neighborhood matron": {
+  "g": "f",
+  "s": "matriarca del barrio"
+ },
+ "network personality": {
+  "g": "f",
+  "s": "personalidad televisiva"
+ },
+ "network president": {
+  "g": "m",
+  "s": "presidente de cadena",
+  "fs": "presidenta de cadena"
+ },
+ "news anchor": {
+  "g": "m",
+  "s": "presentador de noticias",
+  "fs": "presentadora de noticias"
+ },
+ "news producer": {
+  "g": "m",
+  "s": "productor de noticias",
+  "fs": "productora de noticias"
+ },
+ "news stringer": {
+  "g": "m",
+  "s": "corresponsal a destajo",
+  "fs": "corresponsal a destajo"
+ },
+ "night class attendee": {
+  "g": "m",
+  "s": "alumno de clases nocturnas",
+  "fs": "alumna de clases nocturnas"
+ },
+ "night watchman": {
+  "g": "m",
+  "s": "vigilante nocturno",
+  "fs": "vigilante nocturna"
+ },
+ "nightwalker": {
+  "g": "m",
+  "s": "trotacalles",
+  "fs": "trotacalles"
+ },
+ "no armor": {
+  "g": "m",
+  "s": "sin armadura"
+ },
+ "note": {
+  "g": "f",
+  "s": "nota"
+ },
+ "notebook": {
+  "g": "m",
+  "s": "cuaderno"
+ },
+ "novice sister": {
+  "g": "f",
+  "s": "hermana novicia"
+ },
+ "nurse": {
+  "g": "m",
+  "s": "enfermero",
+  "fs": "enfermera"
+ },
+ "nurse supervisor": {
+  "g": "m",
+  "s": "supervisor de enfermería",
+  "fs": "supervisora de enfermería"
+ },
+ "nursery worker": {
+  "g": "m",
+  "s": "auxiliar de guardería",
+  "fs": "auxiliar de guardería"
+ },
+ "nutrients": {
+  "g": "f",
+  "s": "masa de nutrientes"
+ },
+ "object with many markings": {
+  "g": "m",
+  "s": "objeto con muchas marcas"
+ },
+ "office clerk": {
+  "g": "m",
+  "s": "oficinista",
+  "fs": "oficinista"
+ },
+ "office worker": {
+  "g": "m",
+  "s": "oficinista",
+  "fs": "oficinista"
+ },
+ "officer": {
+  "g": "m",
+  "s": "oficial",
+  "fs": "oficial"
+ },
+ "open mic artist": {
+  "g": "m",
+  "s": "artista de micro abierto",
+  "fs": "artista de micro abierto"
+ },
+ "opera guide": {
+  "g": "m",
+  "s": "guía de la ópera",
+  "fs": "guía de la ópera"
+ },
+ "operations assistant": {
+  "g": "m",
+  "s": "asistente de operaciones",
+  "fs": "asistente de operaciones"
+ },
+ "operations captain": {
+  "g": "m",
+  "s": "capitán de operaciones",
+  "fs": "capitana de operaciones"
+ },
+ "operations colonel": {
+  "g": "m",
+  "s": "coronel de operaciones",
+  "fs": "coronel de operaciones"
+ },
+ "operations commander": {
+  "g": "m",
+  "s": "comandante de operaciones",
+  "fs": "comandante de operaciones"
+ },
+ "operations director": {
+  "g": "m",
+  "s": "director de operaciones",
+  "fs": "directora de operaciones"
+ },
+ "operations firefighter": {
+  "g": "m",
+  "s": "bombero de operaciones",
+  "fs": "bombera de operaciones"
+ },
+ "operations foreman": {
+  "g": "m",
+  "s": "capataz de operaciones",
+  "fs": "capataza de operaciones"
+ },
+ "operations general": {
+  "g": "m",
+  "s": "general de operaciones",
+  "fs": "general de operaciones"
+ },
+ "operations manager": {
+  "g": "m",
+  "s": "responsable de operaciones",
+  "fs": "responsable de operaciones"
+ },
+ "operations officer": {
+  "g": "m",
+  "s": "oficial de operaciones",
+  "fs": "oficial de operaciones"
+ },
+ "operations sergeant": {
+  "g": "m",
+  "s": "sargento de operaciones",
+  "fs": "sargento de operaciones"
+ },
+ "operations supervisor": {
+  "g": "m",
+  "s": "supervisor de operaciones",
+  "fs": "supervisora de operaciones"
+ },
+ "ops coordinator": {
+  "g": "m",
+  "s": "coordinador de operaciones",
+  "fs": "coordinadora de operaciones"
+ },
+ "order picker": {
+  "g": "m",
+  "s": "preparador de pedidos",
+  "fs": "preparadora de pedidos"
+ },
+ "organ": {
+  "g": "m",
+  "s": "órgano"
+ },
+ "organizer": {
+  "g": "f",
+  "s": "agenda"
+ },
+ "ovum": {
+  "g": "m",
+  "s": "ovum"
+ },
+ "pack of cigarettes": {
+  "g": "m",
+  "s": "paquete de cigarrillos"
+ },
+ "pack of contraceptives": {
+  "g": "m",
+  "s": "paquete de anticonceptivos"
+ },
+ "pack of thin objects": {
+  "g": "m",
+  "s": "paquete de objetos finos"
+ },
+ "packager": {
+  "g": "m",
+  "s": "empaquetador",
+  "fs": "empaquetadora"
+ },
+ "packer": {
+  "g": "m",
+  "s": "embalador",
+  "fs": "embaladora"
+ },
+ "padded garment": {
+  "g": "f",
+  "s": "prenda acolchada"
+ },
+ "page": {
+  "g": "f",
+  "s": "página"
+ },
+ "panic": {
+  "g": "m",
+  "s": "pánico"
+ },
+ "paper": {
+  "g": "m",
+  "s": "papel"
+ },
+ "paradigm shifter": {
+  "g": "m",
+  "s": "rompedor de paradigmas",
+  "fs": "rompedora de paradigmas"
+ },
+ "paralegal": {
+  "g": "m",
+  "s": "paralegal",
+  "fs": "paralegal"
+ },
+ "paralysis": {
+  "g": "f",
+  "s": "parálisis"
+ },
+ "parcel runner": {
+  "g": "m",
+  "s": "repartidor de paquetes",
+  "fs": "repartidora de paquetes"
+ },
+ "parking attendant": {
+  "g": "m",
+  "s": "encargado de estacionamiento",
+  "fs": "encargada de estacionamiento"
+ },
+ "parking enforcement": {
+  "g": "m",
+  "s": "controlador de estacionamiento",
+  "fs": "controladora de estacionamiento"
+ },
+ "party chairman": {
+  "g": "m",
+  "s": "presidente del partido",
+  "fs": "presidenta del partido"
+ },
+ "patrol captain": {
+  "g": "m",
+  "s": "capitán de patrulla",
+  "fs": "capitana de patrulla"
+ },
+ "patrol guard": {
+  "g": "m",
+  "s": "guardia de patrulla",
+  "fs": "guardia de patrulla"
+ },
+ "patrol officer": {
+  "g": "m",
+  "s": "agente de patrulla",
+  "fs": "agente de patrulla"
+ },
+ "penetration tester": {
+  "g": "m",
+  "s": "auditor de pruebas de intrusión",
+  "fs": "auditora de pruebas de intrusión"
+ },
+ "personal care aide": {
+  "g": "m",
+  "s": "auxiliar de cuidado personal",
+  "fs": "auxiliar de cuidado personal"
+ },
+ "pickup": {
+  "g": "m",
+  "s": "objeto"
+ },
+ "piece of paper": {
+  "g": "m",
+  "s": "trozo de papel"
+ },
+ "planetarium presenter": {
+  "g": "m",
+  "s": "presentador del planetario",
+  "fs": "presentadora del planetario"
+ },
+ "plant coordinator": {
+  "g": "m",
+  "s": "coordinador de planta",
+  "fs": "coordinadora de planta"
+ },
+ "plant foreman": {
+  "g": "m",
+  "s": "capataz de planta",
+  "fs": "capataza de planta"
+ },
+ "plastic rectangular object": {
+  "g": "m",
+  "s": "objeto rectangular de plástico"
+ },
+ "platoon leader": {
+  "g": "m",
+  "s": "jefe de pelotón",
+  "fs": "jefa de pelotón"
+ },
+ "platoon sergeant": {
+  "g": "m",
+  "s": "sargento de pelotón",
+  "fs": "sargento de pelotón"
+ },
+ "plumber": {
+  "g": "m",
+  "s": "fontanero",
+  "fs": "fontanera"
+ },
+ "podcast producer": {
+  "g": "m",
+  "s": "productor de pódcast",
+  "fs": "productora de pódcast"
+ },
+ "police cadet": {
+  "g": "m",
+  "s": "cadete de policía",
+  "fs": "cadete de policía"
+ },
+ "police captain": {
+  "g": "m",
+  "s": "capitán de policía",
+  "fs": "capitana de policía"
+ },
+ "police chief": {
+  "g": "m",
+  "s": "jefe de policía",
+  "fs": "jefa de policía"
+ },
+ "police colonel": {
+  "g": "m",
+  "s": "coronel de policía",
+  "fs": "coronel de policía"
+ },
+ "police officer": {
+  "g": "m",
+  "s": "policía",
+  "fs": "policía"
+ },
+ "police radio": {
+  "g": "f",
+  "s": "radio de la policía"
+ },
+ "policy advocate": {
+  "g": "m",
+  "s": "defensor de políticas públicas",
+  "fs": "defensora de políticas públicas"
+ },
+ "policy analyst": {
+  "g": "m",
+  "s": "analista de políticas",
+  "fs": "analista de políticas"
+ },
+ "policy director": {
+  "g": "m",
+  "s": "director de políticas",
+  "fs": "directora de políticas"
+ },
+ "political consultant": {
+  "g": "m",
+  "s": "consultor político",
+  "fs": "consultora política"
+ },
+ "politician": {
+  "g": "m",
+  "s": "político",
+  "fs": "política"
+ },
+ "port commander": {
+  "g": "m",
+  "s": "comandante del puerto",
+  "fs": "comandante del puerto"
+ },
+ "portfolio manager": {
+  "g": "m",
+  "s": "gestor de carteras",
+  "fs": "gestora de carteras"
+ },
+ "postal service worker": {
+  "g": "m",
+  "s": "empleado de correos",
+  "fs": "empleada de correos"
+ },
+ "power battery": {
+  "g": "f",
+  "s": "batería de energía"
+ },
+ "power boost": {
+  "g": "m",
+  "s": "aumento de poder"
+ },
+ "power conduit": {
+  "g": "m",
+  "s": "conducto de energía"
+ },
+ "power drain": {
+  "g": "f",
+  "s": "merma de poder"
+ },
+ "power relay": {
+  "g": "m",
+  "s": "relé de energía"
+ },
+ "preservator": {
+  "g": "m",
+  "s": "preservador"
+ },
+ "presidential advisor": {
+  "g": "m",
+  "s": "asesor presidencial",
+  "fs": "asesora presidencial"
+ },
+ "principal investigator": {
+  "g": "m",
+  "s": "investigador principal",
+  "fs": "investigadora principal"
+ },
+ "private companion": {
+  "g": "m",
+  "s": "acompañante personal",
+  "fs": "acompañante personal"
+ },
+ "procurement specialist": {
+  "g": "m",
+  "s": "especialista en compras",
+  "fs": "especialista en compras"
+ },
+ "product manager": {
+  "g": "m",
+  "s": "gerente de producto",
+  "fs": "gerente de producto"
+ },
+ "program director": {
+  "g": "m",
+  "s": "director de programa",
+  "fs": "directora de programa"
+ },
+ "project coordinator": {
+  "g": "m",
+  "s": "coordinador de proyectos",
+  "fs": "coordinadora de proyectos"
+ },
+ "project lead": {
+  "g": "m",
+  "s": "jefe de proyecto",
+  "fs": "jefa de proyecto"
+ },
+ "project painter": {
+  "g": "m",
+  "s": "pintor de obra",
+  "fs": "pintora de obra"
+ },
+ "prosecutor": {
+  "g": "m",
+  "s": "fiscal",
+  "fs": "fiscal"
+ },
+ "protective services chief": {
+  "g": "m",
+  "s": "jefe de servicios de protección",
+  "fs": "jefa de servicios de protección"
+ },
+ "pub attendant": {
+  "g": "m",
+  "s": "empleado de pub",
+  "fs": "empleada de pub"
+ },
+ "public defender": {
+  "g": "m",
+  "s": "defensor público",
+  "fs": "defensora pública"
+ },
+ "public house manager": {
+  "g": "m",
+  "s": "gerente de taberna",
+  "fs": "gerente de taberna"
+ },
+ "public records officer": {
+  "g": "m",
+  "s": "responsable de registros públicos",
+  "fs": "responsable de registros públicos"
+ },
+ "public relations associate": {
+  "g": "m",
+  "s": "técnico de relaciones públicas",
+  "fs": "técnica de relaciones públicas"
+ },
+ "public relations manager": {
+  "g": "m",
+  "s": "gerente de relaciones públicas",
+  "fs": "gerente de relaciones públicas"
+ },
+ "public safety director": {
+  "g": "m",
+  "s": "director de seguridad pública",
+  "fs": "directora de seguridad pública"
+ },
+ "public servant": {
+  "g": "m",
+  "s": "servidor público",
+  "fs": "servidora pública"
+ },
+ "publishing director": {
+  "g": "m",
+  "s": "director editorial",
+  "fs": "directora editorial"
+ },
+ "purpose strategist": {
+  "g": "m",
+  "s": "estratega de propósito",
+  "fs": "estratega de propósito"
+ },
+ "quality control inspector": {
+  "g": "m",
+  "s": "inspector de control de calidad",
+  "fs": "inspectora de control de calidad"
+ },
+ "radiologic technologist": {
+  "g": "m",
+  "s": "técnico de radiología",
+  "fs": "técnica de radiología"
+ },
+ "random civilian": {
+  "g": "m",
+  "s": "civil cualquiera",
+  "fs": "civil cualquiera"
+ },
+ "random scientist": {
+  "g": "m",
+  "s": "científico anónimo",
+  "fs": "científica anónima"
+ },
+ "raw smash": {
+  "g": "m",
+  "s": "smash en bruto"
+ },
+ "reactor": {
+  "g": "m",
+  "s": "reactor"
+ },
+ "real estate broker": {
+  "g": "m",
+  "s": "agente inmobiliario",
+  "fs": "agente inmobiliaria"
+ },
+ "receipt": {
+  "g": "m",
+  "s": "recibo"
+ },
+ "receptionist": {
+  "g": "m",
+  "s": "recepcionista",
+  "fs": "recepcionista"
+ },
+ "recessu": {
+  "g": "m",
+  "s": "recessu"
+ },
+ "recording artist": {
+  "g": "m",
+  "s": "artista discográfico",
+  "fs": "artista discográfica"
+ },
+ "records specialist": {
+  "g": "m",
+  "s": "especialista en expedientes",
+  "fs": "especialista en expedientes"
+ },
+ "red team lead": {
+  "g": "m",
+  "s": "jefe de red team",
+  "fs": "jefa de red team"
+ },
+ "regional controller": {
+  "g": "m",
+  "s": "controlador regional",
+  "fs": "controladora regional"
+ },
+ "regional director": {
+  "g": "m",
+  "s": "director regional",
+  "fs": "directora regional"
+ },
+ "report": {
+  "g": "m",
+  "s": "informe"
+ },
+ "reporter": {
+  "g": "m",
+  "s": "periodista",
+  "fs": "periodista"
+ },
+ "representative": {
+  "g": "m",
+  "s": "representante",
+  "fs": "representante"
+ },
+ "rescue captain": {
+  "g": "m",
+  "s": "capitán de rescate",
+  "fs": "capitana de rescate"
+ },
+ "rescue coordinator": {
+  "g": "m",
+  "s": "coordinador de rescate",
+  "fs": "coordinadora de rescate"
+ },
+ "research assistant": {
+  "g": "m",
+  "s": "asistente de investigación",
+  "fs": "asistente de investigación"
+ },
+ "research associate": {
+  "g": "m",
+  "s": "investigador asociado",
+  "fs": "investigadora asociada"
+ },
+ "research chair": {
+  "g": "m",
+  "s": "catedrático de investigación",
+  "fs": "catedrática de investigación"
+ },
+ "research dean": {
+  "g": "m",
+  "s": "decano de investigación",
+  "fs": "decana de investigación"
+ },
+ "research scientist": {
+  "g": "m",
+  "s": "científico investigador",
+  "fs": "científica investigadora"
+ },
+ "researcher": {
+  "g": "m",
+  "s": "investigador",
+  "fs": "investigadora"
+ },
+ "resource drain": {
+  "g": "f",
+  "s": "merma de recursos"
+ },
+ "resource gain": {
+  "g": "f",
+  "s": "ganancia de recursos"
+ },
+ "restoration artist": {
+  "g": "m",
+  "s": "restaurador de arte",
+  "fs": "restauradora de arte"
+ },
+ "retail manager": {
+  "g": "m",
+  "s": "gerente de tienda",
+  "fs": "gerente de tienda"
+ },
+ "retail salesperson": {
+  "g": "m",
+  "s": "vendedor de comercio",
+  "fs": "vendedora de comercio"
+ },
+ "rifleman": {
+  "g": "m",
+  "s": "fusilero",
+  "fs": "fusilera"
+ },
+ "ring bruiser": {
+  "g": "m",
+  "s": "matón de la red",
+  "fs": "matona de la red"
+ },
+ "ring madam": {
+  "g": "f",
+  "s": "madama de la red",
+  "fs": "madama de la red"
+ },
+ "risk management director": {
+  "g": "m",
+  "s": "director de gestión de riesgos",
+  "fs": "directora de gestión de riesgos"
+ },
+ "ritual cantor": {
+  "g": "m",
+  "s": "chantre del ritual",
+  "fs": "chantre del ritual"
+ },
+ "ritual guard": {
+  "g": "m",
+  "s": "guardia del ritual",
+  "fs": "guardia del ritual"
+ },
+ "ritual zealot": {
+  "g": "m",
+  "s": "fanático del ritual",
+  "fs": "fanática del ritual"
+ },
+ "route supervisor": {
+  "g": "m",
+  "s": "supervisor de rutas",
+  "fs": "supervisora de rutas"
+ },
+ "safe": {
+  "g": "f",
+  "s": "caja fuerte"
+ },
+ "sales manager": {
+  "g": "m",
+  "s": "gerente de ventas",
+  "fs": "gerente de ventas"
+ },
+ "sales rep": {
+  "g": "m",
+  "s": "representante de ventas",
+  "fs": "representante de ventas"
+ },
+ "sample processor": {
+  "g": "m",
+  "s": "procesador de muestras",
+  "fs": "procesadora de muestras"
+ },
+ "sandwich artist": {
+  "g": "m",
+  "s": "artista del sándwich",
+  "fs": "artista del sándwich"
+ },
+ "school instructor": {
+  "g": "m",
+  "s": "instructor escolar",
+  "fs": "instructora escolar"
+ },
+ "scientific director": {
+  "g": "m",
+  "s": "director científico",
+  "fs": "directora científica"
+ },
+ "second lieutenant": {
+  "g": "m",
+  "s": "alférez",
+  "fs": "alférez"
+ },
+ "secretary of state": {
+  "g": "m",
+  "s": "secretario de Estado",
+  "fs": "secretaria de Estado"
+ },
+ "security analyst": {
+  "g": "m",
+  "s": "analista de seguridad",
+  "fs": "analista de seguridad"
+ },
+ "security coordinator": {
+  "g": "m",
+  "s": "coordinador de seguridad",
+  "fs": "coordinadora de seguridad"
+ },
+ "security guard": {
+  "g": "m",
+  "s": "guardia de seguridad",
+  "fs": "guardia de seguridad"
+ },
+ "security manager": {
+  "g": "m",
+  "s": "gerente de seguridad",
+  "fs": "gerente de seguridad"
+ },
+ "security operations director": {
+  "g": "m",
+  "s": "director de operaciones de seguridad",
+  "fs": "directora de operaciones de seguridad"
+ },
+ "security strategist": {
+  "g": "m",
+  "s": "estratega de seguridad",
+  "fs": "estratega de seguridad"
+ },
+ "security supervisor": {
+  "g": "m",
+  "s": "supervisor de seguridad",
+  "fs": "supervisora de seguridad"
+ },
+ "senator": {
+  "g": "m",
+  "s": "senador",
+  "fs": "senadora"
+ },
+ "senator aide": {
+  "g": "m",
+  "s": "asistente de senador",
+  "fs": "asistente de senador"
+ },
+ "senior educator": {
+  "g": "m",
+  "s": "educador sénior",
+  "fs": "educadora sénior"
+ },
+ "senior fellow": {
+  "g": "m",
+  "s": "investigador sénior",
+  "fs": "investigadora sénior"
+ },
+ "senior field agent": {
+  "g": "m",
+  "s": "agente de campo sénior",
+  "fs": "agente de campo sénior"
+ },
+ "senior flight attendant": {
+  "g": "m",
+  "s": "sobrecargo",
+  "fs": "sobrecargo"
+ },
+ "senior pastor": {
+  "g": "m",
+  "s": "pastor principal",
+  "fs": "pastora principal"
+ },
+ "senior scientist": {
+  "g": "m",
+  "s": "científico sénior",
+  "fs": "científica sénior"
+ },
+ "service desk rep": {
+  "g": "m",
+  "s": "agente de servicio técnico",
+  "fs": "agente de servicio técnico"
+ },
+ "session vocalist": {
+  "g": "m",
+  "s": "vocalista de sesión",
+  "fs": "vocalista de sesión"
+ },
+ "sewer exit": {
+  "g": "f",
+  "s": "salida a las alcantarillas"
+ },
+ "sewer hatch": {
+  "g": "f",
+  "s": "trampilla de alcantarilla"
+ },
+ "sex worker": {
+  "g": "f",
+  "s": "trabajadora sexual",
+  "fs": "trabajadora sexual"
+ },
+ "shadow operative": {
+  "g": "m",
+  "s": "agente en la sombra",
+  "fs": "agente en la sombra"
+ },
+ "sheet of paper": {
+  "g": "f",
+  "s": "hoja de papel"
+ },
+ "shift captain": {
+  "g": "m",
+  "s": "jefe de turno",
+  "fs": "jefa de turno"
+ },
+ "shift commander": {
+  "g": "m",
+  "s": "jefe de turno",
+  "fs": "jefa de turno"
+ },
+ "shift lead": {
+  "g": "m",
+  "s": "jefe de turno",
+  "fs": "jefa de turno"
+ },
+ "shock escort": {
+  "g": "m",
+  "s": "acompañante de choque",
+  "fs": "acompañante de choque"
+ },
+ "shop stylist": {
+  "g": "m",
+  "s": "estilista de barbería",
+  "fs": "estilista de barbería"
+ },
+ "short-order cook": {
+  "g": "m",
+  "s": "cocinero de comida rápida",
+  "fs": "cocinera de comida rápida"
+ },
+ "sig suppressor": {
+  "g": "m",
+  "s": "supresor de señal"
+ },
+ "signals officer": {
+  "g": "m",
+  "s": "oficial de transmisiones",
+  "fs": "oficial de transmisiones"
+ },
+ "silent scream": {
+  "g": "m",
+  "s": "grito silencioso"
+ },
+ "site foreman": {
+  "g": "m",
+  "s": "capataz de obra",
+  "fs": "capataza de obra"
+ },
+ "site security supervisor": {
+  "g": "m",
+  "s": "supervisor de seguridad de las instalaciones",
+  "fs": "supervisora de seguridad de las instalaciones"
+ },
+ "site supervisor": {
+  "g": "m",
+  "s": "supervisor de obra",
+  "fs": "supervisora de obra"
+ },
+ "sky steward": {
+  "g": "m",
+  "s": "auxiliar de vuelo",
+  "fs": "auxiliar de vuelo"
+ },
+ "sleep": {
+  "g": "m",
+  "s": "sueño"
+ },
+ "slime": {
+  "g": "f",
+  "s": "baba"
+ },
+ "slot": {
+  "g": "f",
+  "s": "ranura"
+ },
+ "small blade": {
+  "g": "f",
+  "s": "hoja pequeña"
+ },
+ "small container": {
+  "g": "m",
+  "s": "recipiente pequeño"
+ },
+ "small leather object": {
+  "g": "m",
+  "s": "objeto pequeño de cuero"
+ },
+ "small plastic bag": {
+  "g": "f",
+  "s": "bolsita de plástico"
+ },
+ "small plastic container": {
+  "g": "m",
+  "s": "recipiente pequeño de plástico"
+ },
+ "small plastic object": {
+  "g": "m",
+  "s": "objeto pequeño de plástico"
+ },
+ "smartphone": {
+  "g": "m",
+  "s": "smartphone"
+ },
+ "smash": {
+  "g": "m",
+  "s": "golpe brutal"
+ },
+ "social media manager": {
+  "g": "m",
+  "s": "gestor de redes sociales",
+  "fs": "gestora de redes sociales"
+ },
+ "social media strategist": {
+  "g": "m",
+  "s": "estratega de redes sociales",
+  "fs": "estratega de redes sociales"
+ },
+ "social worker": {
+  "g": "m",
+  "s": "trabajador social",
+  "fs": "trabajadora social"
+ },
+ "soldier": {
+  "g": "m",
+  "s": "soldado",
+  "fs": "soldado"
+ },
+ "solicitor general": {
+  "g": "m",
+  "s": "procurador general",
+  "fs": "procuradora general"
+ },
+ "solo artist": {
+  "g": "m",
+  "s": "solista",
+  "fs": "solista"
+ },
+ "spaceship": {
+  "g": "f",
+  "s": "nave espacial"
+ },
+ "special agent": {
+  "g": "m",
+  "s": "agente especial",
+  "fs": "agente especial"
+ },
+ "special collections curator": {
+  "g": "m",
+  "s": "conservador de colecciones especiales",
+  "fs": "conservadora de colecciones especiales"
+ },
+ "special operations overseer": {
+  "g": "m",
+  "s": "supervisor de operaciones especiales",
+  "fs": "supervisora de operaciones especiales"
+ },
+ "specimen handler": {
+  "g": "m",
+  "s": "manipulador de especímenes",
+  "fs": "manipuladora de especímenes"
+ },
+ "squad leader": {
+  "g": "m",
+  "s": "jefe de escuadra",
+  "fs": "jefa de escuadra"
+ },
+ "stabilizer": {
+  "g": "m",
+  "s": "estabilizador"
+ },
+ "staff officer": {
+  "g": "m",
+  "s": "oficial de Estado Mayor",
+  "fs": "oficial de Estado Mayor"
+ },
+ "staff sergeant": {
+  "g": "m",
+  "s": "sargento de plana mayor",
+  "fs": "sargento de plana mayor"
+ },
+ "stairs": {
+  "g": "f",
+  "s": "escaleras"
+ },
+ "state representative": {
+  "g": "m",
+  "s": "diputado estatal",
+  "fs": "diputada estatal"
+ },
+ "station chief": {
+  "g": "m",
+  "s": "jefe de estación",
+  "fs": "jefa de estación"
+ },
+ "station responder": {
+  "g": "m",
+  "s": "bombero de cuartel",
+  "fs": "bombera de cuartel"
+ },
+ "station tender": {
+  "g": "m",
+  "s": "encargado del cuartel",
+  "fs": "encargada del cuartel"
+ },
+ "stocker": {
+  "g": "m",
+  "s": "reponedor",
+  "fs": "reponedora"
+ },
+ "store clerk": {
+  "g": "m",
+  "s": "dependiente",
+  "fs": "dependienta"
+ },
+ "strange amulet": {
+  "g": "m",
+  "s": "amuleto extraño"
+ },
+ "strange device": {
+  "g": "m",
+  "s": "dispositivo extraño"
+ },
+ "strategic mastermind": {
+  "g": "m",
+  "s": "cerebro estratégico"
+ },
+ "street busker": {
+  "g": "m",
+  "s": "músico callejero",
+  "fs": "música callejera"
+ },
+ "street captain": {
+  "g": "m",
+  "s": "capitán callejero",
+  "fs": "capitana callejera"
+ },
+ "street dealer": {
+  "g": "m",
+  "s": "traficante callejero",
+  "fs": "traficante callejera"
+ },
+ "street enforcer": {
+  "g": "m",
+  "s": "matón callejero",
+  "fs": "matona callejera"
+ },
+ "street preacher": {
+  "g": "m",
+  "s": "predicador callejero",
+  "fs": "predicadora callejera"
+ },
+ "street sergeant": {
+  "g": "m",
+  "s": "sargento de calle",
+  "fs": "sargento de calle"
+ },
+ "street thug": {
+  "g": "m",
+  "s": "matón callejero",
+  "fs": "matona callejera"
+ },
+ "street worker": {
+  "g": "m",
+  "s": "trabajador de la calle",
+  "fs": "trabajadora de la calle"
+ },
+ "strike leader": {
+  "g": "m",
+  "s": "líder de ataque",
+  "fs": "líder de ataque"
+ },
+ "studio vocalist": {
+  "g": "m",
+  "s": "vocalista de estudio",
+  "fs": "vocalista de estudio"
+ },
+ "stun rifle": {
+  "g": "m",
+  "s": "rifle aturdidor"
+ },
+ "stunner": {
+  "g": "m",
+  "s": "aturdidor"
+ },
+ "summoning disruption": {
+  "g": "f",
+  "s": "interferencia en la invocación"
+ },
+ "summoning portal": {
+  "g": "m",
+  "s": "portal de invocación"
+ },
+ "supply chain manager": {
+  "g": "m",
+  "s": "gerente de cadena de suministro",
+  "fs": "gerente de cadena de suministro"
+ },
+ "support desk associate": {
+  "g": "m",
+  "s": "auxiliar de soporte técnico",
+  "fs": "auxiliar de soporte técnico"
+ },
+ "support lead": {
+  "g": "m",
+  "s": "responsable de soporte",
+  "fs": "responsable de soporte"
+ },
+ "support specialist": {
+  "g": "m",
+  "s": "técnico de soporte",
+  "fs": "técnica de soporte"
+ },
+ "supreme court justice": {
+  "g": "m",
+  "s": "juez del tribunal supremo",
+  "fs": "jueza del tribunal supremo"
+ },
+ "surveillance operator": {
+  "g": "m",
+  "s": "operador de videovigilancia",
+  "fs": "operadora de videovigilancia"
+ },
+ "surveillance specialist": {
+  "g": "m",
+  "s": "especialista en vigilancia",
+  "fs": "especialista en vigilancia"
+ },
+ "surveyor": {
+  "g": "m",
+  "s": "topógrafo",
+  "fs": "topógrafa"
+ },
+ "swat team member": {
+  "g": "m",
+  "s": "miembro del equipo SWAT",
+  "fs": "miembro del equipo SWAT"
+ },
+ "syndicate leader": {
+  "g": "m",
+  "s": "líder de sindicato criminal",
+  "fs": "líder de sindicato criminal"
+ },
+ "synergy specialist": {
+  "g": "m",
+  "s": "especialista en sinergias",
+  "fs": "especialista en sinergias"
+ },
+ "systems researcher": {
+  "g": "m",
+  "s": "investigador de sistemas",
+  "fs": "investigadora de sistemas"
+ },
+ "systems support analyst": {
+  "g": "m",
+  "s": "analista de soporte de sistemas",
+  "fs": "analista de soporte de sistemas"
+ },
+ "table attendant": {
+  "g": "m",
+  "s": "camarero de mesa",
+  "fs": "camarera de mesa"
+ },
+ "tap tender": {
+  "g": "m",
+  "s": "encargado de grifos",
+  "fs": "encargada de grifos"
+ },
+ "taproom server": {
+  "g": "m",
+  "s": "camarero de cervecería",
+  "fs": "camarera de cervecería"
+ },
+ "task force leader": {
+  "g": "m",
+  "s": "jefe de fuerza operativa",
+  "fs": "jefa de fuerza operativa"
+ },
+ "teacher": {
+  "g": "m",
+  "s": "docente",
+  "fs": "docente"
+ },
+ "teacher's aide": {
+  "g": "m",
+  "s": "auxiliar docente",
+  "fs": "auxiliar docente"
+ },
+ "teaching assistant": {
+  "g": "m",
+  "s": "asistente docente",
+  "fs": "asistente docente"
+ },
+ "team leader": {
+  "g": "m",
+  "s": "jefe de equipo",
+  "fs": "jefa de equipo"
+ },
+ "technical concierge": {
+  "g": "m",
+  "s": "conserje técnico",
+  "fs": "conserje técnica"
+ },
+ "telemarketer": {
+  "g": "m",
+  "s": "televendedor",
+  "fs": "televendedora"
+ },
+ "television executive": {
+  "g": "m",
+  "s": "ejecutivo de televisión",
+  "fs": "ejecutiva de televisión"
+ },
+ "territory boss": {
+  "g": "m",
+  "s": "jefe de territorio",
+  "fs": "jefa de territorio"
+ },
+ "test coordinator": {
+  "g": "m",
+  "s": "coordinador de ensayos",
+  "fs": "coordinadora de ensayos"
+ },
+ "thin folder with markings": {
+  "g": "f",
+  "s": "carpeta delgada con marcas"
+ },
+ "thin object with markings": {
+  "g": "m",
+  "s": "objeto delgado con marcas"
+ },
+ "thought leader": {
+  "g": "m",
+  "s": "líder de opinión",
+  "fs": "líder de opinión"
+ },
+ "thug bruiser": {
+  "g": "m",
+  "s": "matón de la banda",
+  "fs": "matona de la banda"
+ },
+ "thug gunman": {
+  "g": "m",
+  "s": "pistolero de la banda",
+  "fs": "pistolera de la banda"
+ },
+ "thug lieutenant": {
+  "g": "m",
+  "s": "lugarteniente de la banda",
+  "fs": "lugarteniente de la banda"
+ },
+ "toll collector": {
+  "g": "m",
+  "s": "cobrador de peaje",
+  "fs": "cobradora de peaje"
+ },
+ "top influencer": {
+  "g": "m",
+  "s": "influencer de primer nivel",
+  "fs": "influencer de primer nivel"
+ },
+ "tour vocalist": {
+  "g": "m",
+  "s": "vocalista de gira",
+  "fs": "vocalista de gira"
+ },
+ "trade cost decrease": {
+  "g": "f",
+  "s": "reducción del coste de comercio"
+ },
+ "trade cost increase": {
+  "g": "m",
+  "s": "aumento del coste de comercio"
+ },
+ "trade silence": {
+  "g": "m",
+  "s": "silencio comercial"
+ },
+ "traffic officer": {
+  "g": "m",
+  "s": "agente de tráfico",
+  "fs": "agente de tráfico"
+ },
+ "train steward": {
+  "g": "m",
+  "s": "auxiliar de tren",
+  "fs": "auxiliar de tren"
+ },
+ "transcendence executive": {
+  "g": "m",
+  "s": "ejecutivo de trascendencia",
+  "fs": "ejecutiva de trascendencia"
+ },
+ "transformation coach": {
+  "g": "m",
+  "s": "coach de transformación",
+  "fs": "coach de transformación"
+ },
+ "transit pilot": {
+  "g": "m",
+  "s": "piloto de transporte",
+  "fs": "piloto de transporte"
+ },
+ "triage nurse": {
+  "g": "m",
+  "s": "enfermero de triaje",
+  "fs": "enfermera de triaje"
+ },
+ "trial lawyer": {
+  "g": "m",
+  "s": "abogado procesalista",
+  "fs": "abogada procesalista"
+ },
+ "trooper": {
+  "g": "m",
+  "s": "soldado",
+  "fs": "soldado"
+ },
+ "ufologist": {
+  "g": "m",
+  "s": "ufólogo",
+  "fs": "ufóloga"
+ },
+ "undercover agent": {
+  "g": "m",
+  "s": "agente encubierto",
+  "fs": "agente encubierta"
+ },
+ "underworld kingpin": {
+  "g": "m",
+  "s": "capo del hampa",
+  "fs": "capo del hampa"
+ },
+ "unemployed": {
+  "g": "m",
+  "s": "desempleado",
+  "fs": "desempleada"
+ },
+ "uneven dark-red object": {
+  "g": "m",
+  "s": "objeto rojo oscuro irregular"
+ },
+ "unit leader": {
+  "g": "m",
+  "s": "jefe de unidad",
+  "fs": "jefa de unidad"
+ },
+ "university archivist": {
+  "g": "m",
+  "s": "archivero universitario",
+  "fs": "archivera universitaria"
+ },
+ "unknown location": {
+  "g": "f",
+  "s": "ubicación desconocida"
+ },
+ "unknown object": {
+  "g": "m",
+  "s": "objeto desconocido"
+ },
+ "usher": {
+  "g": "m",
+  "s": "acomodador",
+  "fs": "acomodadora"
+ },
+ "vain probation": {
+  "g": "f",
+  "s": "probación vana"
+ },
+ "velvet room owner": {
+  "g": "m",
+  "s": "dueño de salón de terciopelo",
+  "fs": "dueña de salón de terciopelo"
+ },
+ "vent": {
+  "g": "m",
+  "s": "conducto de ventilación"
+ },
+ "vice president": {
+  "g": "f",
+  "s": "vicepresidenta",
+  "fs": "vicepresidenta"
+ },
+ "vice president of security": {
+  "g": "m",
+  "s": "vicepresidente de seguridad",
+  "fs": "vicepresidenta de seguridad"
+ },
+ "vice squad member": {
+  "g": "m",
+  "s": "miembro de la brigada antivicio",
+  "fs": "miembro de la brigada antivicio"
+ },
+ "video analyst": {
+  "g": "m",
+  "s": "analista de vídeo",
+  "fs": "analista de vídeo"
+ },
+ "video editor": {
+  "g": "m",
+  "s": "editor de vídeo",
+  "fs": "editora de vídeo"
+ },
+ "visionary facilitator": {
+  "g": "m",
+  "s": "facilitador visionario",
+  "fs": "facilitadora visionaria"
+ },
+ "voice actor": {
+  "g": "m",
+  "s": "actor de doblaje",
+  "fs": "actriz de doblaje"
+ },
+ "wad of money": {
+  "g": "m",
+  "s": "fajo de billetes"
+ },
+ "waiter": {
+  "g": "m",
+  "s": "camarero",
+  "fs": "camarera"
+ },
+ "waitress": {
+  "g": "f",
+  "s": "camarera",
+  "fs": "camarera"
+ },
+ "waitstaff": {
+  "g": "m",
+  "s": "personal de sala"
+ },
+ "wall finisher": {
+  "g": "m",
+  "s": "enlucidor",
+  "fs": "enlucidora"
+ },
+ "wallet": {
+  "g": "f",
+  "s": "cartera"
+ },
+ "ward nurse": {
+  "g": "m",
+  "s": "enfermero de planta",
+  "fs": "enfermera de planta"
+ },
+ "ward physician": {
+  "g": "m",
+  "s": "médico de planta",
+  "fs": "médica de planta"
+ },
+ "warehouse porter": {
+  "g": "m",
+  "s": "mozo de almacén",
+  "fs": "moza de almacén"
+ },
+ "warehouse worker": {
+  "g": "m",
+  "s": "operario de almacén",
+  "fs": "operaria de almacén"
+ },
+ "watch captain": {
+  "g": "m",
+  "s": "capitán de guardia",
+  "fs": "capitana de guardia"
+ },
+ "watcher": {
+  "g": "m",
+  "s": "vigía"
+ },
+ "wave converter": {
+  "g": "m",
+  "s": "convertidor de ondas"
+ },
+ "web developer": {
+  "g": "m",
+  "s": "desarrollador web",
+  "fs": "desarrolladora web"
+ },
+ "wedding singer": {
+  "g": "m",
+  "s": "cantante de bodas",
+  "fs": "cantante de bodas"
+ },
+ "welder": {
+  "g": "m",
+  "s": "soldador",
+  "fs": "soldadora"
+ },
+ "wellness advocate": {
+  "g": "m",
+  "s": "defensor del bienestar",
+  "fs": "defensora del bienestar"
+ },
+ "white powder": {
+  "g": "m",
+  "s": "polvo blanco"
+ },
+ "withdrawal": {
+  "g": "f",
+  "s": "abstinencia"
+ },
+ "wooden club": {
+  "g": "m",
+  "s": "garrote de madera"
+ },
+ "you": {
+  "g": "m",
+  "s": "tú",
+  "forms": {
+   "de": "de ti",
+   "a": "a ti"
+  }
+ },
+ "your host": {
+  "g": "m",
+  "s": "tu huésped"
+ },
+ "youth minister": {
+  "g": "m",
+  "s": "pastor juvenil",
+  "fs": "pastora juvenil"
+ }
+}

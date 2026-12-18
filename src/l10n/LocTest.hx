@@ -169,6 +169,7 @@ class LocTest
           'police officer': { g: 'm', s: 'policía', fs: 'policía' },
           'secretary': { g: 'f', s: 'secretaria' },
           'axe': { g: 'f', s: 'hacha', forms: { def: 'el hacha', de: 'del hacha' } },
+          'you': { g: 'm', s: 'tú', forms: { de: 'de ti', a: 'a ti' } },
         },
       }));
       eq(Loc.fmt('{s:Def}|{s:indef}|{s:de}|{s:a}', { s: noun('soldier', 'm') }), 'El soldado|un soldado|del soldado|al soldado');
@@ -176,6 +177,7 @@ class LocTest
       eq(Loc.fmt('{s:def}|{s:a}', { s: noun('secretary', 'm') }), 'la secretaria|a la secretaria');
       eq(Loc.fmt('{s:def}|{s:de}|{s:indef}', { s: noun('axe', 'n') }), 'el hacha|del hacha|una hacha');
       eq(Loc.fmt('{a:de}|{p:a}|{p:Def}', { a: name('Ana', 'f'), p: phrase('your host', 'm') }), 'de Ana|a tu huésped|Tu huésped');
+      eq(Loc.fmt('{p:a}|{p:de}', { p: phrase('you', 'n') }), 'a ti|de ti');
       Loc.init('pt-BR', haxe.Json.stringify({
         nouns: {
           'soldier': { g: 'm', s: 'soldado' },

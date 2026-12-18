@@ -383,7 +383,8 @@ def problem(src: str, tr: str, note: str = "", code: str = "") -> str | None:
         return bad
     if re.search(r"\{\w+:[Tt]he\}", tr):
         return "English noun form {x:the}/{x:The} in the translation: use the forms of the style sheet"
-    bad = [f for f in re.findall(r"\{\w+:(\w+)\}", tr) if code in FORMS and f.lower() not in FORMS[code]]
+    # bare (capitalised: {x:Bare}) is every language's: the noun with no article or case ending
+    bad = [f for f in re.findall(r"\{\w+:(\w+)\}", tr) if code in FORMS and f.lower() not in FORMS[code] | {"bare"}]
     if bad:
         return (f"noun form {{x:{bad[0]}}} is not one of the style sheet's: " + ", ".join(sorted(FORMS[code]))
                 if FORMS[code] else f"noun form {{x:{bad[0]}}}: this language takes the bare {{x}} only")
@@ -847,7 +848,20 @@ def build(code: str) -> None:
     LANG_OUT.mkdir(parents=True, exist_ok=True)
     save_json(LANG_OUT / f"{code}.json", out)
     info(f"build: {len(strings)} strings -> {(LANG_OUT / (code + '.json')).relative_to(ROOT)}")
+    for en, label in quote_drift(strings)[:8]:
+        warn(f"quote drift: \"{en}\" is a label translated {label!r}, the text quoting it does not use that")
     fonts.apply(code)
+
+
+RE_QUOTED = re.compile(r"(?:\"|&quot;|“)([^\"“”&<]{2,40}?)[.!?]?(?:\"|&quot;|”)")
+
+
+def quote_drift(strings: dict) -> list:
+    """[(english, label)] for a quoted UI name ("Harden Grip") whose translation is not in the text
+    that quotes it: batches are translated apart, so a pedia article can name a button its own way."""
+    low = {k.lower(): v.rstrip(".!?") for k, v in strings.items()}
+    return [(q, low[q.lower()]) for en, tr in strings.items() for q in RE_QUOTED.findall(en)
+            if q.lower() in low and low[q.lower()].lower() not in tr.lower()]
 
 
 def status(code: str) -> int:
@@ -919,6 +933,9 @@ def selftest() -> int:
     assert problem("{s:The} hits.", "{s:gen} бьёт.", "", "ru").startswith("starts lowercase")
     assert problem("{s:The} hits.", "{s:Nom} бьёт.", "", "ru") is None
     assert problem("Who are you?", "¿Quién eres?", "", "es") is None
+    assert problem("{ai:Bare} {dir}", "{ai:Bare} {dir}", "", "es") is None
+    assert quote_drift({"Harden Grip": "Endurecer", "Use \"Harden Grip\".": "Usa «Afianzar»."}) == [("Harden Grip", "Endurecer")]
+    assert quote_drift({"Wait": "Esperar", "Use \"Wait.\"": "Usa «Esperar»."}) == []
     ks = [e["s"] for e in noun_keys([{"s": "dog", "kind": "N", "loc": ["src/ai/DogAI.hx:1"]},
 
                                      {"s": "Dog", "kind": "N", "loc": ["src/ai/DogAI.hx:2"]},

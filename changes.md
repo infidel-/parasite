@@ -3,6 +3,8 @@
 ## 1.2.1
 
 ### Changes
+- ui: [beta] Spanish translation
+- ui: pedia quotes action names as the buttons show them (French, German)
 
 ## 1.2
 

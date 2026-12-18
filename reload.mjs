@@ -71,8 +71,10 @@ else {
   // the boot autosave offer, armed by MainMenu.update and opened one tick later
   if (await waitFor(cdp, state('UISTATE_YESNO'), 5000) < 0)
     die('no autosave offer appeared — is there a save00.json? (pass a slot: --load 1)');
+  // the offer in the active language: `loc <code>` leaves the game in it
   const text = await evaluate(cdp, "(document.getElementById('window-yesno').innerText || '').replace(/\\s+/g, ' ')");
-  if (!text.includes('Autosave exists'))
+  const offer = await evaluate(cdp, "parasiteHx['l10n.Loc'].tr('Autosave exists. Load?')");
+  if (!text.toLowerCase().includes(offer.toLowerCase()))
     die(`unexpected dialog at the menu: ${text}`);
   // click the button rather than pressing a key: UI.pressButton defers the synthetic click 130ms
   await evaluate(cdp, "document.getElementById('window-yesno-yes').click()");
