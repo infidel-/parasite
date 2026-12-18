@@ -57,12 +57,20 @@ BATCH_CHARS = 6000            # English characters per batch
 BATCH_MAX = 80                # strings per batch
 ATTEMPTS = 3                  # tries per batch until every string is in and valid
 RATIO_MIN, RATIO_MAX = 0.3, 3.0
+RATIO_MIN_LANG = {"zh-CN": 0.12, "ja": 0.15}  # ideographs pack a word in one or two characters
 RATIO_MIN_CHARS = 16          # shorter strings skip the length guard
 STATE_LOCK = threading.Lock()
 
-# the noun forms a {x:form} placeholder may name in each language with a rule in Loc.nounForm
+# the noun forms a {x:form} placeholder may name in each language with a rule in Loc.nounForm;
+# an empty set: the language takes the bare {x} only (and has no noun table)
 FORMS = {"fr": {"def", "indef", "de", "a"},
-         "de": {"der", "den", "dem", "des", "ein", "einen", "einem", "eines", "zum", "vom", "beim"}}
+         "de": {"der", "den", "dem", "des", "ein", "einen", "einem", "eines", "zum", "vom", "beim"},
+         "es": {"def", "indef", "de", "a"},
+         "pt-BR": {"def", "indef", "de", "em", "a", "por"},
+         "ru": {"nom", "gen", "dat", "acc", "ins", "prep"},
+         "zh-CN": set(),
+         "ja": set()}
+CASELESS = {"zh-CN", "ja"}    # no capitals: the starts-with-a-capital check does not apply
 
 NAMES = {"fr": "French", "de": "German", "es": "Spanish", "it": "Italian", "pl": "Polish",
          "pt-BR": "Brazilian Portuguese", "ru": "Russian", "uk": "Ukrainian", "tr": "Turkish",
@@ -377,18 +385,19 @@ def problem(src: str, tr: str, note: str = "", code: str = "") -> str | None:
         return "English noun form {x:the}/{x:The} in the translation: use the forms of the style sheet"
     bad = [f for f in re.findall(r"\{\w+:(\w+)\}", tr) if code in FORMS and f.lower() not in FORMS[code]]
     if bad:
-        return f"noun form {{x:{bad[0]}}} is not one of the style sheet's: " + ", ".join(sorted(FORMS[code]))
-    if starts_upper(src) and not starts_upper(tr):
+        return (f"noun form {{x:{bad[0]}}} is not one of the style sheet's: " + ", ".join(sorted(FORMS[code]))
+                if FORMS[code] else f"noun form {{x:{bad[0]}}}: this language takes the bare {{x}} only")
+    if code not in CASELESS and starts_upper(src) and not starts_upper(tr):
         return "starts lowercase: the English starts with a capital (or a capitalized {x:Form}); a log line that starts lowercase is taken for a 1.0 mod predicate"
     vs, vt = locfmt.visible(src), locfmt.visible(tr)
     if len(vs) >= RATIO_MIN_CHARS:
-        ratio = len(vt) / len(vs)
-        if not RATIO_MIN <= ratio <= RATIO_MAX:
-            return f"length ratio {ratio:.2f} outside {RATIO_MIN}-{RATIO_MAX}"
+        ratio, lo = len(vt) / len(vs), RATIO_MIN_LANG.get(code, RATIO_MIN)
+        if not lo <= ratio <= RATIO_MAX:
+            return f"length ratio {ratio:.2f} outside {lo}-{RATIO_MAX}"
     return None
 
 
-RE_LEAD = re.compile(r"(?:<[^>]*>|\s|[«„‚\"(\[])*")
+RE_LEAD = re.compile(r"(?:<[^>]*>|\s|[«„‚\"(\[¿¡])*")
 
 
 def starts_upper(s: str) -> bool:
@@ -739,9 +748,10 @@ def noun_keys(entries: list) -> list:
             if e.get("kind") == "N" and len(e["s"].split()) <= 4 and RE_NOUN_KEY.fullmatch(e["s"])]
 
 
-def parse_nouns(text: str, batch: list) -> dict:
+def parse_nouns(text: str, batch: list, code: str) -> dict:
     """<n id=.. g=.. fs=.. elide=.. acc=.. dat=.. gen=.. der=..>noun</n> lines -> {english: {g, s, fs?,
-    elide?, acc?, dat?, gen?, forms?}} (the case attributes and German explicit forms only come from German)."""
+    elide?, acc?, dat?, gen?, forms?, ff?}}: an attribute named as one of the language's FORMS is an
+    explicit form, f + a form name is the same form of fs (the Russian fgen is the genitive of fs)."""
     out = {}
     for m in RE_NOUN.finditer(text):
         i = int(m.group(1))
@@ -751,14 +761,17 @@ def parse_nouns(text: str, batch: list) -> dict:
         if a.get("g") not in ("m", "f", "n"):
             continue
         r = {"g": a["g"], "s": m.group(3).strip()}
-        for k in ("fs", "acc", "dat", "gen"):
+        for k in ("fs",) + (("acc", "dat", "gen") if code == "de" else ()):
             if a.get(k):
                 r[k] = a[k]
         if a.get("elide") == "0":
             r["elide"] = False
-        forms = {k: v for k, v in a.items() if k in FORMS["de"]}
+        forms = {k: v for k, v in a.items() if k in FORMS[code]}
         if forms:
             r["forms"] = forms
+        ff = {k[1:]: v for k, v in a.items() if k[:1] == "f" and k[1:] in FORMS[code]}
+        if ff:
+            r["ff"] = ff
         out[batch[i - 1]["s"]] = r
     return out
 
@@ -777,6 +790,10 @@ def noun_agrees(n: dict | None, r: dict | None) -> bool:
 def nouns(code: str) -> int:
     """Fill loc/nouns-<code>.json (the runtime noun table, reviewed by hand) for every noun key
     it lacks; the interface translation of the key, when there is one, is passed so both agree."""
+    if not FORMS.get(code, True):
+        info(f"{code}: no noun forms, no noun table")
+        build(code)
+        return 0
     path = LOC / f"nouns-{code}.json"
     table = load_json(path, {})
     st = load_state(code)
@@ -796,7 +813,7 @@ def nouns(code: str) -> int:
             lines.append(f'{i}. {e["s"]} · ctx: {e["loc"][0]}{ui}')
         res = call_with_quota(system, "\n".join(lines), f"{code}-nouns.jsonl", False)
         tally(code, res["usage"])
-        got = parse_nouns(res["text"], batch)
+        got = parse_nouns(res["text"], batch, code)
         table.update(got)
         save_json(path, dict(sorted(table.items())))
         info(f"nouns {b0 // 120 + 1}: {len(got)}/{len(batch)}")
@@ -881,14 +898,27 @@ def selftest() -> int:
                      "vars": ["n"], "kind": "T"}], 1, 1, "")
     assert '<s id="1">Hi {n}</s>' in u and "vars: n" in u and "in label" in u
     got = parse_nouns('<n id="1" g="f" fs="x">policière</n>\n<n id="2" g="m" elide="0">hibou</n>'
-                      '<n id="3" g="q">bad</n>', [{"s": "officer"}, {"s": "owl"}, {"s": "z"}])
+                      '<n id="3" g="q">bad</n>', [{"s": "officer"}, {"s": "owl"}, {"s": "z"}], "fr")
     assert got == {"officer": {"g": "f", "s": "policière", "fs": "x"},
                    "owl": {"g": "m", "s": "hibou", "elide": False}}, got
     got = parse_nouns('<n id="1" g="m" fs="Polizistin" acc="Polizisten" dat="Polizisten" gen="Polizisten">Polizist</n>'
-                      '<n id="2" g="n" der="das tote Tier" den="das tote Tier">totes Tier</n>', [{"s": "officer"}, {"s": "animal"}])
+                      '<n id="2" g="n" der="das tote Tier" den="das tote Tier">totes Tier</n>', [{"s": "officer"}, {"s": "animal"}], "de")
     assert got == {"officer": {"g": "m", "s": "Polizist", "fs": "Polizistin", "acc": "Polizisten", "dat": "Polizisten",
                                "gen": "Polizisten"},
                    "animal": {"g": "n", "s": "totes Tier", "forms": {"der": "das tote Tier", "den": "das tote Tier"}}}, got
+    got = parse_nouns('<n id="1" g="m" fs="полицейская" gen="полицейского" fgen="полицейской" fins="полицейской">'
+                      'полицейский</n>', [{"s": "officer"}], "ru")
+    assert got == {"officer": {"g": "m", "s": "полицейский", "fs": "полицейская", "forms": {"gen": "полицейского"},
+                               "ff": {"gen": "полицейской", "ins": "полицейской"}}}, got
+    got = parse_nouns('<n id="1" g="f" def="el hacha" indef="un hacha" de="del hacha" a="al hacha">hacha</n>',
+                      [{"s": "axe"}], "es")
+    assert got["axe"]["forms"] == {"def": "el hacha", "indef": "un hacha", "de": "del hacha", "a": "al hacha"}, got
+    assert problem("{s:The} hits.", "{s}击中了。", "", "zh-CN") is None
+    assert problem("{s:The} hits.", "{s:def}击中了。", "", "zh-CN").endswith("bare {x} only")
+    assert problem("A fairly long English sentence here.", "这是一个句子。", "", "zh-CN") is None
+    assert problem("{s:The} hits.", "{s:gen} бьёт.", "", "ru").startswith("starts lowercase")
+    assert problem("{s:The} hits.", "{s:Nom} бьёт.", "", "ru") is None
+    assert problem("Who are you?", "¿Quién eres?", "", "es") is None
     ks = [e["s"] for e in noun_keys([{"s": "dog", "kind": "N", "loc": ["src/ai/DogAI.hx:1"]},
 
                                      {"s": "Dog", "kind": "N", "loc": ["src/ai/DogAI.hx:2"]},

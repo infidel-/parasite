@@ -291,10 +291,12 @@ def check(entries: list, before: list | None, strict: bool, list_lang: str | Non
         else:
             parts.append(f"{code}: up to date")
         # the noun table too: a translated noun key with no entry ships as a bare masculine noun
+        # (a language with no noun forms, like Chinese, has no table)
         if strict:
             import translate
             nouns = load_json(os.path.join(os.path.dirname(CATALOG), f"nouns-{code}.json")) or {}
-            lacking = [e for e in translate.noun_keys(entries) if e["s"] not in nouns]
+            lacking = ([e for e in translate.noun_keys(entries) if e["s"] not in nouns]
+                       if translate.FORMS.get(code, True) else [])
             for e in lacking[:30]:
                 print(f"  {code} noun missing  {e['loc'][0]}: {e['s']} (translate.py nouns --lang {code})")
             stale = stale or bool(lacking)

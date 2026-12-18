@@ -1,4 +1,4 @@
-// self-check for loc.Loc (formatter, plural/select, English, French and German noun forms, pseudo):
+// self-check for loc.Loc (formatter, plural/select, the noun forms of every language, pseudo):
 // compiled and run under node by the src Makefile on every build; exits 1 on any failure
 package l10n;
 
@@ -13,6 +13,9 @@ class LocTest
       english();
       french();
       german();
+      iberian();
+      russian();
+      cjk();
       pseudo();
       out(fails == 0 ? 'loc-test: ok' : 'loc-test: ' + fails + ' FAILED');
       if (fails > 0)
@@ -151,6 +154,84 @@ class LocTest
         attacker: phrase('your host', 'm'),
         target: noun('police officer', 'm'),
       }), 'Dein Wirt versucht, den Polizisten zu erstechen, verfehlt aber.');
+    }
+
+// Spanish and Portuguese: articles by gender, contractions, explicit forms (el hacha), names and phrases
+// take the bare preposition
+  static function iberian()
+    {
+      Loc.init('es', haxe.Json.stringify({
+        strings: {
+          'your host': 'tu huésped',
+        },
+        nouns: {
+          'soldier': { g: 'm', s: 'soldado' },
+          'police officer': { g: 'm', s: 'policía', fs: 'policía' },
+          'secretary': { g: 'f', s: 'secretaria' },
+          'axe': { g: 'f', s: 'hacha', forms: { def: 'el hacha', de: 'del hacha' } },
+        },
+      }));
+      eq(Loc.fmt('{s:Def}|{s:indef}|{s:de}|{s:a}', { s: noun('soldier', 'm') }), 'El soldado|un soldado|del soldado|al soldado');
+      eq(Loc.fmt('{s:def}|{s:de}|{s:a}', { s: noun('police officer', 'f') }), 'la policía|de la policía|a la policía');
+      eq(Loc.fmt('{s:def}|{s:a}', { s: noun('secretary', 'm') }), 'la secretaria|a la secretaria');
+      eq(Loc.fmt('{s:def}|{s:de}|{s:indef}', { s: noun('axe', 'n') }), 'el hacha|del hacha|una hacha');
+      eq(Loc.fmt('{a:de}|{p:a}|{p:Def}', { a: name('Ana', 'f'), p: phrase('your host', 'm') }), 'de Ana|a tu huésped|Tu huésped');
+      Loc.init('pt-BR', haxe.Json.stringify({
+        nouns: {
+          'soldier': { g: 'm', s: 'soldado' },
+          'secretary': { g: 'f', s: 'secretária' },
+        },
+      }));
+      eq(Loc.fmt('{s:def}|{s:indef}|{s:de}|{s:em}|{s:a}|{s:por}', { s: noun('secretary', 'n') }),
+        'a secretária|uma secretária|da secretária|na secretária|à secretária|pela secretária');
+      eq(Loc.fmt('{s:Def}|{s:a}|{s:por}', { s: noun('soldier', 'm') }), 'O soldado|ao soldado|pelo soldado');
+      eq(Loc.fmt('{a:em}|{a:por}', { a: name('João', 'm') }), 'em João|por João');
+    }
+
+// Russian: cases from the noun table, a woman's from ff, a phrase's from its entry, names undeclined
+  static function russian()
+    {
+      Loc.init('ru', haxe.Json.stringify({
+        strings: {
+          'your host': 'твой носитель',
+        },
+        nouns: {
+          'police officer': {
+            g: 'm',
+            s: 'полицейский',
+            fs: 'полицейская',
+            forms: { gen: 'полицейского', ins: 'полицейским' },
+            ff: { acc: 'полицейскую', ins: 'полицейской' },
+          },
+          'knife': { g: 'm', s: 'нож', forms: { gen: 'ножа', ins: 'ножом' } },
+          'your host': { g: 'm', s: 'твой носитель', forms: { acc: 'твоего носителя', dat: 'твоему носителю' } },
+        },
+      }));
+      eq(Loc.fmt('{s:Nom}|{s:gen}|{s:ins}', { s: noun('police officer', 'm') }), 'Полицейский|полицейского|полицейским');
+      eq(Loc.fmt('{s:Nom}|{s:acc}|{s:ins}', { s: noun('police officer', 'f') }), 'Полицейская|полицейскую|полицейской');
+      eq(Loc.fmt('{s:gen}|{s:acc}', { s: noun('knife', 'n') }), 'ножа|нож');
+      eq(Loc.fmt('{p:Nom}|{p:acc}|{p:dat}', { p: phrase('your host', 'm') }), 'Твой носитель|твоего носителя|твоему носителю');
+      eq(Loc.fmt('{a:dat}', { a: name('Иван', 'm') }), 'Иван');
+      eq(Loc.fmt('{s, select, m{упал} f{упала} n{упало} other{упал}}', { s: noun('police officer', 'f') }), 'упала');
+      eq(Loc.fmt('{s, select, m{упал} f{упала} n{упало} other{упал}}', { s: noun('knife', 'f') }), 'упал');
+    }
+
+// Chinese and Japanese: the translated noun bare whatever the form, no noun table; selects by natural gender
+  static function cjk()
+    {
+      Loc.init('zh-CN', haxe.Json.stringify({
+        strings: {
+          'police officer': '警察',
+          'your host': '你的宿主',
+        },
+      }));
+      eq(Loc.fmt('{s}|{s:x}|{p}|{a}', {
+        s: noun('police officer', 'f'),
+        p: phrase('your host', 'm'),
+        a: name('王', 'm'),
+      }), '警察|警察|你的宿主|王');
+      eq(Loc.fmt('{s, select, m{他} f{她} other{它}}', { s: noun('police officer', 'f') }), '她');
+      eq(Loc.missingList().length, 0);
     }
 
 // pseudo: letters accented, syntax and markup intact, marked and padded

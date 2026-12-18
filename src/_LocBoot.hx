@@ -27,4 +27,5 @@ typedef _LocNounEntry = {
   @:optional var dat: String;                       // German dative when it differs (Polizisten)
   @:optional var gen: String;                       // German genitive when not s + -s/-es (Polizisten)
   @:optional var forms: haxe.DynamicAccess<String>; // explicit forms that beat the language rule
+  @:optional var ff: haxe.DynamicAccess<String>;    // a woman's explicit forms: the Russian cases of fs
 }

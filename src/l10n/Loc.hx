@@ -362,6 +362,8 @@ class Loc
           case _ if (f == 'the' || untranslated): english(n, f, true);
           case 'fr': french(n, f);
           case 'de': german(n, f);
+          case 'es', 'pt-BR': iberian(n, f);
+          case 'zh-CN', 'ja': (n.kind == LOC_NAME ? n.key : tr(n.key));
           default: generic(n, f);
         };
       // capitalise the first letter (in pseudo, the one after the ⟦ mark)
@@ -481,18 +483,49 @@ class Loc
         };
     }
 
-// languages without a rule yet: explicit forms from the noun table, else the bare noun
-  static function generic(n: _LocNoun, f: String): String
+// Spanish and Portuguese forms: an article by gender (contracted with de/a/em/por), bare; names and
+// phrases take only the preposition
+  static function iberian(n: _LocNoun, f: String): String
     {
-      if (n.kind == LOC_NAME)
-        return n.key;
-      if (n.kind == LOC_PHRASE)
-        return tr(n.key);
+      // [ masculine, feminine, bare preposition ] of the form (a switch: Loc statics have no initialisers)
+      var es = (code == 'es');
+      var arts = switch (f)
+        {
+          case 'def': (es ? [ 'el ', 'la ', '' ] : [ 'o ', 'a ', '' ]);
+          case 'indef': (es ? [ 'un ', 'una ', '' ] : [ 'um ', 'uma ', '' ]);
+          case 'de': (es ? [ 'del ', 'de la ', 'de ' ] : [ 'do ', 'da ', 'de ' ]);
+          case 'a': (es ? [ 'al ', 'a la ', 'a ' ] : [ 'ao ', 'à ', 'a ' ]);
+          case 'em': [ 'no ', 'na ', 'em ' ];
+          case 'por': [ 'pelo ', 'pela ', 'por ' ];
+          default: [ '', '', '' ];
+        };
+      if (n.kind != LOC_NOUN)
+        return arts[2] + (n.kind == LOC_NAME ? n.key : tr(n.key));
       var e = entry(n);
       if (e.forms != null &&
           e.forms.exists(f))
         return e.forms.get(f);
-      return ((n.gender == 'f' && e.fs != null) ? e.fs : e.s);
+      var fem = (n.gender == 'f' &&
+        e.fs != null);
+      return arts[(fem || e.g == 'f') ? 1 : 0] + (fem ? e.fs : e.s);
+    }
+
+// Russian (cases, no article) and languages without a rule: explicit forms from the noun table (a
+// woman's from ff), else the bare noun; a phrase (your host, you) takes its table forms too
+  static function generic(n: _LocNoun, f: String): String
+    {
+      if (n.kind == LOC_NAME)
+        return n.key;
+      var e = (n.kind == LOC_PHRASE ? nouns.get(n.key) : entry(n));
+      if (e == null)
+        return tr(n.key);
+      var fem = (n.gender == 'f' &&
+        e.fs != null);
+      var forms = (fem ? e.ff : e.forms);
+      if (forms != null &&
+          forms.exists(f))
+        return forms.get(f);
+      return (fem ? e.fs : e.s);
     }
 
 // grammatical gender for select: the noun table's in a gendered language, else the natural one
@@ -502,6 +535,8 @@ class Loc
       if (n.kind != LOC_NOUN ||
           code == 'en' ||
           code == 'pseudo' ||
+          code == 'zh-CN' ||
+          code == 'ja' ||
           untranslated)
         return n.gender;
       var e = entry(n);
