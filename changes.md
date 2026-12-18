@@ -1,5 +1,9 @@
 # Changes
 
+## 1.2.1
+
+### Changes
+
 ## 1.2
 
 ### Changes
