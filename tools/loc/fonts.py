@@ -32,7 +32,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from env import path  # noqa: E402  (tools/env.py: app/ is BUILD/resources/app)
+from env import ENV, path  # noqa: E402  (tools/env.py: app/ is BUILD/resources/app)
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 FONT_DIR = path("app/fonts")
@@ -41,6 +41,10 @@ LANG_OUT = ROOT / "electron" / "lang"
 RARE = 3  # characters used fewer times than this do not disqualify a font
 GAME_FONT, GAME_TITLE = "Virtucorp", "Cruiser2015"  # the game defaults (Loc.shownFont)
 PREFER = ["NotoSans", "Xolonium"]  # the language default when the game's cannot draw it: plain first
+CJK = {"zh-CN": "SC", "ja": "JP"}  # languages that get a bundled Noto CJK cut (Config.fallbackFaces loads it)
+CJK_SRC = Path(ENV["ASSETS_SRC"]) / "Fonts" / "noto"  # NotoSans{SC,JP}-Regular.otf + OFL-cjk.txt
+CJK_PROBE = "宿"  # Config.FALLBACKS cjk probe: the size match measures it
+LOC_HX = ROOT / "src" / "l10n" / "Loc.hx"
 
 
 def offered() -> tuple:
@@ -112,6 +116,31 @@ def allowed(fonts: list, need: Counter, cover) -> tuple:
     return ok, miss
 
 
+def cjk_text(strings: list) -> str:
+    """The CJK characters a cut must hold: the translation's, every native language name (the
+    language select shows them in any language) and the size probe."""
+    names = re.findall(r"'[\w-]+' => '([^']+)'", LOC_HX.read_text(encoding="utf-8"))
+    return "".join(sorted({ch for ch in "".join(strings + names) + CJK_PROBE if ord(ch) >= 0x2E80}))
+
+
+def cut_cjk(code: str, strings: list) -> None:
+    """Subset Noto Sans SC/JP to the characters the language uses, into app/fonts."""
+    from fontTools import subset  # only the CJK builds need it (pip install --user fonttools)
+    script = CJK[code]
+    text = cjk_text([every_case(s) for s in strings])
+    opts = subset.Options()
+    opts.name_IDs = ["*"]
+    opts.notdef_outline = True
+    font = subset.load_font(str(CJK_SRC / f"NotoSans{script}-Regular.otf"), opts)
+    sub = subset.Subsetter(opts)
+    sub.populate(text=text)
+    sub.subset(font)
+    out = FONT_DIR / f"NotoSans{script}-sub.otf"
+    subset.save_font(font, str(out), opts)
+    (FONT_DIR / "NotoSansCJK-OFL.txt").write_bytes((CJK_SRC / "OFL-cjk.txt").read_bytes())
+    print(f"fonts: {code}: {len(text)} CJK characters -> {out.name} ({out.stat().st_size // 1024} KB)")
+
+
 def apply(code: str, report: bool = False) -> dict:
     """Write fonts/fontsTitle into electron/lang/<code>.json; returns the updated file."""
     path = LANG_OUT / f"{code}.json"
@@ -135,6 +164,8 @@ def apply(code: str, report: bool = False) -> dict:
         else:
             data.pop(key, None)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if code in CJK:
+        cut_cjk(code, list(data.get("strings", {}).values()))
     print(f"fonts: {code}: text {len(data['fonts'])}/{len(text)}, title {len(data['fontsTitle'])}/{len(title)}")
     if report:
         for f, m in sorted({**miss_t, **miss_h}.items()):
@@ -152,6 +183,8 @@ def selftest() -> None:
     assert ok == ["Full"] and miss["NoOe"] == "œ" and miss["Gone"] == "(no font file)", (ok, miss)
     ok, _ = allowed(["Full"], needed(["宿宿宿 Le"]), lambda f: covers[f])
     assert ok == ["Full"], ok
+    cut = cjk_text(["宿主 the host、"])
+    assert "宿" in cut and "主" in cut and "、" in cut and "简" in cut and "語" in cut and "h" not in cut, cut
     text, title = offered()
     assert "Virtucorp" in text and "Cruiser2015" in title, (text, title)
 

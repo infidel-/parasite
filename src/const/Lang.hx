@@ -207,12 +207,15 @@ class Lang
         return s;
 
       // replace every letter of any cased script (accented Latin, Cyrillic, Greek: a translated bark
-      // stays unreadable too); punctuation, digits and spaces stay
+      // stays unreadable too) and every kana and CJK ideograph; punctuation, digits and spaces stay
       var buf = new StringBuf();
       for (i in 0...s.length)
         {
           var c = s.charAt(i);
-          if (c.toLowerCase() != c.toUpperCase())
+          var code = s.charCodeAt(i);
+          if (c.toLowerCase() != c.toUpperCase() ||
+              (code >= 0x3040 && code <= 0x30FF) ||
+              (code >= 0x3400 && code <= 0x9FFF))
             buf.add(getRandomGlyph(info));
           else
             buf.add(c);

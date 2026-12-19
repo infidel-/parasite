@@ -10699,3 +10699,16 @@ input[type="radio"]:focus {
     transition: none;
   }
 }
+
+/* Chinese, Japanese: no letter-spacing (tracking pulls the characters of a word apart), and no
+   label under 0.8 of the text size: below ~11 px a CJK character reads as a speck */
+:lang(zh-CN) *,
+:lang(ja) * {
+  letter-spacing: 0 !important;
+}
+:lang(zh-CN) :is(.hud-eyebrow, .hud-opt, .hud-nav-label, .hud-cult .l, .yesno-kicker, .mm-cl-cur, .newgame-redact,
+  .spoon-cap-k, .about-cap-k, .lv-noob, .lv-easy, .lv-norm, .lv-hard, .mods-status, .mods-btn, .spoon-note),
+:lang(ja) :is(.hud-eyebrow, .hud-opt, .hud-nav-label, .hud-cult .l, .yesno-kicker, .mm-cl-cur, .newgame-redact,
+  .spoon-cap-k, .about-cap-k, .lv-noob, .lv-easy, .lv-norm, .lv-hard, .mods-status, .mods-btn, .spoon-note) {
+  font-size: calc(var(--text-font-size) * 0.8) !important;
+}

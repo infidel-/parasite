@@ -444,10 +444,14 @@ class Config
           el.id = 'font-fallback';
           doc.head.appendChild(el);
         }
+      // the bundled CJK subset (tools/loc/fonts.py cuts it from the translation) before any system
+      // face, so a machine with no CJK font still draws it; Japanese kanji take their Japanese forms
+      var cjk = "url(./fonts/NotoSans" + (l10n.Loc.lang() == 'ja' ? 'JP' : 'SC') + "-sub.otf), ";
+      var src = function(f: { id: String, src: String }) return (f.id == 'cjk' ? cjk : '') + f.src;
       // unscaled faces first, to measure against
       var base = new StringBuf();
       for (f in FALLBACKS)
-        base.add("@font-face { font-family: 'FbBase-" + f.id + "'; src: " + f.src + '; unicode-range: ' + f.range + '; }\n');
+        base.add("@font-face { font-family: 'FbBase-" + f.id + "'; src: " + src(f) + '; unicode-range: ' + f.range + '; }\n');
       el.textContent = base.toString();
       var gen = ++fallbackGen;
       var loads = [ doc.fonts.load("100px '" + text + "'", 'H'), doc.fonts.load("100px '" + title + "'", 'H') ];
@@ -465,8 +469,10 @@ class Config
             var cap = glyphHeight("'" + pair[1] + "'", 'H');
             for (f in FALLBACKS)
               {
-                var pct = Math.round(Math.min(160, Math.max(80, 100 * cap * f.ratio / glyphHeight("'FbBase-" + f.id + "'", f.probe))));
-                css.add("@font-face { font-family: '" + pair[0] + '-' + f.id + "'; src: " + f.src +
+                // a CJK or Hangul glyph fills the em: matched to small title caps it shrinks to a speck
+                var low = (f.id == 'cyr' ? 80 : 100);
+                var pct = Math.round(Math.min(160, Math.max(low, 100 * cap * f.ratio / glyphHeight("'FbBase-" + f.id + "'", f.probe))));
+                css.add("@font-face { font-family: '" + pair[0] + '-' + f.id + "'; src: " + src(f) +
                   '; unicode-range: ' + f.range + '; size-adjust: ' + pct + '%; }\n');
               }
           }

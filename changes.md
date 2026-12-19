@@ -4,7 +4,7 @@
 
 ### Changes
 - cult: Turris Spinarum is rotated, not turned
-- ui: [beta] Spanish, Brazilian Portuguese, Russian translations
+- ui: [beta] Spanish, Brazilian Portuguese, Russian, Simplified Chinese translations
 - ui: Noto Sans text font option
 - ui: pedia quotes action names as the buttons show them (French, German)
 

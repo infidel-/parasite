@@ -171,7 +171,10 @@ translation of the key.
   lacks. Measured: Dusty, DemunLotion, FlipsideBrk have no accents at all; Eurocorp and Xball no `œ`.
 - Options offers only the allowed fonts. `Loc.shownFont` replaces a saved font the language can't
   render with the language default for the session; the saved choice is kept and returns in English.
-  The default is the lang file's `font`/`fontTitle`, else Virtucorp/Cruiser2015.
+  The default is the lang file's `font`/`fontTitle`, else Virtucorp/Cruiser2015. `fonts.py` writes
+  them only when the game default can't draw the language: the first allowed of NotoSans (bundled,
+  Latin + Cyrillic + Greek), Xolonium. Russian gets NotoSans text, Xolonium titles (Xolonium is too
+  wide for body text).
 - `--text-font`/`--text-font-title` always end in `, Orkney-Regular` (every European Latin letter), so
   a missing glyph falls back to a font in the game's style instead of a system font. After it come
   `FbText-cyr/-cjk/-kr` (`FbTitle-*` for titles), `sans-serif`: system sans faces for Cyrillic and Greek,
@@ -180,11 +183,20 @@ translation of the key.
   tall as the chosen font's capitals (Virtucorp: Cyrillic 143%, CJK 124%). `font-size-adjust` cannot
   do this: several game fonts declare a cap/x-height far from what they draw (Virtucorp 0.68/0.54
   declared, 1.0/0.78 drawn), so `from-font` scales the chosen font itself.
-- Alien speech (`Lang.renderText`) scrambles every letter of a cased script, accents included.
-- For later languages: full Europe incl. Greek/Cyrillic is only Xolonium; all European Latin is
-  Orkney. CJK needs bundled fonts (`@font-face` + `unicode-range` in `electron/fonts.css`, the lang
-  file's `font`/`fontTitle` pointing at them), a per-language minimum size, `letter-spacing: 0` (app.css
-  has ~160 letter-spacing rules), `font-synthesis: none`, and `word-break: keep-all` for Korean.
+- CJK: no game font has it, so `fonts.py` ignores characters no offered font covers (the fallback
+  face draws them whatever the choice) and, for zh-CN/ja, cuts Noto Sans SC/JP
+  (`ASSETS_SRC/Fonts/noto/`, fonttools) down to the CJK characters the translation uses plus every
+  `Loc.NAMES` value and the `宿` probe, into `app/fonts/NotoSans{SC,JP}-sub.otf` (zh-CN: 2,071
+  characters, 487 KB). `Config.fallbackFaces` puts the cut first in the `cjk` face's `src` (JP under
+  ja, so kanji take Japanese forms; SC otherwise, for the language names), then the `local()` fonts.
+  A CJK/Hangul face is never scaled under 100%: matched to Cruiser2015's small capitals it measured
+  80% and the HUD labels read as specks. `app.css` ends with a `:lang(zh-CN)`/`:lang(ja)` block:
+  `letter-spacing: 0` everywhere and a floor of 0.8 × `--text-font-size` on the tiny label classes.
+- Alien speech (`Lang.renderText`) scrambles every letter of a cased script, accents included, and
+  every kana and CJK ideograph.
+- For later languages: full Europe incl. Greek/Cyrillic is Xolonium and NotoSans; all European Latin
+  is Orkney. Korean needs its own cut (Noto Sans KR), the CSS block extended, and
+  `word-break: keep-all`.
 
 ## Checks
 
