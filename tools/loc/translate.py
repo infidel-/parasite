@@ -30,6 +30,7 @@ from collections import Counter
 import json
 import os
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -674,6 +675,70 @@ def apply_review(code: str, path: str | None) -> int:
     return 1 if bad else 0
 
 
+PACK_PARTS = [  # (part, loc path prefixes) of the review pack, first match wins; "" takes the rest
+    ("jobs", ["src/const/Jobs.hx"]),
+    ("evolution", ["src/const/EvolutionConst.hx", "src/const/TraitsConst.hx", "src/const/SkillsConst.hx"]),
+    ("pedia", ["src/const/PediaConst.hx"]),
+    ("chat-goals", ["src/const/ChatConst.hx", "src/const/Goals.hx", "src/const/SoundConst.hx"]),
+    ("cult-events", ["src/cult/events/"]),
+    ("cult-ordeals", ["src/cult/ordeals/"]),
+    ("cult", ["src/cult/", "src/const/Cult", "src/_CultPower.hx"]),
+    ("ui", ["src/ui/"]),
+    ("items-objects", ["src/items/", "src/objects/"]),
+    ("game", ["src/game/", "src/ai/", "src/effects/", "src/abilities/", "src/region/"]),
+    ("rest", [""]),
+]
+
+
+def pack_part(loc: str) -> int:
+    return next(i for i, (_, pre) in enumerate(PACK_PARTS) if any(loc.startswith(p) for p in pre))
+
+
+def pack(code: str, out: str) -> int:
+    """The external review pack (docs/localization.md § External review) in <out>/<code>/ plus
+    <out>/<code>.zip: PROMPT.md (loc/review-prompt.md), the style sheet, the strings in parts by
+    source, nouns.tsv and the store pages. The reviewer's fixes-NN.tsv goes back in by apply-review."""
+    st = load_state(code)
+    dst = Path(out) / code
+    if dst.exists():
+        shutil.rmtree(dst)
+    (dst / "strings").mkdir(parents=True)
+    prompt = (LOC / "review-prompt.md").read_text(encoding="utf-8")
+    (dst / "PROMPT.md").write_text(prompt.replace("{LANG}", NAMES[code]).replace("{CODE}", code), encoding="utf-8")
+    shutil.copy(LOC / f"style-{code}.md", dst / f"style-{code}.md")
+    shutil.copy(LOC / "store" / f"{code}.txt", dst / "store.txt")
+    shutil.copy(LOC / "store" / "en.txt", dst / "store-en.txt")
+    parts = [[] for _ in PACK_PARTS]
+    for e in catalog():
+        k = locfmt.sha(e["s"])
+        r = st["strings"].get(k)
+        if not r or not r.get("t"):
+            continue
+        ctx = " · ".join(x for x in [e["loc"][0], e.get("where"), e.get("field") and "in " + e["field"],
+                                       e.get("vars") and "vars: " + ", ".join(e["vars"]),
+                                       e.get("note") and "note: " + e["note"]] if x)
+        parts[pack_part(e["loc"][0])].append([k, ctx, e["s"], r["t"], r.get("doubt", "")])
+    for i, rows in enumerate(parts):
+        with (dst / "strings" / f"{i + 1:02}-{PACK_PARTS[i][0]}.tsv").open("w", encoding="utf-8-sig", newline="") as fh:
+            fh.write("\t".join(["id", "context", "en", code, "model_note"]) + "\n")
+            for cols in rows:
+                fh.write("\t".join(cell(c) for c in cols) + "\n")
+    nouns_file = LOC / f"nouns-{code}.json"
+    if nouns_file.exists():
+        table = json.loads(nouns_file.read_text(encoding="utf-8"))
+        flat = {key: {f"{f}.{c}" if isinstance(v, dict) else f: x
+                      for f, v in n.items() for c, x in (v.items() if isinstance(v, dict) else [(None, v)])}
+                for key, n in table.items()}
+        cols = ["g", "s", "fs"] + sorted({c for n in flat.values() for c in n} - {"g", "s", "fs"})
+        with (dst / "nouns.tsv").open("w", encoding="utf-8-sig", newline="") as fh:
+            fh.write("\t".join(["key"] + cols) + "\n")
+            for key, n in sorted(flat.items()):
+                fh.write("\t".join(cell(x) for x in [key] + [n.get(c, "") for c in cols]) + "\n")
+    shutil.make_archive(str(dst), "zip", dst.parent, code)
+    info(f"pack: {code}: {sum(map(len, parts))} strings in {len(parts)} parts -> {dst}.zip")
+    return 0
+
+
 # --------------------------------------------------------------------------- store page
 
 STORE_SHORT_MAX = 300  # Steam's limit on the short description
@@ -746,7 +811,7 @@ def noun_keys(entries: list) -> list:
     objects, effects, jobs). Over-inclusive on purpose: an unused entry costs nothing, a missing one
     makes the game fall back to a bare masculine noun (and loses the feminine job titles)."""
     return [e for e in entries
-            if e.get("kind") == "N" and len(e["s"].split()) <= 4 and RE_NOUN_KEY.fullmatch(e["s"])]
+            if e.get("kind") == "N" and len(e["s"].split()) <= 5 and RE_NOUN_KEY.fullmatch(e["s"])]
 
 
 def parse_nouns(text: str, batch: list, code: str) -> dict:
@@ -964,8 +1029,9 @@ def selftest() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("cmd", choices=["probe", "run", "build", "status", "nouns", "review", "apply-review", "store", "selftest"])
+    ap.add_argument("cmd", choices=["probe", "run", "build", "status", "nouns", "review", "apply-review", "store", "pack", "selftest"])
     ap.add_argument("--sheet", help="apply-review: the TSV to import (default loc/review/<lang>.tsv)")
+    ap.add_argument("--out", help="pack: the folder the pack goes in")
     ap.add_argument("--doubts", action="store_true", help="review: only the strings with a model doubt")
     ap.add_argument("--lang", default="fr")
     ap.add_argument("--batches", type=int, default=3, help="probe: how many batches")
@@ -985,6 +1051,8 @@ def main() -> int:
         return review(a.lang, a.doubts)
     if a.cmd == "store":
         return store(a.lang)
+    if a.cmd == "pack":
+        return pack(a.lang, a.out)
     if a.cmd == "apply-review":
         return apply_review(a.lang, a.sheet)
     files = a.files.split(",") if a.files else None

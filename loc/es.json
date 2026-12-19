@@ -2436,8 +2436,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult:Def} queda {cult, select, f{destruida} other{destruido}}.",
-   "status": "done",
+   "t": "La secta {cult} queda destruida.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -2460,8 +2460,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult:Def} empuja a los infieles hacia el Santuario.",
-   "status": "done",
+   "t": "{cult:Def} empuja a los infieles hacia el Sanctum.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -2613,8 +2613,8 @@
     "income"
    ],
    "kind": "T",
-   "t": "Ingresos del Santuario: {income}.",
-   "status": "done",
+   "t": "Ingresos del Sanctum: {income}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -2634,8 +2634,8 @@
    "where": "CultBase.addPressure",
    "field": "text",
    "kind": "T",
-   "t": "Los herejes cercan Cor Nefandum. Defiende el Santuario antes de que se agote el tiempo.",
-   "status": "done",
+   "t": "Los herejes cercan Cor Nefandum. Defiende el Sanctum antes de que se agote el tiempo.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -3009,8 +3009,8 @@
     "timer"
    ],
    "kind": "T",
-   "t": "Tiempo para defender el Santuario: {timer}",
-   "status": "done",
+   "t": "Tiempo para defender el Sanctum: {timer}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -3049,8 +3049,8 @@
    ],
    "where": "CultBase.validateBuild",
    "kind": "T",
-   "t": "Porta Costarum debe sustituir una pared de costillas.",
-   "status": "done",
+   "t": "Porta Costarum debe sustituir un muro de costillas.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -3703,8 +3703,8 @@
    ],
    "where": "FormaHud.renderChip",
    "kind": "T",
-   "t": "Haz clic para atender",
-   "status": "done",
+   "t": "Haz clic para cuidar",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -8674,8 +8674,8 @@
     "grip"
    ],
    "kind": "T",
-   "t": "Agarre base al afianzar: {grip}",
-   "status": "done",
+   "t": "Agarre base al endurecer: {grip}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -8685,8 +8685,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"harden grip\" is rendered as « afianzar » (« Agarre base al afianzar », « afianzamiento del agarre » in 65). This must match the translation of the Harden grip action in the UI and log, which is not in this batch."
+   ]
   },
   "789b4530cf71f1b0": {
    "s": "Natural grip hardening process",
@@ -8695,8 +8694,8 @@
    ],
    "where": "EvolutionConst.improvements",
    "kind": "T",
-   "t": "Proceso natural de afianzamiento del agarre",
-   "status": "done",
+   "t": "Proceso natural de endurecimiento del agarre",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -10744,8 +10743,8 @@
    "where": "LibrarianAI.turn",
    "field": "log",
    "kind": "T",
-   "t": "El Signo Arcano que lleva el bibliotecario te abrasa la mente.",
-   "status": "done",
+   "t": "El signo primigenio que lleva el bibliotecario te abrasa la mente.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -13774,8 +13773,8 @@
    "where": "EvolutionConst.improvements",
    "field": "name",
    "kind": "T",
-   "t": "Sondeo cerebral",
-   "status": "done",
+   "t": "Sondear el cerebro",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -28837,8 +28836,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>Tener una afinidad alta con el huésped desbloquea la acción de conversación. El objetivo principal de la conversación es obtener el consentimiento del huésped. El consentimiento máximo se indica con un icono &#127282; verde en el HUD, junto al nombre del huésped, y cambia notablemente la forma de jugar. En primer lugar, un huésped dispuesto gasta mucha menos energía en algunas acciones (y en el movimiento en el modo región). En segundo lugar, la pérdida pasiva de energía en el modo zona se reduce a cero, lo que en la práctica significa que moverse sale gratis. En tercer lugar, el control sobre los huéspedes dispuestos aumenta por sí solo cada turno. En cuarto lugar, un huésped dispuesto recupera energía en un hábitat con energía biomineral libre, igual que uno asimilado. Por último, y esto es lo más importante, el consentimiento del huésped permite al parásito conversar con humanos a través de la boca del huésped. El segundo propósito del consentimiento es desbloquear acciones secundarias: interrogar para obtener pistas, pedir objetos, consultar para aprender habilidades, rebajar la alerta de la zona con agentes de policía y subvertir a los miembros del Grupo para aumentar la distancia del equipo (si te atreves a hablar con ellos). Ten en cuenta que los miembros del Grupo siempre saben algo sobre algún evento de la cronología. Además, los agentes de policía siempre tendrán pistas sobre el evento si la zona es escenario de ese evento.</p>\n\n<p>La conversación usa cuatro habilidades: psicología y tres habilidades del grupo de manipulación: persuasión, coerción y engaño. Cada acción manipuladora requiere una tirada con éxito para surtir efecto. La psicología se usa en la tirada de la acción Analizar. Esta acción ofrece una descripción del estado del interlocutor con indicaciones sobre cómo avanzar. Cada PNJ tiene una necesidad básica y un aspecto de carácter. La necesidad determina qué acciones cuentan como positivas o negativas para obtener el consentimiento. El aspecto modifica además la dinámica básica de la conversación.</p>\n\n<p>En cada turno de conversación, la lista de acciones se vuelve a sortear. Las acciones ligadas a las habilidades de persuasión y engaño suelen aumentar o reducir el consentimiento según la necesidad del interlocutor. En persuasión son Tranquilizar, Dialogar y Animar. En engaño, la lista es Tergiversar, Halagar y Mentir. La habilidad de coerción tiene cuatro acciones más: Amenazar, Asustar y Conmocionar. Si tienen éxito, hacen prácticamente lo mismo: desestabilizan al interlocutor y actúan como multiplicador de la siguiente acción manipuladora, sea su resultado positivo o negativo. La acción de coerción restante, Provocar, sirve para reducir la fatiga de la conversación.</p>\n\n<p>Algunas acciones (sobre todo las coercitivas) pueden alterar emocionalmente al interlocutor. En ese caso, ciertas acciones manipuladoras sirven para calmarlo. Si no se consigue, la emoción se intensificará y acabará provocando un resultado negativo en la conversación. El comportamiento de las emociones depende casi siempre de los aspectos de carácter.</p>\n\n<p>No puedes moverte ni guardar durante la conversación, y esta se interrumpirá y quedará bloqueada durante un tiempo si ocurre algo cerca. Llegar a la fatiga máxima tiene el mismo efecto. Ten en cuenta que durante la conversación la IA se alerta con las mismas reglas de siempre. Sin embargo, las acciones manipuladoras positivas y negativas reducen o aumentan, respectivamente, la alerta del interlocutor, de modo que puede no llegar a alertarse si la conversación sale bien. Lo más importante se deja para el final: durante la conversación siempre se gasta la energía del parásito en lugar de la del huésped. Es decir, en el peor de los casos puedes morir durante la conversación. ¡Que te diviertas!</p>",
-   "status": "done",
+   "t": "<p>Tener una afinidad alta con el huésped desbloquea la acción de conversación. El objetivo principal de la conversación es obtener el consentimiento del huésped. El consentimiento máximo se indica con un icono &#127282; verde en el HUD, junto al nombre del huésped, y cambia notablemente la forma de jugar. En primer lugar, un huésped dispuesto gasta mucha menos energía en algunas acciones (y en el movimiento en el modo región). En segundo lugar, la pérdida pasiva de energía en el modo zona se reduce a cero, lo que en la práctica significa que moverse sale gratis. En tercer lugar, el control sobre los huéspedes dispuestos aumenta por sí solo cada turno. En cuarto lugar, un huésped dispuesto recupera energía en un hábitat con energía biomineral libre, igual que uno asimilado. Por último, y esto es lo más importante, el consentimiento del huésped permite al parásito conversar con humanos a través de la boca del huésped. El segundo propósito del consentimiento es desbloquear acciones secundarias: interrogar para obtener pistas, pedir objetos, consultar para aprender habilidades, rebajar la alerta de la zona con agentes de policía y subvertir a los miembros del Grupo para aumentar la distancia del equipo (si te atreves a hablar con ellos). Ten en cuenta que los miembros del Grupo siempre saben algo sobre algún evento de la cronología. Además, los agentes de policía siempre tendrán pistas sobre el evento si la zona es escenario de ese evento.</p>\n\n<p>La conversación usa cuatro habilidades: psicología y tres habilidades del grupo de manipulación: persuasión, coerción y engaño. Cada acción manipuladora requiere una tirada con éxito para surtir efecto. La psicología se usa en la tirada de la acción Analizar. Esta acción ofrece una descripción del estado del interlocutor con indicaciones sobre cómo avanzar. Cada PNJ tiene una necesidad básica y un aspecto de carácter. La necesidad determina qué acciones cuentan como positivas o negativas para obtener el consentimiento. El aspecto modifica además la dinámica básica de la conversación.</p>\n\n<p>En cada turno de conversación, la lista de acciones se vuelve a sortear. Las acciones ligadas a las habilidades de persuasión y engaño suelen aumentar o reducir el consentimiento según la necesidad del interlocutor. En persuasión son Tranquilizar, Dialogar y Animar. En engaño, la lista es Distorsionar, Halagar y Mentir. La habilidad de coerción tiene cuatro acciones más: Amenazar, Asustar y Impactar. Si tienen éxito, hacen prácticamente lo mismo: desestabilizan al interlocutor y actúan como multiplicador de la siguiente acción manipuladora, sea su resultado positivo o negativo. La acción de coerción restante, Provocar, sirve para reducir la fatiga de la conversación.</p>\n\n<p>Algunas acciones (sobre todo las coercitivas) pueden alterar emocionalmente al interlocutor. En ese caso, ciertas acciones manipuladoras sirven para calmarlo. Si no se consigue, la emoción se intensificará y acabará provocando un resultado negativo en la conversación. El comportamiento de las emociones depende casi siempre de los aspectos de carácter.</p>\n\n<p>No puedes moverte ni guardar durante la conversación, y esta se interrumpirá y quedará bloqueada durante un tiempo si ocurre algo cerca. Llegar a la fatiga máxima tiene el mismo efecto. Ten en cuenta que durante la conversación la IA se alerta con las mismas reglas de siempre. Sin embargo, las acciones manipuladoras positivas y negativas reducen o aumentan, respectivamente, la alerta del interlocutor, de modo que puede no llegar a alertarse si la conversación sale bien. Lo más importante se deja para el final: durante la conversación siempre se gasta la energía del parásito en lugar de la del huésped. Es decir, en el peor de los casos puedes morir durante la conversación. ¡Que te diviertas!</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -28848,8 +28847,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The English says coercion has \"four more actions\" but lists three (Provoke is the fourth, named later). The translation follows the source, so I left it unchanged."
+   ]
   },
   "87eb34c8b7091917": {
    "s": "Host: Expiry",
@@ -29327,8 +29325,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "Esta ventana del HUD muestra una lista de las acciones disponibles según el contexto, con sus atajos de teclado a la izquierda. Algunas acciones tienen atajos fijos que no cambian. Las demás se asignan a las teclas 1-9 de forma dinámica. Cada acción puede tener un coste de energía, que se indica en la lista. Si mantienes pulsada la tecla Mayús, verás que algunas acciones cambian su atajo a S-[número]. Esto significa que la acción es repetible: al pulsar su número con la tecla Mayús pulsada, se repetirá hasta que se cumpla una condición especial propia de la acción. Por ejemplo, la repetición de Endurecer agarre se detiene al alcanzar el agarre máximo, y así sucesivamente. Ten en cuenta que repetir el sondeo cerebral puede matar al huésped.",
-   "status": "done",
+   "t": "Esta ventana del HUD muestra una lista de las acciones disponibles según el contexto, con sus atajos de teclado a la izquierda. Algunas acciones tienen atajos fijos que no cambian. Las demás se asignan a las teclas 1-9 de forma dinámica. Cada acción puede tener un coste de energía, que se indica en la lista. Si mantienes pulsada la tecla Mayús, verás que algunas acciones cambian su atajo a S-[número]. Esto significa que la acción es repetible: al pulsar su número con la tecla Mayús pulsada, se repetirá hasta que se cumpla una condición especial propia de la acción. Por ejemplo, la repetición de Endurecer el agarre se detiene al alcanzar el agarre máximo, y así sucesivamente. Ten en cuenta que repetir el sondeo cerebral puede matar al huésped.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29338,8 +29336,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "« Endurecer agarre » should match the Harden Grip action label wherever it is translated. I have not seen that string in this batch."
+   ]
   },
   "22c71ba29e0c7132": {
    "s": "Goals List",
@@ -29455,8 +29452,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "Cuando el parásito controla a un huésped, la ventana de información se amplía y, tras otro separador, añade lo siguiente: el tipo o el nombre del huésped si se conoce, sus atributos (si se han obtenido con un sondeo cerebral de nivel máximo), los valores actual y máximo de salud del huésped, los valores actual y máximo de control, y los valores de energía. La línea de energía muestra el aumento o gasto de energía del huésped y, entre corchetes, los turnos de vida que le quedan con el gasto actual. Si estás evolucionando, a continuación se muestran la dirección de la evolución y los turnos restantes. Si estás desarrollando un rasgo corporal, aparece a continuación con los turnos que faltan para completarlo. Los iconos junto al nombre del huésped indican afinidad total, consentimiento total, un huésped de la secta o un huésped que se está quebrando. Pasa el cursor sobre uno para ver qué significa.",
-   "status": "done",
+   "t": "Cuando el parásito controla a un huésped, la ventana de información se amplía y, tras otro separador, añade lo siguiente: el tipo o el nombre del huésped si se conoce, sus atributos (si se han obtenido con un sondeo cerebral de nivel máximo), los valores actual y máximo de salud del huésped, los valores actual y máximo de control, y los valores de energía. La línea de energía muestra el aumento o gasto de energía del huésped y, entre corchetes, los turnos de vida que le quedan con el gasto actual. Si estás evolucionando, a continuación se muestran la dirección de la evolución y los turnos restantes. Si estás desarrollando un rasgo corporal, aparece a continuación con los turnos que faltan para completarlo. Los iconos junto al nombre del huésped indican afinidad total, consentimiento total, un huésped de la secta o un huésped al límite. Pasa el cursor sobre uno para ver qué significa.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29466,8 +29463,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"a breaking host\" is unclear (mental breakdown vs. resisting control). I chose « un huésped que se está quebrando ». Adjust it to match the term used for that icon's tooltip."
+   ]
   },
   "8bf95ea372568c7a": {
    "s": "Log",
@@ -29773,8 +29769,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>Ni los humanos ni los animales reaccionan especialmente bien al ver al parásito. Sobre ellos aparece un icono ?, que puede ser blanco o amarillo, o convertirse en un ! rojo. Indica el estado de alerta del PNJ. Su vista y su oído son limitados, y reaccionan cuando su alerta aumenta. Cuando llega al máximo (el ! rojo), el PNJ se da cuenta plenamente de que está presenciando algo extraño y reacciona en consecuencia: huye, llama a la policía o te ataca.</p>\n\n<p>Mientras un PNJ tranquilo te mantiene a la vista, su alerta aumenta cada turno. Cuanto más cerca estés, más rápido crece, y a más de diez casillas la distancia por sí sola ya no la hace subir. Una capa de camuflaje en el huésped frena el aumento, mientras que las placas de blindaje de una cubierta protectora y un arma grande llevada a la vista lo aceleran. Los soldados de una base militar desconfían más de cualquiera que no vaya de uniforme. Con la información de juego ampliada activada en las opciones, al pasar el cursor sobre un PNJ ves este desglose bajo ATENCIÓN, que termina con la alerta que gana por turno.</p>",
-   "status": "done",
+   "t": "<p>Ni los humanos ni los animales reaccionan especialmente bien al ver al parásito. Sobre ellos aparece un icono ?, que puede ser blanco o amarillo, o convertirse en un ! rojo. Indica el estado de alerta del PNJ. Su vista y su oído son limitados, y reaccionan cuando su alerta aumenta. Cuando llega al máximo (el ! rojo), el PNJ se da cuenta plenamente de que está presenciando algo extraño y reacciona en consecuencia: huye, llama a la policía o te ataca.</p>\n\n<p>Mientras un PNJ tranquilo te mantiene a la vista, su alerta aumenta cada turno. Cuanto más cerca estés, más rápido crece, y a más de diez casillas la distancia por sí sola ya no la hace subir. Una capa de camuflaje en el huésped frena el aumento, mientras que las placas de blindaje de una cubierta protectora y un arma grande llevada a la vista lo aceleran. Los soldados de una base militar desconfían más de cualquiera que no vaya de uniforme. Con la información de juego ampliada activada en las opciones, al pasar el cursor sobre un PNJ ves este desglose bajo DETECCIÓN, que termina con la alerta que gana por turno.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29784,8 +29780,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "« ATENCIÓN » translates the NOTICE header of the NPC hover breakdown. It must match the translation of that UI label exactly, and must stay in capitals."
+   ]
   },
   "388fc9a1fd4a0557": {
    "s": "NPCs: Interaction",
@@ -29923,8 +29918,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "Para sobrevivir en el hostil mundo de la humanidad, necesitarás desarrollar nuevos conocimientos y mejoras mediante un proceso de evolución controlada. Durante el tutorial recibes el conjunto inicial de mejoras básicas, pero las demás tendrás que buscarlas. La lista de mejoras disponibles y su coste de investigación aparecen en la ventana Evolución. Puedes empezar y detener la evolución en cualquier momento (incluso hay un atajo de teclado fijo para ello). Además de gastar la energía del huésped, la evolución lo degrada poco a poco. Cuando el huésped está a punto de morir, recibes un mensaje: « Tu huésped llega al límite de su resistencia y podría deteriorarse pronto ». Significa que, si no detienes el proceso, el huésped podría morir en el siguiente turno. Detener o no la evolución en ese momento depende por completo de ti.",
-   "status": "done",
+   "t": "Para sobrevivir en el hostil mundo de la humanidad, necesitarás desarrollar nuevos conocimientos y mejoras mediante un proceso de evolución controlada. Durante el tutorial recibes el conjunto inicial de mejoras básicas, pero las demás tendrás que buscarlas. La lista de mejoras disponibles y su coste de investigación aparecen en la ventana Evolución. Puedes empezar y detener la evolución en cualquier momento (incluso hay un atajo de teclado fijo para ello). Además de gastar la energía del huésped, la evolución lo degrada poco a poco. Cuando el huésped está a punto de morir, recibes un mensaje: «Tu huésped llega al límite de su resistencia y podría deteriorarse pronto». Significa que, si no detienes el proceso, el huésped podría morir en el siguiente turno. Detener o no la evolución en ese momento depende por completo de ti.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29934,8 +29929,7 @@
      "pass": 2,
      "t": "Para sobrevivir en el hostil mundo de la humanidad, necesitarás desarrollar nuevos conocimientos y mejoras mediante un proceso de evolución controlada. Durante el tutorial recibes el conjunto inicial de mejoras básicas, pero las demás tendrás que buscarlas. La lista de mejoras disponibles y su coste de investigación aparecen en la ventana Evolución. Puedes empezar y detener la evolución en cualquier momento (incluso hay un atajo de teclado fijo para ello). Además de gastar la energía del huésped, la evolución lo degrada poco a poco. Cuando el huésped está a punto de morir, recibes un mensaje: « Tu huésped llega al límite de su resistencia y podría deteriorarse pronto ». Significa que, si no detienes el proceso, el huésped podría morir en el siguiente turno. Detener o no la evolución en ese momento depende por completo de ti."
     }
-   ],
-   "doubt": "Removed the double full stop: Spanish puts the period after the closing quote, not inside it as well. The quoted text should match the translated log message word for word. Check it against the actual log string."
+   ]
   },
   "eebe662bd8405e55": {
    "s": "Habitat",
@@ -30662,8 +30656,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>Un órgano que llega a cero de salud queda roto y no hace nada hasta que se repara, desde su menú de cuidados o colocándote a su lado. Una reparación cuesta una fracción del precio del órgano, y una mejora también lo repara.</p>",
-   "status": "done",
+   "t": "<p>Un órgano que llega a cero de salud queda roto y no hace nada hasta que se repara, desde su menú de cuidado o colocándote a su lado. Una reparación cuesta una fracción del precio del órgano, y una mejora también lo repara.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32600,8 +32594,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>La prioridad determina el nivel del equipo de agentes al que el Grupo encargará el problema del parásito. Al comienzo de la partida tienes una tregua hasta que aparece el equipo, y cada vez que eliminas un equipo entero obtienes otra. Una vez activado el equipo, sus miembros empiezan a investigar los fenómenos y sucesos extraños, y las acciones descritas, en lugar de aumentar la prioridad del Grupo, reducen la distancia entre el equipo y tú. Cuanto más tiempo pases en una misma zona, más probable es que aparezca cerca un miembro del equipo.</p>\n\n<p>Cuando un miembro del equipo te ve, aparece este mensaje en el registro: «Sientes que alguien te observa». Significa que uno de los PNJ visibles en pantalla es miembro del equipo. En ese momento lo mejor es abandonar la zona. Si el miembro del equipo te ve, no se pone en alerta y desaparece, cuenta como evasión. Evadir a los miembros del equipo aumenta un poco la distancia con el equipo.</p>\n\n<p>La marca del Grupo, en la parte superior de la ventana de información del HUD, refleja el estado del equipo. Es gris mientras no hay equipo, verde cuando el equipo está lejos, amarilla a media distancia, naranja cuando está cerca y roja cuando está muy cerca. Cuando el equipo está casi encima de ti, la marca late y aparece el aviso ¡EQUIPO MUY CERCA! Durante un combate con el equipo, o cuando un vigía del hábitat detecta una emboscada, la marca parpadea rápidamente. En dificultad alta la marca permanece atenuada y no indica nada.</p>",
-   "status": "done",
+   "t": "<p>La prioridad determina el nivel del equipo de agentes al que el Grupo encargará el problema del parásito. Al comienzo de la partida tienes una tregua hasta que aparece el equipo, y cada vez que eliminas un equipo entero obtienes otra. Una vez activado el equipo, sus miembros empiezan a investigar los fenómenos y sucesos extraños, y las acciones descritas, en lugar de aumentar la prioridad del Grupo, reducen la distancia entre el equipo y tú. Cuanto más tiempo pases en una misma zona, más probable es que aparezca cerca un miembro del equipo.</p>\n\n<p>Cuando un miembro del equipo te ve, aparece este mensaje en el registro: «Sientes que alguien te observa». Significa que uno de los PNJ visibles en pantalla es miembro del equipo. En ese momento lo mejor es abandonar la zona. Si el miembro del equipo te ve, no se pone en alerta y desaparece, cuenta como evasión. Evadir a los miembros del equipo aumenta un poco la distancia con el equipo.</p>\n\n<p>La marca del Grupo, en la parte superior de la ventana de información del HUD, refleja el estado del equipo. Es gris mientras no hay equipo, verde cuando el equipo está lejos, amarilla a media distancia, naranja cuando está cerca y roja cuando está muy cerca. Cuando el equipo está casi encima de ti, la marca late y aparece el aviso ¡EL EQUIPO ESTÁ MUY CERCA! Durante un combate con el equipo, o cuando un vigía del hábitat detecta una emboscada, la marca parpadea rápidamente. En dificultad alta la marca permanece atenuada y no indica nada.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32611,8 +32605,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "«Sientes que alguien te observa» and ¡EQUIPO MUY CERCA! quote a log line and a HUD warning. They must match the translations of those strings in their own files."
+   ]
   },
   "ad8240ea322b463b": {
    "s": "Team: Deactivation",
@@ -33187,8 +33180,8 @@
    "where": "TraitsConst.initTraits",
    "field": "note",
    "kind": "T",
-   "t": "Dominio de la coacción.",
-   "status": "done",
+   "t": "Dominio de la coerción.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -33229,8 +33222,8 @@
    "where": "TraitsConst.initTraits",
    "field": "note",
    "kind": "T",
-   "t": "Don para engatusar.",
-   "status": "done",
+   "t": "Don para la persuasión.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34530,8 +34523,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult:Def} queda {cult, select, m{destruido, olvidado} other{destruida, olvidada}} por el tiempo.",
-   "status": "done",
+   "t": "La secta {cult} queda destruida, olvidada por el tiempo.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34541,8 +34534,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The participles agree through a select on cult, with « secta » (f) as the default under other."
+   ]
   },
   "c7bb7ee3c264ea15": {
    "s": "[in ordeal]",
@@ -34693,7 +34685,7 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>Los recursos se gastan para completar pruebas. Cada prueba requiere cantidades concretas de poder y dinero para resolverse. Puedes cambiar dinero por otros tipos de poder a un coste base de 10 000 por punto, y puedes cambiar un recurso por otro en una proporción de 3 a 1. Algunos efectos pueden aumentar o reducir este coste de cambio, y ciertas cargas pueden bloquear el intercambio por completo.</p>",
+   "t": "<p>Los recursos se gastan para completar pruebas. Cada prueba requiere cantidades concretas de poder y dinero para resolverse. Puedes cambiar dinero por otros tipos de poder a un coste base de 10 000 por punto, y puedes cambiar un recurso por otro en una proporción de 3 a 1. Algunos efectos pueden aumentar o reducir este coste de cambio, y ciertas cargas pueden bloquear el intercambio por completo.</p>",
    "status": "done",
    "passes": [
     {
@@ -34755,8 +34747,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>Las pruebas comunales son rituales que inicias para hacer crecer y fortalecer la secta. Requieren miembros libres y recursos para completarse. Mientras una prueba está activa, los miembros asignados quedan bloqueados y no pueden aportar poder ni emplearse en otra cosa.</p>",
-   "status": "done",
+   "t": "<p>Las pruebas comunales son rituales que inicias para hacer crecer y fortalecer la secta. Requieren miembros libres y recursos para completarse. Mientras una prueba está activa, los miembros asignados quedan ocupados y no pueden aportar poder ni emplearse en otra cosa.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34775,7 +34767,7 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Buscar a los puros</span> recluta nuevos miembros para la secta. Eliges qué tipo de poder buscar y la prueba encuentra un candidato adecuado. Requiere 1 miembro libre, 2 puntos de poder del tipo elegido y 10 000 de dinero.</p>",
+   "t": "<p><span class=window-cult-ordeals-title>Buscar a los puros</span> recluta nuevos miembros para la secta. Eliges qué tipo de poder buscar y la prueba encuentra un candidato adecuado. Requiere 1 miembro libre, 2 puntos de poder del tipo elegido y 10 000 de dinero.</p>",
    "status": "done",
    "passes": [
     {
@@ -34795,7 +34787,7 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Elevar a los fieles</span> asciende a un miembro de nivel 1 al nivel 2. Otros dos miembros deben asistir en el ritual, así que necesitas 3 miembros libres en total (2 ayudantes más el elegido). Cuesta 3 puntos de poder del grupo de empleo del elegido y 20 000 de dinero.</p>",
+   "t": "<p><span class=window-cult-ordeals-title>Elevar a los fieles</span> asciende a un miembro de nivel 1 al nivel 2. Otros dos miembros deben asistir en el ritual, así que necesitas 3 miembros libres en total (2 ayudantes más el elegido). Cuesta 3 puntos de poder del grupo de empleo del elegido y 20 000 de dinero.</p>",
    "status": "done",
    "passes": [
     {
@@ -34815,7 +34807,7 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Elevar a los fieles II</span> asciende a un miembro de nivel 2 al rango más alto. Requiere 3 miembros libres de nivel 2 (2 ayudantes más el elegido). Cuesta 5 puntos de poder y 100 000 de dinero. Al completarse se desencadena un evento Occasio: un momento narrativo con decisiones que pueden otorgar beneficios o imponer cargas a la secta.</p>",
+   "t": "<p><span class=window-cult-ordeals-title>Elevar a los fieles II</span> asciende a un miembro de nivel 2 al rango más alto. Requiere 3 miembros libres de nivel 2 (2 ayudantes más el elegido). Cuesta 5 puntos de poder y 100 000 de dinero. Al completarse se desencadena un evento Occasio: un momento narrativo con decisiones que pueden otorgar beneficios o imponer cargas a la secta.</p>",
    "status": "done",
    "passes": [
     {
@@ -34835,7 +34827,7 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Antropomancia</span> (solo en el escenario A) usa a un miembro de nivel 3 para adivinar conocimientos ocultos de la cronología de eventos. El maestro arúspice lee las entrañas del destino para descubrir pistas sobre sucesos pasados. Requiere 1 miembro libre de nivel 3, 10 puntos de poder de su tipo y 200 000 de dinero. Revela pistas aleatorias de eventos de la cronología.</p>",
+   "t": "<p><span class=window-cult-ordeals-title>Antropomancia</span> (solo en el escenario A) usa a un miembro de nivel 3 para adivinar conocimientos ocultos de la cronología de eventos. El maestro arúspice lee las entrañas del destino para descubrir pistas sobre sucesos pasados. Requiere 1 miembro libre de nivel 3, 10 puntos de poder de su tipo y 200 000 de dinero. Revela pistas aleatorias de eventos de la cronología.</p>",
    "status": "done",
    "passes": [
     {
@@ -34855,7 +34847,7 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Enterrar el expediente</span> usa a un miembro de nivel 3 y a dos ayudantes de nivel 2 para enterrar el expediente del parásito en lo más hondo de la burocracia, de modo que el Grupo deje de perseguirte. Cuesta 20 puntos de poder de política, 20 de justicia y 10 de medios, más 500 000 de dinero. Solo puede iniciarse mientras no haya ningún equipo del Grupo activo, y fracasa si un nuevo equipo retoma la caza antes de que se complete. Cada incidente que causes después vuelve a elevar la prioridad del Grupo, y al llegar al máximo el expediente se reabre.</p>",
+   "t": "<p><span class=window-cult-ordeals-title>Enterrar el expediente</span> usa a un miembro de nivel 3 y a dos ayudantes de nivel 2 para enterrar el expediente del parásito en lo más hondo de la burocracia, de modo que el Grupo deje de perseguirte. Cuesta 20 puntos de poder de política, 20 de justicia y 10 de medios, más 500 000 de dinero. Solo puede iniciarse mientras no haya ningún equipo del Grupo activo, y fracasa si un nuevo equipo retoma la caza antes de que se complete. Cada incidente que causes después vuelve a elevar la prioridad del Grupo, y al llegar al máximo el expediente se reabre.</p>",
    "status": "done",
    "passes": [
     {
@@ -34895,8 +34887,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Cosechar a los incautos</span> envía a dos miembros de nivel 1 a reunir 4 cuerpos para el Cadaverum del Sanctum. Cuesta 100 000 de dinero o 2 puntos de poder en cada uno de dos tipos. Consulta el artículo Sanctum Carnis.</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>Segar a los incautos</span> envía a dos miembros de nivel 1 a reunir 4 cuerpos para el Cadaverum del Sanctum. Cuesta 100 000 de dinero o 2 puntos de poder en cada uno de dos tipos. Consulta el artículo Sanctum Carnis.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34915,7 +34907,7 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Desenmascarar a los herejes</span>, <span class=window-cult-ordeals-title>Purgar a los herejes</span> y <span class=window-cult-ordeals-title>Arrasar el falso altar</span> son las pruebas contra las haereses. Desenmascarar requiere 2 miembros y cuesta 2 puntos de poder de un tipo o 40 000 de dinero; una purga requiere 2 miembros, y arrasar no requiere miembros, solo la propia incursión. Consulta el artículo Haereses.</p>",
+   "t": "<p><span class=window-cult-ordeals-title>Desenmascarar a los herejes</span>, <span class=window-cult-ordeals-title>Purgar a los herejes</span> y <span class=window-cult-ordeals-title>Arrasar el falso altar</span> son las pruebas contra las haereses. Desenmascarar requiere 2 miembros y cuesta 2 puntos de poder de un tipo o 40 000 de dinero; una purga requiere 2 miembros, y arrasar no requiere miembros, solo la propia incursión. Consulta el artículo Haereses.</p>",
    "status": "done",
    "passes": [
     {
@@ -35408,8 +35400,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>Cuando se completa Metamorphosis, la secta hace crecer su <span class=cult>Sanctum Carnis</span> en el hábitat donde se canalizó el ritual. En su centro late <span class=cult>Cor Nefandum</span>, el Corazón Prohibido. Si el corazón es destruido, todo está perdido. Un corazón más fuerte permite al Sanctum acumular más, pero también atrae más atención.</p>",
-   "status": "done",
+   "t": "<p>Cuando se completa la Metamorfosis, la secta hace crecer su <span class=cult>Sanctum Carnis</span> en el hábitat donde se canalizó el ritual. En su centro late <span class=cult>Cor Nefandum</span>, el Corazón Prohibido. Si el corazón es destruido, todo está perdido. Un corazón más fuerte permite al Sanctum acumular más, pero también atrae más atención.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -35419,8 +35411,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"Metamorphosis\" is kept in English/Latin as a ritual name. Confirm it matches how the ritual is named elsewhere (Latin like the other cult names, or translated)."
+   ]
   },
   "4f00bd69ab62ad4c": {
    "s": "<p>The Sanctum is shaped through Forma, opened with the F key while you stand in its habitat, though not while it is under attack. In Forma you pick an organ or a custos, turn it, and grow it on free floor. Picking an organ that is already there opens its tend menu: upgrade, repair, and whatever else that organ can do.</p>",
@@ -35469,8 +35460,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>Los cuerpos se guardan en <span class=window-cult-ordeals-title>Cadaverum</span>, que también puede drenar uno de inmediato para obtener sangre. Proceden de la prueba Cosechar a los incautos y de los muertos que quedan cuando defiendes el Sanctum o arrasas un falso altar.</p>",
-   "status": "done",
+   "t": "<p>Los cuerpos se guardan en <span class=window-cult-ordeals-title>Cadaverum</span>, que también puede drenar uno de inmediato para obtener sangre. Proceden de la prueba Segar a los incautos y de los muertos que quedan cuando defiendes el Sanctum o arrasas un falso altar.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -35480,8 +35471,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"Reap the Unwary\" is an ordeal name rendered as « Cosechar a los incautos ». Check it matches the ordeal's title string in cult/ordeals."
+   ]
   },
   "d4bb4565522ee547": {
    "s": "{effect} - {ai:The}",
@@ -37219,8 +37209,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "La ruptura de la sutura {cult:de} sangra {n, plural, one{-# recurso político} other{-# recursos políticos}}.",
-   "status": "done",
+   "t": "La ruptura de la sutura {cult:de} sangra {n, plural, one{-# recurso de política} other{-# recursos de política}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -37244,8 +37234,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "El texto suturado {cult:de} aporta {n, plural, one{+# recurso político} other{+# recursos políticos}}.",
-   "status": "done",
+   "t": "El texto suturado {cult:de} aporta {n, plural, one{+# recurso de política} other{+# recursos de política}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -37536,8 +37526,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "La extracción del expediente {cult:de} filtra {n, plural, one{-# recurso empresarial} other{-# recursos empresariales}}.",
-   "status": "done",
+   "t": "La extracción de casos {cult:de} filtra {n, plural, one{-# recurso de empresa} other{-# recursos de empresa}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -37561,8 +37551,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "La extracción del expediente {cult:de} asegura {n, plural, one{+# recurso empresarial} other{+# recursos empresariales}}.",
-   "status": "done",
+   "t": "La extracción de casos {cult:de} asegura {n, plural, one{+# recurso de empresa} other{+# recursos de empresa}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -37662,8 +37652,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "El látigo de guion {cult:de} se desvanece sin grabar un nuevo recuerdo.",
-   "status": "done",
+   "t": "El azote de guion {cult:de} se desvanece sin grabar un nuevo recuerdo.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -40891,8 +40881,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "El libro venoso consume la mente {ai:de} y engendra el defecto «voraz».",
-   "status": "done",
+   "t": "El libro venoso consume la mente {ai:de} y engendra el defecto «cuentas voraces».",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -40902,8 +40892,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"{ai:The} vein ledger consumes mind\" reads like \"the vein ledger consumes the follower's mind\". I translated it as « consume la mente {ai:de} »."
+   ]
   },
   "2fc79d55b7610540": {
    "s": "{cult} vein ledger closes without new devotion.",
@@ -45876,8 +45865,8 @@
    "where": "BaseDefense.init",
    "field": "name",
    "kind": "N",
-   "t": "Defensa del Santuario",
-   "status": "done",
+   "t": "Defensa del Sanctum",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45921,8 +45910,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "Los atacantes {cult:de} entran en el Santuario.",
-   "status": "done",
+   "t": "Los atacantes {cult:de} entran en el Sanctum.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45942,8 +45931,8 @@
    "where": "BaseDefense.spawnAttackers",
    "field": "logsg",
    "kind": "T",
-   "t": "Los atacantes entran en el Santuario.",
-   "status": "done",
+   "t": "Los atacantes entran en el Sanctum.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -50616,8 +50605,8 @@
    "where": "CorpoConst.new",
    "field": "name",
    "kind": "N",
-   "t": "Finiquito del denunciante",
-   "status": "done",
+   "t": "Finiquito de la denunciante",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -50627,8 +50616,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The note in 30 makes the whistleblower female (« la responsable »). The title uses the generic masculine « del denunciante ». That is correct, but « de la denunciante » would match her."
+   ]
   },
   "30e2aca9a2235b1c": {
    "s": "Compliance officer compiled dossier. Photos of the basement ritual. Anonymous tip scheduled for morning. She works late, alone.",
@@ -51858,8 +51846,8 @@
    "where": "Smash.init",
    "field": "name",
    "kind": "N",
-   "t": "golpe brutal",
-   "status": "done",
+   "t": "smash",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -51869,8 +51857,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"smash\" effect: its exact mechanic is unclear (it goes with *WAIL*). I chose « golpe brutal »."
+   ]
   },
   "40824bc564710a76": {
    "s": "*WAIL*",
@@ -54306,8 +54293,8 @@
    "where": "EvolutionManager.turnDegrade",
    "field": "log",
    "kind": "T",
-   "t": "Tu huésped se deteriora hasta el punto de ruptura y podría expirar pronto.",
-   "status": "done",
+   "t": "Tu huésped llega al límite de su resistencia y podría deteriorarse pronto.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -54443,8 +54430,8 @@
    ],
    "where": "EvolutionManager.getEvolutionDirectionInfo",
    "kind": "T",
-   "t": "Ninguna",
-   "status": "done",
+   "t": "Ninguno",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -54454,8 +54441,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"None\" is the evolution direction. I chose the feminine « Ninguna » to agree with « mejora » or « dirección ». It is shown in 2 more places. If one of them is a masculine noun, « Ninguno » is needed."
+   ]
   },
   "67f9fa6e994b78bc": {
    "s": "Improvements gained: {list}.",
@@ -64759,8 +64745,8 @@
    "where": "Preservator.getTooltipRows",
    "field": "name",
    "kind": "T",
-   "t": "preservado",
-   "status": "done",
+   "t": "preservados",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -64770,8 +64756,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "Tooltip row \"preserved\" kept as « preservado »; if the row counts the hosts inside, « preservados » fits better."
+   ]
   },
   "45906f9b71312dee": {
    "s": "Preserve host",
@@ -65502,8 +65487,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "La sangre brota en arco del falso altar y desgarra {ai:a}, y cierra las heridas mientras se alimenta.",
-   "status": "done",
+   "t": "La sangre brota en arco del falso altar, desgarra {ai:a} y le cierra las heridas mientras {ai, select, f{la} other{lo}} alimenta.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -65513,8 +65498,7 @@
      "pass": 2,
      "t": "La sangre brota en arco del falso altar y desgarra {ai:a}, y cierra las heridas mientras se alimenta."
     }
-   ],
-   "doubt": "The English \"knitting the wounds shut\" does not say whose wounds close (the altar's own or those of {ai}). « sus propias heridas » chose the altar; the neutral « las heridas » keeps the source's ambiguity. Check bloodTurn to see who is healed."
+   ]
   },
   "672f925193710e0c": {
    "s": "{attacker:The} tries to shoot a spine at {target:the}, but misses.",
@@ -68951,8 +68935,8 @@
    ],
    "kind": "N",
    "note": "{alienMissionType} is a timeline variable: abduction, liquidation or intel",
-   "t": "Has recibido los detalles de tu misión en el cuartel general. El tipo de misión era {alienMissionType, select, abduction{abducción} liquidation{eliminación} other{recopilación de inteligencia}}.",
-   "status": "done",
+   "t": "Has recibido los detalles de tu misión en el cuartel general. El tipo de misión era {alienMissionType, select, abduction{abducción} liquidation{liquidación} other{obtención de información}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72190,8 +72174,8 @@
     "amount"
    ],
    "kind": "T",
-   "t": "{ai:Def} entrena con {weapon} y mejora un {amount}%.",
-   "status": "done",
+   "t": "{ai:Def} entrena con {weapon:def} y mejora un {amount}%.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72201,8 +72185,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "{weapon} is probably a weapon skill name with no article. I rephrased the line as « entrena con {weapon} y mejora un {amount}% » so it needs no form."
+   ]
   },
   "82210cdd475855e4": {
    "s": "Random Melee",
@@ -72607,8 +72590,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "Llaman rápido. Agarrarte a ellos no interrumpe las llamadas. Penalización a la probabilidad de invasión temprana.",
-   "status": "done",
+   "t": "Llaman rápido. Adherirte a ellos no interrumpe las llamadas. Penalización a la probabilidad de invasión temprana.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76183,8 +76166,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "Sobrevivido {n}/2",
-   "status": "done",
+   "t": "Asaltos resistidos {n}/2",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76194,8 +76177,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "« Sobrevivido {n}/2 » reads oddly as a label, but I can't tell what is being survived (attacks? waves?). If it counts survived assaults, « Ataques resistidos {n}/2 » or « Asaltos superados {n}/2 » would be better."
+   ]
   },
   "3865a9d039ce179e": {
    "s": "A Caldarium",

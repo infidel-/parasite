@@ -235,7 +235,7 @@ class RivalBase extends Mission
               sent++;
             }
           if (sent > 0)
-            game.log(T('{cult} reinforcements pour into the lair.', { cult: rival.customName() }));
+            game.log(T('{cult} reinforcements pour into the lair.', { cult: rival }));
         }
     }
 

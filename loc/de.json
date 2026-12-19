@@ -50022,8 +50022,8 @@
    "where": "Smash.init",
    "field": "name",
    "kind": "N",
-   "t": "Zertrümmern",
-   "status": "done",
+   "t": "Smash",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,

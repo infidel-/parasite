@@ -28,9 +28,11 @@ corrected by hand after review.
 - Questions and exclamations open with ¿ and ¡: « ¿Quién eres? », « ¡Huye! ». The opening mark goes
   where the question starts, which may be mid-sentence.
 - No space before `:` `;` `!` `?`.
-- Quotation marks: « comillas angulares »; nested: “inglesas”.
+- Quotation marks: «comillas angulares», no space inside them (the « x » in this sheet is only
+  layout); nested: “inglesas”.
 - Use `…` (one character) for ellipses.
-- Numbers: a plain number, as in the English.
+- Numbers: a plain number, as in the English; thousands take a no-break space (10 000), never a
+  plain one, so a line can't wrap inside the number.
 - ALL CAPS stays ALL CAPS and keeps its accents (« EVOLUCIÓN »).
 - In the spoon mode article, OPTIONS and SPOON stay in English capitals, exactly: they are the letters
   the player clicks in the untranslated OPTIONS title.
@@ -111,7 +113,12 @@ the English only needs `other`.
 | ordeal | prueba | « prueba comunal », « prueba profana » |
 | combat mission | misión de combate | |
 | power / resources (cult) | poder / recursos | |
-| combat / media / lawfare / corporate / political (resource kinds) | combate / medios / justicia / empresa / política | |
+| combat / media / lawfare / corporate / political (resource kinds) | combate / medios / justicia / empresa / política | as a complement: « recurso de política », never an adjective (« recurso político ») |
+| Sanctum | Sanctum (m) | Latin, kept: « el Sanctum », never « santuario » |
+| ribwall | muro de costillas | |
+| tend (an organ) | cuidar | « menú de cuidado » |
+| attach (to a host) | adherirse | |
+| coaxing / coercion (skills) | persuasión / coerción | a trait that raises a skill names it the same way |
 | BazaarNet | BazaarNet | brand, kept |
 | occasio | occasio | Latin, kept |
 | pseudocampus | pseudocampus | Latin-like organ name, kept |

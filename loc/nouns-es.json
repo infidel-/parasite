@@ -1814,7 +1814,13 @@
  },
  "grievous burdens": {
   "g": "f",
-  "s": "cargas atroces"
+  "s": "cargas atroces",
+  "forms": {
+   "def": "las cargas atroces",
+   "indef": "unas cargas atroces",
+   "de": "de las cargas atroces",
+   "a": "a las cargas atroces"
+  }
  },
  "grocery bagger": {
   "g": "m",
@@ -1887,7 +1893,13 @@
  },
  "heavy rings": {
   "g": "m",
-  "s": "anillos pesados"
+  "s": "anillos pesados",
+  "forms": {
+   "def": "los anillos pesados",
+   "indef": "unos anillos pesados",
+   "de": "de los anillos pesados",
+   "a": "a los anillos pesados"
+  }
  },
  "heavy truck driver": {
   "g": "m",
@@ -3385,8 +3397,8 @@
   "s": "trampilla de alcantarilla"
  },
  "sex worker": {
-  "g": "f",
-  "s": "trabajadora sexual",
+  "g": "m",
+  "s": "trabajador sexual",
   "fs": "trabajadora sexual"
  },
  "shadow operative": {
@@ -3503,7 +3515,7 @@
  },
  "smash": {
   "g": "m",
-  "s": "golpe brutal"
+  "s": "smash"
  },
  "social media manager": {
   "g": "m",
@@ -3580,7 +3592,13 @@
  },
  "stairs": {
   "g": "f",
-  "s": "escaleras"
+  "s": "escaleras",
+  "forms": {
+   "def": "las escaleras",
+   "indef": "unas escaleras",
+   "de": "de las escaleras",
+   "a": "a las escaleras"
+  }
  },
  "state representative": {
   "g": "m",
@@ -4118,5 +4136,10 @@
   "g": "m",
   "s": "pastor juvenil",
   "fs": "pastora juvenil"
+ },
+ "chief of the general staff": {
+  "g": "m",
+  "s": "jefe del Estado Mayor",
+  "fs": "jefa del Estado Mayor"
  }
 }

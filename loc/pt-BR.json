@@ -2437,8 +2437,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult:Def} é {cult, select, f{destruída} other{destruído}}.",
-   "status": "done",
+   "t": "A seita {cult} é destruída.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34222,8 +34222,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult:Def} é {cult, select, m{destruído, esquecido} other{destruída, esquecida}} pelo tempo.",
-   "status": "done",
+   "t": "A seita {cult} é destruída, esquecida pelo tempo.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34233,8 +34233,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The cult name's grammatical gender is unknown. The select defaults to feminine (seita) and falls back to masculine for m."
+   ]
   },
   "c7bb7ee3c264ea15": {
    "s": "[in ordeal]",
@@ -49081,8 +49080,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "Invasores entram no Santuário {cult:de}.",
-   "status": "done",
+   "t": "Os invasores {cult:de} entram no Sanctum.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -49092,8 +49091,7 @@
      "pass": 2,
      "t": "Invasores entram no Santuário {cult:de}."
     }
-   ],
-   "doubt": "It is unclear whether {cult} is the defending cult (the player's) or the attacking one. I read it as the owner of the Sanctum, so it now reads \"Santuário {cult:de}\". The old version, \"Invasores {cult:de}\", made the cult the attacker."
+   ]
   },
   "bf0f297c2ccaa83a": {
    "s": "Attackers enter the Sanctum.",
@@ -53391,8 +53389,8 @@
    "where": "Smash.init",
    "field": "name",
    "kind": "N",
-   "t": "esmagamento",
-   "status": "done",
+   "t": "smash",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,

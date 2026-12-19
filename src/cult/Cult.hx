@@ -134,7 +134,7 @@ class Cult extends _SaveObject
       members.push(ai.cloneData());
       log(T('{cult} gains a leader: {leader}.', {
         cult: this,
-        leader: ai.getName(),
+        leader: Loc.person(ai.getName(), ai.isMale),
       }));
       if (isPlayer)
         game.ui.event({

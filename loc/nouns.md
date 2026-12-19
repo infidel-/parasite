@@ -14,7 +14,10 @@ For every noun, give:
   objects and animals, and for a noun whose gender stays the same whoever it names (une recrue, une
   personnalité, un mannequin);
 - `elide="0"`: ONLY when the noun starts with an aspirated h (le héros, la hache), so the game
-  writes « le » / « la » instead of « l’ ».
+  writes « le » / « la » instead of « l’ »;
+- a noun that is PLURAL in French (anneaux lourds): every form whole, as attributes: `def`,
+  `indef`, `de`, `a` (« les anneaux lourds », « des anneaux lourds », « des anneaux lourds », « aux
+  anneaux lourds »); the rule only makes singulars.
 
 If a line gives the translation already used in the interface (`ui:`), use that exact noun so the
 interface and the sentences agree. The context (`ctx:`) says where the noun comes from.

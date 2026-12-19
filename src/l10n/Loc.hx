@@ -125,6 +125,17 @@ class Loc
       return new LocColored(col, value);
     }
 
+// a person's name for a {name} placeholder: never translated, no article, but a gender, so a
+// translation's {name, select, f{…} other{…}} agrees (a plain string always takes other)
+  public static function person(name: String, male: Bool): _LocNoun
+    {
+      return {
+        key: name,
+        kind: LOC_NAME,
+        gender: (male ? 'm' : 'f'),
+      };
+    }
+
 // the fonts the active language can render, for the Options lists (null: every font, as in English)
   public static function fonts(title: Bool): Array<String>
     {

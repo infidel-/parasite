@@ -3508,8 +3508,8 @@
   "{cult} inbox hex spawns {effect} for {turns, plural, one{# turn} other{# turns}}.": "{cult} : le maléfice courriel engendre l’effet {effect} pendant {turns, plural, one{# tour} other{# tours}}.",
   "{cult} intelligence swap stays theoretical.": "{cult} : l’échange de renseignements reste théorique.",
   "{cult} internal scrubbers strip {n, plural, one{-# media resource} other{-# media resources}}.": "{cult} : les filtres internes retirent {n, plural, one{-# ressource de médias} other{-# ressources de médias}}.",
-  "{cult} is destroyed, forgotten by time.": "{cult} est détruit, effacé par le temps.",
-  "{cult} is destroyed.": "{cult:Def} est {cult, select, f{détruite} other{détruit}}.",
+  "{cult} is destroyed, forgotten by time.": "Le culte {cult} est détruit, effacé par le temps.",
+  "{cult} is destroyed.": "Le culte {cult} est détruit.",
   "{cult} is temporarily out of action.": "{cult} est temporairement hors d’état d’agir.",
   "{cult} lingua mare cascade grants {n, plural, one{+# media resource} other{+# media resources}}.": "{cult} : la cascade Lingua Mare accorde {n, plural, one{+# ressource de médias} other{+# ressources de médias}}.",
   "{cult} litany seal flares without gifting new insight.": "{cult} : le sceau de la litanie flamboie sans offrir de nouvelle révélation.",
@@ -5473,7 +5473,13 @@
   },
   "grievous burdens": {
    "g": "m",
-   "s": "fardeaux accablants"
+   "s": "fardeaux accablants",
+   "forms": {
+    "def": "les fardeaux accablants",
+    "indef": "des fardeaux accablants",
+    "de": "des fardeaux accablants",
+    "a": "aux fardeaux accablants"
+   }
   },
   "grocery bagger": {
    "g": "m",
@@ -5546,7 +5552,13 @@
   },
   "heavy rings": {
    "g": "m",
-   "s": "anneaux lourds"
+   "s": "anneaux lourds",
+   "forms": {
+    "def": "les anneaux lourds",
+    "indef": "des anneaux lourds",
+    "de": "des anneaux lourds",
+    "a": "aux anneaux lourds"
+   }
   },
   "heavy truck driver": {
    "g": "m",
@@ -7779,6 +7791,11 @@
    "g": "m",
    "s": "pasteur de jeunesse",
    "fs": "pasteure de jeunesse"
+  },
+  "chief of the general staff": {
+   "g": "m",
+   "s": "chef d’état-major général",
+   "fs": "cheffe d’état-major général"
   }
  },
  "fonts": [

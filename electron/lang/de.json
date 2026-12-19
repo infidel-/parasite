@@ -3106,7 +3106,7 @@
   "small plastic container": "Plastikdöschen",
   "small plastic object": "kleines Plastikobjekt",
   "smartphone": "Smartphone",
-  "smash": "Zertrümmern",
+  "smash": "Smash",
   "smoking": "Rauchen",
   "social media manager": "Social-Media-Manager",
   "social media strategist": "Social-Media-Stratege",
@@ -7717,7 +7717,7 @@
   },
   "smash": {
    "g": "n",
-   "s": "Zertrümmern"
+   "s": "Smash"
   },
   "social media manager": {
    "g": "m",
@@ -8485,6 +8485,11 @@
    "g": "m",
    "s": "Jugendpfarrer",
    "fs": "Jugendpfarrerin"
+  },
+  "chief of the general staff": {
+   "g": "m",
+   "s": "Generalstabschef",
+   "fs": "Generalstabschefin"
   }
  },
  "fonts": [

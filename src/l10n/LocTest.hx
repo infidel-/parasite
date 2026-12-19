@@ -93,6 +93,7 @@ class LocTest
       eq(Loc.fmt('{s:def}|{s:def}', { s: noun('police officer', 'f') }), 'la policière|la policière');
       eq(Loc.fmt('{s:def}', { s: noun('police officer', 'm') }), 'le policier');
       eq(Loc.fmt('{s, select, m{il} f{elle} other{il}}', { s: noun('police officer', 'f') }), 'elle');
+      eq(Loc.fmt('{s:de} {s, select, m{mort} f{morte} other{mort}}', { s: Loc.person('Mary Lee', false) }), 'de Mary Lee morte');
       eq(Loc.fmt('{s:def}|{s:de}|{s:a}', { s: noun('secretary', 'm') }),
         'la secrétaire|de la secrétaire|à la secrétaire');
       eq(Loc.fmt('{s:def}', { s: noun('hero', 'm') }), 'le héros');

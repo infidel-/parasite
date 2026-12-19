@@ -119,7 +119,7 @@ class BaseDefense extends Mission
         }
       var rival = game.getCultByID(cultID);
       if (rival != null)
-        game.logsg(T('{cult} attackers enter the Sanctum.', { cult: rival.customName() }));
+        game.logsg(T('{cult} attackers enter the Sanctum.', { cult: rival }));
       else
         game.logsg(T('Attackers enter the Sanctum.'));
     }

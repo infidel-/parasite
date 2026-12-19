@@ -3035,7 +3035,7 @@
   "small plastic container": "маленький пластиковый контейнер",
   "small plastic object": "маленький пластиковый предмет",
   "smartphone": "смартфон",
-  "smash": "удар",
+  "smash": "smash",
   "smoking": "курение",
   "social media manager": "SMM-менеджер",
   "social media strategist": "SMM-стратег",
@@ -3434,8 +3434,8 @@
   "{cult} inbox hex spawns {effect} for {turns, plural, one{# turn} other{# turns}}.": "Порча ящиков {cult:gen} порождает эффект «{effect}» на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
   "{cult} intelligence swap stays theoretical.": "Обмен разведданными {cult:gen} так и остается в теории.",
   "{cult} internal scrubbers strip {n, plural, one{-# media resource} other{-# media resources}}.": "Внутренние фильтры {cult:gen} зачищают лишнее: {n, plural, one{-# ресурс СМИ} few{-# ресурса СМИ} many{-# ресурсов СМИ} other{-# ресурса СМИ}}.",
-  "{cult} is destroyed, forgotten by time.": "{cult:Nom} {cult, select, f{уничтожена и забыта} n{уничтожено и забыто} other{уничтожен и забыт}} временем.",
-  "{cult} is destroyed.": "{cult} {cult, select, f{уничтожена} n{уничтожено} other{уничтожен}}.",
+  "{cult} is destroyed, forgotten by time.": "Культ {cult} уничтожен и забыт временем.",
+  "{cult} is destroyed.": "Культ {cult} уничтожен.",
   "{cult} is temporarily out of action.": "{cult:Nom} временно не действует.",
   "{cult} lingua mare cascade grants {n, plural, one{+# media resource} other{+# media resources}}.": "Каскад Lingua Mare {cult:gen} приносит {n, plural, one{+# ресурс СМИ} few{+# ресурса СМИ} many{+# ресурсов СМИ} other{+# ресурса СМИ}}.",
   "{cult} litany seal flares without gifting new insight.": "Печать литании {cult:gen} вспыхивает, но не дарует нового прозрения.",
@@ -16278,14 +16278,7 @@
   },
   "smash": {
    "g": "m",
-   "s": "удар",
-   "forms": {
-    "gen": "удара",
-    "dat": "удару",
-    "acc": "удар",
-    "ins": "ударом",
-    "prep": "ударе"
-   }
+   "s": "smash"
   },
   "social media manager": {
    "g": "m",
@@ -18477,6 +18470,25 @@
     "acc": "молодежного пастора",
     "ins": "молодежным пастором",
     "prep": "молодежном пасторе"
+   }
+  },
+  "chief of the general staff": {
+   "g": "m",
+   "s": "начальник Генерального штаба",
+   "fs": "начальник Генерального штаба",
+   "forms": {
+    "gen": "начальника Генерального штаба",
+    "dat": "начальнику Генерального штаба",
+    "acc": "начальника Генерального штаба",
+    "ins": "начальником Генерального штаба",
+    "prep": "начальнике Генерального штаба"
+   },
+   "ff": {
+    "gen": "начальника Генерального штаба",
+    "dat": "начальнику Генерального штаба",
+    "acc": "начальника Генерального штаба",
+    "ins": "начальником Генерального штаба",
+    "prep": "начальнике Генерального штаба"
    }
   }
  },

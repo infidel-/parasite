@@ -2436,8 +2436,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult} {cult, select, f{уничтожена} n{уничтожено} other{уничтожен}}.",
-   "status": "done",
+   "t": "Культ {cult} уничтожен.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -2447,8 +2447,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "the past participle agrees with the cult through a select on {cult}."
+   ]
   },
   "adef7526f0f6e88a": {
    "s": "{cult} drives heathens toward the Sanctum.",
@@ -34963,8 +34962,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult:Nom} {cult, select, f{уничтожена и забыта} n{уничтожено и забыто} other{уничтожен и забыт}} временем.",
-   "status": "done",
+   "t": "Культ {cult} уничтожен и забыт временем.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -53381,8 +53380,8 @@
    "where": "Smash.init",
    "field": "name",
    "kind": "N",
-   "t": "удар",
-   "status": "done",
+   "t": "smash",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -53392,8 +53391,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "It is unclear what the \"smash\" effect does (it shows *WAIL*). I chose «удар». «оглушение» would fit if it is a stun."
+   ]
   },
   "40824bc564710a76": {
    "s": "*WAIL*",

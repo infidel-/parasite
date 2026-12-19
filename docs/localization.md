@@ -246,10 +246,14 @@ The round of 2026-11-07/08 (a friend, ChatGPT Pro, de + fr): of 84 fix rows, 45 
 of the 84 passed `locfmt.check`. The check compares placeholder names and counts, not meaning, so a
 passing row is not a correct row.
 
-**The pack** (built by hand; no script yet), one folder per language: `PROMPT.md` (the reviewer's
-instructions), `style-<lang>.md` (a copy of `loc/style-<lang>.md`), `strings/NN-*.tsv` in 11 parts
-(`id`, `context`, `en`, `<lang>`, `model_note`), `nouns.tsv`, the store pages. The reviewer returns
-`fixes-NN.tsv` with `id`, `fix` (the whole line), `why`.
+**The pack:** `python3 tools/loc/translate.py pack --lang <code> --out <dir>` writes `<dir>/<code>/`
+and `<dir>/<code>.zip`: `PROMPT.md` (from `loc/review-prompt.md`, the rule below included), a copy
+of `loc/style-<code>.md`, `strings/NN-*.tsv` in 11 parts by source (`PACK_PARTS`; `id`, `context`,
+`en`, `<code>`, `model_note`), `nouns.tsv` (the noun table flattened, `forms.x`/`ff.x` columns),
+`store.txt` and `store-en.txt`. The reviewer returns `fixes-NN.tsv` with `id`, `fix` (the whole
+line), `why`; `nouns-fixes.tsv` with `key`, `field`, `fix`, `why`; `store-fixes.md`; `notes.md`.
+The same pack serves an in-house review by clean subagents (one per ~160 KB of parts, PROMPT.md as
+their brief, the repo open read-only for context).
 
 **The placeholder rule PROMPT.md must state.** The 2026 prompt said "a placeholder with no form
 (`{item}`) is plain text, no article". That is false. It produced 32 wrong rows: `Lâcher {item:def}`
@@ -258,16 +262,20 @@ instructions), `style-<lang>.md` (a copy of `loc/style-<lang>.md`), `strings/NN-
   `getLocNoun()`, a `_LocNoun`, or `Loc.colored(col, entity)` is a noun, and the translation may
   give it any form its grammar needs. On a string or number value, `Loc.value` silently ignores the
   form, so the sentence must read right with no article.
-- The same name can be either. `{cult}` is the `Cult` entity in the `SudorSigillumMass` logs, but
-  `rival.customName()`, a string, in `BaseDefense`.
+- The same name can be either. `{cult}` was a string (`rival.customName()`) in `BaseDefense` until
+  the 2026-12 Spanish review; it is the entity now. Pass the entity, never its name: a person's name
+  goes in as `Loc.person(name, isMale)`, so a translation's select on it agrees (a plain string always
+  takes `other`). A cult's name is translated, so its gender is unknown: translations write
+  « la secte {cult} » / « Культ {cult} » and agree with the head noun, never with `{cult}`.
 - A reviewer can't see the value. Tell them: keep a form the translation already has on a bare
   English placeholder (the translator chose it from context), and add one only where context says
   the value is a person, item, object or cult.
 
 **Importing:**
 1. Check each row's claim against the code: the call site (`T('…', { x: … })`), not the reviewer's
-   reasoning. The reviewer was right on meaning that needed context (the `{cult}` in `BaseDefense`
-   is the attacking rival) and wrong wherever the prompt misled it.
+   reasoning. A fix that only works around a value the code passes wrongly (a string where an entity
+   belongs) is a CODE fix: change the call site and drop the row. The reviewer was right on meaning
+   that needed context (the `{cult}` in `BaseDefense` is the attacking rival) and wrong wherever the prompt misled it.
 2. Copy the accepted rows into one sheet per language in the scratchpad. An id is the sha1 of the
    English, so **the same id appears in every language**. Reword a row per language, never by id
    alone (that bug put French text in a German row).

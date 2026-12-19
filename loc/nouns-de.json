@@ -4059,7 +4059,7 @@
  },
  "smash": {
   "g": "n",
-  "s": "Zertrümmern"
+  "s": "Smash"
  },
  "social media manager": {
   "g": "m",
@@ -4827,5 +4827,10 @@
   "g": "m",
   "s": "Jugendpfarrer",
   "fs": "Jugendpfarrerin"
+ },
+ "chief of the general staff": {
+  "g": "m",
+  "s": "Generalstabschef",
+  "fs": "Generalstabschefin"
  }
 }

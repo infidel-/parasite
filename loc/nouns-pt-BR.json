@@ -1809,7 +1809,15 @@
  },
  "grievous burdens": {
   "g": "m",
-  "s": "fardos penosos"
+  "s": "fardos penosos",
+  "forms": {
+   "def": "os fardos penosos",
+   "indef": "uns fardos penosos",
+   "de": "dos fardos penosos",
+   "em": "nos fardos penosos",
+   "a": "aos fardos penosos",
+   "por": "pelos fardos penosos"
+  }
  },
  "grocery bagger": {
   "g": "m",
@@ -1882,7 +1890,15 @@
  },
  "heavy rings": {
   "g": "m",
-  "s": "anéis pesados"
+  "s": "anéis pesados",
+  "forms": {
+   "def": "os anéis pesados",
+   "indef": "uns anéis pesados",
+   "de": "dos anéis pesados",
+   "em": "nos anéis pesados",
+   "a": "aos anéis pesados",
+   "por": "pelos anéis pesados"
+  }
  },
  "heavy truck driver": {
   "g": "m",
@@ -3501,7 +3517,7 @@
  },
  "smash": {
   "g": "m",
-  "s": "esmagamento"
+  "s": "smash"
  },
  "social media manager": {
   "g": "m",
@@ -4112,5 +4128,10 @@
   "g": "m",
   "s": "pastor de jovens",
   "fs": "pastora de jovens"
+ },
+ "chief of the general staff": {
+  "g": "m",
+  "s": "chefe do Estado-Maior",
+  "fs": "chefe do Estado-Maior"
  }
 }

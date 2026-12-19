@@ -3035,7 +3035,7 @@
   "small plastic container": "pequeno recipiente de plástico",
   "small plastic object": "objeto pequeno de plástico",
   "smartphone": "smartphone",
-  "smash": "esmagamento",
+  "smash": "smash",
   "smoking": "fumar",
   "social media manager": "gerente de mídias sociais",
   "social media strategist": "estrategista de mídias sociais",
@@ -3369,7 +3369,7 @@
   "{cult} artery audit pumps {effect} for {turns, plural, one{# turn} other{# turns}}.": "A auditoria arterial {cult:de} bombeia {effect} por {turns, plural, one{# turno} other{# turnos}}.",
   "{cult} artery mark fades without granting fresh doctrine.": "A marca arterial {cult:de} se apaga sem conceder nova doutrina.",
   "{cult} artery rupture bleeds {money}.": "A ruptura arterial {cult:de} sangra {money}.",
-  "{cult} attackers enter the Sanctum.": "Invasores entram no Santuário {cult:de}.",
+  "{cult} attackers enter the Sanctum.": "Os invasores {cult:de} entram no Sanctum.",
   "{cult} audit fracture leaks into {effect}.": "A fratura na auditoria {cult:de} vaza, causando {effect}.",
   "{cult} audit ghost clips {money}.": "O fantasma da auditoria {cult:de} corta {money}.",
   "{cult} audit ghosts ambush, leaving {effect}.": "Fantasmas da auditoria emboscam {cult:def}, deixando o efeito {effect}.",
@@ -3434,8 +3434,8 @@
   "{cult} inbox hex spawns {effect} for {turns, plural, one{# turn} other{# turns}}.": "A caixa enfeitiçada {cult:de} gera o efeito {effect} por {turns, plural, one{# turno} other{# turnos}}.",
   "{cult} intelligence swap stays theoretical.": "A troca de inteligência {cult:de} fica só na teoria.",
   "{cult} internal scrubbers strip {n, plural, one{-# media resource} other{-# media resources}}.": "Os depuradores internos {cult:de} arrancam {n, plural, one{-# recurso de mídia} other{-# recursos de mídia}}.",
-  "{cult} is destroyed, forgotten by time.": "{cult:Def} é {cult, select, m{destruído, esquecido} other{destruída, esquecida}} pelo tempo.",
-  "{cult} is destroyed.": "{cult:Def} é {cult, select, f{destruída} other{destruído}}.",
+  "{cult} is destroyed, forgotten by time.": "A seita {cult} é destruída, esquecida pelo tempo.",
+  "{cult} is destroyed.": "A seita {cult} é destruída.",
   "{cult} is temporarily out of action.": "{cult:Def} está temporariamente fora de ação.",
   "{cult} lingua mare cascade grants {n, plural, one{+# media resource} other{+# media resources}}.": "A cascata da Lingua Mare {cult:de} concede {n, plural, one{+# recurso de mídia} other{+# recursos de mídia}}.",
   "{cult} litany seal flares without gifting new insight.": "O selo da litania {cult:de} arde sem conceder nova percepção.",
@@ -5393,7 +5393,15 @@
   },
   "grievous burdens": {
    "g": "m",
-   "s": "fardos penosos"
+   "s": "fardos penosos",
+   "forms": {
+    "def": "os fardos penosos",
+    "indef": "uns fardos penosos",
+    "de": "dos fardos penosos",
+    "em": "nos fardos penosos",
+    "a": "aos fardos penosos",
+    "por": "pelos fardos penosos"
+   }
   },
   "grocery bagger": {
    "g": "m",
@@ -5466,7 +5474,15 @@
   },
   "heavy rings": {
    "g": "m",
-   "s": "anéis pesados"
+   "s": "anéis pesados",
+   "forms": {
+    "def": "os anéis pesados",
+    "indef": "uns anéis pesados",
+    "de": "dos anéis pesados",
+    "em": "nos anéis pesados",
+    "a": "aos anéis pesados",
+    "por": "pelos anéis pesados"
+   }
   },
   "heavy truck driver": {
    "g": "m",
@@ -7085,7 +7101,7 @@
   },
   "smash": {
    "g": "m",
-   "s": "esmagamento"
+   "s": "smash"
   },
   "social media manager": {
    "g": "m",
@@ -7696,6 +7712,11 @@
    "g": "m",
    "s": "pastor de jovens",
    "fs": "pastora de jovens"
+  },
+  "chief of the general staff": {
+   "g": "m",
+   "s": "chefe do Estado-Maior",
+   "fs": "chefe do Estado-Maior"
   }
  },
  "fonts": [

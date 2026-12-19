@@ -1814,7 +1814,13 @@
  },
  "grievous burdens": {
   "g": "m",
-  "s": "fardeaux accablants"
+  "s": "fardeaux accablants",
+  "forms": {
+   "def": "les fardeaux accablants",
+   "indef": "des fardeaux accablants",
+   "de": "des fardeaux accablants",
+   "a": "aux fardeaux accablants"
+  }
  },
  "grocery bagger": {
   "g": "m",
@@ -1887,7 +1893,13 @@
  },
  "heavy rings": {
   "g": "m",
-  "s": "anneaux lourds"
+  "s": "anneaux lourds",
+  "forms": {
+   "def": "les anneaux lourds",
+   "indef": "des anneaux lourds",
+   "de": "des anneaux lourds",
+   "a": "aux anneaux lourds"
+  }
  },
  "heavy truck driver": {
   "g": "m",
@@ -4120,5 +4132,10 @@
   "g": "m",
   "s": "pasteur de jeunesse",
   "fs": "pasteure de jeunesse"
+ },
+ "chief of the general staff": {
+  "g": "m",
+  "s": "chef d’état-major général",
+  "fs": "cheffe d’état-major général"
  }
 }

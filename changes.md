@@ -8,6 +8,9 @@
 - ui: Noto Sans text font option
 - ui: pedia quotes action names as the buttons show them (French, German)
 
+### Fixes
+- ui: translated logs about named people and rival cults agree in gender
+
 ## 1.2
 
 ### Changes

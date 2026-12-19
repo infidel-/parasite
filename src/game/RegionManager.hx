@@ -3,6 +3,7 @@
 package game;
 
 import ai.AI;
+import l10n.Loc;
 
 class RegionManager
 {
@@ -18,7 +19,7 @@ class RegionManager
   public function onHostDiscovered(area: AreaGame, ai: AI)
     {
       game.group.raisePriority(__Math.hostDiscovered(ai));
-      var name = ai.name.realCapped;
+      var name = Loc.person(ai.name.realCapped, ai.isMale);
       // a timeline NPC is silenced for good: it dies, as the log says, and is never spawned again
       var npc = ai.npc;
       if (npc != null)

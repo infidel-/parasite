@@ -14,6 +14,9 @@ For every noun, give:
   writes the feminine article (« a policial », « uma agente ») and « ela ». Leave it out for objects
   and animals, and for a noun whose gender stays the same whoever it names (a vítima, a pessoa,
   o refém).
+- a noun that is PLURAL in Portuguese (anéis pesados): every form whole, as attributes: `def`,
+  `indef`, `de`, `em`, `a`, `por` (« os anéis pesados », « uns anéis pesados », « dos anéis pesados »,
+  « nos anéis pesados », « aos anéis pesados », « pelos anéis pesados »); the rule only makes singulars.
 
 Phrases that take no article (`your host`, `you`) are given the same way, lowercase as in running
 text (« seu hospedeiro », « você »).

@@ -51940,8 +51940,8 @@
    "where": "Smash.init",
    "field": "name",
    "kind": "N",
-   "t": "重击",
-   "status": "done",
+   "t": "碎晶",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,

@@ -3,6 +3,7 @@
 package scenario;
 
 import game.Game;
+import l10n.Loc;
 import game.AreaGame;
 
 class NPC extends _SaveObject
@@ -82,9 +83,9 @@ class NPC extends _SaveObject
       statusKnown = true;
       if (isDead)
         game.player.log(T('You have found out everything about {name} (deceased).',
-          { name: name }), COLOR_TIMELINE);
+          { name: Loc.person(name, isMale) }), COLOR_TIMELINE);
       else game.player.log(T('You have found out everything about {name} (alive).',
-          { name: name }), COLOR_TIMELINE);
+          { name: Loc.person(name, isMale) }), COLOR_TIMELINE);
     }
 
 
@@ -94,7 +95,7 @@ class NPC extends _SaveObject
       if (!nameKnown)
         {
           nameKnown = true;
-          game.player.log(T('You have found out a name: {name}.', { name: name }),
+          game.player.log(T('You have found out a name: {name}.', { name: Loc.person(name, isMale) }),
             COLOR_TIMELINE);
           return true;
         }
@@ -102,7 +103,7 @@ class NPC extends _SaveObject
       if (!jobKnown)
         {
           jobKnown = true;
-          game.player.log(T('You have found out the job and photo of {name}.', { name: name }),
+          game.player.log(T('You have found out the job and photo of {name}.', { name: Loc.person(name, isMale) }),
             COLOR_TIMELINE);
           return true;
         }
@@ -110,7 +111,7 @@ class NPC extends _SaveObject
       if (!areaKnown)
         {
           areaKnown = true;
-          game.player.log(T('You have found out the location of {name}.', { name: name }),
+          game.player.log(T('You have found out the location of {name}.', { name: Loc.person(name, isMale) }),
             COLOR_TIMELINE);
           return true;
         }
@@ -120,9 +121,9 @@ class NPC extends _SaveObject
           statusKnown = true;
           if (isDead)
             game.player.log(T('You have found out that {name} is dead.',
-              { name: name }), COLOR_TIMELINE);
+              { name: Loc.person(name, isMale) }), COLOR_TIMELINE);
           else game.player.log(T('You have found out that {name} is alive.',
-              { name: name }), COLOR_TIMELINE);
+              { name: Loc.person(name, isMale) }), COLOR_TIMELINE);
           return true;
         }
 

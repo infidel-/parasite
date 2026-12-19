@@ -39441,8 +39441,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult} est détruit, effacé par le temps.",
-   "status": "done",
+   "t": "Le culte {cult} est détruit, effacé par le temps.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -39452,8 +39452,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "« détruit » is masculine. The gender of {cult} names is unknown. If cult names can be feminine, this needs a select on {cult}."
+   ]
   },
   "7b26ec513c7611e1": {
    "s": "{cult} is temporarily out of action.",
@@ -75239,8 +75238,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult:Def} est {cult, select, f{détruite} other{détruit}}.",
-   "status": "done",
+   "t": "Le culte {cult} est détruit.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -75250,8 +75249,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "I used {cult:Def} with a gender select, in case a rival cult's name is feminine."
+   ]
   },
   "5d6ba66b34ea10b0": {
    "s": "Another cult rises in the city.",
