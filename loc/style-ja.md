@@ -100,6 +100,17 @@ Japanese has one plural category, `other`: `{n, plural, other{#ターン}}`. Wri
 | smash (drug) | スマッシュ | street name, kept |
 | save slot | セーブスロット | |
 | a bare {trait} in a sentence | « {trait}の特性 » | trait names exactly as in the trait list |
+| health (HP, any creature or organ) | 生命力 | never HP, ヘルス, 健康 or 体力 (体力 is Constitution) |
+| flaw (negative trait) | 欠点 | never 欠陥 |
+| Harden Grip / Reinforce Control / Probe brain / Attach to host | 支配力を強める / 支配を固める / 脳を探る / 宿主に取り付く | quote the action exactly |
+| team timeout | チーム待機時間 | |
+| blackops agent (NPC) | 特殊工作員 | |
+| repair (organ) / tend / craft | 修復 / 手入れ / 作製 | |
+| turret | 砲台 | |
+| sacrament | 秘跡 | never 秘蹟 |
+| trade (BazaarNet) | 取引 | never 交易 |
+| EASY / NORMAL / HARD | イージー / ノーマル / ハード | as in Options |
+| very low / low / medium / high / very high (ratings) | 最低 / 低 / 中 / 高 / 最高 | shared rows, keep them one-word |
 | ordeal | 試練 | « 共同の試練 », « 冒涜の試練 » |
 | combat mission | 戦闘任務 | |
 | power / resources (cult) | 力 / 資源 | |
