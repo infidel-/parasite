@@ -98,7 +98,7 @@ class HushLedgerConvocation
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} records {trait} into the hidden ledger vows.', {
+        ai.log(T('{ai:The} records the {trait} trait into the hidden ledger vows.', {
           ai: ai,
           trait: granted.name,
         }));

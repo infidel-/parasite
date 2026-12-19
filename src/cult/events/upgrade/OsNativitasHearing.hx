@@ -98,7 +98,7 @@ class OsNativitasHearing
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} internalizes {trait} as the os nativitas chamber seals.', {
+        ai.log(T('{ai:The} internalizes the {trait} trait as the os nativitas chamber seals.', {
           ai: ai,
           trait: granted.name,
         }));

@@ -18,7 +18,7 @@ class UterusSusurroDrill
       return {
         type: TYPE_OCCASIO,
         title: T('Uterus Susurro Drill'),
-        text: T('Rain-battered med hangar sits sealed behind blackout screens as the newly sworn squad leader sinks into a Uterus Susurro pod. Chaplain-engineers whisper fetal psalms through scrub masks while biotech interns braid fiber umbilicals along his spine. Only trusted handlers monitor the bio telemetry.'),
+        text: T('Rain-battered med hangar sits sealed behind blackout screens as the newly sworn squad leader sinks into a Uterus Susurro pod. Chaplain-engineers whisper fetal psalms through scrub masks while biotech interns braid fiber umbilicals along the spine. Only trusted handlers monitor the bio telemetry.'),
         choices: [
           {
             button: T('Umbil Feed'),
@@ -32,7 +32,7 @@ class UterusSusurroDrill
           },
           {
             button: T('Spine Code'),
-            text: T('Etch neural scripture across his vertebrae to lock the new rank.'),
+            text: T('Etch neural scripture across the vertebrae to lock the new rank.'),
             f: choice3
           }
         ]
@@ -103,7 +103,7 @@ class UterusSusurroDrill
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} embraces {trait} threading along {ai, select, m{his} f{her} other{its}} upgraded nerves.', {
+        ai.log(T('{ai:The} embraces the {trait} trait threading along {ai, select, m{his} f{her} other{its}} upgraded nerves.', {
           ai: ai,
           trait: granted.name,
         }));

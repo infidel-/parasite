@@ -45,7 +45,7 @@ class CaucusSine
           var aiNeg = cult.getMemberByID(targetID);
           if (aiNeg != null &&
               aiNeg.addTrait(TRAIT_WEAK_WILLED))
-            aiNeg.log(T('{ai:The} whip snaps weak-willed flaw into spine.', { ai: aiNeg }));
+            aiNeg.log(T('The whip snaps the weak-willed flaw into the spine of {ai:the}.', { ai: aiNeg }));
           return;
         }
       var granted = addTrait(cult, targetID, 'skill', true);

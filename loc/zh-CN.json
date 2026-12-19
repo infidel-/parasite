@@ -76921,11 +76921,1209 @@
      "t": null
     }
    ]
+  },
+  "340790adf12eb22e": {
+   "s": "You find {item:a} in {obj:the}.",
+   "loc": [
+    "src/objects/GunCabinet.hx"
+   ],
+   "where": "GunCabinet.searchAction",
+   "field": "log",
+   "vars": [
+    "item",
+    "obj"
+   ],
+   "kind": "T",
+   "t": "你在{obj}里找到了{item}。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "你在{obj}里找到了{item}。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "c51b2015692969d3": {
+   "s": "Seek the Pure",
+   "loc": [
+    "src/cult/ordeals/RecruitFollower.hx"
+   ],
+   "where": "RecruitFollower.init",
+   "field": "name",
+   "kind": "N",
+   "t": "寻觅纯洁者",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "寻觅纯洁者"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "dfb5525f6e97b970": {
+   "s": "Elevate the Faithful",
+   "loc": [
+    "src/cult/ordeals/UpgradeFollower.hx"
+   ],
+   "where": "UpgradeFollower.init",
+   "field": "name",
+   "kind": "N",
+   "t": "擢升信众",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "擢升信众"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2fe546f9b15c68ea": {
+   "s": "Elevate the Faithful II",
+   "loc": [
+    "src/cult/ordeals/UpgradeFollower2.hx"
+   ],
+   "where": "UpgradeFollower2.init",
+   "field": "name",
+   "kind": "N",
+   "t": "擢升信众II",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "擢升信众II"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "50c01d87982184d2": {
+   "s": "Placate the Realm",
+   "loc": [
+    "src/cult/ordeals/LowerAlertness.hx"
+   ],
+   "where": "LowerAlertness.init",
+   "field": "name",
+   "kind": "N",
+   "t": "安抚尘世",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "安抚尘世"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "42cf28d713146205": {
+   "s": "Group Interference",
+   "loc": [
+    "src/cult/ordeals/GroupInterference.hx"
+   ],
+   "where": "GroupInterference.init",
+   "field": "name",
+   "kind": "N",
+   "t": "干扰组织",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "干扰组织"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "“Group interference” could mean interference by the Group or against it. The note (“Sunder the Group's designs”) supports 干扰组织. Kept as is."
+  },
+  "932bc7e6753c9590": {
+   "s": "Subpoena in Crimson Ink",
+   "loc": [
+    "src/cult/ordeals/profane/LawfareConst.hx"
+   ],
+   "where": "LawfareConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "猩红墨水写就的传票",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "猩红墨水写就的传票"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "66f844078dd1d434": {
+   "s": "Blue Wall of Silence Breaks",
+   "loc": [
+    "src/cult/ordeals/profane/LawfareConst.hx"
+   ],
+   "where": "LawfareConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "警界沉默之墙崩裂",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "警界沉默之墙崩裂"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a44f33e0baed9077": {
+   "s": "Testimony of Marbled Flesh",
+   "loc": [
+    "src/cult/ordeals/profane/LawfareConst.hx"
+   ],
+   "where": "LawfareConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "大理石纹血肉的证词",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "大理石纹血肉的证词"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b28631f533e73d7a": {
+   "s": "Metamorphosis, Phase II is now possible.",
+   "loc": [
+    "src/cult/ordeals/MetamorphosisPhaseI.hx"
+   ],
+   "where": "MetamorphosisPhaseI.complete",
+   "field": "logsg",
+   "kind": "T",
+   "t": "现在可以进行“蜕变·第二阶段”了。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "现在可以进行“蜕变·第二阶段”了。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "32fc20fe45e81d1b": {
+   "s": "Spending enough time using the same host will result in raising affinity with it. When you reach high enough affinity, you will open the possibility of conversation and acquiring host consent. Eventually the affinity will reach maximum and you will receive a message about it. The host name will have a green icon of two interlocking rings after it in the HUD in case of the maximum affinity. On normal and hard conversation difficulty, leaving a host with full affinity will result in the parasite losing some maximum energy (1 or 2). That reduction is small enough. However, if such host dies while the parasite is on it, for any reason, the loss will be much higher (5). Feeding the host to the ovum is the one exception: it costs no maximum energy. Therefore if you intend to lose the host, leave it before it dies. On easy conversation difficulty there is no loss at all. Note also, that hosts that have both full affinity and consent do not get alerted when they see the parasite. In fact, you can quickly hop onto such a host again after leaving them.",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "长时间使用同一个宿主会提升你与它的亲和度。亲和度足够高时，就能与宿主对话并获取宿主的认同。亲和度最终会达到上限，届时你会收到相关提示。亲和度达到上限后，界面中宿主名字后面会出现一个绿色的双环相扣图标。在普通和困难对话难度下，离开亲和度已满的宿主会让寄生体损失少量最大能量（1或2点）。这一损失并不大。但如果这样的宿主在寄生体仍附着其上时因任何原因死亡，损失会大得多（5点）。唯一的例外是把宿主喂给卵体：这不会消耗最大能量。因此，如果你打算放弃宿主，就在它死亡前离开。在简单对话难度下则完全没有损失。另请注意，亲和度已满且已给予认同的宿主看到寄生体时不会进入警觉状态。实际上，离开这样的宿主后，你还能很快再次跳回它身上。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "长时间使用同一个宿主会提升你与它的亲和度。亲和度足够高时，就能与宿主对话并获取宿主的认同。亲和度最终会达到上限，届时你会收到相关提示。亲和度达到上限后，界面中宿主名字后面会出现一个绿色的双环相扣图标。在普通和困难对话难度下，离开亲和度已满的宿主会让寄生体损失少量最大能量（1或2点）。这一损失并不大。但如果这样的宿主在寄生体仍附着其上时因任何原因死亡，损失会大得多（5点）。唯一的例外是把宿主喂给卵体：这不会消耗最大能量。因此，如果你打算放弃宿主，就在它死亡前离开。在简单对话难度下则完全没有损失。另请注意，亲和度已满且已给予认同的宿主看到寄生体时不会进入警觉状态。实际上，离开这样的宿主后，你还能很快再次跳回它身上。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b80afb9e60e4a9c6": {
+   "s": "Once you attach the parasite to the potential host, you will need to subdue them struggling before invading. This is done through the repeated use of \"Harden Grip\" action that takes time and parasite energy. Normally you need to have the grip at full 100 before invading but if your energy is low enough, another action opens up that is called \"Early Invasion\". This makes the parasite take a risky attempt with the host not fully subdued. In the case of failure the parasite will take damage. Actually, the parasite will take damage even in the case of success but less so.",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "将寄生体附着到潜在宿主身上后，你需要先制服其挣扎，才能入侵。为此需要反复使用“收紧控制力”行动，这会消耗时间和寄生体的能量。通常控制力必须达到满值100才能入侵，但如果你的能量足够低，就会解锁另一个名为“提前入侵”的行动。这会让寄生体在宿主尚未完全被制服时冒险尝试入侵。失败时寄生体会受到伤害。事实上，即使成功，寄生体也会受到伤害，只是程度较轻。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "将寄生体附着到潜在宿主身上后，你需要先制服其挣扎，才能入侵。为此需要反复使用“加强控制”行动，这会消耗时间和寄生体的能量。通常控制力必须达到满值100才能入侵，但如果你的能量足够低，就会解锁另一个名为“提前入侵”的行动。这会让寄生体在宿主尚未完全被制服时冒险尝试入侵。失败时寄生体会受到伤害。事实上，即使成功，寄生体也会受到伤害，只是程度较轻。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d0ab0fb638c48ecb": {
+   "s": "<p>Having high affinity with the host opens up the conversation action. The main purpose of the conversation is to gain host consent. Maximum consent is marked with a green &#127282; icon in the HUD near the host name and makes significant changes to the gameplay. Firstly, the agreeable host uses way less energy to do some actions (and movement in region mode). Secondly, passive energy loss in area mode is reduced to zero, which essentially means that movement becomes free. Thirdly, the host control grows by itself every turn for agreeable hosts. Fourthly, an agreeable host restores energy in a habitat with free biomineral energy, just like an assimilated one. Lastly, and most importantly, the host consent gives the parasite an ability to converse with humans using the mouth of the host. The second purpose of the consent is to open up secondary actions. Those include questioning for gathering clues, requesting items, consulting for learning skills, area alert de-escalation for police officers and subversion for the group members to raise the team distance (if you're bold enough to talk to them). Note that group members always have knowledge about some timeline event. Moreover, police officers will always have clues about the event if this area is an event location.</p>\n\n<p>The conversation uses four skills: psychology, and three skills from the manipulation group: coaxing, coercion and deception. Each of the manipulative actions requires a successful roll to be used properly. Psychology is used to roll for Analyze action. This action will report a textual description of the interlocutor state giving hints on how to progress. Each NPC has a basic need and a character aspect. The need changes which actions are treated as positive or negative for gaining consent. The aspect makes further changes into the basic conversation routine.</p>\n\n<p>Every conversation turn the list of actions is re-rolled. Each of the actions bound to the coaxing and deception skills usually increase or lower consent depending on the interlocutor need. For coaxing these are Assure, Discuss and Encourage actions. For deception skill the list is Distort, Flatter and Lie. There are four more actions in the coercion skill: Threaten, Scare, Shock and Provoke. The first three do mostly the same thing if successful, they shake the interlocutor out of balance and act as a multiplier for the next manipulative action, whether the result was positive or negative. The remaining coercion action, Provoke, acts to reduce the conversation fatigue.</p>\n\n<p>Some of the actions (especially the coercive ones) risk making the interlocutor emotional. In this case, some manipulative actions can be used to calm them down. If that does not happen, the emotion will become stronger and eventually result in a negative conversation outcome. Emotional behavior almost always depends on character aspects.</p>\n\n<p>You cannot move or save during the conversation and it will be interrupted if something happens nearby putting it on a timeout. Reaching maximum fatigue will do the same thing. Note that during the conversation the AI is alerted using the same rules as before. However, positive and negative manipulative actions will respectively lower or raise the alertness of the interlocutor allowing them not to become alerted in case of successful conversation. The most important bit of knowledge is saved for last: during the conversation the parasite energy is always used instead of the host energy. That means that you can die during the conversation in the worst-case scenario. Have fun!</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "<p>与宿主的亲和度足够高时，会解锁对话行动。对话的主要目的是获得宿主的认同。认同达到最大值时，界面上宿主名字旁会显示绿色的&#127282;图标，游戏玩法也会随之发生重大变化。首先，已认同的宿主执行某些行动（以及在地区模式中移动）所消耗的能量大大减少。其次，区域模式中的被动能量流失降为零，这实际上意味着移动不再消耗能量。第三，已认同的宿主的控制力每回合会自行增长。第四，已认同的宿主在有空闲生物矿物能量的栖息地中会恢复能量，与已同化的宿主一样。最后也是最重要的一点，宿主的认同让寄生体能够借宿主之口与人类交谈。认同的第二个用途是解锁次要行动，包括：盘问以收集线索、索要物品、请教以学习技能、让警察降低区域警戒，以及策反组织成员以拉大小队距离（如果你胆子够大，敢和他们交谈的话）。注意，组织成员总是知道事件时间线中的某个事件。此外，如果当前区域是某个事件的发生地点，警察总会掌握有关该事件的线索。</p>\n\n<p>对话会用到四项技能：心理学，以及操纵类的三项技能：哄劝、胁迫和欺骗。每个操纵行动都需要掷骰成功才能生效。心理学用于“分析”行动的掷骰。该行动会以文字描述对话者的状态，提示你该如何推进。每个NPC都有一项基本需求和一个性格侧面。需求决定了哪些行动对获得认同有利或不利。性格侧面则会进一步改变基本的对话流程。</p>\n\n<p>对话每回合都会重新随机生成行动列表。哄劝和欺骗技能下的行动通常会根据对话者的需求提升或降低认同。哄劝对应“安抚”“讨论”和“鼓励”，欺骗对应“歪曲”“奉承”和“撒谎”。胁迫技能另有四个行动，其中“威胁”“恐吓”和“震慑”成功时的效果大致相同：让对话者失去平衡，并对下一个操纵行动产生倍增效果，无论其结果是正面还是负面。剩下的一个胁迫行动“挑衅”用于降低对话疲劳。</p>\n\n<p>某些行动（尤其是胁迫类行动）可能会让对话者情绪激动。此时可以用某些操纵行动让对方平静下来。如果做不到，情绪会愈发强烈，最终导致对话以失败告终。情绪的表现几乎总是取决于性格侧面。</p>\n\n<p>对话期间无法移动或存档；如果附近发生了什么事，对话会被打断并进入冷却。疲劳达到最大值也会如此。注意，对话期间AI仍按原有规则进入警觉状态。不过，正面和负面的操纵行动会分别降低或提高对话者的警觉度，因此对话顺利时对方可以不进入警觉状态。最重要的一点留到最后：对话期间消耗的始终是寄生体的能量，而不是宿主的能量。这意味着在最坏的情况下，你可能会在对话中死去。祝你玩得开心！</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>与宿主的亲和度足够高时，会解锁对话行动。对话的主要目的是获得宿主的认同。认同达到最大值时，界面上宿主名字旁会显示绿色的&#127282;图标，游戏玩法也会随之发生重大变化。首先，已认同的宿主执行某些行动（以及在地区模式中移动）所消耗的能量大大减少。其次，区域模式中的被动能量流失降为零，这实际上意味着移动不再消耗能量。第三，已认同的宿主的控制力每回合会自行增长。第四，已认同的宿主在有空闲生物矿物能量的栖息地中会恢复能量，与已同化的宿主一样。最后也是最重要的一点，宿主的认同让寄生体能够借宿主之口与人类交谈。认同的第二个用途是解锁次要行动，包括：盘问以收集线索、索要物品、请教以学习技能、让警察降低区域警戒，以及策反组织成员以拉大小队距离（如果你胆子够大，敢和他们交谈的话）。注意，组织成员总是知道事件时间线中的某个事件。此外，如果当前区域是某个事件的发生地点，警察总会掌握有关该事件的线索。</p>\n\n<p>对话会用到四项技能：心理学，以及操纵类的三项技能：哄劝、胁迫和欺骗。每个操纵行动都需要掷骰成功才能生效。心理学用于“分析”行动的掷骰。该行动会以文字描述对话者的状态，提示你该如何推进。每个NPC都有一项基本需求和一个性格侧面。需求决定了哪些行动对获得认同有利或不利。性格侧面则会进一步改变基本的对话流程。</p>\n\n<p>对话每回合都会重新随机生成行动列表。哄劝和欺骗技能下的行动通常会根据对话者的需求提升或降低认同。哄劝对应“安抚”“讨论”和“鼓励”，欺骗对应“歪曲”“奉承”和“撒谎”。胁迫技能另有四个行动，其中“威胁”“恐吓”和“震慑”成功时的效果大致相同：让对话者失去平衡，并对下一个操纵行动产生倍增效果，无论其结果是正面还是负面。剩下的一个胁迫行动“挑衅”用于降低对话疲劳。</p>\n\n<p>某些行动（尤其是胁迫类行动）可能会让对话者情绪激动。此时可以用某些操纵行动让对方平静下来。如果做不到，情绪会愈发强烈，最终导致对话以失败告终。情绪的表现几乎总是取决于性格侧面。</p>\n\n<p>对话期间无法移动或存档；如果附近发生了什么事，对话会被打断并进入冷却。疲劳达到最大值也会如此。注意，对话期间AI仍按原有规则进入警觉状态。不过，正面和负面的操纵行动会分别降低或提高对话者的警觉度，因此对话顺利时对方可以不进入警觉状态。最重要的一点留到最后：对话期间消耗的始终是寄生体的能量，而不是宿主的能量。这意味着在最坏的情况下，你可能会在对话中死去。祝你玩得开心！</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The English says \"four more actions in the coercion skill\" but lists only three, then names Provoke as the remaining one. I wrote “另有四个行动，其中……” so the count stays correct without inventing a fourth name."
+  },
+  "704ec6737511e6e4": {
+   "s": "When the parasite is running around without a host, the information window is shortened to display the common information and its stats. The first line has the following information: turns passed since game start, current sub-turn number in square brackets (1 or 2 since parasite is always twice as fast as the NPCs), and x, y position in the area or region, depending on the current mode. The next line in the region mode shows the name of the area. After the separator the parasite stats begin: energy line, which shows the current and max energy and energy spend/increase per turn in square brackets. The next line shows the current and maximum parasite health. When the parasite is attached to a host but has not yet invaded it, the next line shows the current and maximum grip values. Once you know about the Group, its mark (a triangle over a bar) sits on top of the information window. Hover over it to see the Group information. Its color tells how close the Group team is, and a red TEAM IS VERY CLOSE! warning appears in the window when the team is almost on you.",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "寄生体没有宿主、独自行动时，信息窗口会缩短，只显示通用信息和寄生体的数值。第一行包括：自游戏开始以来经过的回合数，方括号内的当前子回合编号（1或2，因为寄生体的速度总是NPC的两倍），以及在区域或地区中的x、y坐标，取决于当前模式。在地区模式下，下一行显示区域名称。分隔线之后是寄生体的数值。能量行显示当前能量和最大能量，方括号内是每回合的能量消耗或增长。下一行显示寄生体的当前生命值和最大生命值。寄生体附着在宿主身上但尚未入侵时，再下一行显示当前和最大控制力。得知组织的存在后，信息窗口顶部会出现组织的标志（一个横条上方的三角形）。将鼠标悬停在标志上即可查看组织信息。标志的颜色表示组织小队离你有多近。小队快要找到你时，窗口中会出现红色的“小队已非常接近！”警告。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "寄生体没有宿主、独自行动时，信息窗口会缩短，只显示通用信息和寄生体的数值。第一行包括：自游戏开始以来经过的回合数，方括号内的当前子回合编号（1或2，因为寄生体的速度总是NPC的两倍），以及在区域或地区中的x、y坐标，取决于当前模式。在地区模式下，下一行显示区域名称。分隔线之后是寄生体的数值。能量行显示当前能量和最大能量，方括号内是每回合的能量消耗或增长。下一行显示寄生体的当前生命值和最大生命值。寄生体附着在宿主身上但尚未入侵时，再下一行显示当前和最大控制力。得知组织的存在后，信息窗口顶部会出现组织的标志（一个横条上方的三角形）。将鼠标悬停在标志上即可查看组织信息。标志的颜色表示组织小队离你有多近。小队快要找到你时，窗口中会出现红色的“小队已非常接近！”警告。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"TEAM IS VERY CLOSE!\" quotes a HUD warning; ALL CAPS dropped per style sheet and rendered as “小队已非常接近！”. It should match the HUD string's translation if that one differs."
+  },
+  "a3e0a0c70312792f": {
+   "s": "A UFO was spotted by civilian witnesses.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "平民目击者发现了UFO。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "平民目击者发现了UFO。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a2752cba8e7ddd57": {
+   "s": "Media has published some reports about a UFO sighting.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "媒体发布了一些有关UFO目击事件的报道。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "媒体发布了一些有关UFO目击事件的报道。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "f2ac6b529143fa89": {
+   "s": "Ufologists have recorded information about the UFO sighting.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "UFO研究者记录了UFO目击事件的相关信息。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "UFO研究者记录了UFO目击事件的相关信息。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d823e57de44e5522": {
+   "s": "The pilot is on psychological evaluation and extended leave.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "该飞行员正在接受心理评估，并在休长假。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "该飞行员正在接受心理评估，并在休长假。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"psychic evaluation\" read as psychological evaluation (心理评估), not a paranormal test."
+  },
+  "c95f1755aa066117": {
+   "s": "The pilot did not manage to shoot the UFO down but it was tracked by a second plane until it landed.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "飞行员未能击落UFO，但第二架飞机一直追踪它直到其着陆。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "飞行员未能击落UFO，但第二架飞机一直追踪它直到其着陆。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "61b894d116da7393": {
+   "s": "A strange metallic alloy that forms the outer layer of %shipCode% is unknown to science.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "构成%shipCode%外层的奇异金属合金不为科学所知。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "构成%shipCode%外层的奇异金属合金不为科学所知。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a0dc13002fc25f8f": {
+   "s": "The captured organism has received a special code: %alienCode%.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "捕获的生物获得了一个特殊代号：%alienCode%。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "捕获的生物获得了一个特殊代号：%alienCode%。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "9f92d50b9755f47d": {
+   "s": "During the transportation of %parasiteCode% to %facility3% the containment protocol was breached and the specimen has managed to escape.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "在将%parasiteCode%运往%facility3%途中，收容规程遭到破坏，样本成功逃脱。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "在将%parasiteCode%运往%facility3%途中，收容规程遭到破坏，样本成功逃脱。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "02c617c5254dedf7": {
+   "s": "The current location of the %parasiteCode% specimen is unknown, project %projectCode% is on hold until retrieval.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "%parasiteCode%样本目前下落不明，%projectCode%项目暂停，直至将其回收。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "%parasiteCode%样本目前下落不明，%projectCode%项目暂停，直至将其回收。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b7f345d987f68cb7": {
+   "s": "Spending some time on the computer you remember what your initial goal on this planet was. You have a mission. You need to complete it.",
+   "loc": [
+    "src/scenario/GoalsAlienCrashLanding.hx"
+   ],
+   "where": "GoalsAlienCrashLanding.map",
+   "field": "messageComplete",
+   "kind": "T",
+   "t": "在计算机上花了些时间后，你想起了自己来到这颗星球的最初目标。你有一项任务，你需要完成它。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "在计算机上花了些时间后，你想起了自己来到这颗星球的最初目标。你有一项任务，你需要完成它。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "It is a messageComplete but written in the second person in English; I kept the second person « 你 » rather than switching to the parasite's « 我 »."
+  },
+  "920501a09a6cafd0": {
+   "s": "They use devices like these to communicate. I can force the hosts to drop them and deny them that.",
+   "loc": [
+    "src/const/Goals.hx"
+   ],
+   "where": "Goals.map",
+   "field": "messageComplete",
+   "kind": "T",
+   "t": "他们用这类设备通讯。我可以迫使宿主丢掉它们，阻断通讯。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "他们用这类设备通讯。我可以迫使宿主丢掉它们，阻断通讯。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "724eb769461cd101": {
+   "s": "Aide found in an alley behind the Capitol. The bill dies with him, unsigned, unstained.",
+   "loc": [
+    "src/cult/ordeals/profane/PoliticalConst.hx"
+   ],
+   "where": "PoliticalConst.new",
+   "field": "success",
+   "kind": "T",
+   "t": "助理陈尸于州议会大厦后的小巷。法案随他一同死去，未经签署，未染血迹。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "助理陈尸于州议会大厦后的小巷。法案随他一同死去，未经签署，未染血迹。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "03e79bed21e9e890": {
+   "s": "{ai:The} holds the {trait} trait close, sworn to the hidden litany.",
+   "loc": [
+    "src/cult/events/upgrade/BackchannelLitany.hx"
+   ],
+   "where": "BackchannelLitany.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai}将{trait}紧守于心，向隐秘的祷文立誓。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}将{trait}紧守于心，向隐秘的祷文立誓。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d278d3f9d75ebffa": {
+   "s": "{ai:The} feels the {trait} trait sear into the hidden board-node.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai}感到{trait}烙进了隐秘的董事节点。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}感到{trait}烙进了隐秘的董事节点。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "750ec8bd994a76af": {
+   "s": "{ai:The} records the upgrade with the {trait} trait stitched beneath the skin.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisSpeculumFeed.hx"
+   ],
+   "where": "CarnisSpeculumFeed.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai}记录下这次晋升，{trait}缝在皮下。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}记录下这次晋升，{trait}缝在皮下。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "bfcc2db120dbc344": {
+   "s": "{ai:The} feels the {trait} trait sear along the clandestine charter.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx",
+    "src/cult/events/upgrade/EffigyArbitrament.hx"
+   ],
+   "where": "CarnisBoard.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai}感到{trait}沿着秘密章程灼烧。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}感到{trait}沿着秘密章程灼烧。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "82797612a4dc4e3e": {
+   "s": "{ai:The} internalizes the {trait} trait as the tissue briefs settle.",
+   "loc": [
+    "src/cult/events/upgrade/FleshTissueBrief.hx"
+   ],
+   "where": "FleshTissueBrief.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "组织诉状沉淀之际，{ai}将{trait}内化于心。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "诉状组织沉淀之际，{ai}将{trait}内化于心。"
+    },
+    {
+     "pass": 2,
+     "t": "组织诉状沉淀之际，{ai}将{trait}内化于心。"
+    }
+   ]
+  },
+  "04568347be85bde1": {
+   "s": "{ai:The} records the {trait} trait into the hidden ledger vows.",
+   "loc": [
+    "src/cult/events/upgrade/HushLedgerConvocation.hx"
+   ],
+   "where": "HushLedgerConvocation.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai}将{trait}记入隐秘的账簿誓约。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}将{trait}记入隐秘的账簿誓约。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "1fe4ac31c3b21b32": {
+   "s": "{ai:The} lets the {trait} trait echo across future clandestine sermons.",
+   "loc": [
+    "src/cult/events/upgrade/InaudiblePremiere.hx"
+   ],
+   "where": "InaudiblePremiere.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai}让{trait}回响于未来的秘密布道之中。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}让{trait}回响于未来的秘密布道之中。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "38d71be67a83afc1": {
+   "s": "{ai:The} lets the {trait} trait echo inside the upgraded voice.",
+   "loc": [
+    "src/cult/events/upgrade/LinguaMareTelecast.hx"
+   ],
+   "where": "LinguaMareTelecast.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai}让{trait}在升级后的嗓音中回响。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}让{trait}在升级后的嗓音中回响。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3f88d01dfe4da51f": {
+   "s": "{ai:The} internalizes the {trait} trait as the rite anchors their new tier.",
+   "loc": [
+    "src/cult/events/upgrade/MassaLiturgiaStream.hx"
+   ],
+   "where": "MassaLiturgiaStream.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai}内化了{trait}，仪式为其新阶位扎下了根基。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}内化了{trait}，仪式为其新阶位扎下了根基。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "f1b0450665303d7d": {
+   "s": "{ai:The} internalizes the {trait} trait as the os nativitas chamber seals.",
+   "loc": [
+    "src/cult/events/upgrade/OsNativitasHearing.hx"
+   ],
+   "where": "OsNativitasHearing.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "Os Nativitas听证室封闭之际，{ai}内化了{trait}。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Os Nativitas听证室封闭之际，{ai}内化了{trait}。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "1a71449a49adcac9": {
+   "s": "{ai:The} memorizes the {trait} trait as the sealed docket cools around them.",
+   "loc": [
+    "src/cult/events/upgrade/SealedDocketVigil.hx"
+   ],
+   "where": "SealedDocketVigil.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai}牢记了{trait}，封印卷宗在四周冷却下来。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}牢记了{trait}，封印卷宗在四周冷却下来。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "c1c434e2c63fd903": {
+   "s": "{ai:The} signs the vow and absorbs the {trait} trait into the mission brief.",
+   "loc": [
+    "src/cult/events/upgrade/SleeperCourierBrief.hx"
+   ],
+   "where": "SleeperCourierBrief.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai}签下誓约，将{trait}吸收进任务简报。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}签下誓约，将{trait}吸收进任务简报。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6ed187cb9066dc71": {
+   "s": "{ai:The} holds the {trait} trait close, sworn to the hidden proxy.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx",
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "where": "StakeholderFlesh.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai}紧守{trait}，誓忠于隐秘的代理人。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}紧守{trait}，誓忠于隐秘的代理人。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6b4bc1a25d0a7bc6": {
+   "s": "{ai:The} embraces the {trait} trait threading along {ai, select, m{his} f{her} other{its}} upgraded nerves.",
+   "loc": [
+    "src/cult/events/upgrade/UterusSusurroDrill.hx"
+   ],
+   "where": "UterusSusurroDrill.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai}接纳了{trait}，任其沿着{ai, select, m{他} f{她} other{它}}强化过的神经蔓延。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}接纳了{trait}，任其沿着{ai, select, m{他} f{她} other{它}}强化过的神经蔓延。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "8cfd5a89b7919997": {
+   "s": "{ai:The} records the {trait} trait as the vein precedent hardens in memory.",
+   "loc": [
+    "src/cult/events/upgrade/VeinPrecedentRitual.hx"
+   ],
+   "where": "VeinPrecedentRitual.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "随着血脉判例在记忆中硬化，{ai}记下了{trait}。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "随着血脉判例在记忆中硬化，{ai}记下了{trait}。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "bf3535f65bac4acf": {
+   "s": "{ai:The} feels the {trait} trait thread through the upgraded sinew.",
+   "loc": [
+    "src/cult/events/upgrade/VenaArcanumWake.hx"
+   ],
+   "where": "VenaArcanumWake.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai}感到{trait}在升格后的筋腱中穿行。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}感到{trait}在升格后的筋腱中穿行。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "822ce228cc27b9db": {
+   "s": "Habitats are not permanent. Once the active team for the Group gets onto your trail, they can find one of your habitats and put an ambush there. If it happens that you are inside, they might literally fall on top of your head. While it is possible to dispose of the attacking team members, this is not a certainty in any case. If you succeed, the habitat is spared; otherwise it is destroyed. The destruction of the habitat is a highly painful process for the parasite. The most damaging result is that the maximum amount of energy for the parasite will be reduced permanently. The lowest possible amount varies according to the difficulty setting.",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "栖息地并非永久存在。一旦组织当前活动的小队追踪到你，他们就可能找到你的某个栖息地并在那里设伏。如果你恰好在里面，他们可能真的会从天而降，砸到你头上。虽然有可能解决来袭的小队成员，但这无论如何都没有把握。若你获胜，栖息地得以保全；否则栖息地将被摧毁。栖息地被摧毁对寄生体而言极其痛苦，最严重的后果是寄生体的能量上限会永久降低。可降至的最低值取决于难度设置。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "栖息地并非永久存在。一旦组织当前活动的小队追踪到你，他们就可能找到你的某个栖息地并在那里设伏。如果你恰好在里面，他们可能真的会从天而降，砸到你头上。虽然有可能解决来袭的小队成员，但这无论如何都没有把握。若你获胜，栖息地得以保全；否则栖息地将被摧毁。栖息地被摧毁对寄生体而言极其痛苦，最严重的后果是寄生体的能量上限会永久降低。可降至的最低值取决于难度设置。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "bd39ac1241d69396": {
+   "s": "Medium amount of emitters with increased range and shorter time between emissions",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "kind": "T",
+   "t": "中等数量的发射器，范围更大，发射间隔更短",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "中等数量的发射器，范围更大，发射间隔更短"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d179019d2e549803": {
+   "s": "<i>This action requires intense concentration and time</i>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "name",
+   "kind": "T",
+   "t": "<i>此行动需要高度专注和时间</i>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<i>此行动需要高度专注和时间</i>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "49a8d570d58c14f4": {
+   "s": "The grafted clause weakens the will of {ai:the}, spawning the weak-willed flaw.",
+   "loc": [
+    "src/cult/events/upgrade/BillSuture.hx"
+   ],
+   "where": "BillSuture.choice2",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "嫁接的条款削弱了{ai}的意志，催生出意志薄弱缺陷。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "嫁接的条款削弱了{ai}的意志，催生出意志薄弱缺陷。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "4982c41261e73fac": {
+   "s": "The whip snaps the weak-willed flaw into the spine of {ai:the}.",
+   "loc": [
+    "src/cult/events/upgrade/CaucusSine.hx"
+   ],
+   "where": "CaucusSine.choice1",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "鞭索猛然一抽，将意志薄弱缺陷嵌入{ai}的脊柱。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "鞭索猛然一抽，将意志薄弱缺陷嵌入{ai}的脊柱。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"whip\" puns on a party whip (caucus); rendered literally as 鞭索 to keep the grotesque image"
+  },
+  "c448ad403b170141": {
+   "s": "The bind buckles the weak-willed flaw into the flesh of {ai:the}.",
+   "loc": [
+    "src/cult/events/upgrade/CommitteeFlesh.hx"
+   ],
+   "where": "CommitteeFlesh.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "束缚骤然收紧，将意志薄弱缺陷扣入{ai}的血肉。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "束缚骤然收紧，将意志薄弱缺陷扣入{ai}的血肉。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "0610ee23ea69cc98": {
+   "s": "The vein ledger consumes the mind of {ai:the}, spawning voracious accounts.",
+   "loc": [
+    "src/cult/events/upgrade/FundGraft.hx"
+   ],
+   "where": "FundGraft.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "血脉账簿吞噬了{ai}的心智，滋生出贪婪的账目。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "血脉账簿吞噬了{ai}的心智，滋生出贪婪的账目。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "c1332ccbc3b8fea4": {
+   "s": "The graft overload gives {ai:the} the dumb flaw.",
+   "loc": [
+    "src/cult/events/upgrade/PolicyGraft.hx"
+   ],
+   "where": "PolicyGraft.choice2",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "嫁接过载使{ai}染上了愚钝缺陷。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "嫁接过载使{ai}染上了愚钝缺陷。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a3e48332f9209f05": {
+   "s": "Rain-battered med hangar sits sealed behind blackout screens as the newly sworn squad leader sinks into a Uterus Susurro pod. Chaplain-engineers whisper fetal psalms through scrub masks while biotech interns braid fiber umbilicals along the spine. Only trusted handlers monitor the bio telemetry.",
+   "loc": [
+    "src/cult/events/upgrade/UterusSusurroDrill.hx"
+   ],
+   "where": "UterusSusurroDrill.create",
+   "field": "text",
+   "kind": "T",
+   "t": "暴雨拍打着医疗机库，遮光屏后门户紧闭。新近宣誓的小队长沉入Uterus Susurro舱中。牧师工程师隔着手术口罩低诵胎儿圣咏，生物技术实习生沿着脊柱编结纤维脐带。只有受信任的看护者监控生物遥测数据。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "暴雨拍打着医疗机库，遮光屏后门户紧闭。新近宣誓的小队长沉入Uterus Susurro舱中。牧师工程师隔着手术口罩低诵胎儿圣咏，生物技术实习生沿着脊柱编结纤维脐带。只有受信任的看护者监控生物遥测数据。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "“trusted handlers” is rendered as 受信任的看护者. “Handler” can also mean an operator or controller (操控员). 看护者 fits the pod-tending scene, so it is kept."
+  },
+  "2c8520fd6ae25aa8": {
+   "s": "Etch neural scripture across the vertebrae to lock the new rank.",
+   "loc": [
+    "src/cult/events/upgrade/UterusSusurroDrill.hx"
+   ],
+   "where": "UterusSusurroDrill.create",
+   "field": "text",
+   "kind": "T",
+   "t": "在椎骨上蚀刻神经经文，锁定新的位阶。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "在椎骨上蚀刻神经经文，锁定新的位阶。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "507ff8775ef8125d": {
+   "s": "The tally pressure gives {ai:the} the weak-willed flaw.",
+   "loc": [
+    "src/cult/events/upgrade/VoteVein.hx"
+   ],
+   "where": "VoteVein.choice2",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "计票压力使{ai}染上了意志薄弱缺陷。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "计票压力使{ai}染上了意志薄弱缺陷。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 131,
-  "input": 1512542,
-  "output": 323541
+  "calls": 133,
+  "input": 1528269,
+  "output": 325323
  }
 }

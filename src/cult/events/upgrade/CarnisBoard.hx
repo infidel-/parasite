@@ -103,7 +103,7 @@ class CarnisBoard
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} feels {trait} sear into the hidden board-node.', {
+        ai.log(T('{ai:The} feels the {trait} trait sear into the hidden board-node.', {
           ai: ai,
           trait: granted.name,
         }));

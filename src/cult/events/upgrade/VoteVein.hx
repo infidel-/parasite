@@ -68,7 +68,7 @@ class VoteVein
           var aiNeg = cult.getMemberByID(targetID);
           if (aiNeg != null &&
               aiNeg.addTrait(TRAIT_WEAK_WILLED))
-            aiNeg.log(T('{ai:The} tally pressure spawns weak-willed flaw.', { ai: aiNeg }));
+            aiNeg.log(T('The tally pressure gives {ai:the} the weak-willed flaw.', { ai: aiNeg }));
           return;
         }
       var grantskill = addTrait(cult, targetID, 'skill', true);

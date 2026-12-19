@@ -100,7 +100,7 @@ class SleeperCourierBrief
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} signs the vow and absorbs {trait} into the mission brief.', {
+        ai.log(T('{ai:The} signs the vow and absorbs the {trait} trait into the mission brief.', {
           ai: ai,
           trait: granted.name,
         }));

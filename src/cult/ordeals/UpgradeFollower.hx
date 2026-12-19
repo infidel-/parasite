@@ -42,7 +42,7 @@ class UpgradeFollower extends Ordeal
   public override function init()
     {
       super.init();
-      name = N('Elevate the faithful');
+      name = N('Elevate the Faithful');
       type = ORDEAL_COMMUNAL;
       requiredMembers = 2;
       requiredMemberLevels = 1;
@@ -150,7 +150,7 @@ class UpgradeFollower extends Ordeal
       actions.push({
         id: 'upgrade',
         type: ACTION_CULT,
-        name: T('Elevate the faithful') + priceHint(),
+        name: T('Elevate the Faithful') + priceHint(),
         energy: 0,
         obj: { submenu: 'upgrade' }
       });

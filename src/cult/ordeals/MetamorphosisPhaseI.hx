@@ -48,7 +48,7 @@ class MetamorphosisPhaseI extends Ordeal
           game.player.host.inventory.remove('necronomicon');
           game.log(T('Your followers take the Necronomicon away to study it.'));
         }
-      game.logsg(T('Metamorphosis Phase II is now possible.'));
+      game.logsg(T('Metamorphosis, Phase II is now possible.'));
     }
 
 // does the player's host carry the Necronomicon?

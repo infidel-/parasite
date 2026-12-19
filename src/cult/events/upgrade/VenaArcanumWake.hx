@@ -102,7 +102,7 @@ class VenaArcanumWake
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} feels {trait} thread through the upgraded sinew.', {
+        ai.log(T('{ai:The} feels the {trait} trait thread through the upgraded sinew.', {
           ai: ai,
           trait: granted.name,
         }));

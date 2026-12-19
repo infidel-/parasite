@@ -67,7 +67,7 @@ class BillSuture
           var aiNeg = cult.getMemberByID(targetID);
           if (aiNeg != null &&
               aiNeg.addTrait(TRAIT_WEAK_WILLED))
-            aiNeg.log(T('{ai:The} grafted clause weakens will, spawning flaw.', { ai: aiNeg }));
+            aiNeg.log(T('The grafted clause weakens the will of {ai:the}, spawning the weak-willed flaw.', { ai: aiNeg }));
           return;
         }
       var granted = addTrait(cult, targetID, 'cultBasic', true);

@@ -98,9 +98,9 @@ class ScenarioAlienCrashLanding extends Scenario
           name: 'alien ship spotted by civilians',
           next: 'shipSpottedMil',
           notes: [
-            N('UFO was spotted by civilian witnesses.'),
-            N('Media has published some reports about UFO sighting.'),
-            N('Ufologists have recorded the information about UFO sighting.'),
+            N('A UFO was spotted by civilian witnesses.'),
+            N('Media has published some reports about a UFO sighting.'),
+            N('Ufologists have recorded information about the UFO sighting.'),
             N('Independent experts and conspiracy theorists may have some knowledge about the events.')
             ],
           location: {
@@ -136,7 +136,7 @@ class ScenarioAlienCrashLanding extends Scenario
             N('The interceptor pilot described the dogfight in detail.'),
             N("A veteran pilot, he said it was unlike anything he's ever seen before."),
             N('The plane suffered heavy damage in a fight.'),
-            N('The pilot is on psychic evaluation and extended leave.')
+            N('The pilot is on psychological evaluation and extended leave.')
             ],
           npc: [ N('soldier') => 5 ],
           },
@@ -149,7 +149,7 @@ class ScenarioAlienCrashLanding extends Scenario
               timeline.setVar('shipLanded', true);
             },
           notes: [
-            N('The pilot did not manage to shoot UFO down but it was tracked by a second plane until it landed.'),
+            N('The pilot did not manage to shoot the UFO down but it was tracked by a second plane until it landed.'),
             ],
           location: {
             near: 'shipSpottedCiv',
@@ -217,7 +217,7 @@ class ScenarioAlienCrashLanding extends Scenario
           notes: [
             N('Studying %shipCode% has proved to be extremely difficult.'),
             N('The technology that produced %shipCode% is much more advanced than the one available to human civilization.'),
-            N('Strange metallic alloy that forms the outer layer of %shipCode% is unknown to science.'),
+            N('A strange metallic alloy that forms the outer layer of %shipCode% is unknown to science.'),
             N('Scientists have been unable to determine if it is indeed a flying vessel.')
           ],
           location: {
@@ -282,7 +282,7 @@ class ScenarioAlienCrashLanding extends Scenario
             },
           notes: [
             N('The captured organism was transported to %facility2% for further study. Project %projectCode% initiated.'),
-            N('Captured organism has received a special code: %alienCode%.'),
+            N('The captured organism has received a special code: %alienCode%.'),
             ],
           npc: [ N('agent') => 2 ],
           },
@@ -368,8 +368,8 @@ class ScenarioAlienCrashLanding extends Scenario
         'parasiteTransportation' => {
           name: 'parasite transportation',
           notes: [
-            N('During the transportation of %parasiteCode% to %facility3% the containment protocol has been breached and the specimen has managed to escape.'),
-            N('Current location of %parasiteCode% specimen is unknown, project %projectCode% is on hold until retrieval.'),
+            N('During the transportation of %parasiteCode% to %facility3% the containment protocol was breached and the specimen has managed to escape.'),
+            N('The current location of the %parasiteCode% specimen is unknown, project %projectCode% is on hold until retrieval.'),
             N('Teams of field specialists have been scrambled to the area.')
             ],
           location: {

@@ -98,7 +98,7 @@ class CarnisSpeculumFeed
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} records the upgrade with {trait} stitched beneath the skin.', {
+        ai.log(T('{ai:The} records the upgrade with the {trait} trait stitched beneath the skin.', {
           ai: ai,
           trait: granted.name,
         }));

@@ -93,7 +93,7 @@ class CommitteeFlesh
           var aiNeg = cult.getMemberByID(targetID);
           if (aiNeg != null &&
               aiNeg.addTrait(TRAIT_WEAK_WILLED))
-            aiNeg.log(T('{ai:The} bind buckles weak-willed flaw into flesh.', { ai: aiNeg }));
+            aiNeg.log(T('The bind buckles the weak-willed flaw into the flesh of {ai:the}.', { ai: aiNeg }));
           return;
         }
       var granted = addTrait(cult, targetID, 'cultBasic', true);

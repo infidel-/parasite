@@ -98,7 +98,7 @@ class EffigyArbitrament
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} feels {trait} sear along the clandestine charter.', {
+        ai.log(T('{ai:The} feels the {trait} trait sear along the clandestine charter.', {
           ai: ai,
           trait: granted.name,
         }));

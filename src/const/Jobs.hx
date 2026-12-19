@@ -797,7 +797,7 @@ class Jobs
         {
           group: GROUP_CIVILIAN,
           type: 'prostitute',
-          names: [ N('independent escort'), N('courtesan'), N('private companion') ],
+          names: [ N('independent escort'), N('private companion') ],
           level: 2,
           minIncome: 2600,
           maxIncome: 3200,
@@ -806,7 +806,7 @@ class Jobs
         {
           group: GROUP_CIVILIAN,
           type: 'prostitute',
-          names: [ N('club proprietor'), N('club matriarch'), N('velvet room owner') ],
+          names: [ N('club proprietor'), N('velvet room owner') ],
           level: 3,
           minIncome: 16000,
           maxIncome: 20000,
@@ -1521,9 +1521,11 @@ class Jobs
           groupList.push(info);
         }
 
-      // old saves: female-only names the casualCivilian list dropped in 1.2.1 (men drew them too)
+      // old saves: female-only names dropped in 1.2.1 from lists men drew from too
       jobsByName.set(N('waitress'), jobsByName.get('waiter'));
       jobsByName.set(N('maid'), jobsByName.get('housekeeper'));
+      jobsByName.set(N('courtesan'), jobsByName.get('independent escort'));
+      jobsByName.set(N('club matriarch'), jobsByName.get('club proprietor'));
     }
 
   // get job info by name

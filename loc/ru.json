@@ -76951,11 +76951,1209 @@
      "t": null
     }
    ]
+  },
+  "340790adf12eb22e": {
+   "s": "You find {item:a} in {obj:the}.",
+   "loc": [
+    "src/objects/GunCabinet.hx"
+   ],
+   "where": "GunCabinet.searchAction",
+   "field": "log",
+   "vars": [
+    "item",
+    "obj"
+   ],
+   "kind": "T",
+   "t": "Ты находишь {item:acc} в {obj:prep}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Ты находишь {item:acc} в {obj:prep}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "c51b2015692969d3": {
+   "s": "Seek the Pure",
+   "loc": [
+    "src/cult/ordeals/RecruitFollower.hx"
+   ],
+   "where": "RecruitFollower.init",
+   "field": "name",
+   "kind": "N",
+   "t": "Искать чистых",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Искать чистых"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "dfb5525f6e97b970": {
+   "s": "Elevate the Faithful",
+   "loc": [
+    "src/cult/ordeals/UpgradeFollower.hx"
+   ],
+   "where": "UpgradeFollower.init",
+   "field": "name",
+   "kind": "N",
+   "t": "Возвысить верных",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Возвысить верных"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2fe546f9b15c68ea": {
+   "s": "Elevate the Faithful II",
+   "loc": [
+    "src/cult/ordeals/UpgradeFollower2.hx"
+   ],
+   "where": "UpgradeFollower2.init",
+   "field": "name",
+   "kind": "N",
+   "t": "Возвысить верных II",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Возвысить верных II"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "50c01d87982184d2": {
+   "s": "Placate the Realm",
+   "loc": [
+    "src/cult/ordeals/LowerAlertness.hx"
+   ],
+   "where": "LowerAlertness.init",
+   "field": "name",
+   "kind": "N",
+   "t": "Усмирить край",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Усмирить край"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "42cf28d713146205": {
+   "s": "Group Interference",
+   "loc": [
+    "src/cult/ordeals/GroupInterference.hx"
+   ],
+   "where": "GroupInterference.init",
+   "field": "name",
+   "kind": "N",
+   "t": "Вмешательство Группы",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Вмешательство Группы"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "932bc7e6753c9590": {
+   "s": "Subpoena in Crimson Ink",
+   "loc": [
+    "src/cult/ordeals/profane/LawfareConst.hx"
+   ],
+   "where": "LawfareConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "Повестка багровыми чернилами",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Повестка багровыми чернилами"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "66f844078dd1d434": {
+   "s": "Blue Wall of Silence Breaks",
+   "loc": [
+    "src/cult/ordeals/profane/LawfareConst.hx"
+   ],
+   "where": "LawfareConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "Синяя стена молчания дает трещину",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Синяя стена молчания дает трещину"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a44f33e0baed9077": {
+   "s": "Testimony of Marbled Flesh",
+   "loc": [
+    "src/cult/ordeals/profane/LawfareConst.hx"
+   ],
+   "where": "LawfareConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "Показания мраморной плоти",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Показания мраморной плоти"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b28631f533e73d7a": {
+   "s": "Metamorphosis, Phase II is now possible.",
+   "loc": [
+    "src/cult/ordeals/MetamorphosisPhaseI.hx"
+   ],
+   "where": "MetamorphosisPhaseI.complete",
+   "field": "logsg",
+   "kind": "T",
+   "t": "Теперь доступна метаморфоза, фаза II.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Теперь доступна метаморфоза, фаза II."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "32fc20fe45e81d1b": {
+   "s": "Spending enough time using the same host will result in raising affinity with it. When you reach high enough affinity, you will open the possibility of conversation and acquiring host consent. Eventually the affinity will reach maximum and you will receive a message about it. The host name will have a green icon of two interlocking rings after it in the HUD in case of the maximum affinity. On normal and hard conversation difficulty, leaving a host with full affinity will result in the parasite losing some maximum energy (1 or 2). That reduction is small enough. However, if such host dies while the parasite is on it, for any reason, the loss will be much higher (5). Feeding the host to the ovum is the one exception: it costs no maximum energy. Therefore if you intend to lose the host, leave it before it dies. On easy conversation difficulty there is no loss at all. Note also, that hosts that have both full affinity and consent do not get alerted when they see the parasite. In fact, you can quickly hop onto such a host again after leaving them.",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "Если достаточно долго использовать одного и того же носителя, сродство с ним растет. Когда сродство станет достаточно высоким, откроется возможность разговора и получения согласия носителя. В конце концов сродство достигнет максимума, и ты получишь об этом сообщение. При максимальном сродстве в интерфейсе после имени носителя появляется зеленый значок из двух сцепленных колец. На обычной и высокой сложности разговоров, покидая носителя с полным сродством, паразит теряет немного максимальной энергии (1 или 2). Это небольшая потеря. Однако если такой носитель умрет по любой причине, пока паразит находится на нем, потеря будет гораздо больше (5). Единственное исключение — скормить носителя ovum: это не отнимает максимальной энергии. Поэтому, если собираешься лишиться носителя, покинь его до того, как он умрет. На легкой сложности разговоров потерь нет вовсе. Также учти, что носители, у которых есть и полное сродство, и согласие, не поднимают тревогу, увидев паразита. Более того, покинув такого носителя, ты можешь быстро снова его захватить.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Если достаточно долго использовать одного и того же носителя, сродство с ним растет. Когда сродство станет достаточно высоким, откроется возможность разговора и получения согласия носителя. В конце концов сродство достигнет максимума, и ты получишь об этом сообщение. При максимальном сродстве в интерфейсе после имени носителя появляется зеленый значок из двух сцепленных колец. На обычной и высокой сложности разговоров, покидая носителя с полным сродством, паразит теряет немного максимальной энергии (1 или 2). Это небольшая потеря. Однако если такой носитель умрет по любой причине, пока паразит находится на нем, потеря будет гораздо больше (5). Единственное исключение — скормить носителя ovum: это не отнимает максимальной энергии. Поэтому, если собираешься лишиться носителя, покинь его до того, как он умрет. На легкой сложности разговоров потерь нет вовсе. Также учти, что носители, у которых есть и полное сродство, и согласие, не поднимают тревогу, увидев паразита. Более того, покинув такого носителя, ты можешь быстро снова в него вселиться."
+    },
+    {
+     "pass": 2,
+     "t": "Если достаточно долго использовать одного и того же носителя, сродство с ним растет. Когда сродство станет достаточно высоким, откроется возможность разговора и получения согласия носителя. В конце концов сродство достигнет максимума, и ты получишь об этом сообщение. При максимальном сродстве в интерфейсе после имени носителя появляется зеленый значок из двух сцепленных колец. На обычной и высокой сложности разговоров, покидая носителя с полным сродством, паразит теряет немного максимальной энергии (1 или 2). Это небольшая потеря. Однако если такой носитель умрет по любой причине, пока паразит находится на нем, потеря будет гораздо больше (5). Единственное исключение — скормить носителя ovum: это не отнимает максимальной энергии. Поэтому, если собираешься лишиться носителя, покинь его до того, как он умрет. На легкой сложности разговоров потерь нет вовсе. Также учти, что носители, у которых есть и полное сродство, и согласие, не поднимают тревогу, увидев паразита. Более того, покинув такого носителя, ты можешь быстро снова его захватить."
+    }
+   ],
+   "doubt": "\"hop onto such a host again\" is rendered as « снова в него вселиться ». I avoided « захватить » here because a consenting host is not taken by force."
+  },
+  "b80afb9e60e4a9c6": {
+   "s": "Once you attach the parasite to the potential host, you will need to subdue them struggling before invading. This is done through the repeated use of \"Harden Grip\" action that takes time and parasite energy. Normally you need to have the grip at full 100 before invading but if your energy is low enough, another action opens up that is called \"Early Invasion\". This makes the parasite take a risky attempt with the host not fully subdued. In the case of failure the parasite will take damage. Actually, the parasite will take damage even in the case of success but less so.",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "Когда паразит прикрепился к потенциальному носителю, нужно подавить его сопротивление, прежде чем захватить его. Для этого раз за разом применяй действие «Усилить хватку», которое отнимает время и энергию паразита. Обычно перед захватом хватка должна достичь полных 100, но если энергии осталось совсем мало, открывается еще одно действие — «Ранний захват». С ним паразит идет на рискованную попытку, не подавив носителя до конца. При неудаче паразит получает урон. Вообще-то урон он получает даже при успехе, но меньший.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Когда паразит прикрепился к потенциальному носителю, нужно подавить его сопротивление, прежде чем захватить его. Для этого раз за разом применяй действие «Усилить хватку», которое отнимает время и энергию паразита. Обычно перед захватом хватка должна достичь полных 100, но если энергии осталось совсем мало, открывается еще одно действие — «Ранний захват». С ним паразит идет на рискованную попытку, не подавив носителя до конца. При неудаче паразит получает урон. Вообще-то урон он получает даже при успехе, но меньший."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d0ab0fb638c48ecb": {
+   "s": "<p>Having high affinity with the host opens up the conversation action. The main purpose of the conversation is to gain host consent. Maximum consent is marked with a green &#127282; icon in the HUD near the host name and makes significant changes to the gameplay. Firstly, the agreeable host uses way less energy to do some actions (and movement in region mode). Secondly, passive energy loss in area mode is reduced to zero, which essentially means that movement becomes free. Thirdly, the host control grows by itself every turn for agreeable hosts. Fourthly, an agreeable host restores energy in a habitat with free biomineral energy, just like an assimilated one. Lastly, and most importantly, the host consent gives the parasite an ability to converse with humans using the mouth of the host. The second purpose of the consent is to open up secondary actions. Those include questioning for gathering clues, requesting items, consulting for learning skills, area alert de-escalation for police officers and subversion for the group members to raise the team distance (if you're bold enough to talk to them). Note that group members always have knowledge about some timeline event. Moreover, police officers will always have clues about the event if this area is an event location.</p>\n\n<p>The conversation uses four skills: psychology, and three skills from the manipulation group: coaxing, coercion and deception. Each of the manipulative actions requires a successful roll to be used properly. Psychology is used to roll for Analyze action. This action will report a textual description of the interlocutor state giving hints on how to progress. Each NPC has a basic need and a character aspect. The need changes which actions are treated as positive or negative for gaining consent. The aspect makes further changes into the basic conversation routine.</p>\n\n<p>Every conversation turn the list of actions is re-rolled. Each of the actions bound to the coaxing and deception skills usually increase or lower consent depending on the interlocutor need. For coaxing these are Assure, Discuss and Encourage actions. For deception skill the list is Distort, Flatter and Lie. There are four more actions in the coercion skill: Threaten, Scare, Shock and Provoke. The first three do mostly the same thing if successful, they shake the interlocutor out of balance and act as a multiplier for the next manipulative action, whether the result was positive or negative. The remaining coercion action, Provoke, acts to reduce the conversation fatigue.</p>\n\n<p>Some of the actions (especially the coercive ones) risk making the interlocutor emotional. In this case, some manipulative actions can be used to calm them down. If that does not happen, the emotion will become stronger and eventually result in a negative conversation outcome. Emotional behavior almost always depends on character aspects.</p>\n\n<p>You cannot move or save during the conversation and it will be interrupted if something happens nearby putting it on a timeout. Reaching maximum fatigue will do the same thing. Note that during the conversation the AI is alerted using the same rules as before. However, positive and negative manipulative actions will respectively lower or raise the alertness of the interlocutor allowing them not to become alerted in case of successful conversation. The most important bit of knowledge is saved for last: during the conversation the parasite energy is always used instead of the host energy. That means that you can die during the conversation in the worst-case scenario. Have fun!</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "<p>Высокое сродство с носителем открывает доступ к разговору. Главная цель разговора — получить согласие носителя. Максимальное согласие отмечается зеленым значком &#127282; в интерфейсе рядом с именем носителя и серьезно меняет игровой процесс. Во-первых, согласный носитель тратит гораздо меньше энергии на некоторые действия (и на перемещение в режиме региона). Во-вторых, пассивная потеря энергии в режиме зоны падает до нуля, то есть передвижение по сути становится бесплатным. В-третьих, контроль над согласным носителем сам растет с каждым ходом. В-четвертых, согласный носитель восстанавливает энергию в обиталище со свободной энергией биоминеральных образований, так же как ассимилированный. И наконец, самое важное: согласие носителя позволяет паразиту говорить с людьми устами носителя. Вторая цель согласия — открыть дополнительные действия. Среди них расспросы для сбора улик, просьбы о предметах, консультации для изучения навыков, снижение тревоги в зоне у полицейских и подрыв у членов Группы, чтобы увеличить дистанцию отряда (если хватит смелости с ними заговорить). Учти, что члены Группы всегда знают о каком-нибудь событии из хронологии. Кроме того, у полицейских всегда есть улики о событии, если эта зона — место события.</p>\n\n<p>В разговоре используются четыре навыка: психология и три навыка из группы манипуляции — уговоры, принуждение и обман. Каждое манипулятивное действие требует успешного броска, чтобы сработать как надо. Психология используется для броска при действии «Анализ». Оно выдает текстовое описание состояния собеседника с подсказками, как действовать дальше. У каждого NPC есть базовая потребность и аспект характера. Потребность определяет, какие действия считаются положительными или отрицательными для получения согласия. Аспект характера дополнительно меняет обычный ход разговора.</p>\n\n<p>Каждый ход разговора список действий выпадает заново. Действия, связанные с навыками уговоров и обмана, обычно повышают или понижают согласие в зависимости от потребности собеседника. Для уговоров это «Заверить», «Обсудить» и «Подбодрить». Для обмана — «Исказить», «Польстить» и «Солгать». Навыку принуждения соответствуют еще четыре действия: «Пригрозить», «Напугать», «Шокировать» и «Спровоцировать». При успехе первые три делают почти одно и то же: выводят собеседника из равновесия и служат множителем для следующего манипулятивного действия, каким бы ни был его результат — положительным или отрицательным. Оставшееся действие принуждения, «Спровоцировать», снижает усталость от разговора.</p>\n\n<p>Некоторые действия (особенно принуждающие) рискуют вызвать у собеседника эмоции. В этом случае его можно успокоить некоторыми манипулятивными действиями. Если этого не сделать, эмоция усилится и в итоге приведет к неудачному исходу разговора. Поведение эмоций почти всегда зависит от аспектов характера.</p>\n\n<p>Во время разговора нельзя перемещаться и сохраняться, а если поблизости что-то случится, разговор прервется на время. То же произойдет при достижении максимальной усталости. Учти, что во время разговора ИИ поднимает тревогу по тем же правилам, что и раньше. Однако положительные и отрицательные манипулятивные действия соответственно снижают или повышают бдительность собеседника, так что при удачном разговоре он может так и не встревожиться. Самое важное оставлено напоследок: во время разговора всегда тратится энергия паразита, а не носителя. Это значит, что в худшем случае ты можешь умереть прямо посреди разговора. Развлекайся!</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Высокое сродство с носителем открывает доступ к разговору. Главная цель разговора — получить согласие носителя. Максимальное согласие отмечается зеленым значком &#127282; в интерфейсе рядом с именем носителя и серьезно меняет игровой процесс. Во-первых, согласный носитель тратит гораздо меньше энергии на некоторые действия (и на перемещение в режиме региона). Во-вторых, пассивная потеря энергии в режиме зоны падает до нуля, то есть передвижение по сути становится бесплатным. В-третьих, контроль над согласным носителем сам растет с каждым ходом. В-четвертых, согласный носитель восстанавливает энергию в обиталище со свободной энергией биоминеральных образований, так же как ассимилированный. И наконец, самое важное: согласие носителя позволяет паразиту говорить с людьми устами носителя. Вторая цель согласия — открыть дополнительные действия. Среди них расспросы для сбора улик, просьбы о предметах, консультации для изучения навыков, снижение тревоги в зоне у полицейских и подрыв у членов Группы, чтобы увеличить дистанцию отряда (если хватит смелости с ними заговорить). Учти, что члены Группы всегда знают о каком-нибудь событии из хронологии. Кроме того, у полицейских всегда есть улики о событии, если эта зона — место события.</p>\n\n<p>В разговоре используются четыре навыка: психология и три навыка из группы манипуляции — уговоры, принуждение и обман. Каждое манипулятивное действие требует успешного броска, чтобы сработать как надо. Психология используется для броска при действии «Анализ». Оно выдает текстовое описание состояния собеседника с подсказками, как действовать дальше. У каждого NPC есть базовая потребность и аспект характера. Потребность определяет, какие действия считаются положительными или отрицательными для получения согласия. Аспект характера дополнительно меняет обычный ход разговора.</p>\n\n<p>Каждый ход разговора список действий выпадает заново. Действия, связанные с навыками уговоров и обмана, обычно повышают или понижают согласие в зависимости от потребности собеседника. Для уговоров это «Заверить», «Обсудить» и «Подбодрить». Для обмана — «Исказить», «Польстить» и «Солгать». Навыку принуждения соответствуют еще четыре действия: «Пригрозить», «Напугать» и «Шокировать». При успехе они делают почти одно и то же: выводят собеседника из равновесия и служат множителем для следующего манипулятивного действия, каким бы ни был его результат — положительным или отрицательным. Оставшееся действие принуждения, «Спровоцировать», снижает усталость от разговора.</p>\n\n<p>Некоторые действия (особенно принуждающие) рискуют вызвать у собеседника эмоции. В этом случае его можно успокоить некоторыми манипулятивными действиями. Если этого не сделать, эмоция усилится и в итоге приведет к неудачному исходу разговора. Поведение эмоций почти всегда зависит от аспектов характера.</p>\n\n<p>Во время разговора нельзя перемещаться и сохраняться, а если поблизости что-то случится, разговор прервется на время. То же произойдет при достижении максимальной усталости. Учти, что во время разговора ИИ поднимает тревогу по тем же правилам, что и раньше. Однако положительные и отрицательные манипулятивные действия соответственно снижают или повышают бдительность собеседника, так что при удачном разговоре он может так и не встревожиться. Самое важное оставлено напоследок: во время разговора всегда тратится энергия паразита, а не носителя. Это значит, что в худшем случае ты можешь умереть прямо посреди разговора. Развлекайся!</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The English says \"four more actions in the coercion skill\" but lists only three (Threaten, Scare, Shock). Provoke is named separately as \"the remaining coercion action\". The translation keeps « еще четыре действия » as in the source, which is correct if the four include Provoke. Please check with the developer."
+  },
+  "704ec6737511e6e4": {
+   "s": "When the parasite is running around without a host, the information window is shortened to display the common information and its stats. The first line has the following information: turns passed since game start, current sub-turn number in square brackets (1 or 2 since parasite is always twice as fast as the NPCs), and x, y position in the area or region, depending on the current mode. The next line in the region mode shows the name of the area. After the separator the parasite stats begin: energy line, which shows the current and max energy and energy spend/increase per turn in square brackets. The next line shows the current and maximum parasite health. When the parasite is attached to a host but has not yet invaded it, the next line shows the current and maximum grip values. Once you know about the Group, its mark (a triangle over a bar) sits on top of the information window. Hover over it to see the Group information. Its color tells how close the Group team is, and a red TEAM IS VERY CLOSE! warning appears in the window when the team is almost on you.",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "Когда паразит передвигается без носителя, информационное окно сокращается: в нем показаны общие сведения и характеристики паразита. В первой строке указаны число ходов с начала игры, номер текущего полухода в квадратных скобках (1 или 2, так как паразит всегда вдвое быстрее NPC) и позиция x, y в зоне или регионе, в зависимости от текущего режима. В режиме региона следующая строка показывает название зоны. После разделителя начинаются характеристики паразита. Первая из них — строка энергии: в ней показаны текущая и максимальная энергия, а в квадратных скобках — расход или прирост энергии за ход. Следующая строка показывает текущее и максимальное здоровье паразита. Когда паразит прикрепился к носителю, но еще не захватил его, следующая строка показывает текущую и максимальную хватку. Когда ты узнаешь о Группе, ее знак (треугольник над полосой) появится в верхней части информационного окна. Наведи на него курсор, чтобы увидеть сведения о Группе. Его цвет показывает, насколько близко отряд Группы. Когда отряд почти настиг тебя, в окне появляется красное предупреждение ОТРЯД СОВСЕМ БЛИЗКО!",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Когда паразит передвигается без носителя, информационное окно сокращается: в нем показаны общие сведения и характеристики паразита. В первой строке указаны число ходов с начала игры, номер текущего полухода в квадратных скобках (1 или 2, так как паразит всегда вдвое быстрее NPC) и позиция x, y в зоне или регионе, в зависимости от текущего режима. В режиме региона следующая строка показывает название зоны. После разделителя начинаются характеристики паразита. Первая из них — строка энергии: в ней показаны текущая и максимальная энергия, а в квадратных скобках — расход или прирост энергии за ход. Следующая строка показывает текущее и максимальное здоровье паразита. Когда паразит прикрепился к носителю, но еще не захватил его, следующая строка показывает текущую и максимальную хватку. Когда ты узнаешь о Группе, ее знак (треугольник над полосой) появится в верхней части информационного окна. Наведи на него курсор, чтобы увидеть сведения о Группе. Его цвет показывает, насколько близко отряд Группы. Когда отряд почти настиг тебя, в окне появляется красное предупреждение ОТРЯД СОВСЕМ БЛИЗКО!"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The in-game warning text TEAM IS VERY CLOSE! is quoted as « ОТРЯД СОВСЕМ БЛИЗКО! ». Check that it matches the translation of the actual HUD string."
+  },
+  "a3e0a0c70312792f": {
+   "s": "A UFO was spotted by civilian witnesses.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "НЛО заметили гражданские очевидцы.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "НЛО заметили гражданские очевидцы."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a2752cba8e7ddd57": {
+   "s": "Media has published some reports about a UFO sighting.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "СМИ опубликовали несколько сообщений о наблюдении НЛО.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "СМИ опубликовали несколько сообщений о наблюдении НЛО."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "f2ac6b529143fa89": {
+   "s": "Ufologists have recorded information about the UFO sighting.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "Уфологи зафиксировали сведения о наблюдении НЛО.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Уфологи зафиксировали сведения о наблюдении НЛО."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d823e57de44e5522": {
+   "s": "The pilot is on psychological evaluation and extended leave.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "Пилот проходит психиатрическое освидетельствование и находится в длительном отпуске.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Пилот проходит психиатрическое освидетельствование и находится в длительном отпуске."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "c95f1755aa066117": {
+   "s": "The pilot did not manage to shoot the UFO down but it was tracked by a second plane until it landed.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "Пилоту не удалось сбить НЛО, но второй самолет вел его до самой посадки.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Пилоту не удалось сбить НЛО, но второй самолет вел его до самой посадки."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "61b894d116da7393": {
+   "s": "A strange metallic alloy that forms the outer layer of %shipCode% is unknown to science.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "Странный металлический сплав, из которого состоит внешняя оболочка объекта %shipCode%, науке неизвестен.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Странный металлический сплав, из которого состоит внешняя оболочка объекта %shipCode%, науке неизвестен."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a0dc13002fc25f8f": {
+   "s": "The captured organism has received a special code: %alienCode%.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "Захваченному организму присвоен специальный код: %alienCode%.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Захваченному организму присвоен специальный код: %alienCode%."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "9f92d50b9755f47d": {
+   "s": "During the transportation of %parasiteCode% to %facility3% the containment protocol was breached and the specimen has managed to escape.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "Во время перевозки %parasiteCode% на объект %facility3% протокол изоляции был нарушен, и образцу удалось сбежать.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Во время перевозки %parasiteCode% на объект %facility3% протокол изоляции был нарушен, и образцу удалось сбежать."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "02c617c5254dedf7": {
+   "s": "The current location of the %parasiteCode% specimen is unknown, project %projectCode% is on hold until retrieval.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "Текущее местонахождение образца %parasiteCode% неизвестно, проект %projectCode% приостановлен до его возвращения.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Текущее местонахождение образца %parasiteCode% неизвестно, проект %projectCode% приостановлен до его возвращения."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b7f345d987f68cb7": {
+   "s": "Spending some time on the computer you remember what your initial goal on this planet was. You have a mission. You need to complete it.",
+   "loc": [
+    "src/scenario/GoalsAlienCrashLanding.hx"
+   ],
+   "where": "GoalsAlienCrashLanding.map",
+   "field": "messageComplete",
+   "kind": "T",
+   "t": "Проведя некоторое время за компьютером, ты вспоминаешь свою изначальную цель на этой планете. У тебя есть задание. Его нужно выполнить.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Проведя некоторое время за компьютером, ты вспоминаешь свою изначальную цель на этой планете. У тебя есть задание. Его нужно выполнить."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "920501a09a6cafd0": {
+   "s": "They use devices like these to communicate. I can force the hosts to drop them and deny them that.",
+   "loc": [
+    "src/const/Goals.hx"
+   ],
+   "where": "Goals.map",
+   "field": "messageComplete",
+   "kind": "T",
+   "t": "Они общаются с помощью таких устройств. Я могу заставить носителей бросить их и лишить людей связи.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Они общаются с помощью таких устройств. Я могу заставить носителей бросить их и лишить людей связи."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "724eb769461cd101": {
+   "s": "Aide found in an alley behind the Capitol. The bill dies with him, unsigned, unstained.",
+   "loc": [
+    "src/cult/ordeals/profane/PoliticalConst.hx"
+   ],
+   "where": "PoliticalConst.new",
+   "field": "success",
+   "kind": "T",
+   "t": "Помощника нашли в переулке за Капитолием. Законопроект умирает вместе с ним — неподписанный, незапятнанный.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Помощника нашли в переулке за Капитолием. Законопроект умирает вместе с ним — неподписанный, незапятнанный."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "03e79bed21e9e890": {
+   "s": "{ai:The} holds the {trait} trait close, sworn to the hidden litany.",
+   "loc": [
+    "src/cult/events/upgrade/BackchannelLitany.hx"
+   ],
+   "where": "BackchannelLitany.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} бережно хранит черту «{trait}», {ai, select, f{связанная} n{связанное} other{связанный}} клятвой тайной литании.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} бережно хранит черту «{trait}», {ai, select, f{связанная} n{связанное} other{связанный}} клятвой тайной литании."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d278d3f9d75ebffa": {
+   "s": "{ai:The} feels the {trait} trait sear into the hidden board-node.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} чувствует, как в скрытый узел правления вжигается черта: {trait}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} чувствует, как в скрытый узел правления вжигается черта: {trait}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "750ec8bd994a76af": {
+   "s": "{ai:The} records the upgrade with the {trait} trait stitched beneath the skin.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisSpeculumFeed.hx"
+   ],
+   "where": "CarnisSpeculumFeed.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} фиксирует улучшение, а под кожей вшита черта «{trait}».",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} фиксирует улучшение, а под кожей вшита черта «{trait}»."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "bfcc2db120dbc344": {
+   "s": "{ai:The} feels the {trait} trait sear along the clandestine charter.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx",
+    "src/cult/events/upgrade/EffigyArbitrament.hx"
+   ],
+   "where": "CarnisBoard.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} чувствует, как черта «{trait}» выжигается вдоль тайного устава.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} чувствует, как черта «{trait}» выжигается по тайному уставу."
+    },
+    {
+     "pass": 2,
+     "t": "{ai:Nom} чувствует, как черта «{trait}» выжигается вдоль тайного устава."
+    }
+   ]
+  },
+  "82797612a4dc4e3e": {
+   "s": "{ai:The} internalizes the {trait} trait as the tissue briefs settle.",
+   "loc": [
+    "src/cult/events/upgrade/FleshTissueBrief.hx"
+   ],
+   "where": "FleshTissueBrief.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} усваивает черту «{trait}», пока записки из ткани оседают.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} усваивает черту «{trait}», пока записки из ткани оседают."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "04568347be85bde1": {
+   "s": "{ai:The} records the {trait} trait into the hidden ledger vows.",
+   "loc": [
+    "src/cult/events/upgrade/HushLedgerConvocation.hx"
+   ],
+   "where": "HushLedgerConvocation.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} вписывает черту «{trait}» в тайные обеты книги.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} вписывает черту «{trait}» в тайные обеты книги."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "1fe4ac31c3b21b32": {
+   "s": "{ai:The} lets the {trait} trait echo across future clandestine sermons.",
+   "loc": [
+    "src/cult/events/upgrade/InaudiblePremiere.hx"
+   ],
+   "where": "InaudiblePremiere.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} позволяет черте «{trait}» отзываться эхом в будущих тайных проповедях.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} позволяет черте «{trait}» отзываться эхом в будущих тайных проповедях."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "38d71be67a83afc1": {
+   "s": "{ai:The} lets the {trait} trait echo inside the upgraded voice.",
+   "loc": [
+    "src/cult/events/upgrade/LinguaMareTelecast.hx"
+   ],
+   "where": "LinguaMareTelecast.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} дает черте {trait} отозваться эхом в обновленном голосе.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} дает черте {trait} отозваться эхом в обновленном голосе."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3f88d01dfe4da51f": {
+   "s": "{ai:The} internalizes the {trait} trait as the rite anchors their new tier.",
+   "loc": [
+    "src/cult/events/upgrade/MassaLiturgiaStream.hx"
+   ],
+   "where": "MassaLiturgiaStream.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} усваивает черту {trait}, пока обряд закрепляет новую ступень.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} усваивает черту {trait}, пока обряд закрепляет новую ступень."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "f1b0450665303d7d": {
+   "s": "{ai:The} internalizes the {trait} trait as the os nativitas chamber seals.",
+   "loc": [
+    "src/cult/events/upgrade/OsNativitasHearing.hx"
+   ],
+   "where": "OsNativitasHearing.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} усваивает черту «{trait}», пока зал Os Nativitas запечатывается.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} усваивает черту «{trait}», пока зал Os Nativitas запечатывается."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "1a71449a49adcac9": {
+   "s": "{ai:The} memorizes the {trait} trait as the sealed docket cools around them.",
+   "loc": [
+    "src/cult/events/upgrade/SealedDocketVigil.hx"
+   ],
+   "where": "SealedDocketVigil.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} запоминает черту «{trait}», пока запечатанный реестр остывает вокруг {ai, select, f{неё} other{него}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} запоминает черту «{trait}», пока запечатанный реестр остывает вокруг {ai, select, f{неё} other{него}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "c1c434e2c63fd903": {
+   "s": "{ai:The} signs the vow and absorbs the {trait} trait into the mission brief.",
+   "loc": [
+    "src/cult/events/upgrade/SleeperCourierBrief.hx"
+   ],
+   "where": "SleeperCourierBrief.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} подписывает обет и впитывает черту «{trait}» вместе с инструктажем.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} подписывает обет и впитывает черту «{trait}» вместе с инструктажем."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6ed187cb9066dc71": {
+   "s": "{ai:The} holds the {trait} trait close, sworn to the hidden proxy.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx",
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "where": "StakeholderFlesh.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} бережно хранит черту «{trait}», присягнув тайному поверенному.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} бережно хранит черту «{trait}», присягнув тайному доверителю."
+    },
+    {
+     "pass": 2,
+     "t": "{ai:Nom} бережно хранит черту «{trait}», присягнув тайному поверенному."
+    }
+   ],
+   "doubt": "\"the hidden proxy\" may mean a person or the proxy mandate itself (from \"Proxy Rally\"). « поверенный » works for both, but this string is shared with one more place (+1 more). Check that it fits there too."
+  },
+  "6b4bc1a25d0a7bc6": {
+   "s": "{ai:The} embraces the {trait} trait threading along {ai, select, m{his} f{her} other{its}} upgraded nerves.",
+   "loc": [
+    "src/cult/events/upgrade/UterusSusurroDrill.hx"
+   ],
+   "where": "UterusSusurroDrill.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} принимает черту {trait}, что струится по своим улучшенным нервам.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} принимает черту {trait}, что струится по {ai, select, f{ее} other{его}} улучшенным нервам."
+    },
+    {
+     "pass": 2,
+     "t": "{ai:Nom} принимает черту {trait}, что струится по своим улучшенным нервам."
+    }
+   ]
+  },
+  "8cfd5a89b7919997": {
+   "s": "{ai:The} records the {trait} trait as the vein precedent hardens in memory.",
+   "loc": [
+    "src/cult/events/upgrade/VeinPrecedentRitual.hx"
+   ],
+   "where": "VeinPrecedentRitual.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} фиксирует черту {trait}, пока венозный прецедент затвердевает в памяти.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} фиксирует черту {trait}, пока венозный прецедент затвердевает в памяти."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "bf3535f65bac4acf": {
+   "s": "{ai:The} feels the {trait} trait thread through the upgraded sinew.",
+   "loc": [
+    "src/cult/events/upgrade/VenaArcanumWake.hx"
+   ],
+   "where": "VenaArcanumWake.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} чувствует, как сквозь усиленные сухожилия прорастает черта: {trait}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} чувствует, как сквозь усиленные сухожилия прорастает черта: {trait}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "822ce228cc27b9db": {
+   "s": "Habitats are not permanent. Once the active team for the Group gets onto your trail, they can find one of your habitats and put an ambush there. If it happens that you are inside, they might literally fall on top of your head. While it is possible to dispose of the attacking team members, this is not a certainty in any case. If you succeed, the habitat is spared; otherwise it is destroyed. The destruction of the habitat is a highly painful process for the parasite. The most damaging result is that the maximum amount of energy for the parasite will be reduced permanently. The lowest possible amount varies according to the difficulty setting.",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "Обиталища не вечны. Как только активный отряд Группы выйдет на твой след, он может найти одно из твоих обиталищ и устроить там засаду. Если ты в этот момент окажешься внутри, агенты в буквальном смысле свалятся тебе на голову. Расправиться с нападающими возможно, но успех ничем не гарантирован. Если тебе это удастся, обиталище уцелеет, иначе оно будет уничтожено. Уничтожение обиталища — крайне мучительный процесс для паразита. Самое тяжелое последствие — необратимое снижение максимального запаса энергии паразита. Нижний предел этого запаса зависит от уровня сложности.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Обиталища не вечны. Как только активный отряд Группы выйдет на твой след, он может найти одно из твоих обиталищ и устроить там засаду. Если ты в этот момент окажешься внутри, агенты в буквальном смысле свалятся тебе на голову. Расправиться с нападающими возможно, но успех ничем не гарантирован. Если тебе это удастся, обиталище уцелеет, иначе оно будет уничтожено. Уничтожение обиталища — крайне мучительный процесс для паразита. Самое тяжелое последствие — необратимое снижение максимального запаса энергии паразита. Нижний предел этого запаса зависит от уровня сложности."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The trailing space from the source is kept."
+  },
+  "bd39ac1241d69396": {
+   "s": "Medium amount of emitters with increased range and shorter time between emissions",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "kind": "T",
+   "t": "Среднее число излучателей с увеличенной дальностью и меньшими паузами между выбросами",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Среднее число излучателей с увеличенной дальностью и меньшими паузами между выбросами"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d179019d2e549803": {
+   "s": "<i>This action requires intense concentration and time</i>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "name",
+   "kind": "T",
+   "t": "<i>Это действие требует напряженной концентрации и времени</i>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<i>Это действие требует напряженной концентрации и времени</i>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "49a8d570d58c14f4": {
+   "s": "The grafted clause weakens the will of {ai:the}, spawning the weak-willed flaw.",
+   "loc": [
+    "src/cult/events/upgrade/BillSuture.hx"
+   ],
+   "where": "BillSuture.choice2",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "Вживленная поправка ослабляет волю {ai:gen} и порождает изъян слабоволия.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Вживленная поправка ослабляет волю {ai:gen} и порождает изъян слабоволия."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "4982c41261e73fac": {
+   "s": "The whip snaps the weak-willed flaw into the spine of {ai:the}.",
+   "loc": [
+    "src/cult/events/upgrade/CaucusSine.hx"
+   ],
+   "where": "CaucusSine.choice1",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "Удар кнута вбивает изъян слабоволия в позвоночник {ai:gen}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Удар кнута вбивает изъян слабоволия в позвоночник {ai:gen}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"whip\" plays on both the parliamentary whip and a lash. Russian has no equivalent pun, so I kept the literal « удар кнута »."
+  },
+  "c448ad403b170141": {
+   "s": "The bind buckles the weak-willed flaw into the flesh of {ai:the}.",
+   "loc": [
+    "src/cult/events/upgrade/CommitteeFlesh.hx"
+   ],
+   "where": "CommitteeFlesh.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "Путы вминают изъян слабоволия в плоть {ai:gen}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Путы вминают изъян слабоволия в плоть {ai:gen}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "0610ee23ea69cc98": {
+   "s": "The vein ledger consumes the mind of {ai:the}, spawning voracious accounts.",
+   "loc": [
+    "src/cult/events/upgrade/FundGraft.hx"
+   ],
+   "where": "FundGraft.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "Венозный реестр пожирает разум {ai:gen} и порождает ненасытные счета.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Венозный реестр пожирает разум {ai:gen} и порождает ненасытные счета."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "c1332ccbc3b8fea4": {
+   "s": "The graft overload gives {ai:the} the dumb flaw.",
+   "loc": [
+    "src/cult/events/upgrade/PolicyGraft.hx"
+   ],
+   "where": "PolicyGraft.choice2",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "Перегрузка прививки наделяет {ai:acc} изъяном тупости.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Перегрузка прививки наделяет {ai:acc} изъяном тупости."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a3e48332f9209f05": {
+   "s": "Rain-battered med hangar sits sealed behind blackout screens as the newly sworn squad leader sinks into a Uterus Susurro pod. Chaplain-engineers whisper fetal psalms through scrub masks while biotech interns braid fiber umbilicals along the spine. Only trusted handlers monitor the bio telemetry.",
+   "loc": [
+    "src/cult/events/upgrade/UterusSusurroDrill.hx"
+   ],
+   "where": "UterusSusurroDrill.create",
+   "field": "text",
+   "kind": "T",
+   "t": "Исхлестанный дождем медицинский ангар запечатан за светомаскировочными экранами. Новоприсягнувший командир звена погружается в капсулу Uterus Susurro. Капелланы-инженеры шепчут эмбриональные псалмы сквозь хирургические маски, а стажеры-биотехники заплетают волоконные пуповины вдоль позвоночника. Биотелеметрию отслеживают только доверенные кураторы.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Исхлестанный дождем медицинский ангар запечатан за светомаскировочными экранами. Новоприсягнувший командир звена погружается в капсулу Uterus Susurro. Капелланы-инженеры шепчут эмбриональные псалмы сквозь хирургические маски, а стажеры-биотехники заплетают волоконные пуповины вдоль позвоночника. Биотелеметрию отслеживают только доверенные кураторы."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "« Новоприсягнувший командир звена »: the coinage is rare and « звено » sounds like aviation; « только что принявший присягу командир отделения » would be more usual. Left as is because it is understandable."
+  },
+  "2c8520fd6ae25aa8": {
+   "s": "Etch neural scripture across the vertebrae to lock the new rank.",
+   "loc": [
+    "src/cult/events/upgrade/UterusSusurroDrill.hx"
+   ],
+   "where": "UterusSusurroDrill.create",
+   "field": "text",
+   "kind": "T",
+   "t": "Вытрави нейронное писание на позвонках, чтобы закрепить новый ранг.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Вытрави нейронное писание на позвонках, чтобы закрепить новый ранг."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "507ff8775ef8125d": {
+   "s": "The tally pressure gives {ai:the} the weak-willed flaw.",
+   "loc": [
+    "src/cult/events/upgrade/VoteVein.hx"
+   ],
+   "where": "VoteVein.choice2",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "Давление подсчета голосов наделяет {ai:acc} изъяном слабоволия.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Давление подсчета голосов наделяет {ai:acc} изъяном слабоволия."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 134,
-  "input": 1626478,
-  "output": 623151
+  "calls": 136,
+  "input": 1643275,
+  "output": 625597
  }
 }

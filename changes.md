@@ -10,8 +10,8 @@
 
 ### Fixes
 - cult: Carnis Board outcomes name its own choices
-- game: men no longer work as waitresses or maids
-- ui: English typos
+- game: men no longer work as waitresses, maids, courtesans or club matriarchs
+- ui: English typos and grammar
 - ui: translated lines about a female host agree with "your host"
 - ui: translated logs about named people and rival cults agree in gender
 

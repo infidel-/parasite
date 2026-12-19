@@ -66,7 +66,7 @@ class GroupInterference extends Ordeal
   public override function init()
     {
       super.init();
-      name = N('Group interference');
+      name = N('Group Interference');
       type = ORDEAL_COMMUNAL;
       requiredMembers = 3;
       requiredMemberLevels = 2;
@@ -117,7 +117,7 @@ class GroupInterference extends Ordeal
       actions.push({
         id: 'groupInterference',
         type: ACTION_CULT,
-        name: T('Group interference') + priceHint(),
+        name: T('Group Interference') + priceHint(),
         energy: 0,
         obj: {}
       });

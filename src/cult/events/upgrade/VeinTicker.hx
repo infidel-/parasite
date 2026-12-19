@@ -101,7 +101,7 @@ class VeinTicker
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} holds {trait} close, sworn to the hidden proxy.', {
+        ai.log(T('{ai:The} holds the {trait} trait close, sworn to the hidden proxy.', {
           ai: ai,
           trait: granted.name,
         }));

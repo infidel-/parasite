@@ -98,7 +98,7 @@ class FleshTissueBrief
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} internalizes {trait} as the tissue briefs settle.', {
+        ai.log(T('{ai:The} internalizes the {trait} trait as the tissue briefs settle.', {
           ai: ai,
           trait: granted.name,
         }));

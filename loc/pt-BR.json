@@ -76929,11 +76929,1213 @@
      "t": null
     }
    ]
+  },
+  "340790adf12eb22e": {
+   "s": "You find {item:a} in {obj:the}.",
+   "loc": [
+    "src/objects/GunCabinet.hx"
+   ],
+   "where": "GunCabinet.searchAction",
+   "field": "log",
+   "vars": [
+    "item",
+    "obj"
+   ],
+   "kind": "T",
+   "t": "Você encontra {item:indef} {obj:em}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Você encontra {item:indef} {obj:em}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "{item} has no form in English; it may already contain an article at runtime. Chose {item:indef} (\"um/uma …\") as a found item needs it in Portuguese."
+  },
+  "c51b2015692969d3": {
+   "s": "Seek the Pure",
+   "loc": [
+    "src/cult/ordeals/RecruitFollower.hx"
+   ],
+   "where": "RecruitFollower.init",
+   "field": "name",
+   "kind": "N",
+   "t": "Buscar os puros",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Buscar os puros"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "dfb5525f6e97b970": {
+   "s": "Elevate the Faithful",
+   "loc": [
+    "src/cult/ordeals/UpgradeFollower.hx"
+   ],
+   "where": "UpgradeFollower.init",
+   "field": "name",
+   "kind": "N",
+   "t": "Elevar os fiéis",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Elevar os fiéis"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2fe546f9b15c68ea": {
+   "s": "Elevate the Faithful II",
+   "loc": [
+    "src/cult/ordeals/UpgradeFollower2.hx"
+   ],
+   "where": "UpgradeFollower2.init",
+   "field": "name",
+   "kind": "N",
+   "t": "Elevar os fiéis II",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Elevar os fiéis II"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "50c01d87982184d2": {
+   "s": "Placate the Realm",
+   "loc": [
+    "src/cult/ordeals/LowerAlertness.hx"
+   ],
+   "where": "LowerAlertness.init",
+   "field": "name",
+   "kind": "N",
+   "t": "Apaziguar o reino",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Apaziguar o reino"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "42cf28d713146205": {
+   "s": "Group Interference",
+   "loc": [
+    "src/cult/ordeals/GroupInterference.hx"
+   ],
+   "where": "GroupInterference.init",
+   "field": "name",
+   "kind": "N",
+   "t": "Interferência no Grupo",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Interferência no Grupo"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"Group interference\" is kept as \"Interferência no Grupo\", the cult acting against the Group, as the note in 52 suggests. If the title names an interference by the Group, it should be \"Interferência do Grupo\"."
+  },
+  "932bc7e6753c9590": {
+   "s": "Subpoena in Crimson Ink",
+   "loc": [
+    "src/cult/ordeals/profane/LawfareConst.hx"
+   ],
+   "where": "LawfareConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "Intimação em tinta carmesim",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Intimação em tinta carmesim"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "66f844078dd1d434": {
+   "s": "Blue Wall of Silence Breaks",
+   "loc": [
+    "src/cult/ordeals/profane/LawfareConst.hx"
+   ],
+   "where": "LawfareConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "Muro azul de silêncio se rompe",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Muro azul de silêncio se rompe"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a44f33e0baed9077": {
+   "s": "Testimony of Marbled Flesh",
+   "loc": [
+    "src/cult/ordeals/profane/LawfareConst.hx"
+   ],
+   "where": "LawfareConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "Testemunho de carne marmorizada",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Testemunho de carne marmorizada"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b28631f533e73d7a": {
+   "s": "Metamorphosis, Phase II is now possible.",
+   "loc": [
+    "src/cult/ordeals/MetamorphosisPhaseI.hx"
+   ],
+   "where": "MetamorphosisPhaseI.complete",
+   "field": "logsg",
+   "kind": "T",
+   "t": "A Metamorfose, Fase II, agora é possível.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "A Metamorfose, Fase II, agora é possível."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "32fc20fe45e81d1b": {
+   "s": "Spending enough time using the same host will result in raising affinity with it. When you reach high enough affinity, you will open the possibility of conversation and acquiring host consent. Eventually the affinity will reach maximum and you will receive a message about it. The host name will have a green icon of two interlocking rings after it in the HUD in case of the maximum affinity. On normal and hard conversation difficulty, leaving a host with full affinity will result in the parasite losing some maximum energy (1 or 2). That reduction is small enough. However, if such host dies while the parasite is on it, for any reason, the loss will be much higher (5). Feeding the host to the ovum is the one exception: it costs no maximum energy. Therefore if you intend to lose the host, leave it before it dies. On easy conversation difficulty there is no loss at all. Note also, that hosts that have both full affinity and consent do not get alerted when they see the parasite. In fact, you can quickly hop onto such a host again after leaving them.",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "Passar tempo suficiente usando o mesmo hospedeiro aumenta a afinidade com ele. Quando a afinidade for alta o bastante, você abre a possibilidade de conversa e de obter o consentimento do hospedeiro. Com o tempo, a afinidade chega ao máximo e você recebe uma mensagem sobre isso. Com afinidade máxima, o nome do hospedeiro aparece no HUD seguido de um ícone verde de dois anéis entrelaçados. Nas dificuldades de conversa normal e difícil, deixar um hospedeiro com afinidade máxima faz o parasita perder um pouco de energia máxima (1 ou 2). Essa redução é pequena. Porém, se esse hospedeiro morrer enquanto o parasita estiver nele, por qualquer motivo, a perda é muito maior (5). Alimentar o ovum com o hospedeiro é a única exceção: não custa energia máxima. Portanto, se pretende perder o hospedeiro, deixe-o antes que ele morra. Na dificuldade de conversa fácil não há perda alguma. Note também que hospedeiros com afinidade máxima e consentimento não ficam em alerta ao ver o parasita. Na verdade, você pode voltar rapidamente a um desses hospedeiros depois de deixá-lo.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Passar tempo suficiente usando o mesmo hospedeiro aumenta a afinidade com ele. Quando a afinidade for alta o bastante, você abre a possibilidade de conversa e de obter o consentimento do hospedeiro. Com o tempo, a afinidade chega ao máximo e você recebe uma mensagem sobre isso. Com afinidade máxima, o nome do hospedeiro aparece no HUD seguido de um ícone verde de dois anéis entrelaçados. Nas dificuldades de conversa normal e difícil, deixar um hospedeiro com afinidade máxima faz o parasita perder um pouco de energia máxima (1 ou 2). Essa redução é pequena. Porém, se esse hospedeiro morrer enquanto o parasita estiver nele, por qualquer motivo, a perda é muito maior (5). Alimentar o ovum com o hospedeiro é a única exceção: não custa energia máxima. Portanto, se pretende perder o hospedeiro, deixe-o antes que ele morra. Na dificuldade de conversa fácil não há perda alguma. Note também que hospedeiros com afinidade máxima e consentimento não ficam em alerta ao ver o parasita. Na verdade, você pode voltar rapidamente a um desses hospedeiros depois de deixá-lo."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b80afb9e60e4a9c6": {
+   "s": "Once you attach the parasite to the potential host, you will need to subdue them struggling before invading. This is done through the repeated use of \"Harden Grip\" action that takes time and parasite energy. Normally you need to have the grip at full 100 before invading but if your energy is low enough, another action opens up that is called \"Early Invasion\". This makes the parasite take a risky attempt with the host not fully subdued. In the case of failure the parasite will take damage. Actually, the parasite will take damage even in the case of success but less so.",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "Depois de prender o parasita a um potencial hospedeiro, você precisa vencer a resistência dele antes de invadir. Isso é feito com o uso repetido da ação “Firmar controle”, que consome tempo e energia do parasita. Normalmente, o controle precisa estar no máximo, 100, antes da invasão, mas, se sua energia estiver baixa o suficiente, surge outra ação, chamada “Invasão precoce”. Com ela, o parasita faz uma tentativa arriscada com o hospedeiro ainda não totalmente dominado. Em caso de falha, o parasita sofre dano. Na verdade, o parasita sofre dano mesmo em caso de sucesso, só que menor.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Depois de prender o parasita a um potencial hospedeiro, você precisa vencer a resistência dele antes de invadir. Isso é feito com o uso repetido da ação “Reforçar controle”, que consome tempo e energia do parasita. Normalmente, o controle precisa estar no máximo, 100, antes da invasão, mas, se sua energia estiver baixa o suficiente, surge outra ação, chamada “Invasão precoce”. Com ela, o parasita faz uma tentativa arriscada com o hospedeiro ainda não totalmente dominado. Em caso de falha, o parasita sofre dano. Na verdade, o parasita sofre dano mesmo em caso de sucesso, só que menor."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "“Reforçar controle” and “Invasão precoce” must match the translated action labels for \"Harden Grip\" and \"Early Invasion\" elsewhere in the game; check them against the action strings."
+  },
+  "d0ab0fb638c48ecb": {
+   "s": "<p>Having high affinity with the host opens up the conversation action. The main purpose of the conversation is to gain host consent. Maximum consent is marked with a green &#127282; icon in the HUD near the host name and makes significant changes to the gameplay. Firstly, the agreeable host uses way less energy to do some actions (and movement in region mode). Secondly, passive energy loss in area mode is reduced to zero, which essentially means that movement becomes free. Thirdly, the host control grows by itself every turn for agreeable hosts. Fourthly, an agreeable host restores energy in a habitat with free biomineral energy, just like an assimilated one. Lastly, and most importantly, the host consent gives the parasite an ability to converse with humans using the mouth of the host. The second purpose of the consent is to open up secondary actions. Those include questioning for gathering clues, requesting items, consulting for learning skills, area alert de-escalation for police officers and subversion for the group members to raise the team distance (if you're bold enough to talk to them). Note that group members always have knowledge about some timeline event. Moreover, police officers will always have clues about the event if this area is an event location.</p>\n\n<p>The conversation uses four skills: psychology, and three skills from the manipulation group: coaxing, coercion and deception. Each of the manipulative actions requires a successful roll to be used properly. Psychology is used to roll for Analyze action. This action will report a textual description of the interlocutor state giving hints on how to progress. Each NPC has a basic need and a character aspect. The need changes which actions are treated as positive or negative for gaining consent. The aspect makes further changes into the basic conversation routine.</p>\n\n<p>Every conversation turn the list of actions is re-rolled. Each of the actions bound to the coaxing and deception skills usually increase or lower consent depending on the interlocutor need. For coaxing these are Assure, Discuss and Encourage actions. For deception skill the list is Distort, Flatter and Lie. There are four more actions in the coercion skill: Threaten, Scare, Shock and Provoke. The first three do mostly the same thing if successful, they shake the interlocutor out of balance and act as a multiplier for the next manipulative action, whether the result was positive or negative. The remaining coercion action, Provoke, acts to reduce the conversation fatigue.</p>\n\n<p>Some of the actions (especially the coercive ones) risk making the interlocutor emotional. In this case, some manipulative actions can be used to calm them down. If that does not happen, the emotion will become stronger and eventually result in a negative conversation outcome. Emotional behavior almost always depends on character aspects.</p>\n\n<p>You cannot move or save during the conversation and it will be interrupted if something happens nearby putting it on a timeout. Reaching maximum fatigue will do the same thing. Note that during the conversation the AI is alerted using the same rules as before. However, positive and negative manipulative actions will respectively lower or raise the alertness of the interlocutor allowing them not to become alerted in case of successful conversation. The most important bit of knowledge is saved for last: during the conversation the parasite energy is always used instead of the host energy. That means that you can die during the conversation in the worst-case scenario. Have fun!</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "<p>Ter alta afinidade com o hospedeiro libera a ação de conversa. O objetivo principal da conversa é obter o consentimento do hospedeiro. O consentimento máximo é indicado por um ícone verde &#127282; no HUD, perto do nome do hospedeiro, e muda bastante a jogabilidade. Primeiro, o hospedeiro cooperativo gasta muito menos energia em algumas ações (e no deslocamento no modo região). Segundo, a perda passiva de energia no modo área cai a zero, o que basicamente torna o movimento gratuito. Terceiro, o controle sobre hospedeiros cooperativos cresce sozinho a cada turno. Quarto, um hospedeiro cooperativo recupera energia em um habitat com energia biomineral livre, assim como um hospedeiro assimilado. Por fim, e mais importante, o consentimento dá ao parasita a capacidade de conversar com humanos usando a boca do hospedeiro. O segundo objetivo do consentimento é liberar ações secundárias. Entre elas estão interrogar para obter pistas, pedir itens, consultar para aprender habilidades, reduzir o alerta da área (com policiais) e subverter membros do Grupo para aumentar a distância da equipe (se você tiver coragem de falar com eles). Observe que membros do Grupo sempre sabem algo sobre algum evento da linha do tempo. Além disso, policiais sempre terão pistas sobre o evento se a área for local de um evento.</p>\n\n<p>A conversa usa quatro habilidades: psicologia e três habilidades do grupo de manipulação: persuasão, coerção e enganação. Cada ação de manipulação exige um teste bem-sucedido para funcionar como deve. A psicologia é usada no teste da ação Analisar. Essa ação descreve em texto o estado do interlocutor, dando dicas de como avançar. Cada NPC tem uma necessidade básica e um aspecto de caráter. A necessidade determina quais ações contam como positivas ou negativas para obter o consentimento. O aspecto altera ainda mais a rotina básica da conversa.</p>\n\n<p>A cada turno da conversa, a lista de ações é sorteada de novo. As ações ligadas às habilidades de persuasão e enganação geralmente aumentam ou diminuem o consentimento, conforme a necessidade do interlocutor. Na persuasão, são as ações Tranquilizar, Debater e Encorajar. Na enganação, a lista é Distorcer, Bajular e Mentir. A habilidade de coerção tem mais quatro ações. Três delas, Ameaçar, Assustar e Chocar, fazem basicamente a mesma coisa quando bem-sucedidas: tiram o interlocutor do equilíbrio e funcionam como multiplicador da próxima ação de manipulação, seja o resultado positivo ou negativo. A ação de coerção restante, Provocar, serve para reduzir a fadiga da conversa.</p>\n\n<p>Algumas ações (sobretudo as coercitivas) correm o risco de deixar o interlocutor emotivo. Nesse caso, algumas ações de manipulação podem ser usadas para acalmá-lo. Se isso não acontecer, a emoção ficará mais forte e acabará levando a um resultado negativo na conversa. O comportamento das emoções quase sempre depende dos aspectos de caráter.</p>\n\n<p>Não é possível se mover nem salvar durante a conversa, e ela será interrompida e ficará indisponível por um tempo se algo acontecer por perto. Atingir a fadiga máxima tem o mesmo efeito. Observe que, durante a conversa, a IA fica alerta segundo as mesmas regras de antes. No entanto, ações de manipulação positivas e negativas diminuem ou aumentam, respectivamente, o alerta do interlocutor, o que permite que ele não fique alerta se a conversa for bem-sucedida. O conhecimento mais importante fica para o fim: durante a conversa, a energia gasta é sempre a do parasita, e não a do hospedeiro. Ou seja, no pior cenário, você pode morrer durante a conversa. Divirta-se!</p>",
+   "status": "reviewed",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Ter alta afinidade com o hospedeiro libera a ação de conversa. O objetivo principal da conversa é obter o consentimento do hospedeiro. O consentimento máximo é indicado por um ícone verde &#127282; no HUD, perto do nome do hospedeiro, e muda bastante a jogabilidade. Primeiro, o hospedeiro que concorda gasta muito menos energia em algumas ações (e no deslocamento no modo região). Segundo, a perda passiva de energia no modo área cai a zero, o que basicamente torna o movimento gratuito. Terceiro, o controle sobre hospedeiros que concordam cresce sozinho a cada turno. Quarto, um hospedeiro que concorda recupera energia em um habitat com energia biomineral livre, assim como um hospedeiro assimilado. Por fim, e mais importante, o consentimento dá ao parasita a capacidade de conversar com humanos usando a boca do hospedeiro. O segundo objetivo do consentimento é liberar ações secundárias. Entre elas estão interrogar para obter pistas, pedir itens, consultar para aprender habilidades, reduzir o alerta da área (com policiais) e subverter membros do Grupo para aumentar a distância da equipe (se você tiver coragem de falar com eles). Observe que membros do Grupo sempre sabem algo sobre algum evento da linha do tempo. Além disso, policiais sempre terão pistas sobre o evento se a área for local de um evento.</p>\n\n<p>A conversa usa quatro habilidades: psicologia e três habilidades do grupo de manipulação: persuasão, coerção e enganação. Cada ação de manipulação exige um teste bem-sucedido para funcionar como deve. A psicologia é usada no teste da ação Analisar. Essa ação descreve em texto o estado do interlocutor, dando dicas de como avançar. Cada NPC tem uma necessidade básica e um aspecto de caráter. A necessidade determina quais ações contam como positivas ou negativas para obter o consentimento. O aspecto altera ainda mais a rotina básica da conversa.</p>\n\n<p>A cada turno da conversa, a lista de ações é sorteada de novo. As ações ligadas às habilidades de persuasão e enganação geralmente aumentam ou diminuem o consentimento, conforme a necessidade do interlocutor. Na persuasão, são as ações Tranquilizar, Discutir e Encorajar. Na enganação, a lista é Distorcer, Bajular e Mentir. A habilidade de coerção tem mais quatro ações. Três delas, Ameaçar, Assustar e Chocar, fazem basicamente a mesma coisa quando bem-sucedidas: tiram o interlocutor do equilíbrio e funcionam como multiplicador da próxima ação de manipulação, seja o resultado positivo ou negativo. A ação de coerção restante, Provocar, serve para reduzir a fadiga da conversa.</p>\n\n<p>Algumas ações (sobretudo as coercitivas) correm o risco de deixar o interlocutor emotivo. Nesse caso, algumas ações de manipulação podem ser usadas para acalmá-lo. Se isso não acontecer, a emoção ficará mais forte e acabará levando a um resultado negativo na conversa. O comportamento das emoções quase sempre depende dos aspectos de caráter.</p>\n\n<p>Não é possível se mover nem salvar durante a conversa, e ela será interrompida e ficará indisponível por um tempo se algo acontecer por perto. Atingir a fadiga máxima tem o mesmo efeito. Observe que, durante a conversa, a IA fica alerta segundo as mesmas regras de antes. No entanto, ações de manipulação positivas e negativas diminuem ou aumentam, respectivamente, o alerta do interlocutor, o que permite que ele não fique alerta se a conversa for bem-sucedida. O conhecimento mais importante fica para o fim: durante a conversa, a energia gasta é sempre a do parasita, e não a do hospedeiro. Ou seja, no pior cenário, você pode morrer durante a conversa. Divirta-se!</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "704ec6737511e6e4": {
+   "s": "When the parasite is running around without a host, the information window is shortened to display the common information and its stats. The first line has the following information: turns passed since game start, current sub-turn number in square brackets (1 or 2 since parasite is always twice as fast as the NPCs), and x, y position in the area or region, depending on the current mode. The next line in the region mode shows the name of the area. After the separator the parasite stats begin: energy line, which shows the current and max energy and energy spend/increase per turn in square brackets. The next line shows the current and maximum parasite health. When the parasite is attached to a host but has not yet invaded it, the next line shows the current and maximum grip values. Once you know about the Group, its mark (a triangle over a bar) sits on top of the information window. Hover over it to see the Group information. Its color tells how close the Group team is, and a red TEAM IS VERY CLOSE! warning appears in the window when the team is almost on you.",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "Quando o parasita está andando por aí sem hospedeiro, a janela de informações é reduzida para exibir as informações comuns e as estatísticas dele. A primeira linha traz as seguintes informações: turnos passados desde o início do jogo, número do subturno atual entre colchetes (1 ou 2, já que o parasita é sempre duas vezes mais rápido que os NPCs) e a posição x, y na área ou na região, dependendo do modo atual. No modo de região, a linha seguinte mostra o nome da área. Após o separador começam as estatísticas do parasita: a linha de energia, que mostra a energia atual e máxima e, entre colchetes, o gasto ou aumento de energia por turno. A linha seguinte mostra a saúde atual e máxima do parasita. Quando o parasita está preso a um hospedeiro mas ainda não o invadiu, a linha seguinte mostra os valores atual e máximo de controle. Depois que você descobre o Grupo, a marca dele (um triângulo sobre uma barra) fica no topo da janela de informações. Passe o mouse sobre ela para ver as informações do Grupo. A cor indica o quão perto a equipe do Grupo está, e um aviso vermelho A EQUIPE ESTÁ MUITO PERTO! aparece na janela quando a equipe está quase em cima de você.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Quando o parasita está andando por aí sem hospedeiro, a janela de informações é reduzida para exibir as informações comuns e as estatísticas dele. A primeira linha traz as seguintes informações: turnos passados desde o início do jogo, número do subturno atual entre colchetes (1 ou 2, já que o parasita é sempre duas vezes mais rápido que os NPCs) e a posição x, y na área ou na região, dependendo do modo atual. No modo de região, a linha seguinte mostra o nome da área. Após o separador começam as estatísticas do parasita: a linha de energia, que mostra a energia atual e máxima e, entre colchetes, o gasto ou aumento de energia por turno. A linha seguinte mostra a saúde atual e máxima do parasita. Quando o parasita está preso a um hospedeiro mas ainda não o invadiu, a linha seguinte mostra os valores atual e máximo de controle. Depois que você descobre o Grupo, a marca dele (um triângulo sobre uma barra) fica no topo da janela de informações. Passe o mouse sobre ela para ver as informações do Grupo. A cor indica o quão perto a equipe do Grupo está, e um aviso vermelho A EQUIPE ESTÁ MUITO PERTO! aparece na janela quando a equipe está quase em cima de você."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "“TEAM IS VERY CLOSE!” is the text of an in-game warning. I translated it as A EQUIPE ESTÁ MUITO PERTO!, which assumes the HUD string gets the same translation. Check it against the HUD batch."
+  },
+  "a3e0a0c70312792f": {
+   "s": "A UFO was spotted by civilian witnesses.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "Um OVNI foi avistado por testemunhas civis.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Um OVNI foi avistado por testemunhas civis."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a2752cba8e7ddd57": {
+   "s": "Media has published some reports about a UFO sighting.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "A mídia publicou algumas reportagens sobre o avistamento de um OVNI.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "A mídia publicou algumas reportagens sobre o avistamento de um OVNI."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "f2ac6b529143fa89": {
+   "s": "Ufologists have recorded information about the UFO sighting.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "Ufólogos registraram as informações sobre o avistamento de um OVNI.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Ufólogos registraram as informações sobre o avistamento de um OVNI."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d823e57de44e5522": {
+   "s": "The pilot is on psychological evaluation and extended leave.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "O piloto está em avaliação psicológica e em licença prolongada.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "O piloto está em avaliação psicológica e em licença prolongada."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"psychic evaluation\" is most likely a slip for psychiatric/psychological, so I used \"avaliação psicológica\"."
+  },
+  "c95f1755aa066117": {
+   "s": "The pilot did not manage to shoot the UFO down but it was tracked by a second plane until it landed.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "O piloto não conseguiu abater o OVNI, mas ele foi rastreado por um segundo avião até pousar.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "O piloto não conseguiu abater o OVNI, mas ele foi rastreado por um segundo avião até pousar."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "61b894d116da7393": {
+   "s": "A strange metallic alloy that forms the outer layer of %shipCode% is unknown to science.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "A estranha liga metálica que forma a camada externa de %shipCode% é desconhecida pela ciência.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "A estranha liga metálica que forma a camada externa de %shipCode% é desconhecida pela ciência."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a0dc13002fc25f8f": {
+   "s": "The captured organism has received a special code: %alienCode%.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "O organismo capturado recebeu um código especial: %alienCode%.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "O organismo capturado recebeu um código especial: %alienCode%."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "9f92d50b9755f47d": {
+   "s": "During the transportation of %parasiteCode% to %facility3% the containment protocol was breached and the specimen has managed to escape.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "Durante o transporte de %parasiteCode% para %facility3%, o protocolo de contenção foi violado e o espécime conseguiu escapar.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Durante o transporte de %parasiteCode% para %facility3%, o protocolo de contenção foi violado e o espécime conseguiu escapar."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "02c617c5254dedf7": {
+   "s": "The current location of the %parasiteCode% specimen is unknown, project %projectCode% is on hold until retrieval.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "A localização atual do espécime %parasiteCode% é desconhecida; o projeto %projectCode% está suspenso até a recuperação.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "A localização atual do espécime %parasiteCode% é desconhecida; o projeto %projectCode% está suspenso até a recuperação."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b7f345d987f68cb7": {
+   "s": "Spending some time on the computer you remember what your initial goal on this planet was. You have a mission. You need to complete it.",
+   "loc": [
+    "src/scenario/GoalsAlienCrashLanding.hx"
+   ],
+   "where": "GoalsAlienCrashLanding.map",
+   "field": "messageComplete",
+   "kind": "T",
+   "t": "Após algum tempo no computador, você se lembra de seu objetivo inicial neste planeta. Você tem uma missão. Precisa concluí-la.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Após algum tempo no computador, você se lembra de seu objetivo inicial neste planeta. Você tem uma missão. Precisa concluí-la."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "920501a09a6cafd0": {
+   "s": "They use devices like these to communicate. I can force the hosts to drop them and deny them that.",
+   "loc": [
+    "src/const/Goals.hx"
+   ],
+   "where": "Goals.map",
+   "field": "messageComplete",
+   "kind": "T",
+   "t": "Eles usam aparelhos como estes para se comunicar. Posso forçar os hospedeiros a largá-los e impedir isso.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Eles usam aparelhos como estes para se comunicar. Posso forçar os hospedeiros a largá-los e impedir isso."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "724eb769461cd101": {
+   "s": "Aide found in an alley behind the Capitol. The bill dies with him, unsigned, unstained.",
+   "loc": [
+    "src/cult/ordeals/profane/PoliticalConst.hx"
+   ],
+   "where": "PoliticalConst.new",
+   "field": "success",
+   "kind": "T",
+   "t": "Assessor encontrado num beco atrás do Capitólio. O projeto morre com ele, sem assinatura, sem mancha.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Assessor encontrado num beco atrás do Capitólio. O projeto morre com ele, sem assinatura, sem mancha."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "03e79bed21e9e890": {
+   "s": "{ai:The} holds the {trait} trait close, sworn to the hidden litany.",
+   "loc": [
+    "src/cult/events/upgrade/BackchannelLitany.hx"
+   ],
+   "where": "BackchannelLitany.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} guarda o traço {trait} junto a si, {ai, select, f{jurada} other{jurado}} à litania oculta.",
+   "status": "reviewed",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} guarda {trait} junto a si, {ai, select, f{jurada} other{jurado}} à litania oculta."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d278d3f9d75ebffa": {
+   "s": "{ai:The} feels the {trait} trait sear into the hidden board-node.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} sente o traço {trait} se gravar a fogo no nó oculto da mesa.",
+   "status": "reviewed",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} sente {trait} se gravar a fogo no nó-conselho oculto."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "750ec8bd994a76af": {
+   "s": "{ai:The} records the upgrade with the {trait} trait stitched beneath the skin.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisSpeculumFeed.hx"
+   ],
+   "where": "CarnisSpeculumFeed.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} registra a promoção enquanto pontos fixam o traço {trait} sob a pele.",
+   "status": "reviewed",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} registra a promoção enquanto pontos fixam {trait} sob a pele."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "bfcc2db120dbc344": {
+   "s": "{ai:The} feels the {trait} trait sear along the clandestine charter.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx",
+    "src/cult/events/upgrade/EffigyArbitrament.hx"
+   ],
+   "where": "CarnisBoard.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} sente o traço {trait} queimar ao longo do estatuto clandestino.",
+   "status": "reviewed",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} sente {trait} queimar ao longo do estatuto clandestino."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "82797612a4dc4e3e": {
+   "s": "{ai:The} internalizes the {trait} trait as the tissue briefs settle.",
+   "loc": [
+    "src/cult/events/upgrade/FleshTissueBrief.hx"
+   ],
+   "where": "FleshTissueBrief.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} internaliza o traço {trait} enquanto as petições de tecido se assentam.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} internaliza o traço {trait} enquanto as petições de tecido se assentam."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "04568347be85bde1": {
+   "s": "{ai:The} records the {trait} trait into the hidden ledger vows.",
+   "loc": [
+    "src/cult/events/upgrade/HushLedgerConvocation.hx"
+   ],
+   "where": "HushLedgerConvocation.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} registra o traço {trait} nos votos ocultos do livro-razão.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} registra o traço {trait} nos votos ocultos do livro-razão."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "1fe4ac31c3b21b32": {
+   "s": "{ai:The} lets the {trait} trait echo across future clandestine sermons.",
+   "loc": [
+    "src/cult/events/upgrade/InaudiblePremiere.hx"
+   ],
+   "where": "InaudiblePremiere.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} deixa o traço {trait} ecoar por futuros sermões clandestinos.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} deixa o traço {trait} ecoar por futuros sermões clandestinos."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "38d71be67a83afc1": {
+   "s": "{ai:The} lets the {trait} trait echo inside the upgraded voice.",
+   "loc": [
+    "src/cult/events/upgrade/LinguaMareTelecast.hx"
+   ],
+   "where": "LinguaMareTelecast.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} deixa o traço {trait} ecoar dentro da voz aprimorada.",
+   "status": "reviewed",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} deixa {trait} ecoar dentro da voz aprimorada."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3f88d01dfe4da51f": {
+   "s": "{ai:The} internalizes the {trait} trait as the rite anchors their new tier.",
+   "loc": [
+    "src/cult/events/upgrade/MassaLiturgiaStream.hx"
+   ],
+   "where": "MassaLiturgiaStream.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} internaliza o traço {trait} enquanto o rito ancora seu novo grau.",
+   "status": "reviewed",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} internaliza {trait} enquanto o rito ancora seu novo grau."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "f1b0450665303d7d": {
+   "s": "{ai:The} internalizes the {trait} trait as the os nativitas chamber seals.",
+   "loc": [
+    "src/cult/events/upgrade/OsNativitasHearing.hx"
+   ],
+   "where": "OsNativitasHearing.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} internaliza o traço {trait} enquanto a câmara Os Nativitas se fecha.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} internaliza o traço {trait} enquanto a câmara Os Nativitas se fecha."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "1a71449a49adcac9": {
+   "s": "{ai:The} memorizes the {trait} trait as the sealed docket cools around them.",
+   "loc": [
+    "src/cult/events/upgrade/SealedDocketVigil.hx"
+   ],
+   "where": "SealedDocketVigil.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} memoriza o traço {trait} enquanto o processo selado esfria ao redor {ai, select, f{dela} other{dele}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} memoriza o traço {trait} enquanto o processo selado esfria ao redor {ai, select, f{dela} other{dele}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "c1c434e2c63fd903": {
+   "s": "{ai:The} signs the vow and absorbs the {trait} trait into the mission brief.",
+   "loc": [
+    "src/cult/events/upgrade/SleeperCourierBrief.hx"
+   ],
+   "where": "SleeperCourierBrief.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} assina o voto e absorve o traço {trait} na instrução da missão.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} assina o voto e absorve o traço {trait} na instrução da missão."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6ed187cb9066dc71": {
+   "s": "{ai:The} holds the {trait} trait close, sworn to the hidden proxy.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx",
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "where": "StakeholderFlesh.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} guarda o traço {trait} junto a si, sob juramento ao procurador oculto.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} guarda o traço {trait} junto a si, {ai, select, f{jurada} other{jurado}} ao procurador oculto."
+    },
+    {
+     "pass": 2,
+     "t": "{ai:Def} guarda o traço {trait} junto a si, sob juramento ao procurador oculto."
+    }
+   ],
+   "doubt": "« jurado ao procurador » copied the English \"sworn to\" and reads unnaturally. « sob juramento ao » keeps the meaning and no longer needs gender agreement."
+  },
+  "6b4bc1a25d0a7bc6": {
+   "s": "{ai:The} embraces the {trait} trait threading along {ai, select, m{his} f{her} other{its}} upgraded nerves.",
+   "loc": [
+    "src/cult/events/upgrade/UterusSusurroDrill.hx"
+   ],
+   "where": "UterusSusurroDrill.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} abraça o traço {trait}, que se entrelaça pelos nervos aprimorados {ai, select, m{dele} f{dela} other{dele}}.",
+   "status": "reviewed",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} abraça {trait}, que se entrelaça pelos nervos aprimorados {ai, select, m{dele} f{dela} other{dele}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "8cfd5a89b7919997": {
+   "s": "{ai:The} records the {trait} trait as the vein precedent hardens in memory.",
+   "loc": [
+    "src/cult/events/upgrade/VeinPrecedentRitual.hx"
+   ],
+   "where": "VeinPrecedentRitual.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} registra o traço {trait} enquanto o precedente venoso se solidifica na memória.",
+   "status": "reviewed",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} registra {trait} enquanto o precedente venoso se solidifica na memória."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "bf3535f65bac4acf": {
+   "s": "{ai:The} feels the {trait} trait thread through the upgraded sinew.",
+   "loc": [
+    "src/cult/events/upgrade/VenaArcanumWake.hx"
+   ],
+   "where": "VenaArcanumWake.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} sente o traço {trait} se entrelaçar pelos tendões aprimorados.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} sente o traço {trait} se entrelaçar pelos tendões aprimorados."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "822ce228cc27b9db": {
+   "s": "Habitats are not permanent. Once the active team for the Group gets onto your trail, they can find one of your habitats and put an ambush there. If it happens that you are inside, they might literally fall on top of your head. While it is possible to dispose of the attacking team members, this is not a certainty in any case. If you succeed, the habitat is spared; otherwise it is destroyed. The destruction of the habitat is a highly painful process for the parasite. The most damaging result is that the maximum amount of energy for the parasite will be reduced permanently. The lowest possible amount varies according to the difficulty setting.",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "Os habitats não são permanentes. Quando a equipe ativa do Grupo segue seu rastro, ela pode encontrar um dos seus habitats e montar uma emboscada lá. Se você estiver dentro, os agentes podem literalmente cair em cima da sua cabeça. Embora seja possível se livrar dos membros da equipe atacante, isso nunca é garantido. Se você vencer, o habitat é poupado; caso contrário, é destruído. A destruição do habitat é um processo extremamente doloroso para o parasita. A consequência mais grave é a redução permanente da energia máxima do parasita. O valor mínimo possível varia conforme o nível de dificuldade.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Os habitats não são permanentes. Quando a equipe ativa do Grupo segue seu rastro, ela pode encontrar um dos seus habitats e montar uma emboscada lá. Se você estiver dentro, os agentes podem literalmente cair em cima da sua cabeça. Embora seja possível se livrar dos membros da equipe atacante, isso nunca é garantido. Se você vencer, o habitat é poupado; caso contrário, é destruído. A destruição do habitat é um processo extremamente doloroso para o parasita. A consequência mais grave é a redução permanente da energia máxima do parasita. O valor mínimo possível varia conforme o nível de dificuldade."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The source ends with a trailing space. I kept it."
+  },
+  "bd39ac1241d69396": {
+   "s": "Medium amount of emitters with increased range and shorter time between emissions",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "kind": "T",
+   "t": "Quantidade média de emissores com alcance ampliado e menor intervalo entre emissões",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Quantidade média de emissores com alcance ampliado e menor intervalo entre emissões"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d179019d2e549803": {
+   "s": "<i>This action requires intense concentration and time</i>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "name",
+   "kind": "T",
+   "t": "<i>Esta ação exige concentração intensa e tempo</i>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<i>Esta ação exige concentração intensa e tempo</i>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "49a8d570d58c14f4": {
+   "s": "The grafted clause weakens the will of {ai:the}, spawning the weak-willed flaw.",
+   "loc": [
+    "src/cult/events/upgrade/BillSuture.hx"
+   ],
+   "where": "BillSuture.choice2",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "A cláusula enxertada enfraquece a vontade {ai:de} e gera o defeito da vontade fraca.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "A cláusula enxertada enfraquece a vontade {ai:de} e gera o defeito da vontade fraca."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "4982c41261e73fac": {
+   "s": "The whip snaps the weak-willed flaw into the spine of {ai:the}.",
+   "loc": [
+    "src/cult/events/upgrade/CaucusSine.hx"
+   ],
+   "where": "CaucusSine.choice1",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "O chicote estala e crava o defeito da vontade fraca na coluna {ai:de}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "O chicote estala e crava o defeito da vontade fraca na coluna {ai:de}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "« whip » probably plays on the party whip of a caucus. Kept the literal « chicote », since Portuguese has no matching pun."
+  },
+  "c448ad403b170141": {
+   "s": "The bind buckles the weak-willed flaw into the flesh of {ai:the}.",
+   "loc": [
+    "src/cult/events/upgrade/CommitteeFlesh.hx"
+   ],
+   "where": "CommitteeFlesh.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "A amarra afivela o defeito da vontade fraca na carne {ai:de}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "A amarra afivela o defeito da vontade fraca na carne {ai:de}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "0610ee23ea69cc98": {
+   "s": "The vein ledger consumes the mind of {ai:the}, spawning voracious accounts.",
+   "loc": [
+    "src/cult/events/upgrade/FundGraft.hx"
+   ],
+   "where": "FundGraft.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "O livro-razão venoso consome a mente {ai:de} e gera contas vorazes.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "O livro-razão venoso consome a mente {ai:de} e gera contas vorazes."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "« voracious accounts » may be a trait or flaw name. Translated literally as « contas vorazes »."
+  },
+  "c1332ccbc3b8fea4": {
+   "s": "The graft overload gives {ai:the} the dumb flaw.",
+   "loc": [
+    "src/cult/events/upgrade/PolicyGraft.hx"
+   ],
+   "where": "PolicyGraft.choice2",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "A sobrecarga do enxerto dá {ai:a} o defeito da estupidez.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "A sobrecarga do enxerto dá {ai:a} o defeito da estupidez."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a3e48332f9209f05": {
+   "s": "Rain-battered med hangar sits sealed behind blackout screens as the newly sworn squad leader sinks into a Uterus Susurro pod. Chaplain-engineers whisper fetal psalms through scrub masks while biotech interns braid fiber umbilicals along the spine. Only trusted handlers monitor the bio telemetry.",
+   "loc": [
+    "src/cult/events/upgrade/UterusSusurroDrill.hx"
+   ],
+   "where": "UterusSusurroDrill.create",
+   "field": "text",
+   "kind": "T",
+   "t": "Num hangar médico castigado pela chuva, lacrado atrás de telas de blecaute, o líder de esquadrão recém-juramentado afunda numa cápsula Uterus Susurro. Capelães-engenheiros sussurram salmos fetais através de máscaras cirúrgicas enquanto estagiários de biotecnologia trançam cordões umbilicais de fibra ao longo da coluna. Apenas encarregados de confiança monitoram a telemetria biológica.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Num hangar médico castigado pela chuva, lacrado atrás de telas de blecaute, o líder de esquadrão recém-juramentado afunda numa cápsula Uterus Susurro. Capelães-engenheiros sussurram salmos fetais através de máscaras cirúrgicas enquanto estagiários de biotecnologia trançam cordões umbilicais de fibra ao longo da coluna. Apenas encarregados de confiança monitoram a telemetria biológica."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The squad leader's gender is unknown, so I used the masculine « o líder de esquadrão recém-juramentado »."
+  },
+  "2c8520fd6ae25aa8": {
+   "s": "Etch neural scripture across the vertebrae to lock the new rank.",
+   "loc": [
+    "src/cult/events/upgrade/UterusSusurroDrill.hx"
+   ],
+   "where": "UterusSusurroDrill.create",
+   "field": "text",
+   "kind": "T",
+   "t": "Grave escrituras neurais ao longo das vértebras para selar a nova patente.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Grave escrituras neurais ao longo das vértebras para selar a nova patente."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "Read as a choice button and written as an imperative in the « você » form (« Grave »)."
+  },
+  "507ff8775ef8125d": {
+   "s": "The tally pressure gives {ai:the} the weak-willed flaw.",
+   "loc": [
+    "src/cult/events/upgrade/VoteVein.hx"
+   ],
+   "where": "VoteVein.choice2",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "A pressão da contagem dá {ai:a} o defeito da vontade fraca.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "A pressão da contagem dá {ai:a} o defeito da vontade fraca."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 135,
-  "input": 1628727,
-  "output": 478654
+  "calls": 138,
+  "input": 1652884,
+  "output": 480937
  }
 }

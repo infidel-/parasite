@@ -101,7 +101,7 @@ class LinguaMareTelecast
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} lets {trait} echo inside the upgraded voice.', {
+        ai.log(T('{ai:The} lets the {trait} trait echo inside the upgraded voice.', {
           ai: ai,
           trait: granted.name,
         }));

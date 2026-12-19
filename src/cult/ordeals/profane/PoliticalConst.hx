@@ -108,7 +108,7 @@ class PoliticalConst extends OrdealConst
         {
           name: N("Veto in Viscera"),
           note: N("The senator drafts legislation against unlicensed medical practices. His pen threatens our surgeries, our sacraments."),
-          success: T("Aide found in an alley behind the capitol. The bill dies with him, unsigned, unstained."),
+          success: T("Aide found in an alley behind the Capitol. The bill dies with him, unsigned, unstained."),
           fail: T("Bill passes. Clinics raided. Surgical tools confiscated. The flesh work goes underground, starving."),
           mission: MISSION_KILL,
           target: {

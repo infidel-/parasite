@@ -225,7 +225,7 @@ class GunCabinet extends AreaObject
           return;
         }
       for (item in inventory)
-        game.log(T('You find {item} in {obj:the}.', {
+        game.log(T('You find {item:a} in {obj:the}.', {
           item: Loc.colored('inventory-item', item),
           obj: this,
         }));

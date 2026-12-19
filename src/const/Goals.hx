@@ -73,7 +73,7 @@ class Goals
       isStarting: true,
       name: '',
       note: '',
-      messageComplete: T("They use devices like these to communicate. I can force the hosts to drop them and deny that."),
+      messageComplete: T("They use devices like these to communicate. I can force the hosts to drop them and deny them that."),
     },
 
     GOAL_TUTORIAL_DEGRADE => {

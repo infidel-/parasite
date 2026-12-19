@@ -100,7 +100,7 @@ class InaudiblePremiere
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} lets {trait} echo across future clandestine sermons.', {
+        ai.log(T('{ai:The} lets the {trait} trait echo across future clandestine sermons.', {
           ai: ai,
           trait: granted.name,
         }));

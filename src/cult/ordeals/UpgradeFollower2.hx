@@ -36,7 +36,7 @@ class UpgradeFollower2 extends UpgradeFollower
   public override function init()
     {
       super.init();
-      name = N('Elevate the faithful II');
+      name = N('Elevate the Faithful II');
       type = ORDEAL_COMMUNAL;
       requiredMembers = 2;
       requiredMemberLevels = 1;
@@ -132,7 +132,7 @@ class UpgradeFollower2 extends UpgradeFollower
       actions.push({
         id: 'upgrade2',
         type: ACTION_CULT,
-        name: T('Elevate the faithful II') + priceHint(),
+        name: T('Elevate the Faithful II') + priceHint(),
         energy: 0,
         obj: { submenu: 'upgrade2' }
       });

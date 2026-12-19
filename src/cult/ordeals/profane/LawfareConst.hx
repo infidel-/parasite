@@ -49,7 +49,7 @@ class LawfareConst extends OrdealConst
           },
         },
         {
-          name: N("Subpoena in crimson ink"),
+          name: N("Subpoena in Crimson Ink"),
           note: N("Corporate archiver catalogs our digital footprints between whiskey sips. His flesh becomes the parchment for our next legal maneuver. Silence him before deposition."),
           success: T("Alley stench of iron and ozone. His credentials dissolve. Resignation typed on flayed skin."),
           fail: T("He vanishes into witness protection. Our attorneys find his signature on every restraining order. The hunt begins."),
@@ -63,7 +63,7 @@ class LawfareConst extends OrdealConst
           }
         },
         {
-          name: N("Blue wall of silence breaks"),
+          name: N("Blue Wall of Silence Breaks"),
           note: N("Detective cultivates informants among the faithful. Her ledger connects six disappearances to our abattoir. She patrols the night market district. End her investigation."),
           success: T("Alley narrows between precinct and pizzeria. Her badge melts in our crucible. Roll call smells of cooked pork and fear."),
           fail: T("She delivers her findings to IA. Internal affairs raids the safehouse. Our lawyers cannot suppress the body cam footage."),
@@ -77,7 +77,7 @@ class LawfareConst extends OrdealConst
           }
         },
         {
-          name: N("Testimony of marbled flesh"),
+          name: N("Testimony of Marbled Flesh"),
           note: N("Street solicitor services three councilmen in our pocket. She witnessed the archivist's work in the meat cellar. Her tongue flaps like a plaintiff's flag. Remove the witness."),
           success: T("Alley behind the motel. Her final client list bleeds into our ledger. The precinct buries another Jane Doe."),
           fail: T("She testifies before grand jury. Her description of our rites is too vivid. The political capital hemorrhages."),

@@ -68,7 +68,7 @@ class PolicyGraft
           var aiNeg = cult.getMemberByID(targetID);
           if (aiNeg != null &&
               aiNeg.addTrait(TRAIT_DUMB))
-            aiNeg.log(T('{ai:The} graft overload spawns dumb flaw.', { ai: aiNeg }));
+            aiNeg.log(T('The graft overload gives {ai:the} the dumb flaw.', { ai: aiNeg }));
           return;
         }
       var granted = addTrait(cult, targetID, 'mind', true);

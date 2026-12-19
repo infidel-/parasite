@@ -319,7 +319,7 @@ class GoalsAlienCrashLanding
       note: T('You need to enter the ship and activate the onboard computer.'),
       noteFunc: alienShipLocationFunc,
       messageComplete:
-        T('Spending some time on the computer you remember what was your initial goal on this planet. ' +
+        T('Spending some time on the computer you remember what your initial goal on this planet was. ' +
         'You have a mission. You need to complete it.'),
       onComplete: function (game, player) {
         var missionType = game.timeline.getStringVar('alienMissionType');

@@ -599,6 +599,11 @@
   "s": "chefe de gabinete",
   "fs": "chefe de gabinete"
  },
+ "chief of the general staff": {
+  "g": "m",
+  "s": "chefe do Estado-Maior",
+  "fs": "chefe do Estado-Maior"
+ },
  "chief operating officer": {
   "g": "m",
   "s": "diretor-executivo de operações",
@@ -3889,11 +3894,11 @@
  },
  "trade cost decrease": {
   "g": "f",
-  "s": "redução do custo de comércio"
+  "s": "redução do custo de troca"
  },
  "trade cost increase": {
   "g": "m",
-  "s": "aumento do custo de comércio"
+  "s": "aumento do custo de troca"
  },
  "trade silence": {
   "g": "m",
@@ -4138,10 +4143,5 @@
   "g": "m",
   "s": "pastor de jovens",
   "fs": "pastora de jovens"
- },
- "chief of the general staff": {
-  "g": "m",
-  "s": "chefe do Estado-Maior",
-  "fs": "chefe do Estado-Maior"
  }
 }

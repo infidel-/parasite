@@ -47,7 +47,7 @@ class RecruitFollower extends Ordeal
   public override function init()
     {
       super.init();
-      name = N('Seek the pure');
+      name = N('Seek the Pure');
       type = ORDEAL_COMMUNAL;
       requiredMembers = 1;
       requiredMemberLevels = 1;
@@ -133,7 +133,7 @@ class RecruitFollower extends Ordeal
       actions.push({
         id: 'recruit',
         type: ACTION_CULT,
-        name: T('Seek the pure') + priceHint(),
+        name: T('Seek the Pure') + priceHint(),
         energy: 0,
         obj: { submenu: 'recruit' }
       });

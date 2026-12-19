@@ -66,7 +66,7 @@ class LowerAlertness extends Ordeal
   public override function init()
     {
       super.init();
-      name = N('Placate the realm');
+      name = N('Placate the Realm');
       type = ORDEAL_COMMUNAL;
       requiredMembers = 2;
       requiredMemberLevels = 2;
@@ -112,7 +112,7 @@ class LowerAlertness extends Ordeal
       actions.push({
         id: 'lowerAlertness',
         type: ACTION_CULT,
-        name: T('Placate the realm') + priceHint(),
+        name: T('Placate the Realm') + priceHint(),
         energy: 0,
         obj: {}
       });

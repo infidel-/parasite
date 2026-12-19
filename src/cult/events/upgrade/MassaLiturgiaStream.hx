@@ -102,7 +102,7 @@ class MassaLiturgiaStream
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} internalizes {trait} as the rite anchors their new tier.', {
+        ai.log(T('{ai:The} internalizes the {trait} trait as the rite anchors their new tier.', {
           ai: ai,
           trait: granted.name,
         }));

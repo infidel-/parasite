@@ -98,7 +98,7 @@ class SealedDocketVigil
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} memorizes {trait} as the sealed docket cools around them.', {
+        ai.log(T('{ai:The} memorizes the {trait} trait as the sealed docket cools around them.', {
           ai: ai,
           trait: granted.name,
         }));

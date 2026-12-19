@@ -98,7 +98,7 @@ class VeinPrecedentRitual
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} records {trait} as the vein precedent hardens in memory.', {
+        ai.log(T('{ai:The} records the {trait} trait as the vein precedent hardens in memory.', {
           ai: ai,
           trait: granted.name,
         }));
