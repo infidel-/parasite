@@ -172,9 +172,9 @@ translation of the key.
 - Options offers only the allowed fonts. `Loc.shownFont` replaces a saved font the language can't
   render with the language default for the session; the saved choice is kept and returns in English.
   The default is the lang file's `font`/`fontTitle`, else Virtucorp/Cruiser2015. `fonts.py` writes
-  them only when the game default can't draw the language: the first allowed of NotoSans (bundled,
-  Latin + Cyrillic + Greek), Xolonium. Russian gets NotoSans text, Xolonium titles (Xolonium is too
-  wide for body text).
+  them only when the game default can't draw the language: the first allowed of Tektur, NotoSans
+  (bundled, Latin + Cyrillic + Greek), Xolonium. Russian gets Tektur for text and titles (picked from
+  in-game trials; Xolonium is too wide for body text).
 - `--text-font`/`--text-font-title` always end in `, Orkney-Regular` (every European Latin letter), so
   a missing glyph falls back to a font in the game's style instead of a system font. After it come
   `FbText-cyr/-cjk/-kr` (`FbTitle-*` for titles), `sans-serif`: system sans faces for Cyrillic and Greek,

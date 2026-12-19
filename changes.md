@@ -5,7 +5,7 @@
 ### Changes
 - cult: Turris Spinarum is rotated, not turned
 - ui: [beta] Spanish, Brazilian Portuguese, Russian, Simplified Chinese, Japanese translations
-- ui: Noto Sans, Tektur, Handjet and Tiny5 font options, Rubik Glitch title font option
+- ui: Noto Sans, Tektur, Handjet and Tiny5 font options, Rubik Glitch title font option; Russian defaults to Tektur
 - ui: pedia quotes action names as the buttons show them (French, German)
 
 ### Fixes
