@@ -506,6 +506,7 @@ class Config
     'Brainstorm',
     'Dusty',
     'Eurocorp',
+    'NotoSans',
     'Orkney-Regular',
     'Probert',
     'Schnaubelt',

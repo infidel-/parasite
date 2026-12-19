@@ -72522,7 +72522,7 @@
    "where": "FormaHud.tendOptions",
    "field": "label",
    "kind": "T",
-   "t": "Runde",
+   "t": "Drehen",
    "status": "done",
    "passes": [
     {

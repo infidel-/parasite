@@ -3724,7 +3724,7 @@
    "where": "FormaHud.tendOptions",
    "field": "label",
    "kind": "T",
-   "t": "Convertir",
+   "t": "Girar",
    "status": "done",
    "passes": [
     {

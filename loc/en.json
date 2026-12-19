@@ -36132,7 +36132,8 @@
    ],
    "vars": [],
    "where": "FormaHud.tendOptions",
-   "field": "label"
+   "field": "label",
+   "note": "a button: rotate the spine turret to face another way"
   },
   {
    "s": "Drain a body: +{blood} blood",

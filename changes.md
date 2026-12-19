@@ -3,7 +3,8 @@
 ## 1.2.1
 
 ### Changes
-- ui: [beta] Spanish, Brazilian Portuguese translations
+- ui: [beta] Spanish, Brazilian Portuguese, Russian translations
+- ui: Noto Sans text font option
 - ui: pedia quotes action names as the buttons show them (French, German)
 
 ## 1.2

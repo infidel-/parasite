@@ -224,6 +224,14 @@
 }
 
 @font-face {
+  font-family: 'NotoSans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(./fonts/NotoSans.ttf) format('truetype');
+}
+
+@font-face {
   font-family: 'Xolonium';
   font-style: normal;
   font-weight: 400;

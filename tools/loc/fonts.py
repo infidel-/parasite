@@ -39,6 +39,8 @@ FONT_DIR = path("app/fonts")
 CONFIG = ROOT / "src" / "Config.hx"
 LANG_OUT = ROOT / "electron" / "lang"
 RARE = 3  # characters used fewer times than this do not disqualify a font
+GAME_FONT, GAME_TITLE = "Virtucorp", "Cruiser2015"  # the game defaults (Loc.shownFont)
+PREFER = ["NotoSans", "Xolonium"]  # the language default when the game's cannot draw it: plain first
 
 
 def offered() -> tuple:
@@ -92,8 +94,10 @@ def needed(strings: list) -> Counter:
 
 
 def allowed(fonts: list, need: Counter, cover) -> tuple:
-    """(fonts covering every character used RARE+ times, {font: missing chars})."""
-    must = {ch for ch, n in need.items() if n >= RARE}
+    """(fonts covering every character used RARE+ times, {font: missing chars}). A character no
+    font covers (CJK) does not count: the CSS fallback face draws it whatever the choice."""
+    covered = set().union(*(cover(f) or set() for f in fonts))
+    must = {ch for ch, n in need.items() if n >= RARE and ord(ch) in covered}
     ok, miss = [], {}
     for f in fonts:
         cs = cover(f)
@@ -124,6 +128,12 @@ def apply(code: str, report: bool = False) -> dict:
     text, title = offered()
     data["fonts"], miss_t = allowed(text, need, cover)
     data["fontsTitle"], miss_h = allowed(title, need, cover)
+    for key, ok, game in (("font", data["fonts"], GAME_FONT), ("fontTitle", data["fontsTitle"], GAME_TITLE)):
+        pick = None if game in ok else next((f for f in PREFER if f in ok), None)
+        if pick:
+            data[key] = pick
+        else:
+            data.pop(key, None)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"fonts: {code}: text {len(data['fonts'])}/{len(text)}, title {len(data['fontsTitle'])}/{len(title)}")
     if report:
@@ -140,6 +150,8 @@ def selftest() -> None:
               "Gone": None}
     ok, miss = allowed(["Full", "NoOe", "Gone"], need, lambda f: covers[f])
     assert ok == ["Full"] and miss["NoOe"] == "œ" and miss["Gone"] == "(no font file)", (ok, miss)
+    ok, _ = allowed(["Full"], needed(["宿宿宿 Le"]), lambda f: covers[f])
+    assert ok == ["Full"], ok
     text, title = offered()
     assert "Virtucorp" in text and "Cruiser2015" in title, (text, title)
 

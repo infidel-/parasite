@@ -1797,7 +1797,7 @@
   "Train member": "Entrenar miembro",
   "Trained with katanas.": "Formación en el uso de la katana.",
   "Travel to the location you remember": "Viajar al lugar que recuerdas",
-  "Turn": "Convertir",
+  "Turn": "Girar",
   "Turn turret": "Girar torreta",
   "Turns offerings into profit, burning through resolve.": "Convierte las ofrendas en beneficio, consumiendo su entereza.",
   "Turns the host survives while evolving": "Turnos que sobrevive el huésped al evolucionar",
@@ -7707,6 +7707,7 @@
  "fonts": [
   "Brainstorm",
   "Eurocorp",
+  "NotoSans",
   "Orkney-Regular",
   "Probert",
   "Schnaubelt",
