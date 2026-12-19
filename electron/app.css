@@ -291,7 +291,7 @@ hr {
 }
 
 .cult {
-  font-family: FontdinerSwanky;
+  font-family: FontdinerSwanky, var(--text-font-title);
   font-size: 125%;
   color: #ef84ef;
   -webkit-text-stroke: 0.03em #2f022fd9;
@@ -3500,7 +3500,7 @@ hr {
   left: 18px;
   right: 18px;
   bottom: 12px;
-  font-family: FontdinerSwanky, cursive;
+  font-family: FontdinerSwanky, var(--text-font-title);
   font-size: calc(var(--text-font-size) * 1.5);
   line-height: 1.05;
   letter-spacing: 0.06em;
@@ -3685,7 +3685,7 @@ hr {
   left: 18px;
   right: 18px;
   bottom: 12px;
-  font-family: 'Cruiser2015', sans-serif;
+  font-family: 'Cruiser2015', var(--text-font-title);
   font-size: calc(var(--text-font-size) * 3);
   line-height: 1.05;
   letter-spacing: 0.1em;
@@ -3697,7 +3697,7 @@ hr {
 
 /* cor nefandum death: psychedelic swanky title to match the cult image grade */
 .finish-title-cult {
-  font-family: FontdinerSwanky, cursive;
+  font-family: FontdinerSwanky, var(--text-font-title);
 }
 
 .finish-body {
@@ -6551,8 +6551,9 @@ select {
 #window-mainmenu-title {
   position: relative;
   padding: 0;
-  /* main menu always Cruiser (game identity) — the one exception to using the configured font */
-  font-family: 'Cruiser2015', sans-serif;
+  /* main menu always Cruiser (game identity) — the one exception to using the configured font;
+     letters Cruiser lacks (Cyrillic, CJK) fall to the configured title font, not a system face */
+  font-family: 'Cruiser2015', var(--text-font-title);
   text-transform: uppercase;
   text-align: center;
   color: var(--text);
@@ -6686,7 +6687,7 @@ select {
   cursor: var(--ui-cursor);
   color: var(--text);
   /* main menu always Cruiser (game identity) — exception to the configured font */
-  font-family: 'Cruiser2015', sans-serif;
+  font-family: 'Cruiser2015', var(--text-font-title);
   text-transform: uppercase;
   letter-spacing: .14em;
   font-size: calc(var(--text-font-size) * 2.3);
@@ -6793,7 +6794,7 @@ select {
   align-items: center;
   gap: 8px;
   padding: 7px 15px 7px 11px;
-  font-family: 'Cruiser2015', sans-serif;
+  font-family: 'Cruiser2015', var(--text-font-title);
   font-size: calc(var(--text-font-size) * 0.8);
   letter-spacing: .24em;
   color: var(--accent-light);
@@ -6884,7 +6885,7 @@ select {
 .mm-cl-head {
   padding: 0 56px 14px 0;
   border-bottom: 1px solid rgba(164,95,224,.14);
-  font-family: 'Cruiser2015', sans-serif;
+  font-family: 'Cruiser2015', var(--text-font-title);
   font-size: calc(var(--text-font-size) * 1.5);
   letter-spacing: .18em;
   color: var(--text);
@@ -6934,7 +6935,7 @@ select {
   border-top: 1px dashed rgba(143,163,196,.14);
 }
 .mm-cl-vnum {
-  font-family: 'Cruiser2015', sans-serif;
+  font-family: 'Cruiser2015', var(--text-font-title);
   font-size: calc(var(--text-font-size) * 1.25);
   letter-spacing: .12em;
   color: var(--accent-light);
@@ -7473,7 +7474,7 @@ select {
 
 /* ---- insane title: FontdinerSwanky, magenta bloom, per-letter chaotic jitter ---- */
 .cult-name {
-  font-family: FontdinerSwanky, cursive;
+  font-family: FontdinerSwanky, var(--text-font-title);
   font-size: calc(var(--text-font-size) * 2);
   line-height: 1;
   letter-spacing: .01em;
@@ -7998,7 +7999,7 @@ select {
 }
 .cult-profane { border-color: rgba(255,90,216,.4); }
 .cult-rt {
-  font-family: FontdinerSwanky, cursive;
+  font-family: FontdinerSwanky, var(--text-font-title);
   font-size: calc(var(--text-font-size) * 1.2);
   color: var(--cult);
   text-shadow: 0 0 12px rgba(253,151,255,.4);
@@ -10215,7 +10216,7 @@ input[type="radio"]:focus {
   padding: 14px 18px 16px;
 }
 #hud-fm-ledger h1 {
-  font: calc(22px / 0.9)/22px 'Cruiser2015', sans-serif;
+  font: calc(22px / 0.9)/22px 'Cruiser2015', var(--text-font-title);
   letter-spacing: 0.14em;
   margin: 0 0 14px;
   color: var(--bone);

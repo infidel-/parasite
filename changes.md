@@ -13,6 +13,7 @@
 - game: job titles fit the worker's sex
 - ui: clearer targeting hint, Forma defense timer and biomineral energy labels
 - ui: English typos and grammar
+- ui: main menu, event titles and cult names use the chosen title font for Cyrillic and CJK, not a system font
 - ui: translated lines about a female host agree with "your host"
 - ui: translated logs about named people and rival cults agree in gender
 
