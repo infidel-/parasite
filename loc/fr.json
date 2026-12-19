@@ -72711,28 +72711,6 @@
     }
    ]
   },
-  "368e8081b781aac1": {
-   "s": "Turn",
-   "loc": [
-    "src/ui/hud/FormaHud.hx"
-   ],
-   "where": "FormaHud.tendOptions",
-   "field": "label",
-   "kind": "T",
-   "t": "Tourner",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Tour"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "« Turn » in the tend options is ambiguous. « Tour » is kept, reading it as a game turn (pass or wait one turn). If the option means rotating a body or object, it should be « Tourner »."
-  },
   "97d938949cb73f06": {
    "s": "Drain a body: +{blood} blood",
    "loc": [
@@ -75296,26 +75274,6 @@
     }
    ]
   },
-  "d827458ff69d7efb": {
-   "s": "Only Turris Spinarum turns.",
-   "loc": [
-    "src/cult/base/CultBase.hx"
-   ],
-   "where": "CultBase.validateTurn",
-   "kind": "T",
-   "t": "Seul l’organe Turris Spinarum peut pivoter.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Seul l’organe Turris Spinarum peut pivoter."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "6d0d36c320d8eff3": {
    "s": "This organ is broken.",
    "loc": [
@@ -75335,31 +75293,6 @@
      "t": null
     }
    ]
-  },
-  "4856143d5a3aceb9": {
-   "s": "You turn {organ}.",
-   "loc": [
-    "src/cult/base/CultBase.hx"
-   ],
-   "where": "CultBase.turnTurret",
-   "field": "log",
-   "vars": [
-    "organ"
-   ],
-   "kind": "T",
-   "t": "Vous faites pivoter {organ:def}.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Vous faites pivoter {organ:def}."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "I gave {organ} the form {organ:def}, assuming the value is a noun (organ name)."
   },
   "1c78f03421500b35": {
    "s": "Only Nidus Murium has a focus.",
@@ -77730,26 +77663,6 @@
    ],
    "doubt": "The ordeal name « Moissonner les imprudents » (Reap the Unwary) needs checking against the ordeal's own title string elsewhere, so the pedia and the cult window use the same wording."
   },
-  "a2949cdb9955bdc1": {
-   "s": "<p>Four organs defend the Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> is a wall of ribs that blocks movement and sight. <span class=window-cult-ordeals-title>Porta Costarum</span> grows over a wall: your own walk through, while foes who step in are bitten and bleed. <span class=window-cult-ordeals-title>Turris Spinarum</span> fires down the line it faces and can be turned from its tend menu; from level 2 its spines pass through half of worn armor. <span class=window-cult-ordeals-title>Tardans</span> is a pool of grasping hands that slows foes down. Gates and pools wear down a little every time they bite.</p>",
-   "loc": [
-    "src/const/PediaConst.hx"
-   ],
-   "where": "PediaConst.builtinContents",
-   "kind": "T",
-   "t": "<p>Quatre organes défendent le Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> est un mur de côtes qui bloque le passage et la vue. <span class=window-cult-ordeals-title>Porta Costarum</span> pousse sur un mur : les vôtres le traversent, tandis que les ennemis qui y pénètrent sont mordus et saignent. <span class=window-cult-ordeals-title>Turris Spinarum</span> tire droit dans la direction qu’elle regarde et peut être réorientée depuis son menu d’entretien ; à partir du niveau 2, ses épines traversent la moitié de l’armure portée. <span class=window-cult-ordeals-title>Tardans</span> est un bassin de mains agrippantes qui ralentit les ennemis. Les portes et les bassins s’usent un peu à chaque morsure.</p>",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "<p>Quatre organes défendent le Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> est un mur de côtes qui bloque le passage et la vue. <span class=window-cult-ordeals-title>Porta Costarum</span> pousse sur un mur : les vôtres le traversent, tandis que les ennemis qui y pénètrent sont mordus et saignent. <span class=window-cult-ordeals-title>Turris Spinarum</span> tire droit dans la direction qu’elle regarde et peut être réorientée depuis son menu d’entretien ; à partir du niveau 2, ses épines traversent la moitié de l’armure portée. <span class=window-cult-ordeals-title>Tardans</span> est un bassin de mains agrippantes qui ralentit les ennemis. Les portes et les bassins s’usent un peu à chaque morsure.</p>"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "c23264c543bd6e60": {
    "s": "<p>The Sanctum draws heretics. Pressure on it builds every cult turn, faster with a stronger heart, and the haereses add their own. When it boils over, the profane ordeal <span class=window-cult-ordeals-title>Defend Cor Nefandum</span> begins: attackers enter the Sanctum and make for the heart, cutting down any defender they see and tearing through the organs in their way. Kill them all before the timer runs out, or the heart is destroyed. A Group team that would ambush you attacks the Sanctum the same way, unless the Sanctum lies in a safe habitat.</p>",
    "loc": [
@@ -78483,6 +78396,93 @@
     {
      "pass": 1,
      "t": "<p>Le Sanctum se façonne dans Forma. Vous l’ouvrez avec la touche F lorsque vous vous trouvez dans son habitat, sauf quand il est attaqué. Dans Forma, vous choisissez un organe ou un custos, vous l’orientez et vous le faites croître sur un sol libre. Choisir un organe déjà présent ouvre son menu d’entretien : améliorer, réparer, et tout ce que cet organe sait faire d’autre.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "87b85dca19e84067": {
+   "s": "Rotate",
+   "loc": [
+    "src/ui/hud/FormaHud.hx"
+   ],
+   "where": "FormaHud.tendOptions",
+   "field": "label",
+   "kind": "T",
+   "t": "Pivoter",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Tour"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "« Turn » in the tend options is ambiguous. « Tour » is kept, reading it as a game turn (pass or wait one turn). If the option means rotating a body or object, it should be « Tourner »."
+  },
+  "fbdea19120c30353": {
+   "s": "Only Turris Spinarum rotates.",
+   "loc": [
+    "src/cult/base/CultBase.hx"
+   ],
+   "where": "CultBase.validateTurn",
+   "kind": "T",
+   "t": "Seul l’organe Turris Spinarum peut pivoter.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Seul l’organe Turris Spinarum peut pivoter."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6e8952440fdcba39": {
+   "s": "You rotate {organ}.",
+   "loc": [
+    "src/cult/base/CultBase.hx"
+   ],
+   "where": "CultBase.turnTurret",
+   "field": "log",
+   "vars": [
+    "organ"
+   ],
+   "kind": "T",
+   "t": "Vous faites pivoter {organ:def}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Vous faites pivoter {organ:def}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "I gave {organ} the form {organ:def}, assuming the value is a noun (organ name)."
+  },
+  "da6083ad9f5db0be": {
+   "s": "<p>Four organs defend the Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> is a wall of ribs that blocks movement and sight. <span class=window-cult-ordeals-title>Porta Costarum</span> grows over a wall: your own walk through, while foes who step in are bitten and bleed. <span class=window-cult-ordeals-title>Turris Spinarum</span> fires down the line it faces and can be rotated from its tend menu; from level 2 its spines pass through half of worn armor. <span class=window-cult-ordeals-title>Tardans</span> is a pool of grasping hands that slows foes down. Gates and pools wear down a little every time they bite.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>Quatre organes défendent le Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> est un mur de côtes qui bloque le passage et la vue. <span class=window-cult-ordeals-title>Porta Costarum</span> pousse sur un mur : les vôtres le traversent, tandis que les ennemis qui y pénètrent sont mordus et saignent. <span class=window-cult-ordeals-title>Turris Spinarum</span> tire droit dans la direction qu’elle regarde et peut être réorientée depuis son menu d’entretien ; à partir du niveau 2, ses épines traversent la moitié de l’armure portée. <span class=window-cult-ordeals-title>Tardans</span> est un bassin de mains agrippantes qui ralentit les ennemis. Les portes et les bassins s’usent un peu à chaque morsure.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Quatre organes défendent le Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> est un mur de côtes qui bloque le passage et la vue. <span class=window-cult-ordeals-title>Porta Costarum</span> pousse sur un mur : les vôtres le traversent, tandis que les ennemis qui y pénètrent sont mordus et saignent. <span class=window-cult-ordeals-title>Turris Spinarum</span> tire droit dans la direction qu’elle regarde et peut être réorientée depuis son menu d’entretien ; à partir du niveau 2, ses épines traversent la moitié de l’armure portée. <span class=window-cult-ordeals-title>Tardans</span> est un bassin de mains agrippantes qui ralentit les ennemis. Les portes et les bassins s’usent un peu à chaque morsure.</p>"
     },
     {
      "pass": 2,

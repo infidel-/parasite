@@ -2863,26 +2863,6 @@
     }
    ]
   },
-  "d827458ff69d7efb": {
-   "s": "Only Turris Spinarum turns.",
-   "loc": [
-    "src/cult/base/CultBase.hx"
-   ],
-   "where": "CultBase.validateTurn",
-   "kind": "T",
-   "t": "Поворачивается только Turris Spinarum.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Поворачивается только Turris Spinarum."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "6d0d36c320d8eff3": {
    "s": "This organ is broken.",
    "loc": [
@@ -2896,30 +2876,6 @@
     {
      "pass": 1,
      "t": "Этот орган разрушен."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "4856143d5a3aceb9": {
-   "s": "You turn {organ}.",
-   "loc": [
-    "src/cult/base/CultBase.hx"
-   ],
-   "where": "CultBase.turnTurret",
-   "field": "log",
-   "vars": [
-    "organ"
-   ],
-   "kind": "T",
-   "t": "Ты поворачиваешь {organ:acc}.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Ты поворачиваешь {organ:acc}."
     },
     {
      "pass": 2,
@@ -3716,28 +3672,6 @@
     }
    ],
    "doubt": "{resource} is assumed to be a cult resource kind (бой, СМИ…). I used « Приоритет: {resource} » so the value can stay in the nominative."
-  },
-  "368e8081b781aac1": {
-   "s": "Turn",
-   "loc": [
-    "src/ui/hud/FormaHud.hx"
-   ],
-   "where": "FormaHud.tendOptions",
-   "field": "label",
-   "kind": "T",
-   "t": "Повернуть",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Обратить"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "\"Turn\" has no visible object. « Обратить » assumes it means converting a body or host. If it means a game turn or rotating something, the label needs another verb."
   },
   "97d938949cb73f06": {
    "s": "Drain a body: +{blood} blood",
@@ -31714,26 +31648,6 @@
     }
    ],
    "doubt": "« Жатва беспечных » must match the ordeal name \"Reap the Unwary\" as translated in cult/ordeals."
-  },
-  "a2949cdb9955bdc1": {
-   "s": "<p>Four organs defend the Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> is a wall of ribs that blocks movement and sight. <span class=window-cult-ordeals-title>Porta Costarum</span> grows over a wall: your own walk through, while foes who step in are bitten and bleed. <span class=window-cult-ordeals-title>Turris Spinarum</span> fires down the line it faces and can be turned from its tend menu; from level 2 its spines pass through half of worn armor. <span class=window-cult-ordeals-title>Tardans</span> is a pool of grasping hands that slows foes down. Gates and pools wear down a little every time they bite.</p>",
-   "loc": [
-    "src/const/PediaConst.hx"
-   ],
-   "where": "PediaConst.builtinContents",
-   "kind": "T",
-   "t": "<p>Sanctum защищают четыре органа. <span class=window-cult-ordeals-title>Murus Costarum</span> — стена из ребер, преграждающая путь и обзор. <span class=window-cult-ordeals-title>Porta Costarum</span> вырастает поверх стены: свои проходят сквозь нее, а вошедших врагов она кусает, и те истекают кровью. <span class=window-cult-ordeals-title>Turris Spinarum</span> стреляет вдоль линии, куда обращена, и ее можно повернуть в меню ухода; начиная с уровня 2 ее шипы игнорируют половину надетой брони. <span class=window-cult-ordeals-title>Tardans</span> — лужа хватающих рук, замедляющая врагов. Врата и лужи понемногу изнашиваются при каждом укусе.</p>",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "<p>Sanctum защищают четыре органа. <span class=window-cult-ordeals-title>Murus Costarum</span> — стена из ребер, преграждающая путь и обзор. <span class=window-cult-ordeals-title>Porta Costarum</span> вырастает поверх стены: свои проходят сквозь нее, а вошедших врагов она кусает, и те истекают кровью. <span class=window-cult-ordeals-title>Turris Spinarum</span> стреляет вдоль линии, куда обращена, и ее можно повернуть в меню ухода; начиная с уровня 2 ее шипы игнорируют половину надетой брони. <span class=window-cult-ordeals-title>Tardans</span> — лужа хватающих рук, замедляющая врагов. Врата и лужи понемногу изнашиваются при каждом укусе.</p>"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
   },
   "a6d81694b1fea544": {
    "s": "attack",
@@ -76721,6 +76635,92 @@
     {
      "pass": 1,
      "t": "Нет доступных улучшений."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "fbdea19120c30353": {
+   "s": "Only Turris Spinarum rotates.",
+   "loc": [
+    "src/cult/base/CultBase.hx"
+   ],
+   "where": "CultBase.validateTurn",
+   "kind": "T",
+   "t": "Поворачивается только Turris Spinarum.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Поворачивается только Turris Spinarum."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6e8952440fdcba39": {
+   "s": "You rotate {organ}.",
+   "loc": [
+    "src/cult/base/CultBase.hx"
+   ],
+   "where": "CultBase.turnTurret",
+   "field": "log",
+   "vars": [
+    "organ"
+   ],
+   "kind": "T",
+   "t": "Ты поворачиваешь {organ:acc}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Ты поворачиваешь {organ:acc}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "87b85dca19e84067": {
+   "s": "Rotate",
+   "loc": [
+    "src/ui/hud/FormaHud.hx"
+   ],
+   "where": "FormaHud.tendOptions",
+   "field": "label",
+   "kind": "T",
+   "t": "Повернуть",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Обратить"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"Turn\" has no visible object. « Обратить » assumes it means converting a body or host. If it means a game turn or rotating something, the label needs another verb."
+  },
+  "da6083ad9f5db0be": {
+   "s": "<p>Four organs defend the Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> is a wall of ribs that blocks movement and sight. <span class=window-cult-ordeals-title>Porta Costarum</span> grows over a wall: your own walk through, while foes who step in are bitten and bleed. <span class=window-cult-ordeals-title>Turris Spinarum</span> fires down the line it faces and can be rotated from its tend menu; from level 2 its spines pass through half of worn armor. <span class=window-cult-ordeals-title>Tardans</span> is a pool of grasping hands that slows foes down. Gates and pools wear down a little every time they bite.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>Sanctum защищают четыре органа. <span class=window-cult-ordeals-title>Murus Costarum</span> — стена из ребер, преграждающая путь и обзор. <span class=window-cult-ordeals-title>Porta Costarum</span> вырастает поверх стены: свои проходят сквозь нее, а вошедших врагов она кусает, и те истекают кровью. <span class=window-cult-ordeals-title>Turris Spinarum</span> стреляет вдоль линии, куда обращена, и ее можно повернуть в меню ухода; начиная с уровня 2 ее шипы игнорируют половину надетой брони. <span class=window-cult-ordeals-title>Tardans</span> — лужа хватающих рук, замедляющая врагов. Врата и лужи понемногу изнашиваются при каждом укусе.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Sanctum защищают четыре органа. <span class=window-cult-ordeals-title>Murus Costarum</span> — стена из ребер, преграждающая путь и обзор. <span class=window-cult-ordeals-title>Porta Costarum</span> вырастает поверх стены: свои проходят сквозь нее, а вошедших врагов она кусает, и те истекают кровью. <span class=window-cult-ordeals-title>Turris Spinarum</span> стреляет вдоль линии, куда обращена, и ее можно повернуть в меню ухода; начиная с уровня 2 ее шипы игнорируют половину надетой брони. <span class=window-cult-ordeals-title>Tardans</span> — лужа хватающих рук, замедляющая врагов. Врата и лужи понемногу изнашиваются при каждом укусе.</p>"
     },
     {
      "pass": 2,

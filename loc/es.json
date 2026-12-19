@@ -2862,26 +2862,6 @@
     }
    ]
   },
-  "d827458ff69d7efb": {
-   "s": "Only Turris Spinarum turns.",
-   "loc": [
-    "src/cult/base/CultBase.hx"
-   ],
-   "where": "CultBase.validateTurn",
-   "kind": "T",
-   "t": "Solo Turris Spinarum puede girar.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Solo Turris Spinarum puede girar."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "6d0d36c320d8eff3": {
    "s": "This organ is broken.",
    "loc": [
@@ -2895,30 +2875,6 @@
     {
      "pass": 1,
      "t": "Este órgano está roto."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "4856143d5a3aceb9": {
-   "s": "You turn {organ}.",
-   "loc": [
-    "src/cult/base/CultBase.hx"
-   ],
-   "where": "CultBase.turnTurret",
-   "field": "log",
-   "vars": [
-    "organ"
-   ],
-   "kind": "T",
-   "t": "Giras {organ:def}.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Giras {organ:def}."
     },
     {
      "pass": 2,
@@ -3715,28 +3671,6 @@
     }
    ],
    "doubt": "It is unclear if {resource} is a cult resource kind (combate, medios…) or an item noun. I left it without a form so it reads as a bare label: « Centrarse en medios »."
-  },
-  "368e8081b781aac1": {
-   "s": "Turn",
-   "loc": [
-    "src/ui/hud/FormaHud.hx"
-   ],
-   "where": "FormaHud.tendOptions",
-   "field": "label",
-   "kind": "T",
-   "t": "Girar",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Convertir"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "\"Turn\" is translated as « Convertir » (to turn a person into a follower). If the option means something else, such as rotating an object or passing a turn, it needs « Girar » or « Pasar turno »."
   },
   "97d938949cb73f06": {
    "s": "Drain a body: +{blood} blood",
@@ -35548,26 +35482,6 @@
     }
    ],
    "doubt": "\"Reap the Unwary\" is an ordeal name rendered as « Cosechar a los incautos ». Check it matches the ordeal's title string in cult/ordeals."
-  },
-  "a2949cdb9955bdc1": {
-   "s": "<p>Four organs defend the Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> is a wall of ribs that blocks movement and sight. <span class=window-cult-ordeals-title>Porta Costarum</span> grows over a wall: your own walk through, while foes who step in are bitten and bleed. <span class=window-cult-ordeals-title>Turris Spinarum</span> fires down the line it faces and can be turned from its tend menu; from level 2 its spines pass through half of worn armor. <span class=window-cult-ordeals-title>Tardans</span> is a pool of grasping hands that slows foes down. Gates and pools wear down a little every time they bite.</p>",
-   "loc": [
-    "src/const/PediaConst.hx"
-   ],
-   "where": "PediaConst.builtinContents",
-   "kind": "T",
-   "t": "<p>Cuatro órganos defienden el Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> es un muro de costillas que bloquea el movimiento y la visión. <span class=window-cult-ordeals-title>Porta Costarum</span> crece sobre un muro: los tuyos la atraviesan, mientras que los enemigos que entran reciben mordiscos y sangran. <span class=window-cult-ordeals-title>Turris Spinarum</span> dispara a lo largo de la línea hacia la que mira y puede girarse desde su menú de cuidado; desde el nivel 2, sus espinas ignoran la mitad de la armadura del objetivo. <span class=window-cult-ordeals-title>Tardans</span> es un charco de manos que aferran y frena a los enemigos. Las puertas y los charcos se desgastan un poco cada vez que muerden.</p>",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "<p>Cuatro órganos defienden el Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> es un muro de costillas que bloquea el movimiento y la visión. <span class=window-cult-ordeals-title>Porta Costarum</span> crece sobre un muro: los tuyos la atraviesan, mientras que los enemigos que entran reciben mordiscos y sangran. <span class=window-cult-ordeals-title>Turris Spinarum</span> dispara a lo largo de la línea hacia la que mira y puede girarse desde su menú de cuidado; desde el nivel 2, sus espinas ignoran la mitad de la armadura del objetivo. <span class=window-cult-ordeals-title>Tardans</span> es un charco de manos que aferran y frena a los enemigos. Las puertas y los charcos se desgastan un poco cada vez que muerden.</p>"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
   },
   "d4bb4565522ee547": {
    "s": "{effect} - {ai:The}",
@@ -76707,6 +76621,92 @@
     {
      "pass": 1,
      "t": "va de norte a sur, Q/E para girar"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "fbdea19120c30353": {
+   "s": "Only Turris Spinarum rotates.",
+   "loc": [
+    "src/cult/base/CultBase.hx"
+   ],
+   "where": "CultBase.validateTurn",
+   "kind": "T",
+   "t": "Solo Turris Spinarum puede girar.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Solo Turris Spinarum puede girar."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6e8952440fdcba39": {
+   "s": "You rotate {organ}.",
+   "loc": [
+    "src/cult/base/CultBase.hx"
+   ],
+   "where": "CultBase.turnTurret",
+   "field": "log",
+   "vars": [
+    "organ"
+   ],
+   "kind": "T",
+   "t": "Giras {organ:def}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Giras {organ:def}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "87b85dca19e84067": {
+   "s": "Rotate",
+   "loc": [
+    "src/ui/hud/FormaHud.hx"
+   ],
+   "where": "FormaHud.tendOptions",
+   "field": "label",
+   "kind": "T",
+   "t": "Girar",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Convertir"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"Turn\" is translated as « Convertir » (to turn a person into a follower). If the option means something else, such as rotating an object or passing a turn, it needs « Girar » or « Pasar turno »."
+  },
+  "da6083ad9f5db0be": {
+   "s": "<p>Four organs defend the Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> is a wall of ribs that blocks movement and sight. <span class=window-cult-ordeals-title>Porta Costarum</span> grows over a wall: your own walk through, while foes who step in are bitten and bleed. <span class=window-cult-ordeals-title>Turris Spinarum</span> fires down the line it faces and can be rotated from its tend menu; from level 2 its spines pass through half of worn armor. <span class=window-cult-ordeals-title>Tardans</span> is a pool of grasping hands that slows foes down. Gates and pools wear down a little every time they bite.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>Cuatro órganos defienden el Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> es un muro de costillas que bloquea el movimiento y la visión. <span class=window-cult-ordeals-title>Porta Costarum</span> crece sobre un muro: los tuyos la atraviesan, mientras que los enemigos que entran reciben mordiscos y sangran. <span class=window-cult-ordeals-title>Turris Spinarum</span> dispara a lo largo de la línea hacia la que mira y puede girarse desde su menú de cuidado; desde el nivel 2, sus espinas ignoran la mitad de la armadura del objetivo. <span class=window-cult-ordeals-title>Tardans</span> es un charco de manos que aferran y frena a los enemigos. Las puertas y los charcos se desgastan un poco cada vez que muerden.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Cuatro órganos defienden el Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> es un muro de costillas que bloquea el movimiento y la visión. <span class=window-cult-ordeals-title>Porta Costarum</span> crece sobre un muro: los tuyos la atraviesan, mientras que los enemigos que entran reciben mordiscos y sangran. <span class=window-cult-ordeals-title>Turris Spinarum</span> dispara a lo largo de la línea hacia la que mira y puede girarse desde su menú de cuidado; desde el nivel 2, sus espinas ignoran la mitad de la armadura del objetivo. <span class=window-cult-ordeals-title>Tardans</span> es un charco de manos que aferran y frena a los enemigos. Las puertas y los charcos se desgastan un poco cada vez que muerden.</p>"
     },
     {
      "pass": 2,

@@ -13588,7 +13588,7 @@
    "where": "PediaConst.builtinContents"
   },
   {
-   "s": "<p>Four organs defend the Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> is a wall of ribs that blocks movement and sight. <span class=window-cult-ordeals-title>Porta Costarum</span> grows over a wall: your own walk through, while foes who step in are bitten and bleed. <span class=window-cult-ordeals-title>Turris Spinarum</span> fires down the line it faces and can be turned from its tend menu; from level 2 its spines pass through half of worn armor. <span class=window-cult-ordeals-title>Tardans</span> is a pool of grasping hands that slows foes down. Gates and pools wear down a little every time they bite.</p>",
+   "s": "<p>Four organs defend the Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> is a wall of ribs that blocks movement and sight. <span class=window-cult-ordeals-title>Porta Costarum</span> grows over a wall: your own walk through, while foes who step in are bitten and bleed. <span class=window-cult-ordeals-title>Turris Spinarum</span> fires down the line it faces and can be rotated from its tend menu; from level 2 its spines pass through half of worn armor. <span class=window-cult-ordeals-title>Tardans</span> is a pool of grasping hands that slows foes down. Gates and pools wear down a little every time they bite.</p>",
    "kind": "T",
    "loc": [
     "src/const/PediaConst.hx"
@@ -15877,7 +15877,7 @@
    "field": "log"
   },
   {
-   "s": "Only Turris Spinarum turns.",
+   "s": "Only Turris Spinarum rotates.",
    "kind": "T",
    "loc": [
     "src/cult/base/CultBase.hx"
@@ -15895,7 +15895,7 @@
    "where": "CultBase.validateTurn"
   },
   {
-   "s": "You turn {organ}.",
+   "s": "You rotate {organ}.",
    "kind": "T",
    "loc": [
     "src/cult/base/CultBase.hx"
@@ -36125,7 +36125,7 @@
    "field": "label"
   },
   {
-   "s": "Turn",
+   "s": "Rotate",
    "kind": "T",
    "loc": [
     "src/ui/hud/FormaHud.hx"

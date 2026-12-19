@@ -382,13 +382,13 @@ class CultBase extends _SaveObject
   public function validateTurn(organ: CultBaseOrgan): String
     {
       if (organ.type != SPINE_TURRET)
-        return T('Only Turris Spinarum turns.');
+        return T('Only Turris Spinarum rotates.');
       if (!organ.isWorking())
         return T('This organ is broken.');
       return '';
     }
 
-// turns a turret a quarter clockwise, free
+// rotates a turret a quarter clockwise, free
   public function turnTurret(organ: CultBaseOrgan): Bool
     {
       var reason = validateTurn(organ);
@@ -401,7 +401,7 @@ class CultBase extends _SaveObject
       refreshOrganObject(organ);
       // the 3D prop is keyed on the direction
       refresh3D();
-      game.log(T('You turn {organ}.', { organ: Loc.tr(CultBaseConst.name(organ.type)) }));
+      game.log(T('You rotate {organ}.', { organ: Loc.tr(CultBaseConst.name(organ.type)) }));
       game.updateHUD();
       return true;
     }

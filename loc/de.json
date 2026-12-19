@@ -72514,28 +72514,6 @@
     }
    ]
   },
-  "368e8081b781aac1": {
-   "s": "Turn",
-   "loc": [
-    "src/ui/hud/FormaHud.hx"
-   ],
-   "where": "FormaHud.tendOptions",
-   "field": "label",
-   "kind": "T",
-   "t": "Drehen",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Runde"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "\"Turn\" in the tend options is ambiguous. If it means one game turn (wait or pass, or a cost), „Runde“ is right. If it means rotating the object, it should be „Drehen“. Kept „Runde“; please check in-game."
-  },
   "97d938949cb73f06": {
    "s": "Drain a body: +{blood} blood",
    "loc": [
@@ -73391,26 +73369,6 @@
     }
    ]
   },
-  "d827458ff69d7efb": {
-   "s": "Only Turris Spinarum turns.",
-   "loc": [
-    "src/cult/base/CultBase.hx"
-   ],
-   "where": "CultBase.validateTurn",
-   "kind": "T",
-   "t": "Nur Turris Spinarum lässt sich drehen.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Nur Turris Spinarum lässt sich drehen."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "6d0d36c320d8eff3": {
    "s": "This organ is broken.",
    "loc": [
@@ -73430,31 +73388,6 @@
      "t": null
     }
    ]
-  },
-  "4856143d5a3aceb9": {
-   "s": "You turn {organ}.",
-   "loc": [
-    "src/cult/base/CultBase.hx"
-   ],
-   "where": "CultBase.turnTurret",
-   "field": "log",
-   "vars": [
-    "organ"
-   ],
-   "kind": "T",
-   "t": "Du drehst {organ:den}.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Du drehst {organ:den}."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "{organ} has no form in English. I treated it as an object (cult base organ, likely a Latin name such as Turris Spinarum) and used {organ:den}."
   },
   "1c78f03421500b35": {
    "s": "Only Nidus Murium has a focus.",
@@ -76133,27 +76066,6 @@
     }
    ]
   },
-  "a2949cdb9955bdc1": {
-   "s": "<p>Four organs defend the Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> is a wall of ribs that blocks movement and sight. <span class=window-cult-ordeals-title>Porta Costarum</span> grows over a wall: your own walk through, while foes who step in are bitten and bleed. <span class=window-cult-ordeals-title>Turris Spinarum</span> fires down the line it faces and can be turned from its tend menu; from level 2 its spines pass through half of worn armor. <span class=window-cult-ordeals-title>Tardans</span> is a pool of grasping hands that slows foes down. Gates and pools wear down a little every time they bite.</p>",
-   "loc": [
-    "src/const/PediaConst.hx"
-   ],
-   "where": "PediaConst.builtinContents",
-   "kind": "T",
-   "t": "<p>Vier Organe verteidigen das Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> ist eine Wand aus Rippen, die Bewegung und Sicht blockiert. <span class=window-cult-ordeals-title>Porta Costarum</span> wächst über eine Wand: Deine eigenen Leute gehen hindurch, Feinde, die hineintreten, werden gebissen und bluten. <span class=window-cult-ordeals-title>Turris Spinarum</span> feuert entlang der Linie, in die es blickt, und lässt sich über sein Pflegemenü drehen; ab Stufe 2 durchschlagen seine Stacheln die Hälfte der getragenen Rüstung. <span class=window-cult-ordeals-title>Tardans</span> ist ein Becken voller greifender Hände, das Feinde verlangsamt. Tore und Becken nutzen sich mit jedem Biss ein wenig ab.</p>",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "<p>Vier Organe verteidigen das Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> ist eine Wand aus Rippen, die Bewegung und Sicht blockiert. <span class=window-cult-ordeals-title>Porta Costarum</span> wächst über eine Wand: Deine eigenen Leute gehen hindurch, Feinde, die hineintreten, werden gebissen und bluten. <span class=window-cult-ordeals-title>Turris Spinarum</span> feuert entlang der Linie, in die es blickt, und lässt sich über sein Pflegemenü drehen; ab Stufe 2 durchschlagen seine Stacheln die Hälfte der getragenen Rüstung. <span class=window-cult-ordeals-title>Tardans</span> ist ein Becken voller greifender Hände, das Feinde verlangsamt. Tore und Becken nutzen sich mit jedem Biss ein wenig ab.</p>"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "„Deine eigenen Leute gehen hindurch, Feinde, die hineintreten, werden gebissen“ drops the contrast of „while“. The sentence is still correct, so I kept it."
-  },
   "c23264c543bd6e60": {
    "s": "<p>The Sanctum draws heretics. Pressure on it builds every cult turn, faster with a stronger heart, and the haereses add their own. When it boils over, the profane ordeal <span class=window-cult-ordeals-title>Defend Cor Nefandum</span> begins: attackers enter the Sanctum and make for the heart, cutting down any defender they see and tearing through the organs in their way. Kill them all before the timer runs out, or the heart is destroyed. A Group team that would ambush you attacks the Sanctum the same way, unless the Sanctum lies in a safe habitat.</p>",
    "loc": [
@@ -78287,6 +78199,94 @@
      "t": null
     }
    ]
+  },
+  "87b85dca19e84067": {
+   "s": "Rotate",
+   "loc": [
+    "src/ui/hud/FormaHud.hx"
+   ],
+   "where": "FormaHud.tendOptions",
+   "field": "label",
+   "kind": "T",
+   "t": "Drehen",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Runde"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"Turn\" in the tend options is ambiguous. If it means one game turn (wait or pass, or a cost), „Runde“ is right. If it means rotating the object, it should be „Drehen“. Kept „Runde“; please check in-game."
+  },
+  "fbdea19120c30353": {
+   "s": "Only Turris Spinarum rotates.",
+   "loc": [
+    "src/cult/base/CultBase.hx"
+   ],
+   "where": "CultBase.validateTurn",
+   "kind": "T",
+   "t": "Nur Turris Spinarum lässt sich drehen.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Nur Turris Spinarum lässt sich drehen."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6e8952440fdcba39": {
+   "s": "You rotate {organ}.",
+   "loc": [
+    "src/cult/base/CultBase.hx"
+   ],
+   "where": "CultBase.turnTurret",
+   "field": "log",
+   "vars": [
+    "organ"
+   ],
+   "kind": "T",
+   "t": "Du drehst {organ:den}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Du drehst {organ:den}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "{organ} has no form in English. I treated it as an object (cult base organ, likely a Latin name such as Turris Spinarum) and used {organ:den}."
+  },
+  "da6083ad9f5db0be": {
+   "s": "<p>Four organs defend the Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> is a wall of ribs that blocks movement and sight. <span class=window-cult-ordeals-title>Porta Costarum</span> grows over a wall: your own walk through, while foes who step in are bitten and bleed. <span class=window-cult-ordeals-title>Turris Spinarum</span> fires down the line it faces and can be rotated from its tend menu; from level 2 its spines pass through half of worn armor. <span class=window-cult-ordeals-title>Tardans</span> is a pool of grasping hands that slows foes down. Gates and pools wear down a little every time they bite.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>Vier Organe verteidigen das Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> ist eine Wand aus Rippen, die Bewegung und Sicht blockiert. <span class=window-cult-ordeals-title>Porta Costarum</span> wächst über eine Wand: Deine eigenen Leute gehen hindurch, Feinde, die hineintreten, werden gebissen und bluten. <span class=window-cult-ordeals-title>Turris Spinarum</span> feuert entlang der Linie, in die es blickt, und lässt sich über sein Pflegemenü drehen; ab Stufe 2 durchschlagen seine Stacheln die Hälfte der getragenen Rüstung. <span class=window-cult-ordeals-title>Tardans</span> ist ein Becken voller greifender Hände, das Feinde verlangsamt. Tore und Becken nutzen sich mit jedem Biss ein wenig ab.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Vier Organe verteidigen das Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> ist eine Wand aus Rippen, die Bewegung und Sicht blockiert. <span class=window-cult-ordeals-title>Porta Costarum</span> wächst über eine Wand: Deine eigenen Leute gehen hindurch, Feinde, die hineintreten, werden gebissen und bluten. <span class=window-cult-ordeals-title>Turris Spinarum</span> feuert entlang der Linie, in die es blickt, und lässt sich über sein Pflegemenü drehen; ab Stufe 2 durchschlagen seine Stacheln die Hälfte der getragenen Rüstung. <span class=window-cult-ordeals-title>Tardans</span> ist ein Becken voller greifender Hände, das Feinde verlangsamt. Tore und Becken nutzen sich mit jedem Biss ein wenig ab.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "„Deine eigenen Leute gehen hindurch, Feinde, die hineintreten, werden gebissen“ drops the contrast of „while“. The sentence is still correct, so I kept it."
   }
  },
  "totals": {

@@ -822,7 +822,7 @@ class FormaHud
           var reason = base.validateTurn(organ);
           ret.push({
             // tr: a button: rotate the spine turret to face another way
-            label: T('Turn'),
+            label: T('Rotate'),
             cost: (reason == '' ? new CultBaseResources() : null),
             reason: reason,
             run: function () base.turnTurret(organ),
