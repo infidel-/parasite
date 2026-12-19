@@ -2093,8 +2093,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai}响应了{trait}的感召。",
-   "status": "done",
+   "t": "{ai}响应感召，获得了{trait}特质。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -2432,8 +2432,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult}已被摧毁。",
-   "status": "done",
+   "t": "{cult}教团已被摧毁。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -2456,8 +2456,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult}驱使异教徒涌向圣所。",
-   "status": "done",
+   "t": "{cult}教团驱使异教徒涌向Sanctum。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -2480,8 +2480,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult}施加了间接压力。",
-   "status": "done",
+   "t": "{cult}教团施加了间接压力。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -2609,8 +2609,8 @@
     "income"
    ],
    "kind": "T",
-   "t": "圣所收入：{income}。",
-   "status": "done",
+   "t": "Sanctum收入：{income}。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -2630,8 +2630,8 @@
    "where": "CultBase.addPressure",
    "field": "text",
    "kind": "T",
-   "t": "异端正逼近Cor Nefandum。在倒计时结束前守住圣所。",
-   "status": "done",
+   "t": "异端正逼近Cor Nefandum。在倒计时结束前守住Sanctum。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -3049,8 +3049,8 @@
     "timer"
    ],
    "kind": "T",
-   "t": "圣所防御倒计时：{timer}",
-   "status": "done",
+   "t": "Sanctum防御倒计时：{timer}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -3089,8 +3089,8 @@
    ],
    "where": "CultBase.validateBuild",
    "kind": "T",
-   "t": "Porta Costarum必须替换一段肋墙。",
-   "status": "done",
+   "t": "Porta Costarum必须替换一段肋骨墙。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -3189,8 +3189,8 @@
    ],
    "where": "CultBase.validateFocus",
    "kind": "T",
-   "t": "只有Nidus Murium可以设定专注。",
-   "status": "done",
+   "t": "只有Nidus Murium可以设定专注对象。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -3746,8 +3746,8 @@
     "blood"
    ],
    "kind": "T",
-   "t": "吸干一具躯体：+{blood}血液",
-   "status": "done",
+   "t": "抽干一具尸体：+{blood}血液",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -5152,8 +5152,8 @@
    ],
    "where": "ChatConst.shockSpeech",
    "kind": "T",
-   "t": "你这是在如履薄冰。",
-   "status": "done",
+   "t": "你的处境已经岌岌可危。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -5163,8 +5163,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "“如履薄冰”通常形容行事谨慎，原文是威胁，意思是“处境危险”。语境中尚可理解，所以未改；如需更贴近原意，可改为“你的处境岌岌可危。”"
+   ]
   },
   "a684940a21ec0ff0": {
    "s": "You're playing with fire.",
@@ -5727,8 +5726,8 @@
    ],
    "where": "CultBaseConst.focusName",
    "kind": "N",
-   "t": "血液",
-   "status": "done",
+   "t": "鲜血",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -8466,8 +8465,8 @@
    ],
    "where": "EvolutionConst.improvements",
    "kind": "T",
-   "t": "大量高效发射器官，范围更广。孢子起效更快",
-   "status": "done",
+   "t": "大量高效发射器官，范围更广，孢子的麻痹效果更持久",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -8821,8 +8820,8 @@
     "control"
    ],
    "kind": "T",
-   "t": "基础强化控制：{control}",
-   "status": "done",
+   "t": "基础巩固控制：{control}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -8841,8 +8840,8 @@
    ],
    "where": "EvolutionConst.improvements",
    "kind": "T",
-   "t": "自然的控制强化过程",
-   "status": "done",
+   "t": "自然的控制巩固过程",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -8861,8 +8860,8 @@
    ],
    "where": "EvolutionConst.improvements",
    "kind": "T",
-   "t": "控制强化机制增强",
-   "status": "done",
+   "t": "控制巩固机制增强",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -8881,8 +8880,8 @@
    ],
    "where": "EvolutionConst.improvements",
    "kind": "T",
-   "t": "控制强化改良",
-   "status": "done",
+   "t": "控制巩固改良",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -9013,8 +9012,8 @@
    "where": "CorpoAI.init",
    "field": "unknownCapped",
    "kind": "N",
-   "t": "办公室职员",
-   "status": "done",
+   "t": "上班族",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -9035,8 +9034,8 @@
    "where": "CustosAIData.init",
    "field": "real",
    "kind": "N",
-   "t": "custos",
-   "status": "done",
+   "t": "Custos",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -9193,8 +9192,8 @@
    ],
    "where": "FirmusCustosAI.init",
    "kind": "N",
-   "t": "firmus",
-   "status": "done",
+   "t": "Firmus",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -9325,8 +9324,8 @@
    ],
    "where": "MordaxCustosAI.init",
    "kind": "N",
-   "t": "mordax",
-   "status": "done",
+   "t": "Mordax",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -10259,8 +10258,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "你试图让{ai}大吃一惊，却一败涂地。",
-   "status": "done",
+   "t": "你试图震慑{ai}，却一败涂地。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -13293,8 +13292,8 @@
    ],
    "where": "Jobs.initJobTable",
    "kind": "N",
-   "t": "服装商",
-   "status": "done",
+   "t": "服装店员",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -13304,8 +13303,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"clothier\" can mean a cloth/clothing merchant or a tailor. I chose 服装商."
+   ]
   },
   "efe77502958eacbe": {
    "s": "telemarketer",
@@ -15698,8 +15696,8 @@
     "bonus"
    ],
    "kind": "T",
-   "t": "小队超时/距离增加：{bonus}<br/>黑色行动：小队停用，组织优先级-25",
-   "status": "done",
+   "t": "小队空窗期/距离增加：{bonus}<br/>黑色行动特工：小队撤回，组织优先级-25",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -15709,8 +15707,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"Blackops\" read as the Group's black-ops team type: if the team is black ops, it is deactivated and the Group's priority drops by 25. Rendered « 黑色行动 », with \"group priority\" as « 组织优先级 »."
+   ]
   },
   "6377f41f177608f4": {
    "s": "A small interface outgrowth on the side of hippocampus allows for one-time projection of a set of false memories into the host brain",
@@ -16267,8 +16264,8 @@
    ],
    "where": "EvolutionConst.epCostImprovement",
    "kind": "T",
-   "t": "守望者会引来伏击，减少最大能量损失，并拉开更远的距离",
-   "status": "done",
+   "t": "守望者会把伏击引到自己所在的栖息地，减少最大能量损失，并拉开更远的距离",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -16278,8 +16275,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"attract the ambush\" kept literal as « 引来伏击 », meaning the watcher draws the ambush onto itself."
+   ]
   },
   "eac40ce5628f8eba": {
    "s": "Watcher mold",
@@ -16948,8 +16944,8 @@
    ],
    "where": "Jobs.initJobTable",
    "kind": "N",
-   "t": "机械加工工",
-   "status": "done",
+   "t": "机床工",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -19612,8 +19608,8 @@
    ],
    "where": "Jobs.initJobTable",
    "kind": "N",
-   "t": "副研究员",
-   "status": "done",
+   "t": "助理研究员",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -19623,8 +19619,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "In Chinese academia 副研究员 is a fairly senior rank, while the English \"research associate\" is junior. It still sits correctly below 研究科学家 in this progression. Kept."
+   ]
   },
   "126b257a56e40a58": {
    "s": "research scientist",
@@ -21676,8 +21671,8 @@
    ],
    "where": "Jobs.initJobTable",
    "kind": "N",
-   "t": "流莺",
-   "status": "done",
+   "t": "夜间揽客者",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -26796,8 +26791,8 @@
    ],
    "where": "PediaConst.hostAttrNoteIntellect",
    "kind": "T",
-   "t": "<li>向顺从的宿主请教时提升技能训练效果</li>",
-   "status": "done",
+   "t": "<li>向已认同的宿主请教时提升技能训练效果</li>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -26807,8 +26802,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"agreeable hosts\" is unclear: it could mean hosts that gave consent or hosts that are simply cooperative. Chose 顺从的宿主 (compliant hosts), which covers both readings."
+   ]
   },
   "b847c832143d2034": {
    "s": "<li>Measures host mental will</li>",
@@ -26858,8 +26852,8 @@
    ],
    "where": "PediaConst.hostAttrNotePsyche",
    "kind": "T",
-   "t": "<li>降低强化控制的效率</li>",
-   "status": "done",
+   "t": "<li>降低巩固控制的效率</li>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -27307,8 +27301,8 @@
    ],
    "where": "Jobs.initJobTable",
    "kind": "N",
-   "t": "地区总管",
-   "status": "done",
+   "t": "地区主管",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -28752,8 +28746,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "长出第一个身体特征后，寄生体会意识到，这种危险的过程最好在栖息地内进行。由此解锁微型栖息地知识改良。寄生体同时拥有的活跃栖息地数量有上限，单局游戏中可建造的栖息地总数也有上限。栖息地可在地区模式下，于任何有人居住的区域通过特殊行动建造，寄生体会在其下方的下水道中安家。荒野中只有山地可行：那里的栖息地是一处天然洞穴，平原和森林则完全无法建造。距最近的城市或企业区域至少三格的洞穴是安全栖息地：组织的小队永远找不到它，地区模式会在这类地块上提供“建立安全栖息地”选项。代价是前往那里的路程，因为在荒野中行进，普通宿主的消耗速度是在城市下水道中的两倍。建造栖息地不需要任何资源，即便是空的栖息地，也已经能让你阅读日记，并使用电脑调查事件NPC。若要让栖息地发挥更多用途，你必须进化并培育各种栖息地增生。每种增生胚模都是一个身体特征，激活后会将宿主转化为栖息地增生，寄生体随之失去宿主。",
-   "status": "done",
+   "t": "长出第一个身体特征后，寄生体会意识到，这种危险的过程最好在栖息地内进行。由此解锁微型栖息地知识改良。寄生体同时拥有的活跃栖息地数量有上限，单局游戏中可建造的栖息地总数也有上限。栖息地可在地区模式下，于任何有人居住的区域通过特殊行动建造，寄生体会在其下方的下水道中安家。荒野中只有山地可行：那里的栖息地是一处天然洞穴，平原和森林则完全无法建造。距最近的城市或企业区域至少三格的洞穴是安全栖息地：组织的小队永远找不到它，地区模式会在这类地块上提供“建立安全栖息地”选项。代价是前往那里的路程，因为在荒野中行进，普通宿主的消耗速度是在城市下水道中的两倍。建造栖息地不需要任何资源，即便是空的栖息地，也已经能让你阅读日记，并使用电脑调查事件NPC。若要让栖息地发挥更多用途，你必须进化并培育各种栖息地增生。每种增生模具都是一个身体特征，激活后会将宿主转化为栖息地增生，寄生体随之失去宿主。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -28763,8 +28757,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"Create safe habitat\" is quoted as a region-mode action label; translated as “建造安全栖息地”. It should match the actual action string wherever that is translated."
+   ]
   },
   "acd92b0891324f5e": {
    "s": "Habitat: Assim. Cavity",
@@ -29216,8 +29209,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>人类和动物看到寄生体时，都不会有什么好反应。他们头上会出现一个?图标，可能是白色或黄色，也可能变成红色的!。这表示NPC的警觉状态。他们的视觉和听觉有限，警觉度上升时就会作出反应。一旦警觉度达到最大值（红色的!），NPC就会完全意识到自己正在目睹怪事，并作出相应的反应：逃跑、报警或攻击你。</p>\n\n<p>平静的NPC只要能看到你，警觉度每回合都会上升。你离得越近，上升得越快；距离超过十格时，单凭距离不会再使它上升。宿主身上的伪装层会减缓上升速度，而防护外壳的装甲板和明目张胆携带的大型武器则会加快上升速度。军事基地里的士兵对任何没穿制服的人都更加怀疑。在选项中开启扩展游戏信息后，将鼠标悬停在NPC上，会在“察觉”下方显示这些因素的明细，最后一项是它每回合增加的警觉度。</p>",
-   "status": "done",
+   "t": "<p>人类和动物看到寄生体时，都不会有什么好反应。他们头上会出现一个?图标，可能是白色或黄色，也可能变成红色的!。这表示NPC的警觉状态。他们的视觉和听觉有限，警觉度上升时就会作出反应。一旦警觉度达到最大值（红色的!），NPC就会完全意识到自己正在目睹怪事，并作出相应的反应：逃跑、报警或攻击你。</p>\n\n<p>平静的NPC只要能看到你，警觉度每回合都会上升。你离得越近，上升得越快；距离超过十格时，单凭距离不会再使它上升。宿主身上的伪装层会减缓上升速度，而防护外层的装甲板和明目张胆携带的大型武器则会加快上升速度。军事基地里的士兵对任何没穿制服的人都更加怀疑。在选项中开启扩展游戏信息后，将鼠标悬停在NPC上，会在“察觉”下方显示这些因素的明细，最后一项是它每回合增加的警觉度。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29227,8 +29220,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "NOTICE is an all-caps label in the hover tooltip. “察觉” should match whatever the tooltip label is translated as, so check it against that UI string."
+   ]
   },
   "388fc9a1fd4a0557": {
    "s": "NPCs: Interaction",
@@ -29365,8 +29357,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "要在充满敌意的人类世界中生存，你需要通过受控进化，获得新的知识和改良。你会在教程中获得一套基础改良作为起点，其余的则要自己去寻找。可用改良的列表及其研究消耗显示在进化窗口中。你可以随时开始或停止进化（甚至有一个固定的快捷键）。除了消耗宿主的能量，进化还会让宿主逐渐衰败。当宿主濒临死亡时，你会收到一条消息：“你的宿主已退化到临界点，可能很快就会衰竭。”这意味着如果你不停止这一过程，宿主可能下一回合就会死亡。此时是否停止进化，完全由你决定。",
-   "status": "done",
+   "t": "要在充满敌意的人类世界中生存，你需要通过受控进化，获得新的知识和改良。你会在教程中获得一套基础改良作为起点，其余的则要自己去寻找。可用改良的列表及其研究消耗显示在进化窗口中。你可以随时开始或停止进化（甚至有一个固定的快捷键）。除了消耗宿主的能量，进化还会让宿主逐渐衰败。当宿主濒临死亡时，你会收到一条消息：“你的宿主退化到了崩溃边缘，可能很快就会衰竭。”这意味着如果你不停止这一过程，宿主可能下一回合就会死亡。此时是否停止进化，完全由你决定。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29376,8 +29368,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The quoted log message should match the translated log string for host degradation. I used “你的宿主已退化到临界点，可能很快就会衰竭。”"
+   ]
   },
   "eebe662bd8405e55": {
    "s": "Habitat",
@@ -29599,8 +29590,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "组织是一个政府秘密机构，致力于保护普通公民免受各种非常规威胁：外星生物、超自然现象、克苏鲁神话等等。组织在游戏中的主要参数是“优先级”，即寄生体威胁的优先级。由于组织要应对的威胁还有很多，而且它的资源有限（与普遍看法相反），游戏开始时优先级很低。从游戏一开始，玩家的某些行为就会提高优先级。例如：有人看到寄生体并报了警、发现了带有异常的尸体，或者前宿主逃走后到处说自己被外星生物附身了。每种行为的严重程度各不相同，但都会提高优先级。你的教团执行任务期间，组织只能察觉到一半的动静；教团袭击对手的据点或保卫自己的圣所时，组织则完全察觉不到。击败组织小队同样会提高优先级。",
-   "status": "done",
+   "t": "组织是一个政府秘密机构，致力于保护普通公民免受各种非常规威胁：外星生物、超自然现象、克苏鲁神话等等。组织在游戏中的主要参数是“优先级”，即寄生体威胁的优先级。由于组织要应对的威胁还有很多，而且它的资源有限（与普遍看法相反），游戏开始时优先级很低。从游戏一开始，玩家的某些行为就会提高优先级。例如：有人看到寄生体并报了警、发现了带有异常的尸体，或者前宿主逃走后到处说自己被外星生物附身了。每种行为的严重程度各不相同，但都会提高优先级。你的教团执行任务期间，组织只能察觉到一半的动静；教团袭击对手的据点或保卫自己的Sanctum时，组织则完全察觉不到。击败组织小队同样会提高优先级。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29610,8 +29601,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"government conspiracy\" is rendered as 政府秘密机构. That works as a neutral description, but it drops the \"conspiracy\" nuance. I kept it."
+   ]
   },
   "573f115e14a8d796": {
    "s": "Team: Ambush",
@@ -30003,8 +29993,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "这个界面窗口列出当前情境下可用的行动，左侧是对应的快捷键。部分行动的快捷键是固定的，不会改变；其余行动会动态分配到1-9键上。每个行动都可能消耗能量，消耗量会在列表中标出。按住Shift键，你会看到部分行动的快捷键变成S-[数字]。这表示该行动可以重复执行：按住Shift键再按对应数字，就会重复执行，直到满足该行动特定的条件为止。例如，重复执行“加强控制”会在控制力达到最大值时停止，以此类推。注意，重复探查大脑可能会杀死宿主。",
-   "status": "done",
+   "t": "这个界面窗口列出当前情境下可用的行动，左侧是对应的快捷键。部分行动的快捷键是固定的，不会改变；其余行动会动态分配到1-9键上。每个行动都可能消耗能量，消耗量会在列表中标出。按住Shift键，你会看到部分行动的快捷键变成S-[数字]。这表示该行动可以重复执行：按住Shift键再按对应数字，就会重复执行，直到满足该行动特定的条件为止。例如，重复执行“收紧控制力”会在控制力达到最大值时停止，以此类推。注意，重复探查大脑可能会杀死宿主。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -30014,8 +30004,7 @@
      "pass": 2,
      "t": "这个界面窗口列出当前情境下可用的行动，左侧是对应的快捷键。部分行动的快捷键是固定的，不会改变；其余行动会动态分配到1-9键上。每个行动都可能消耗能量，消耗量会在列表中标出。按住Shift键，你会看到部分行动的快捷键变成S-[数字]。这表示该行动可以重复执行：按住Shift键再按对应数字，就会重复执行，直到满足该行动特定的条件为止。例如，重复执行“加强控制”会在控制力达到最大值时停止，以此类推。注意，重复探查大脑可能会杀死宿主。"
     }
-   ],
-   "doubt": "\"加强控制\" for the Harden Grip action: check that it matches the action label used in the actions list."
+   ]
   },
   "22c71ba29e0c7132": {
    "s": "Goals List",
@@ -30427,8 +30416,8 @@
    "where": "PediaConst.builtinContents",
    "field": "name",
    "kind": "T",
-   "t": "<i>你感觉有人在注视着你</i>",
-   "status": "done",
+   "t": "<i>你感觉有人在监视你</i>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32491,8 +32480,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>圣所会招来异端者。它承受的压力每个教团回合都在累积，心脏越强，累积越快，haereses也会施加各自的压力。压力一旦爆发，亵渎试炼<span class=window-cult-ordeals-title>守护Cor Nefandum</span>便会开始：进攻者闯入圣所，直扑心脏，砍倒沿途所见的每个守卫者，撕碎挡路的器官。必须在计时结束前将其全部消灭，否则心脏将被摧毁。本会伏击你的组织小队也会以同样方式进攻圣所，除非圣所位于安全栖息地中。</p>",
-   "status": "done",
+   "t": "<p>Sanctum会招来异端者。它承受的压力每个教团回合都在累积，心脏越强，累积越快，haereses也会施加各自的压力。压力一旦爆发，亵渎试炼<span class=window-cult-ordeals-title>保卫Cor Nefandum</span>便会开始：进攻者闯入Sanctum，直扑心脏，砍倒沿途所见的每个守卫者，撕碎挡路的器官。必须在计时结束前将其全部消灭，否则心脏将被摧毁。本会伏击你的组织小队也会以同样方式进攻Sanctum，除非Sanctum位于安全栖息地中。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32531,8 +32520,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>Forma账簿记录圣所距离成为<span class=cult>Corpus Basilica</span>还有多远：更强的心脏、更多更高级的器官、防御、躯体储藏、Caldarium，以及挺过的进攻。</p>",
-   "status": "done",
+   "t": "<p>Forma账簿记录Sanctum距离成为<span class=cult>Corpus Basilica</span>还有多远：更强的心脏、更多更高级的器官、防御、躯体储藏、Caldarium，以及挺过的进攻。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32574,8 +32563,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>Custodes是在圣所中培育的血肉守卫。它们需要一座运作中的<span class=window-cult-ordeals-title>Caldarium</span>，Caldarium每提升一级，可供养的数量就更多。在Forma中选择一个custos，把它放在空闲格子上，该格子即成为它的岗位。</p>",
-   "status": "done",
+   "t": "<p>Custodes是在Sanctum中培育的血肉守卫。它们需要一座运作中的<span class=window-cult-ordeals-title>Caldarium</span>，Caldarium每提升一级，可供养的数量就更多。在Forma中选择一个custos，把它放在空闲格子上，该格子即成为它的岗位。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32657,8 +32646,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p><span class=cult>Cultus Carnis</span>并非城中唯一的信仰。Cor Nefandum诞生之时，多个haereses会起而与之对抗，有的诉诸暴力，有的手段更为隐秘。每隔一段时间，它们各自壮大，并对圣所采取行动：暴力的haeresis驱使异教徒进攻圣所，隐秘的haeresis则掀起针对教团的异端，或加重圣所承受的压力。前来进攻圣所的大多是该haeresis自己的成员，因此你每杀死一名异端者，门前就少一个敌人。</p>",
-   "status": "done",
+   "t": "<p><span class=cult>Cultus Carnis</span>并非城中唯一的信仰。Cor Nefandum诞生之时，多个haereses会起而与之对抗，有的诉诸暴力，有的手段更为隐秘。每隔一段时间，它们各自壮大，并对Sanctum采取行动：暴力的haeresis驱使异教徒进攻Sanctum，隐秘的haeresis则掀起针对教团的异端，或加重Sanctum承受的压力。前来进攻Sanctum的大多是该haeresis自己的成员，因此你每杀死一名异端者，门前就少一个敌人。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32677,8 +32666,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>揭露异端者</span>每成功一次，就会揭示某个haeresis的更多情报。第一次成功后，你可以清剿它的成员；第三次成功后，会找到它的伪祭坛。教团窗口会显示你对每个haeresis了解了多少。</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>揭露异端</span>每成功一次，就会揭示某个haeresis的更多情报。第一次成功后，你可以清洗它的成员；第三次成功后，会找到它的伪祭坛。教团窗口会显示你对每个haeresis了解了多少。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32697,8 +32686,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>清剿异端者</span>会标记城中某个haeresis的成员。杀死他们会将其永久清除，并减轻圣所承受的压力。</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>清洗异端</span>会标记城中某个haeresis的成员。杀死他们会将其永久清除，并减轻Sanctum承受的压力。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32717,8 +32706,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>摧毁伪祭坛</span>会把你送进该haeresis巢穴下方的下水道。巢穴有人把守，必须将其肃清：摧毁祭坛并杀死所有守卫者，即可彻底消灭该haeresis，并将它的战利品带回圣所。首领一死，haeresis同样会覆灭。haeresis一旦覆灭，便永远消失。</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>夷平伪祭坛</span>会把你送进该haeresis巢穴下方的下水道。巢穴有人把守，必须将其肃清：摧毁祭坛并杀死所有守卫者，即可彻底消灭该haeresis，并将它的战利品带回Sanctum。首领一死，haeresis同样会覆灭。haeresis一旦覆灭，便永远消失。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32737,8 +32726,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>隐秘的haereses会掀起针对教团的异端：由该haeresis最强的力量塑造而成的亵渎试炼，不计入通常的数量上限。以下三种方式任意一种都能终结异端：消耗力量、花钱，或杀死它标记的异端者。若失败，教团将承受一项负担，该haeresis也会转而进攻圣所。</p>",
-   "status": "done",
+   "t": "<p>隐秘的haereses会掀起针对教团的异端：由该haeresis最强的力量塑造而成的亵渎试炼，不计入通常的数量上限。以下三种方式任意一种都能终结异端：消耗力量、花钱，或杀死它标记的异端者。若失败，教团将承受一项负担，该haeresis也会转而进攻Sanctum。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32748,8 +32737,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"strongest power\" read as the haeresis's strongest resource kind (glossary 力量), not general strength"
+   ]
   },
   "f3178e2b1f587359": {
    "s": "kendoka",
@@ -33599,8 +33587,8 @@
    "where": "TraitsConst.initTraits",
    "field": "name",
    "kind": "T",
-   "t": "虔诚莽夫",
-   "status": "done",
+   "t": "虔诚粗人",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34639,8 +34627,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>擢升信者</span>将一名1级成员提升至2级。另需两名成员协助仪式，因此共需3名空闲成员（2名协助者加目标）。消耗3点与目标职业类别对应的力量和20,000金钱。</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>擢升信众</span>将一名1级成员提升至2级。另需两名成员协助仪式，因此共需3名空闲成员（2名协助者加目标）。消耗3点与目标职业类别对应的力量和20,000金钱。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34659,8 +34647,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>擢升信者II</span>将一名2级成员提升至最高阶。需要3名空闲的2级成员（2名协助者加目标）。消耗5点力量和100,000金钱。完成后会触发一次Occasio事件——这是一段叙事情节，其中的选择可能为教团带来增益，也可能强加负担。</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>擢升信众II</span>将一名2级成员提升至最高阶。需要3名空闲的2级成员（2名协助者加目标）。消耗5点力量和100,000金钱。完成后会触发一次Occasio事件——这是一段叙事情节，其中的选择可能为教团带来增益，也可能强加负担。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34670,8 +34658,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The glossary keeps \"occasio\" in lowercase Latin. The English capitalizes it here, so I wrote \"Occasio事件\"."
+   ]
   },
   "741129bfe8c63951": {
    "s": "<p><span class=window-cult-ordeals-title>Anthropomancy</span> (only in scenario A) uses a level 3 member to divine hidden knowledge from the timeline. The master haruspex reads the entrails of fate to uncover clues about past events. Requires 1 free level-3 member, 10 power of their type, and 200,000 money. Reveals random timeline event clues.</p>",
@@ -34680,8 +34667,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>人体占卜</span>（仅限剧本A）由一名3级成员从时间线中卜问隐秘的知识。脏卜大师解读命运的内脏，揭示过往事件的线索。需要1名空闲的3级成员、10点其所属类型的力量和200,000金钱。随机揭示事件时间线中的线索。</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>人脏占卜</span>（仅限剧本A）由一名3级成员从时间线中卜问隐秘的知识。脏卜大师解读命运的内脏，揭示过往事件的线索。需要1名空闲的3级成员、10点其所属类型的力量和200,000金钱。随机揭示事件时间线中的线索。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34691,8 +34678,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"scenario A\" may be a named game mode. I used 剧本A."
+   ]
   },
   "798950a2ece8da55": {
    "s": "<p><span class=window-cult-ordeals-title>Bury the File</span> uses a level 3 member and two level 2 helpers to bury the parasite file deep in the bureaucracy, so that the Group stops hunting you. Costs 20 political, 20 lawfare and 10 media power, plus 500,000 money. It can only be started while no Group team is active, and it fails if a new team takes up the hunt before it is complete. Every incident you cause afterwards raises the Group priority again, and at the maximum the file is reopened.</p>",
@@ -34742,8 +34728,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>收割无知者</span>派出两名1级成员，为Sanctum的Cadaverum收集4具尸体。消耗100,000金钱，或两种类型各2点力量。参见“Sanctum Carnis”条目。</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>收割无备之人</span>派出两名1级成员，为Sanctum的Cadaverum收集4具尸体。消耗100,000金钱，或两种类型各2点力量。参见“Sanctum Carnis”条目。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34762,8 +34748,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>揭露异端</span>、<span class=window-cult-ordeals-title>清剿异端</span>和<span class=window-cult-ordeals-title>摧毁伪祭坛</span>是针对haereses的试炼。揭露需要2名成员，消耗某一类型的2点力量或40,000金钱；清剿需要2名成员；摧毁不需要成员，只需完成突袭本身。参见“Haereses”条目。</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>揭露异端</span>、<span class=window-cult-ordeals-title>清洗异端</span>和<span class=window-cult-ordeals-title>夷平伪祭坛</span>是针对haereses的试炼。揭露需要2名成员，消耗某一类型的2点力量或40,000金钱；清洗需要2名成员；夷平不需要成员，只需完成突袭本身。参见“Haereses”条目。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34782,8 +34768,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>要完成任何试炼，你必须通过试炼菜单中的“施展”行动消耗所需资源。每名被指派的成员每个教团回合可执行一次行动。你也可以废止试炼以将其取消，但这会被视为失败。</p>",
-   "status": "done",
+   "t": "<p>要完成任何试炼，你必须通过试炼菜单中的“动用”行动消耗所需资源。每名被指派的成员每个教团回合可执行一次行动。你也可以废止试炼以将其取消，但这会被视为失败。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34793,8 +34779,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "“施展” for the \"Wield\" actions must match the button label in the ordeal menu; check that string in the cult window batch."
+   ]
   },
   "4e52662f78a23a6d": {
    "s": "Profane Ordeals",
@@ -34925,8 +34910,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>教团拥有Sanctum后，会出现另外两种亵渎试炼。异端分子或组织小队进攻Sanctum时，<span class=window-cult-ordeals-title>守卫Cor Nefandum</span>随即开始（见Sanctum Carnis条目）。异端由haereses掀起，不计入上述上限；任意一次支付或完成任务都能将其终结（见Haereses条目）。</p>",
-   "status": "done",
+   "t": "<p>教团拥有Sanctum后，会出现另外两种亵渎试炼。异端分子或组织小队进攻Sanctum时，<span class=window-cult-ordeals-title>保卫Cor Nefandum</span>随即开始（见Sanctum Carnis条目）。异端由haereses掀起，不计入上述上限；任意一次支付或完成任务都能将其终结（见Haereses条目）。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -35171,8 +35156,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>指令集刻意保持精简：命令信徒攻击当前可见的目标、命令他们离开区域，或取消。攻击命令不能针对其他信徒；离开命令会清除当前的敌对状态，让信徒脱离交战并撤离。</p>",
-   "status": "done",
+   "t": "<p>指令集刻意保持精简：命令信徒攻击当前可见的目标、命令他们离开区域，或中止。攻击命令不能针对其他信徒；离开命令会清除当前的敌对状态，让信徒脱离交战并撤离。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -35295,8 +35280,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>尸体存放在<span class=window-cult-ordeals-title>Cadaverum</span>中，它也能立即抽干一具尸体以获取血液。尸体来自“收割无防者”试炼，以及你守卫Sanctum或捣毁伪祭坛后留下的死者。</p>",
-   "status": "done",
+   "t": "<p>尸体存放在<span class=window-cult-ordeals-title>Cadaverum</span>中，它也能立即抽干一具尸体以获取血液。尸体来自“收割无备之人”试炼，以及你守卫Sanctum或捣毁伪祭坛后留下的死者。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -35306,8 +35291,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "“收割无防者” must match the translation of the Reap the Unwary ordeal title in the ordeal strings. That title is not in this batch, so I could not check it."
+   ]
   },
   "da6083ad9f5db0be": {
    "s": "<p>Four organs defend the Sanctum. <span class=window-cult-ordeals-title>Murus Costarum</span> is a wall of ribs that blocks movement and sight. <span class=window-cult-ordeals-title>Porta Costarum</span> grows over a wall: your own walk through, while foes who step in are bitten and bleed. <span class=window-cult-ordeals-title>Turris Spinarum</span> fires down the line it faces and can be rotated from its tend menu; from level 2 its spines pass through half of worn armor. <span class=window-cult-ordeals-title>Tardans</span> is a pool of grasping hands that slows foes down. Gates and pools wear down a little every time they bite.</p>",
@@ -35316,8 +35300,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>四种器官负责守卫Sanctum。<span class=window-cult-ordeals-title>Murus Costarum</span>是一道肋骨墙，阻挡移动和视线。<span class=window-cult-ordeals-title>Porta Costarum</span>生长在墙上：自己人可以穿行，踏入其中的敌人则会被咬伤并流血。<span class=window-cult-ordeals-title>Turris Spinarum</span>沿其朝向的直线射击，可在照料菜单中旋转；2级起，其骨刺可穿透目标所穿护甲的一半。<span class=window-cult-ordeals-title>Tardans</span>是一池攫抓之手，会减缓敌人的行动。门和池每咬一次都会略有磨损。</p>",
-   "status": "done",
+   "t": "<p>四种器官负责守卫Sanctum。<span class=window-cult-ordeals-title>Murus Costarum</span>是一道肋骨墙，阻挡移动和视线。<span class=window-cult-ordeals-title>Porta Costarum</span>生长在墙上：自己人可以穿行，踏入其中的敌人则会被咬伤并流血。<span class=window-cult-ordeals-title>Turris Spinarum</span>沿其朝向的直线射击，可在照料菜单中转向；2级起，其骨刺可穿透目标所穿护甲的一半。<span class=window-cult-ordeals-title>Tardans</span>是一池攫抓之手，会减缓敌人的行动。门和池每咬一次都会略有磨损。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -35697,8 +35681,8 @@
    "where": "CarnisBoard.create",
    "field": "button",
    "kind": "T",
-   "t": "化浆议程",
-   "status": "done",
+   "t": "肉浆议程",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -35739,8 +35723,8 @@
    "where": "CarnisBoard.create",
    "field": "button",
    "kind": "T",
-   "t": "血脉法定人数",
-   "status": "done",
+   "t": "脉管议事会",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -35953,8 +35937,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult}的脚本鞭笞渐渐消退，未刻下新的记忆。",
-   "status": "done",
+   "t": "{cult}的讼稿鞭痕渐渐消退，未刻下新的记忆。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -39612,8 +39596,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "{cult}的内部清洗程序造成{n, plural, other{-#媒体资源}}。",
-   "status": "done",
+   "t": "{cult}的内部清洗程序剥去了{n, plural, other{-#媒体资源}}。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -42648,8 +42632,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai}误饮仪式烈酒，染上了酗酒缺陷。",
-   "status": "done",
+   "t": "{ai}误饮仪式烈酒，染上了“酒鬼”缺陷。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -43986,8 +43970,8 @@
    "where": "VenaArcanumWake.create",
    "field": "text",
    "kind": "T",
-   "t": "封闭的铁路调车场医务室里亮着应急灯笼。新晋升的突击者跪在一只冷却的Vena Arcanum蓄液池旁。戴面罩的告解者隔着呼吸器兜帽低声祈祷，创伤技师在遮光防水布下缝合合成筋腱。只有核心圈子注视着闪烁的监视器。",
-   "status": "done",
+   "t": "封闭的铁路调车场医务室里亮着应急灯。新晋升的突击者跪在一只冷却的Vena Arcanum蓄液池旁。戴面罩的告解者隔着呼吸器兜帽低声祈祷，创伤技师在遮光防水布下缝合合成筋腱。只有核心圈子注视着闪烁的监视器。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -44213,8 +44197,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai}被酸败的封合剂熏得踉跄，染上了酗酒的缺陷。",
-   "status": "done",
+   "t": "{ai}被酸败的封合剂熏得踉跄，染上了“酒鬼”缺陷。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -44600,8 +44584,8 @@
    "where": "BaseDefense.init",
    "field": "name",
    "kind": "N",
-   "t": "圣所保卫战",
-   "status": "done",
+   "t": "Sanctum保卫战",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -44645,8 +44629,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult}的进攻者闯入了圣所。",
-   "status": "done",
+   "t": "{cult}教团的进攻者闯入了Sanctum。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -44656,8 +44640,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "“{cult} attackers” could be attackers sent by a rival cult {cult} or attackers against {cult}. I chose « {cult}的进攻者 », which reads as the attacking cult."
+   ]
   },
   "bf0f297c2ccaa83a": {
    "s": "Attackers enter the Sanctum.",
@@ -44667,8 +44650,8 @@
    "where": "BaseDefense.spawnAttackers",
    "field": "logsg",
    "kind": "T",
-   "t": "进攻者闯入了圣所。",
-   "status": "done",
+   "t": "进攻者闯入了Sanctum。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -44912,8 +44895,8 @@
     "ordeal"
    ],
    "kind": "T",
-   "t": "{cult}掀起了针对我们的异端：{ordeal}。",
-   "status": "done",
+   "t": "{cult}教团掀起了针对我们的异端：{ordeal}。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -44923,8 +44906,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "{cult} is read as the rival cult that raises the heresy against the player."
+   ]
   },
   "a6ec16c1628f81bc": {
    "s": "Ordeal Failed",
@@ -44982,8 +44964,8 @@
     "money"
    ],
    "kind": "T",
-   "t": "2x：{power}力量或{money}",
-   "status": "done",
+   "t": "2次：{power}力量或{money}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -44993,8 +44975,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"PWR\" is taken as an abbreviation of cult power and rendered 力量; \"2x\" is kept as it is."
+   ]
   },
   "d0a11877c302cebc": {
    "s": "Placate the realm",
@@ -45688,8 +45669,8 @@
    "where": "RivalAttack.init",
    "field": "name",
    "kind": "N",
-   "t": "夷平伪坛",
-   "status": "done",
+   "t": "夷平伪祭坛",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45712,8 +45693,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "夷平{cult}",
-   "status": "done",
+   "t": "夷平{cult}教团",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45733,8 +45714,8 @@
    "where": "RivalAttack.onSuccess",
    "field": "title",
    "kind": "T",
-   "t": "伪坛已夷平",
-   "status": "done",
+   "t": "伪祭坛已夷平",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45754,8 +45735,8 @@
    "where": "RivalAttack.onSuccess",
    "field": "text",
    "kind": "T",
-   "t": "伪坛化为废墟，烛火熄灭，异端或死或散。这个haeresis已被击溃，其战利品归于Sanctum。",
-   "status": "done",
+   "t": "伪祭坛化为废墟，烛火熄灭，异端或死或散。这个haeresis已被击溃，其战利品归于Sanctum。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45796,8 +45777,8 @@
    "where": "RivalResearch.init",
    "field": "note",
    "kind": "N",
-   "t": "查出姓名与习性，最终找到伪坛。",
-   "status": "done",
+   "t": "查出姓名与习性，最终找到伪祭坛。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45821,8 +45802,8 @@
     "rival"
    ],
    "kind": "T",
-   "t": "{cult}揭露了更多关于{rival}的情报。",
-   "status": "done",
+   "t": "{cult}揭露了更多关于{rival}教团的情报。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45845,8 +45826,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "揭露{cult}",
-   "status": "done",
+   "t": "揭露{cult}教团",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45911,8 +45892,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "清洗{cult}",
-   "status": "done",
+   "t": "清洗{cult}教团",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -46493,8 +46474,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai}吸入溶剂圣歌，获得了“成瘾”缺陷。",
-   "status": "done",
+   "t": "{ai}吸入溶剂圣歌，获得了“瘾君子”缺陷。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -46566,8 +46547,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai}领受了刻入活体握持之中的“刀术专家”祷文。",
-   "status": "done",
+   "t": "{ai}领受了刻入鲜活掌心的“用刀专家”祷文。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -47892,8 +47873,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult}的援军涌入了巢穴。",
-   "status": "done",
+   "t": "{cult}教团的援军涌入了巢穴。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -48000,8 +47981,8 @@
     "loot"
    ],
    "kind": "T",
-   "t": "这次袭击为圣所带回了{loot}。",
-   "status": "done",
+   "t": "这次袭击为Sanctum带回了{loot}。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -48021,8 +48002,8 @@
    "where": "TeamBaseDefense.init",
    "field": "name",
    "kind": "N",
-   "t": "圣所防御（组织）",
-   "status": "done",
+   "t": "Sanctum保卫战（组织）",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -48063,8 +48044,8 @@
    "where": "TeamBaseDefense.spawnAttackers",
    "field": "logsg",
    "kind": "T",
-   "t": "小队攻入了圣所。",
-   "status": "done",
+   "t": "小队攻入了Sanctum。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -48128,8 +48109,8 @@
     "rival"
    ],
    "kind": "T",
-   "t": "{rival}正在进攻Cor Nefandum。若计时结束，Cor Nefandum将被摧毁，一切都将化为乌有。",
-   "status": "done",
+   "t": "{rival}教团正在进攻Cor Nefandum。若计时结束，Cor Nefandum将被摧毁，一切都将化为乌有。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -48837,8 +48818,8 @@
    "where": "HereticalOrdeal.infos",
    "field": "fail",
    "kind": "N",
-   "t": "供应商纷纷倒闭。运往圣所的货物在混乱中不知所踪。",
-   "status": "done",
+   "t": "供应商纷纷倒闭。运往Sanctum的货物在混乱中不知所踪。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -49048,8 +49029,8 @@
    "where": "BumCult.getInfo",
    "field": "fail",
    "kind": "T",
-   "t": "你被逼退，穿过碎玻璃与锈蚀的推车。kult占据了这片街区，在光天化日下招募信徒，他们的礼文回荡得愈发响亮。",
-   "status": "done",
+   "t": "你被逼退，穿过碎玻璃与锈蚀的推车。那个教团占据了这片街区，在光天化日下招募信徒，他们的礼文回荡得愈发响亮。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -50778,8 +50759,8 @@
    "where": "ProstituteCult.getInfo",
    "field": "fail",
    "kind": "T",
-   "t": "你被一拥而上，按在湿冷的砖墙上，鸨母的亲吻仪式让你天旋地转。kult守住了这片街区。",
-   "status": "done",
+   "t": "你被一拥而上，按在湿冷的砖墙上，鸨母的亲吻仪式让你天旋地转。那个教团守住了这片街区。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -50926,8 +50907,8 @@
    "where": "SewerSummoning.getInfo",
    "field": "fail",
    "kind": "T",
-   "t": "你在隧道中败下阵来。kult完成了圣咏，彼端有什么东西作出了回应。",
-   "status": "done",
+   "t": "你在隧道中败下阵来。那个教团完成了圣咏，彼端有什么东西作出了回应。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -51073,8 +51054,8 @@
    "where": "ThugCult.getInfo",
    "field": "fail",
    "kind": "T",
-   "t": "你被交叉火力压制，又遭嚎叫的刀锋冲杀。kult守住了街区，又一夜招兵买马，用新鲜的伤疤标记领地。",
-   "status": "done",
+   "t": "你被交叉火力压制，又遭嚎叫的刀锋冲杀。那个教团守住了街区，又一夜招兵买马，用新鲜的伤疤标记领地。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -52730,8 +52711,8 @@
    "where": "Game.init",
    "field": "scen",
    "kind": "T",
-   "t": "[场景A]",
-   "status": "done",
+   "t": "[剧本A]",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -54584,8 +54565,8 @@
    "where": "MediaConst.new",
    "field": "note",
    "kind": "N",
-   "t": "他解剖了你的入会者。在骨髓里发现了符印。报告三小时后上传。他的发现将使信众获罪。",
-   "status": "done",
+   "t": "他解剖了你的入教者。在骨髓里发现了符印。报告三小时后上传。他的发现将使信众获罪。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -55930,8 +55911,8 @@
    "where": "PlayerRegion.enterMissionAreaAction",
    "field": "actionFailed",
    "kind": "T",
-   "t": "任务区域已经崩塌。",
-   "status": "done",
+   "t": "任务区域已不复存在。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -55941,8 +55922,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "Probably the mission area has ended or disappeared, not physically fallen in. « 崩塌 » kept; « 任务区域已经消失。» would fit better if that is the meaning."
+   ]
   },
   "2a272fd4a2c41f48": {
    "s": "You head toward the mission site.",
@@ -56260,8 +56240,8 @@
    "where": "Team.spawnBaseDefenseOrdeal",
    "field": "text",
    "kind": "T",
-   "t": "小队正在逼近Cor Nefandum。在计时结束前守住圣所。",
-   "status": "done",
+   "t": "小队正在逼近Cor Nefandum。在计时结束前守住Sanctum。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -56271,8 +56251,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"The team\" is taken to be a Group 小队 closing on the cult base, so it is written « 小队 »."
+   ]
   },
   "4e0392cc4b5ef936": {
    "s": "The watcher warns they are waiting for me.",
@@ -56786,8 +56765,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai}踉跄几步，昏了过去，你失去了控制力。",
-   "status": "done",
+   "t": "{ai}踉跄几步，昏了过去，你失去了对宿主的控制。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -59118,8 +59097,8 @@
    "where": "PlayerArea.updateActionList",
    "field": "name",
    "kind": "T",
-   "t": "了解物品",
-   "status": "done",
+   "t": "了解物体",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -59572,8 +59551,8 @@
    "where": "PlayerArea.leaveAreaAction",
    "field": "actionFailed",
    "kind": "T",
-   "t": "你不能带着霉菌离开栖息地。",
-   "status": "done",
+   "t": "你不能带着模具离开栖息地。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -59583,8 +59562,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "Unclear whether \"with a mold\" means carrying a mold item or a mold present in the habitat; chose \"带着霉菌\" (carrying it)."
+   ]
   },
   "820ab9c30d8f6c97": {
    "s": "You cannot slip away while the soldiers are alerted.",
@@ -59828,8 +59806,8 @@
    "where": "PlayerArea.probeBrainAction",
    "field": "log",
    "kind": "T",
-   "t": "这个人没有其他可知的事了。",
-   "status": "done",
+   "t": "这个人不知道别的事情了。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -61892,8 +61870,8 @@
    "where": "BodyObject.onDecay",
    "field": "log",
    "kind": "T",
-   "t": "尸体迅速腐烂，留下了养分。",
-   "status": "done",
+   "t": "尸体迅速腐烂，留下了营养物。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -63419,8 +63397,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "鲜血从伪祭坛中呈弧线涌出，撕入{ai}体内，边吸食边将伤口愈合。",
-   "status": "done",
+   "t": "鲜血从伪祭坛中呈弧线涌出，撕入{ai}体内，一边滋养，一边缝合伤口。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -63430,8 +63408,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "It is unclear whose wounds close: the altar's, as it feeds, or {ai}'s. The current Chinese keeps the same ambiguity, so I left it."
+   ]
   },
   "672f925193710e0c": {
    "s": "{attacker:The} tries to shoot a spine at {target:the}, but misses.",
@@ -66424,8 +66401,8 @@
     "total"
    ],
    "kind": "T",
-   "t": "已用{used} / {total}",
-   "status": "done",
+   "t": "已用{used}/{total}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -66469,8 +66446,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "+{n} / 回合",
-   "status": "done",
+   "t": "+{n}/回合",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -66516,8 +66493,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker}向{target}射出一根棘刺，造成{damage}点伤害。",
-   "status": "done",
+   "t": "{attacker}向{target}射出一根骨刺，造成{damage}点伤害。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -66541,8 +66518,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker}向你射出一根棘刺，造成{damage}点伤害。",
-   "status": "done",
+   "t": "{attacker}向你射出一根骨刺，造成{damage}点伤害。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -69590,8 +69567,8 @@
    ],
    "where": "Cult.updateMembers",
    "kind": "T",
-   "t": "健康",
-   "status": "done",
+   "t": "生命",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -70809,8 +70786,8 @@
    "where": "RegionTooltip.getNPCLines",
    "field": "label",
    "kind": "T",
-   "t": "未知联系人",
-   "status": "done",
+   "t": "未知人物",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -71648,8 +71625,8 @@
    ],
    "where": "Timeline.update",
    "kind": "T",
-   "t": "活跃",
-   "status": "done",
+   "t": "在世",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -71659,8 +71636,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"active\" is the status of a timeline participant, in contrast to \"deceased\". I chose \"活跃\". If it means \"still alive\", \"存活\" would be better."
+   ]
   },
   "5de948648b322d8d": {
    "s": "{n, plural, one{+# probed} other{+# probed}}",
@@ -72423,8 +72399,8 @@
    ],
    "where": "FormaHud.renderLedger",
    "kind": "T",
-   "t": "躯体",
-   "status": "done",
+   "t": "尸体",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72578,8 +72554,8 @@
    "where": "FormaHud.renderLedger",
    "field": "li",
    "kind": "T",
-   "t": "躯体储存",
-   "status": "done",
+   "t": "尸体储存",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72602,8 +72578,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "已挺过{n}/2",
-   "status": "done",
+   "t": "挺过袭击{n}/2",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -73821,8 +73797,8 @@
    "where": "Difficulty.label",
    "field": "UNSET",
    "kind": "T",
-   "t": "未设定",
-   "status": "done",
+   "t": "未设置",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -73885,8 +73861,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "人类报警速度较慢。你扑到他们身上时会阻止他们报警。早期入侵成功率略有加成。",
-   "status": "done",
+   "t": "人类报警速度较慢。你扑到他们身上时会阻止他们报警。提前入侵成功率略有加成。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -73905,8 +73881,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "报警速度快。附着不会打断报警。早期入侵成功率降低。",
-   "status": "done",
+   "t": "报警速度快。附着不会打断报警。提前入侵成功率降低。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -73925,8 +73901,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "报警规则与普通难度相同。离开下水道时没有免费的狗。早期入侵成功率降低更多。",
-   "status": "done",
+   "t": "报警规则与普通难度相同。离开下水道时没有免费的狗。提前入侵成功率降低更多。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -73966,8 +73942,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "界面上的组织标记显示精确的组织与小队数值信息。栖息地被摧毁造成的冲击和能量损失有限。只需少量情报即可找到地区控制者。",
-   "status": "done",
+   "t": "界面上的组织标记显示精确的组织与小队数值信息。栖息地被摧毁造成的冲击和能量损失有限。只需少量情报即可找到地区主管。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -73986,8 +73962,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "组织与小队信息仅以模糊描述显示。栖息地被摧毁造成的冲击和能量损失更严重。需要更多情报才能找到地区控制者。",
-   "status": "done",
+   "t": "组织与小队信息仅以模糊描述显示。栖息地被摧毁造成的冲击和能量损失更严重。需要更多情报才能找到地区主管。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -74006,8 +73982,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "无法获得组织与小队信息。栖息地被摧毁造成的冲击非常严重。需要多得多的情报才能找到地区控制者。",
-   "status": "done",
+   "t": "无法获得组织与小队信息。栖息地被摧毁造成的冲击非常严重。需要多得多的情报才能找到地区主管。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -75536,8 +75512,8 @@
    ],
    "where": "Mods.setStatus",
    "kind": "T",
-   "t": "关闭",
-   "status": "done",
+   "t": "未启用",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -75547,8 +75523,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"OFF\" as a mod status is « 关闭 », which is correct. « 未启用 » would pair better with « 已启用 » (46). I left it as is."
+   ]
   },
   "70db32f065d59b7a": {
    "s": "{loaded} / {total} LOADED",
@@ -75562,8 +75537,8 @@
     "total"
    ],
    "kind": "T",
-   "t": "已加载{loaded} / {total}",
-   "status": "done",
+   "t": "已加载{loaded}/{total}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76237,8 +76212,8 @@
    "where": "Options.new",
    "field": "addOptSelect",
    "kind": "T",
-   "t": "整体难度",
-   "status": "done",
+   "t": "总体难度",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76279,8 +76254,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>与宿主的亲和度足够高时，会解锁对话行动。对话的主要目的是获得宿主的认同。认同达到最大值时，界面上宿主名字旁会显示绿色的&#127282;图标，游戏玩法也会随之发生重大变化。首先，已认同的宿主执行某些行动（以及在地区模式中移动）所消耗的能量大大减少。其次，区域模式中的被动能量流失降为零，这实际上意味着移动不再消耗能量。第三，已认同的宿主的控制力每回合会自行增长。第四，已认同的宿主在有空闲生物矿物能量的栖息地中会恢复能量，与已同化的宿主一样。最后也是最重要的一点，宿主的认同让寄生体能够借宿主之口与人类交谈。认同的第二个用途是解锁次要行动，包括：盘问以收集线索、索要物品、请教以学习技能、让警察降低区域警戒，以及策反组织成员以拉大小队距离（如果你胆子够大，敢和他们交谈的话）。注意，组织成员总是知道事件时间线中的某个事件。此外，如果当前区域是某个事件的发生地点，警察总会掌握有关该事件的线索。</p>\n\n<p>对话会用到四项技能：心理学，以及操纵类的三项技能：哄劝、胁迫和欺骗。每个操纵行动都需要掷骰成功才能生效。心理学用于“分析”行动的掷骰。该行动会以文字描述对话者的状态，提示你该如何推进。每个NPC都有一项基本需求和一个性格侧面。需求决定了哪些行动对获得认同有利或不利。性格侧面则会进一步改变基本的对话流程。</p>\n\n<p>对话每回合都会重新随机生成行动列表。哄劝和欺骗技能下的行动通常会根据对话者的需求提升或降低认同。哄劝对应“安抚”“讨论”和“鼓励”，欺骗对应“歪曲”“奉承”和“撒谎”。胁迫技能另有四个行动，其中“威胁”“恐吓”和“震慑”成功时的效果大致相同：让对话者失去平衡，并对下一个操纵行动产生倍增效果，无论其结果是正面还是负面。剩下的一个胁迫行动“挑衅”用于降低对话疲劳。</p>\n\n<p>某些行动（尤其是胁迫类行动）可能会让对话者情绪激动。此时可以用某些操纵行动让对方平静下来。如果做不到，情绪会愈发强烈，最终导致对话以失败告终。情绪的表现几乎总是取决于性格侧面。</p>\n\n<p>对话期间无法移动或存档；如果附近发生了什么事，对话会被打断并进入冷却。疲劳达到最大值也会如此。注意，对话期间AI仍按原有规则进入警觉状态。不过，正面和负面的操纵行动会分别降低或提高对话者的警觉度，因此对话顺利时对方可以不进入警觉状态。最重要的一点留到最后：对话期间消耗的始终是寄生体的能量，而不是宿主的能量。这意味着在最坏的情况下，你可能会在对话中死去。祝你玩得开心！</p>",
-   "status": "done",
+   "t": "<p>与宿主的亲和度足够高时，会解锁对话行动。对话的主要目的是获得宿主的认同。认同达到最大值时，界面上宿主名字旁会显示绿色的&#127282;图标，游戏玩法也会随之发生重大变化。首先，已认同的宿主执行某些行动（以及在地区模式中移动）所消耗的能量大大减少。其次，区域模式中的被动能量流失降为零，这实际上意味着移动不再消耗能量。第三，已认同的宿主的控制力每回合会自行增长。第四，已认同的宿主在有空闲生物矿物能量的栖息地中会恢复能量，与已同化的宿主一样。最后也是最重要的一点，宿主的认同让寄生体能够借宿主之口与人类交谈。认同的第二个用途是解锁次要行动，包括：盘问以收集线索、索要物品、请教以学习技能、让警察降低区域警戒，以及策反组织成员以拉大小队距离（如果你胆子够大，敢和他们交谈的话）。注意，组织成员总是知道事件时间线中的某个事件。此外，如果当前区域是某个事件的发生地点，警察总会掌握有关该事件的线索。</p>\n\n<p>对话会用到四项技能：心理学，以及操纵类的三项技能：哄骗、胁迫和欺骗。每个操纵行动都需要掷骰成功才能生效。心理学用于“分析”行动的掷骰。该行动会以文字描述对话者的状态，提示你该如何推进。每个NPC都有一项基本需求和一个性格侧面。需求决定了哪些行动对获得认同有利或不利。性格侧面则会进一步改变基本的对话流程。</p>\n\n<p>对话每回合都会重新随机生成行动列表。哄骗和欺骗技能下的行动通常会根据对话者的需求提升或降低认同。哄骗对应“安抚”“讨论”和“鼓励”，欺骗对应“曲解”“奉承”和“撒谎”。胁迫技能另有四个行动，其中“威胁”“恐吓”和“震慑”成功时的效果大致相同：让对话者失去平衡，并对下一个操纵行动产生倍增效果，无论其结果是正面还是负面。剩下的一个胁迫行动“挑衅”用于降低对话疲劳。</p>\n\n<p>某些行动（尤其是胁迫类行动）可能会让对话者情绪激动。此时可以用某些操纵行动让对方平静下来。如果做不到，情绪会愈发强烈，最终导致对话以失败告终。情绪的表现几乎总是取决于性格侧面。</p>\n\n<p>对话期间无法移动或存档；如果附近发生了什么事，对话会被打断并进入冷却。疲劳达到最大值也会如此。注意，对话期间AI仍按原有规则进入警觉状态。不过，正面和负面的操纵行动会分别降低或提高对话者的警觉度，因此对话顺利时对方可以不进入警觉状态。最重要的一点留到最后：对话期间消耗的始终是寄生体的能量，而不是宿主的能量。这意味着在最坏的情况下，你可能会在对话中死去。祝你玩得开心！</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76290,8 +76265,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The English says \"four more actions in the coercion skill\" but lists only three, then names Provoke as the remaining one. I wrote “另有四个行动，其中……” so the count stays correct without inventing a fourth name."
+   ]
   },
   "ab8e8a211dc4750d": {
    "s": "<p>The mission component, called a clavis, requires your personal physical action in the game world. Mission areas are marked on the regional map, and the target will spawn when you enter and remain in the area. Note that once you enter the mission area, you cannot save and cannot leave until the mission succeeds or fails. At this point the cult time also stops passing until the mission is over.</p>",
@@ -76363,8 +76337,8 @@
    ],
    "where": "EvolutionConst.improvements",
    "kind": "T",
-   "t": "高效控制强化",
-   "status": "done",
+   "t": "高效控制巩固",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76384,8 +76358,8 @@
    "where": "MediaConst.new",
    "field": "fail",
    "kind": "T",
-   "t": "曝光节目播出。公司被点名，血肉符印高清呈现。公信力崩塌。入会者如剥下的组织般四散。",
-   "status": "done",
+   "t": "曝光节目播出。公司被点名，血肉符印高清呈现。公信力崩塌。入教者如剥落的皮肉般四散。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76405,8 +76379,8 @@
    "where": "Goals.map",
    "field": "note",
    "kind": "T",
-   "t": "找到下水道检修口，进入下水道。",
-   "status": "done",
+   "t": "找到下水道井盖，进入下水道。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76468,8 +76442,8 @@
    "where": "EvolutionConst.improvements",
    "field": "note",
    "kind": "T",
-   "t": "知识。直接控制宿主的肾上腺，可以调节多巴胺的分泌量，从而无需再加强对宿主的控制。",
-   "status": "done",
+   "t": "知识。直接控制宿主的肾上腺，可以调节多巴胺的分泌量，从而无需再巩固对宿主的控制。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76479,8 +76453,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The English has the typo \"alows\", and it links the adrenal glands to dopamine, which is biologically loose. The translation follows the source faithfully. Left as is."
+   ]
   },
   "f159de32f3d33781": {
    "s": "No modifications",
@@ -76574,8 +76547,8 @@
    "where": "CorpoConst.new",
    "field": "success",
    "kind": "T",
-   "t": "投资条款书已签署。我们的幌子公司并入了投资组合。R&D预算如今供养圣礼。她称之为<q>颠覆性创新</q>。",
-   "status": "done",
+   "t": "投资条款书已签署。我们的幌子公司并入了投资组合。研发预算如今供养圣礼。她称之为<q>颠覆性创新</q>。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76585,8 +76558,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "&#38; is an ampersand, not a letter or apostrophe, so I kept it as-is per the validator; \"R&#38;D\" stays in Latin letters (研发 would be the natural Chinese)."
+   ]
   },
   "3aa22b2e61486727": {
    "s": "The Inspector's Final Report",
@@ -76834,8 +76806,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult}的密封会议记录就此合拢，未刻下新的记忆。",
-   "status": "done",
+   "t": "{cult}的封存纪要就此合拢，未刻下新的记忆。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77187,8 +77159,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>与宿主的亲和度足够高时，会解锁对话行动。对话的主要目的是获得宿主的认同。认同达到最大值时，界面上宿主名字旁会显示绿色的&#127282;图标，游戏玩法也会随之发生重大变化。首先，已认同的宿主执行某些行动（以及在地区模式中移动）所消耗的能量大大减少。其次，区域模式中的被动能量流失降为零，这实际上意味着移动不再消耗能量。第三，已认同的宿主的控制力每回合会自行增长。第四，已认同的宿主在有空闲生物矿物能量的栖息地中会恢复能量，与已同化的宿主一样。最后也是最重要的一点，宿主的认同让寄生体能够借宿主之口与人类交谈。认同的第二个用途是解锁次要行动，包括：盘问以收集线索、索要物品、请教以学习技能、让警察降低区域警戒，以及策反组织成员以拉大小队距离（如果你胆子够大，敢和他们交谈的话）。注意，组织成员总是知道事件时间线中的某个事件。此外，如果当前区域是某个事件的发生地点，警察总会掌握有关该事件的线索。</p>\n\n<p>对话会用到四项技能：心理学，以及操纵类的三项技能：哄劝、胁迫和欺骗。每个操纵行动都需要掷骰成功才能生效。心理学用于“分析”行动的掷骰。该行动会以文字描述对话者的状态，提示你该如何推进。每个NPC都有一项基本需求和一个性格侧面。需求决定了哪些行动对获得认同有利或不利。性格侧面则会进一步改变基本的对话流程。</p>\n\n<p>对话每回合都会重新随机生成行动列表。哄劝和欺骗技能下的行动通常会根据对话者的需求提升或降低认同。哄劝对应“安抚”“讨论”和“鼓励”，欺骗对应“歪曲”“奉承”和“撒谎”。胁迫技能另有四个行动，其中“威胁”“恐吓”和“震慑”成功时的效果大致相同：让对话者失去平衡，并对下一个操纵行动产生倍增效果，无论其结果是正面还是负面。剩下的一个胁迫行动“挑衅”用于降低对话疲劳。</p>\n\n<p>某些行动（尤其是胁迫类行动）可能会让对话者情绪激动。此时可以用某些操纵行动让对方平静下来。如果做不到，情绪会愈发强烈，最终导致对话以失败告终。情绪的表现几乎总是取决于性格侧面。</p>\n\n<p>对话期间无法移动或存档；如果附近发生了什么事，对话会被打断并进入冷却。疲劳达到最大值也会如此。注意，对话期间AI仍按原有规则进入警觉状态。不过，正面和负面的操纵行动会分别降低或提高对话者的警觉度，因此对话顺利时对方可以不进入警觉状态。最重要的一点留到最后：对话期间消耗的始终是寄生体的能量，而不是宿主的能量。这意味着在最坏的情况下，你可能会在对话中死去。祝你玩得开心！</p>",
-   "status": "done",
+   "t": "<p>与宿主的亲和度足够高时，会解锁对话行动。对话的主要目的是获得宿主的认同。认同达到最大值时，界面上宿主名字旁会显示绿色的&#127282;图标，游戏玩法也会随之发生重大变化。首先，已认同的宿主执行某些行动（以及在地区模式中移动）所消耗的能量大大减少。其次，区域模式中的被动能量流失降为零，这实际上意味着移动不再消耗能量。第三，已认同的宿主的控制力每回合会自行增长。第四，已认同的宿主在有空闲生物矿物能量的栖息地中会恢复能量，与已同化的宿主一样。最后也是最重要的一点，宿主的认同让寄生体能够借宿主之口与人类交谈。认同的第二个用途是解锁次要行动，包括：盘问以收集线索、索要物品、请教以学习技能、让警察降低区域警戒，以及策反组织成员以拉大小队距离（如果你胆子够大，敢和他们交谈的话）。注意，组织成员总是知道事件时间线中的某个事件。此外，如果当前区域是某个事件的发生地点，警察总会掌握有关该事件的线索。</p>\n\n<p>对话会用到四项技能：心理学，以及操纵类的三项技能：哄骗、胁迫和欺骗。每个操纵行动都需要掷骰成功才能生效。心理学用于“分析”行动的掷骰。该行动会以文字描述对话者的状态，提示你该如何推进。每个NPC都有一项基本需求和一个性格侧面。需求决定了哪些行动对获得认同有利或不利。性格侧面则会进一步改变基本的对话流程。</p>\n\n<p>对话每回合都会重新随机生成行动列表。哄骗和欺骗技能下的行动通常会根据对话者的需求提升或降低认同。哄骗对应“安抚”“讨论”和“鼓励”，欺骗对应“曲解”“奉承”和“撒谎”。胁迫技能另有四个行动，其中“威胁”“恐吓”和“震慑”成功时的效果大致相同：让对话者失去平衡，并对下一个操纵行动产生倍增效果，无论其结果是正面还是负面。剩下的一个胁迫行动“挑衅”用于降低对话疲劳。</p>\n\n<p>某些行动（尤其是胁迫类行动）可能会让对话者情绪激动。此时可以用某些操纵行动让对方平静下来。如果做不到，情绪会愈发强烈，最终导致对话以失败告终。情绪的表现几乎总是取决于性格侧面。</p>\n\n<p>对话期间无法移动或存档；如果附近发生了什么事，对话会被打断并进入冷却。疲劳达到最大值也会如此。注意，对话期间AI仍按原有规则进入警觉状态。不过，正面和负面的操纵行动会分别降低或提高对话者的警觉度，因此对话顺利时对方可以不进入警觉状态。最重要的一点留到最后：对话期间消耗的始终是寄生体的能量，而不是宿主的能量。这意味着在最坏的情况下，你可能会在对话中死去。祝你玩得开心！</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77198,8 +77170,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The English says \"four more actions in the coercion skill\" but lists only three, then names Provoke as the remaining one. I wrote “另有四个行动，其中……” so the count stays correct without inventing a fourth name."
+   ]
   },
   "704ec6737511e6e4": {
    "s": "When the parasite is running around without a host, the information window is shortened to display the common information and its stats. The first line has the following information: turns passed since game start, current sub-turn number in square brackets (1 or 2 since parasite is always twice as fast as the NPCs), and x, y position in the area or region, depending on the current mode. The next line in the region mode shows the name of the area. After the separator the parasite stats begin: energy line, which shows the current and max energy and energy spend/increase per turn in square brackets. The next line shows the current and maximum parasite health. When the parasite is attached to a host but has not yet invaded it, the next line shows the current and maximum grip values. Once you know about the Group, its mark (a triangle over a bar) sits on top of the information window. Hover over it to see the Group information. Its color tells how close the Group team is, and a red TEAM IS VERY CLOSE! warning appears in the window when the team is almost on you.",
@@ -77480,8 +77451,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai}将{trait}紧守于心，向隐秘的祷文立誓。",
-   "status": "done",
+   "t": "{ai}将{trait}特质紧守于心，向隐秘的祷文立誓。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77505,8 +77476,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai}感到{trait}烙进了隐秘的董事节点。",
-   "status": "done",
+   "t": "{ai}感到{trait}特质烙进了隐秘的董事会节点。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77530,8 +77501,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai}记录下这次晋升，{trait}缝在皮下。",
-   "status": "done",
+   "t": "{ai}记录下这次晋升，{trait}特质缝在皮下。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77556,8 +77527,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai}感到{trait}沿着秘密章程灼烧。",
-   "status": "done",
+   "t": "{ai}感到{trait}特质沿着秘密章程灼烧。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77581,8 +77552,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "组织诉状沉淀之际，{ai}将{trait}内化于心。",
-   "status": "done",
+   "t": "组织诉状沉淀之际，{ai}将{trait}特质内化于心。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77606,8 +77577,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai}将{trait}记入隐秘的账簿誓约。",
-   "status": "done",
+   "t": "{ai}将{trait}特质记入隐秘的账簿誓约。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77631,8 +77602,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai}让{trait}回响于未来的秘密布道之中。",
-   "status": "done",
+   "t": "{ai}让{trait}特质回响于未来的秘密布道之中。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77656,8 +77627,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai}让{trait}在升级后的嗓音中回响。",
-   "status": "done",
+   "t": "{ai}让{trait}特质在升级后的嗓音中回响。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77681,8 +77652,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai}内化了{trait}，仪式为其新阶位扎下了根基。",
-   "status": "done",
+   "t": "{ai}内化了{trait}特质，仪式为其新阶位扎下了根基。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77706,8 +77677,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "Os Nativitas听证室封闭之际，{ai}内化了{trait}。",
-   "status": "done",
+   "t": "Os Nativitas听证室封闭之际，{ai}内化了{trait}特质。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77731,8 +77702,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai}牢记了{trait}，封印卷宗在四周冷却下来。",
-   "status": "done",
+   "t": "{ai}牢记了{trait}特质，封印卷宗在四周冷却下来。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77756,8 +77727,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai}签下誓约，将{trait}吸收进任务简报。",
-   "status": "done",
+   "t": "{ai}签下誓约，将{trait}特质吸收进任务简报。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77782,8 +77753,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai}紧守{trait}，誓忠于隐秘的代理人。",
-   "status": "done",
+   "t": "{ai}紧守{trait}特质，誓忠于隐秘的代理人。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77807,8 +77778,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai}接纳了{trait}，任其沿着{ai, select, m{他} f{她} other{它}}强化过的神经蔓延。",
-   "status": "done",
+   "t": "{ai}接纳了{trait}特质，任其沿着{ai, select, m{他} f{她} other{它}}强化过的神经蔓延。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77832,8 +77803,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "随着血脉判例在记忆中硬化，{ai}记下了{trait}。",
-   "status": "done",
+   "t": "随着血脉判例在记忆中硬化，{ai}记下了{trait}特质。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77857,8 +77828,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai}感到{trait}在升格后的筋腱中穿行。",
-   "status": "done",
+   "t": "{ai}感到{trait}特质在升格后的筋腱中穿行。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77898,8 +77869,8 @@
    ],
    "where": "EvolutionConst.improvements",
    "kind": "T",
-   "t": "中等数量的发射器，范围更大，发射间隔更短",
-   "status": "done",
+   "t": "中等数量的发射器官，范围更大，发射间隔更短",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77943,8 +77914,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "嫁接的条款削弱了{ai}的意志，催生出意志薄弱缺陷。",
-   "status": "done",
+   "t": "移植的条款削弱了{ai}的意志，催生出意志薄弱缺陷。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -78016,8 +77987,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "血脉账簿吞噬了{ai}的心智，滋生出贪婪的账目。",
-   "status": "done",
+   "t": "血管账簿吞噬了{ai}的心智，滋生出贪婪账簿特质。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,

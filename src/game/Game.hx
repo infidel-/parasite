@@ -728,6 +728,8 @@ class Game extends _SaveObject
       // called before init from config
       if (messageList == null)
         return;
+      // sentences joined with a space: CJK full stops take none after them
+      s = ~/([。！？])\s+/g.replace(s, '$1');
 
       // check for same message
       var last = messageList.last();

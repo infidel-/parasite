@@ -84,6 +84,17 @@ Chinese has one plural category, `other`: `{n, plural, other{#回合}}`. Write o
 | conversation / chat | 对话 | |
 | follower (cult) | 信徒 | |
 | cult | 教团 | |
+| Sanctum | Sanctum | Latin, kept in Latin letters: « 在Sanctum中 », never « 圣所 » |
+| rival cult name {cult}/{rival} | « {cult}教团 » | the name alone does not say it is a cult |
+| false altar | 伪祭坛 | never « 伪坛 » |
+| reinforce control | 巩固控制 | never « 强化控制 » |
+| regional controller | 地区主管 | |
+| mold (habitat item) | 模具 | never « 霉菌 » |
+| blood (cult resource) | 鲜血 | |
+| body (Cadaverum storage) | 尸体 | |
+| spine (turret shot) | 骨刺 | |
+| early invasion | 提前入侵 | |
+| a bare {trait} in a sentence | « {trait}特质 » | trait names as in the trait list: 酒鬼, 瘾君子, 用刀专家, 贪婪账簿 |
 | ordeal | 试炼 | « 共同试炼 », « 亵渎试炼 » |
 | combat mission | 战斗任务 | |
 | power / resources (cult) | 力量 / 资源 | |
