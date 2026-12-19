@@ -59,6 +59,11 @@
   "s": "assistant parlementaire",
   "fs": "assistante parlementaire"
  },
+ "air stewardess": {
+  "g": "f",
+  "s": "hôtesse de l’air",
+  "fs": "hôtesse de l’air"
+ },
  "aircraft mechanic": {
   "g": "m",
   "s": "mécanicien aéronautique",
@@ -600,6 +605,11 @@
   "g": "m",
   "s": "chef de cabinet",
   "fs": "cheffe de cabinet"
+ },
+ "chief of the general staff": {
+  "g": "m",
+  "s": "chef d’état-major général",
+  "fs": "cheffe d’état-major général"
  },
  "chief operating officer": {
   "g": "m",
@@ -4132,10 +4142,5 @@
   "g": "m",
   "s": "pasteur de jeunesse",
   "fs": "pasteure de jeunesse"
- },
- "chief of the general staff": {
-  "g": "m",
-  "s": "chef d’état-major général",
-  "fs": "cheffe d’état-major général"
  }
 }

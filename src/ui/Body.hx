@@ -574,7 +574,7 @@ class Body extends UIWindow
   public override function action(index: Int)
     {
       if (actionPrefix == null)
-        game.actionFailed(T('No prefix selected.'));
+        game.actionFailed(T('Choose inventory (i) or body (b) first.'));
       else if (actionPrefix == 'inventory')
         {
           if (!game.player.vars.inventoryEnabled)

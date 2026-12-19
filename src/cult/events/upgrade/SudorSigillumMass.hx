@@ -91,7 +91,7 @@ class SudorSigillumMass
           var aiNeg = cult.getMemberByID(targetID);
           if (aiNeg != null &&
               aiNeg.addTrait(TRAIT_DRUG_ADDICT))
-            aiNeg.log(T('{ai:The} inhales solvent hymns and gains the addict flaw.', { ai: aiNeg }));
+            aiNeg.log(T('{ai:The} inhales solvent hymns and gains the drug addict flaw.', { ai: aiNeg }));
           return;
         }
       var ai = cult.getMemberByID(targetID);

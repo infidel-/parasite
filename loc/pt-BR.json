@@ -39538,31 +39538,6 @@
     }
    ]
   },
-  "8f3780ebd3a14ee2": {
-   "s": "{cult} lingua mare cascade grants {n, plural, one{+# media resource} other{+# media resources}}.",
-   "loc": [
-    "src/cult/events/upgrade/LinguaMareTelecast.hx"
-   ],
-   "where": "LinguaMareTelecast.choice1",
-   "field": "logsg",
-   "vars": [
-    "cult",
-    "n"
-   ],
-   "kind": "T",
-   "t": "A cascata da Lingua Mare {cult:de} concede {n, plural, one{+# recurso de mídia} other{+# recursos de mídia}}.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "A cascata da Lingua Mare {cult:de} concede {n, plural, one{+# recurso de mídia} other{+# recursos de mídia}}."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "d34ad031e82c4bc0": {
    "s": "{cult} feedback howl births {effect}.",
    "loc": [
@@ -39924,32 +39899,6 @@
     {
      "pass": 1,
      "t": "Os drones dissonantes {cult:de} deflagram {effect}."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "93109ada97f6a88a": {
-   "s": "{cult} massa liturgia chorus weaves {effect} for {turns, plural, one{# turn} other{# turns}}.",
-   "loc": [
-    "src/cult/events/upgrade/MassaLiturgiaStream.hx"
-   ],
-   "where": "MassaLiturgiaStream.choice2",
-   "field": "log",
-   "vars": [
-    "cult",
-    "effect",
-    "turns"
-   ],
-   "kind": "T",
-   "t": "O coro Massa Liturgia {cult:de} tece {effect} por {turns, plural, one{# turno} other{# turnos}}.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "O coro Massa Liturgia {cult:de} tece {effect} por {turns, plural, one{# turno} other{# turnos}}."
     },
     {
      "pass": 2,
@@ -41609,32 +41558,6 @@
     {
      "pass": 1,
      "t": "A sincronia esquelética {cult:de} se fratura e gera {effect}."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "f2af70ec5ca41fb2": {
-   "s": "{cult} os nativitas hearing strengthens {effect} for {turns, plural, one{# turn} other{# turns}}.",
-   "loc": [
-    "src/cult/events/upgrade/OsNativitasHearing.hx"
-   ],
-   "where": "OsNativitasHearing.choice2",
-   "field": "log",
-   "vars": [
-    "cult",
-    "effect",
-    "turns"
-   ],
-   "kind": "T",
-   "t": "A audiência Os Nativitas {cult:de} fortalece {effect} por {turns, plural, one{# turno} other{# turnos}}.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "A audiência Os Nativitas {cult:de} fortalece {effect} por {turns, plural, one{# turno} other{# turnos}}."
     },
     {
      "pass": 2,
@@ -44235,32 +44158,6 @@
     {
      "pass": 1,
      "t": "O hino da cápsula {cult:de} vaza e dá à luz {effect}."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "93169a35074838bf": {
-   "s": "{cult} uterus susurro harmonics awaken {effect} for {turns, plural, one{# turn} other{# turns}}.",
-   "loc": [
-    "src/cult/events/upgrade/UterusSusurroDrill.hx"
-   ],
-   "where": "UterusSusurroDrill.choice2",
-   "field": "log",
-   "vars": [
-    "cult",
-    "effect",
-    "turns"
-   ],
-   "kind": "T",
-   "t": "As harmonias do Uterus Susurro {cult:de} despertam {effect} por {turns, plural, one{# turno} other{# turnos}}.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "As harmonias do Uterus Susurro {cult:de} despertam {effect} por {turns, plural, one{# turno} other{# turnos}}."
     },
     {
      "pass": 2,
@@ -48289,32 +48186,6 @@
     {
      "pass": 2,
      "t": null
-    }
-   ]
-  },
-  "64437f58534b8adf": {
-   "s": "{cult} vena arcanum choir crowns {effect} for {turns, plural, one{# turn} other{# turns}}.",
-   "loc": [
-    "src/cult/events/upgrade/VenaArcanumWake.hx"
-   ],
-   "where": "VenaArcanumWake.choice2",
-   "field": "log",
-   "vars": [
-    "cult",
-    "effect",
-    "turns"
-   ],
-   "kind": "T",
-   "t": "O coro de Vena Arcanum {cult:de} coroa o efeito {effect} por {turns, plural, one{# turno} other{# turnos}}.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "O coro de vena arcanum {cult:de} coroa o efeito {effect} por {turns, plural, one{# turno} other{# turnos}}."
-    },
-    {
-     "pass": 2,
-     "t": "O coro de Vena Arcanum {cult:de} coroa o efeito {effect} por {turns, plural, one{# turno} other{# turnos}}."
     }
    ]
   },
@@ -77702,31 +77573,6 @@
     }
    ]
   },
-  "f1b0450665303d7d": {
-   "s": "{ai:The} internalizes the {trait} trait as the os nativitas chamber seals.",
-   "loc": [
-    "src/cult/events/upgrade/OsNativitasHearing.hx"
-   ],
-   "where": "OsNativitasHearing.choice3",
-   "field": "log",
-   "vars": [
-    "ai",
-    "trait"
-   ],
-   "kind": "T",
-   "t": "{ai:Def} internaliza o traço {trait} enquanto a câmara Os Nativitas se fecha.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "{ai:Def} internaliza o traço {trait} enquanto a câmara Os Nativitas se fecha."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "1a71449a49adcac9": {
    "s": "{ai:The} memorizes the {trait} trait as the sealed docket cools around them.",
    "loc": [
@@ -78677,11 +78523,349 @@
      "t": null
     }
    ]
+  },
+  "a09e28e039e8fe7d": {
+   "s": "{cult} Lingua Mare cascade grants {n, plural, one{+# media resource} other{+# media resources}}.",
+   "loc": [
+    "src/cult/events/upgrade/LinguaMareTelecast.hx"
+   ],
+   "where": "LinguaMareTelecast.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "n"
+   ],
+   "kind": "T",
+   "t": "A cascata da Lingua Mare {cult:de} concede {n, plural, one{+# recurso de mídia} other{+# recursos de mídia}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "A cascata da Lingua Mare {cult:de} concede {n, plural, one{+# recurso de mídia} other{+# recursos de mídia}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "4441995ecb07ccdb": {
+   "s": "{cult} Massa Liturgia chorus weaves {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "loc": [
+    "src/cult/events/upgrade/MassaLiturgiaStream.hx"
+   ],
+   "where": "MassaLiturgiaStream.choice2",
+   "field": "log",
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "kind": "T",
+   "t": "O coro Massa Liturgia {cult:de} tece {effect} por {turns, plural, one{# turno} other{# turnos}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "O coro Massa Liturgia {cult:de} tece {effect} por {turns, plural, one{# turno} other{# turnos}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "8139dd9ecd74376d": {
+   "s": "{cult} Os Nativitas hearing strengthens {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "loc": [
+    "src/cult/events/upgrade/OsNativitasHearing.hx"
+   ],
+   "where": "OsNativitasHearing.choice2",
+   "field": "log",
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "kind": "T",
+   "t": "A audiência Os Nativitas {cult:de} fortalece {effect} por {turns, plural, one{# turno} other{# turnos}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "A audiência Os Nativitas {cult:de} fortalece {effect} por {turns, plural, one{# turno} other{# turnos}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "13fe90d47af0ca33": {
+   "s": "{cult} Uterus Susurro harmonics awaken {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "loc": [
+    "src/cult/events/upgrade/UterusSusurroDrill.hx"
+   ],
+   "where": "UterusSusurroDrill.choice2",
+   "field": "log",
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "kind": "T",
+   "t": "As harmonias do Uterus Susurro {cult:de} despertam {effect} por {turns, plural, one{# turno} other{# turnos}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "As harmonias do Uterus Susurro {cult:de} despertam {effect} por {turns, plural, one{# turno} other{# turnos}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "941d331e8befd005": {
+   "s": "{cult} Vena Arcanum choir crowns {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "loc": [
+    "src/cult/events/upgrade/VenaArcanumWake.hx"
+   ],
+   "where": "VenaArcanumWake.choice2",
+   "field": "log",
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "kind": "T",
+   "t": "O coro de Vena Arcanum {cult:de} coroa o efeito {effect} por {turns, plural, one{# turno} other{# turnos}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "O coro de vena arcanum {cult:de} coroa o efeito {effect} por {turns, plural, one{# turno} other{# turnos}}."
+    },
+    {
+     "pass": 2,
+     "t": "O coro de Vena Arcanum {cult:de} coroa o efeito {effect} por {turns, plural, one{# turno} other{# turnos}}."
+    }
+   ]
+  },
+  "19ca9ac18fd6476f": {
+   "s": "{ai:The} internalizes the {trait} trait as the Os Nativitas chamber seals.",
+   "loc": [
+    "src/cult/events/upgrade/OsNativitasHearing.hx"
+   ],
+   "where": "OsNativitasHearing.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} internaliza o traço {trait} enquanto a câmara Os Nativitas se fecha.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} internaliza o traço {trait} enquanto a câmara Os Nativitas se fecha."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "4a9d8875ab510907": {
+   "s": "air stewardess",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "where": "Jobs.initJobTable",
+   "kind": "N",
+   "t": "comissária de bordo",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "comissária de bordo"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "fb1f84fedb52bd60": {
+   "s": "Bandits ambush {cult}, leaving {effect}.",
+   "loc": [
+    "src/cult/events/upgrade/BastionMidnight.hx"
+   ],
+   "where": "BastionMidnight.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "effect"
+   ],
+   "kind": "T",
+   "t": "Bandidos emboscam {cult:def}, deixando {effect}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Bandidos emboscam {cult:def}, deixando {effect}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "{effect} may be an effect name or a resource change; left bare after « deixando » with no article."
+  },
+  "ee3723dbaa87264b": {
+   "s": "{cult} sermon wins converts, bringing {n, plural, one{+# corporate resource} other{+# corporate resources}}.",
+   "loc": [
+    "src/cult/events/upgrade/PulpitVein.hx"
+   ],
+   "where": "PulpitVein.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "n"
+   ],
+   "kind": "T",
+   "t": "O sermão {cult:de} conquista convertidos, trazendo {n, plural, one{+# recurso empresarial} other{+# recursos empresariais}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "O sermão {cult:de} conquista convertidos, trazendo {n, plural, one{+# recurso empresarial} other{+# recursos empresariais}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "acbc3e631151e9d0": {
+   "s": "{ai:The} inhales solvent hymns and gains the drug addict flaw.",
+   "loc": [
+    "src/cult/events/upgrade/SudorSigillumMass.hx"
+   ],
+   "where": "SudorSigillumMass.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} inala hinos de solvente e adquire o defeito “viciado em drogas”.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} inala hinos de solvente e adquire o defeito “viciado em drogas”."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "“viciado em drogas” must match the drug addict flaw's displayed name elsewhere in the game. That name stays masculine even for a female host; I kept it as it is."
+  },
+  "a0a743a9d0e50bc2": {
+   "s": "{used} / {total} in use",
+   "loc": [
+    "src/objects/Biomineral.hx"
+   ],
+   "where": "Biomineral.getTooltipRows",
+   "field": "value",
+   "vars": [
+    "used",
+    "total"
+   ],
+   "kind": "T",
+   "t": "{used} / {total} em uso",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{used} / {total} em uso"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "5c13ac69227a8f40": {
+   "s": "Choose inventory (i) or body (b) first.",
+   "loc": [
+    "src/ui/Body.hx"
+   ],
+   "where": "Body.action",
+   "field": "actionFailed",
+   "kind": "T",
+   "t": "Escolha primeiro o inventário (i) ou o corpo (b).",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Escolha primeiro o inventário (i) ou o corpo (b)."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3585d3b10330b7fb": {
+   "s": "<b>↑↓</b> Cycle · <b>Enter</b> Select · <b>Esc</b> Clear",
+   "loc": [
+    "src/ui/hud/ActionsHud.hx"
+   ],
+   "where": "ActionsHud.updateActions",
+   "field": "innerHTML",
+   "kind": "T",
+   "t": "<b>↑↓</b> Percorrer · <b>Enter</b> Selecionar · <b>Esc</b> Limpar",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<b>↑↓</b> Percorrer · <b>Enter</b> Selecionar · <b>Esc</b> Limpar"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2ed55e2a55cf233b": {
+   "s": "Defense ends in",
+   "loc": [
+    "src/ui/hud/FormaHud.hx"
+   ],
+   "where": "FormaHud.renderLedger",
+   "kind": "T",
+   "t": "A defesa termina em",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "A defesa termina em"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "Assumed a time value follows (« A defesa termina em 3 turnos »)."
   }
  },
  "totals": {
-  "calls": 142,
-  "input": 1686871,
-  "output": 486173
+  "calls": 145,
+  "input": 1710115,
+  "output": 488111
  }
 }

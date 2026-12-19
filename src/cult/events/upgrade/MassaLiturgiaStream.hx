@@ -1,4 +1,4 @@
-// event definition for the massa liturgia stream media upgrade
+// event definition for the Massa Liturgia stream media upgrade
 package cult.events.upgrade;
 
 import game.Game;
@@ -11,7 +11,7 @@ import _CultEvent;
 
 class MassaLiturgiaStream
 {
-// builds the massa liturgia stream event descriptor
+// builds the Massa Liturgia stream event descriptor
   public static function create(): _CultEvent
     {
       return {
@@ -76,7 +76,7 @@ class MassaLiturgiaStream
       var turns = d100() < 5 ? 10 : 5;
       var effect = new GainResource(game, turns, 'media');
       cult.effects.add(effect);
-      cult.log(T('{cult} massa liturgia chorus weaves {effect} for {turns, plural, one{# turn} other{# turns}}.', {
+      cult.log(T('{cult} Massa Liturgia chorus weaves {effect} for {turns, plural, one{# turn} other{# turns}}.', {
         cult: cult,
         effect: Const.col('cult-effect', effect.customName()),
         turns: turns,

@@ -50,7 +50,7 @@ class Biomineral extends HabitatObject
       return [
         {
           name: T('energy'),
-          value: T('{used} / {total} used', { used: h.energyUsed, total: h.energy }),
+          value: T('{used} / {total} in use', { used: h.energyUsed, total: h.energy }),
         },
         {
           name: T('host energy'),

@@ -182,7 +182,7 @@ class ActionsHud
         {
           var btn = document.createDivElement();
           btn.className = 'hud-act hud-act-hint';
-          btn.innerHTML = T('<b>↑↓</b> Rotate · <b>Enter</b> Select · <b>Esc</b> Clear');
+          btn.innerHTML = T('<b>↑↓</b> Cycle · <b>Enter</b> Select · <b>Esc</b> Clear');
           actions.appendChild(btn);
           return;
         }

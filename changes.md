@@ -10,7 +10,8 @@
 
 ### Fixes
 - cult: Carnis Board, Vein Ticker and Stakeholder Flesh have their own outcome text
-- game: men no longer work as waitresses, maids, courtesans or club matriarchs
+- game: job titles fit the worker's sex
+- ui: clearer targeting hint, Forma defense timer and biomineral energy labels
 - ui: English typos and grammar
 - ui: translated lines about a female host agree with "your host"
 - ui: translated logs about named people and rival cults agree in gender

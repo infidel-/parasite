@@ -58,6 +58,11 @@
   "s": "asistente",
   "fs": "asistente"
  },
+ "air stewardess": {
+  "g": "f",
+  "s": "azafata",
+  "fs": "azafata"
+ },
  "aircraft mechanic": {
   "g": "m",
   "s": "mecánico de aviones",
@@ -597,6 +602,11 @@
   "g": "m",
   "s": "jefe de gabinete",
   "fs": "jefa de gabinete"
+ },
+ "chief of the general staff": {
+  "g": "m",
+  "s": "jefe del Estado Mayor",
+  "fs": "jefa del Estado Mayor"
  },
  "chief operating officer": {
   "g": "m",
@@ -4136,10 +4146,5 @@
   "g": "m",
   "s": "pastor juvenil",
   "fs": "pastora juvenil"
- },
- "chief of the general staff": {
-  "g": "m",
-  "s": "jefe del Estado Mayor",
-  "fs": "jefa del Estado Mayor"
  }
 }

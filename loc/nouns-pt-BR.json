@@ -59,6 +59,11 @@
   "s": "assessor",
   "fs": "assessora"
  },
+ "air stewardess": {
+  "g": "f",
+  "s": "comissária de bordo",
+  "fs": "comissária de bordo"
+ },
  "aircraft mechanic": {
   "g": "m",
   "s": "mecânico de aeronaves",

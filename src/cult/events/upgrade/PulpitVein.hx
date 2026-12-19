@@ -53,7 +53,7 @@ class PulpitVein
         }
       var amount = rollResourcePayout();
       cult.resources.inc('corporate', amount);
-      cult.logsg(T('{cult} sermon converts {n, plural, one{+# corporate resource} other{+# corporate resources}} into believers.', {
+      cult.logsg(T('{cult} sermon wins converts, bringing {n, plural, one{+# corporate resource} other{+# corporate resources}}.', {
         cult: cult,
         n: amount,
       }));

@@ -493,7 +493,7 @@ class FormaHud
         '<span>' + T('Custodes') + '<b>' + base.custodes.length + '/' + base.custosCap() + '</b></span>' +
         '<span>' + T('Pressure') + '<b>' + base.attackPressure + '</b></span>');
       if (base.activeDefenseMissionID >= 0)
-        buf.add('<span class="warn">' + T('Defense in') + '<b>' + base.activeDefenseTimer + '</b></span>');
+        buf.add('<span class="warn">' + T('Defense ends in') + '<b>' + base.activeDefenseTimer + '</b></span>');
       buf.add('</div>');
       // Corpus Basilica checklist
       var r = base.readiness();

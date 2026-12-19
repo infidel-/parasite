@@ -77,7 +77,7 @@ class UterusSusurroDrill
       var turns = d100() < 5 ? 10 : 5;
       var effect = new IncreaseIncome(game, turns);
       cult.effects.add(effect);
-      cult.log(T('{cult} uterus susurro harmonics awaken {effect} for {turns, plural, one{# turn} other{# turns}}.', {
+      cult.log(T('{cult} Uterus Susurro harmonics awaken {effect} for {turns, plural, one{# turn} other{# turns}}.', {
         cult: cult,
         effect: Const.col('cult-effect', effect.customName()),
         turns: turns,

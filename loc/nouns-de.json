@@ -77,6 +77,11 @@
   "dat": "Referenten",
   "gen": "Referenten"
  },
+ "air stewardess": {
+  "g": "f",
+  "s": "Flugbegleiterin",
+  "fs": "Flugbegleiterin"
+ },
  "aircraft mechanic": {
   "g": "m",
   "s": "Flugzeugmechaniker",

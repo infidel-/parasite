@@ -76,7 +76,7 @@ class VenaArcanumWake
       var turns = d100() < 5 ? 10 : 5;
       var effect = new IncreasePower(game, turns, 'combat');
       cult.effects.add(effect);
-      cult.log(T('{cult} vena arcanum choir crowns {effect} for {turns, plural, one{# turn} other{# turns}}.', {
+      cult.log(T('{cult} Vena Arcanum choir crowns {effect} for {turns, plural, one{# turn} other{# turns}}.', {
         cult: cult,
         effect: Const.col('cult-effect', effect.customName()),
         turns: turns,

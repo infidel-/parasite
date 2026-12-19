@@ -7109,7 +7109,7 @@
    "where": "Jobs.initJobTable"
   },
   {
-   "s": "sky steward",
+   "s": "air stewardess",
    "kind": "N",
    "loc": [
     "src/const/Jobs.hx"
@@ -11946,6 +11946,16 @@
   },
   {
    "s": "club matriarch",
+   "kind": "N",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "vars": [],
+   "where": "Jobs.initJobTable",
+   "field": "set"
+  },
+  {
+   "s": "sky steward",
    "kind": "N",
    "loc": [
     "src/const/Jobs.hx"
@@ -16912,7 +16922,7 @@
    "field": "text"
   },
   {
-   "s": "{cult} bandits ambush, leaving {effect}.",
+   "s": "Bandits ambush {cult}, leaving {effect}.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/BastionMidnight.hx"
@@ -19044,7 +19054,7 @@
    "field": "logsg"
   },
   {
-   "s": "{cult} lingua mare cascade grants {n, plural, one{+# media resource} other{+# media resources}}.",
+   "s": "{cult} Lingua Mare cascade grants {n, plural, one{+# media resource} other{+# media resources}}.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/LinguaMareTelecast.hx"
@@ -19240,7 +19250,7 @@
    "field": "logsg"
   },
   {
-   "s": "{cult} massa liturgia chorus weaves {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "s": "{cult} Massa Liturgia chorus weaves {effect} for {turns, plural, one{# turn} other{# turns}}.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/MassaLiturgiaStream.hx"
@@ -19410,7 +19420,7 @@
    "field": "logsg"
   },
   {
-   "s": "{cult} os nativitas hearing strengthens {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "s": "{cult} Os Nativitas hearing strengthens {effect} for {turns, plural, one{# turn} other{# turns}}.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/OsNativitasHearing.hx"
@@ -19448,7 +19458,7 @@
    "field": "logsg"
   },
   {
-   "s": "{ai:The} internalizes the {trait} trait as the os nativitas chamber seals.",
+   "s": "{ai:The} internalizes the {trait} trait as the Os Nativitas chamber seals.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/OsNativitasHearing.hx"
@@ -19711,7 +19721,7 @@
    "field": "logsg"
   },
   {
-   "s": "{cult} sermon converts {n, plural, one{+# corporate resource} other{+# corporate resources}} into believers.",
+   "s": "{cult} sermon wins converts, bringing {n, plural, one{+# corporate resource} other{+# corporate resources}}.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/PulpitVein.hx"
@@ -20576,7 +20586,7 @@
    "field": "log"
   },
   {
-   "s": "{ai:The} inhales solvent hymns and gains the addict flaw.",
+   "s": "{ai:The} inhales solvent hymns and gains the drug addict flaw.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/SudorSigillumMass.hx"
@@ -20755,7 +20765,7 @@
    "field": "logsg"
   },
   {
-   "s": "{cult} uterus susurro harmonics awaken {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "s": "{cult} Uterus Susurro harmonics awaken {effect} for {turns, plural, one{# turn} other{# turns}}.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/UterusSusurroDrill.hx"
@@ -21264,7 +21274,7 @@
    "field": "logsg"
   },
   {
-   "s": "{cult} vena arcanum choir crowns {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "s": "{cult} Vena Arcanum choir crowns {effect} for {turns, plural, one{# turn} other{# turns}}.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/VenaArcanumWake.hx"
@@ -30096,7 +30106,7 @@
    "field": "name"
   },
   {
-   "s": "{used} / {total} used",
+   "s": "{used} / {total} in use",
    "kind": "T",
    "loc": [
     "src/objects/Biomineral.hx"
@@ -32858,7 +32868,7 @@
    "where": "Body.availCard"
   },
   {
-   "s": "No prefix selected.",
+   "s": "Choose inventory (i) or body (b) first.",
    "kind": "T",
    "loc": [
     "src/ui/Body.hx"
@@ -35743,7 +35753,7 @@
    "field": "name"
   },
   {
-   "s": "<b>↑↓</b> Rotate · <b>Enter</b> Select · <b>Esc</b> Clear",
+   "s": "<b>↑↓</b> Cycle · <b>Enter</b> Select · <b>Esc</b> Clear",
    "kind": "T",
    "loc": [
     "src/ui/hud/ActionsHud.hx"
@@ -35907,7 +35917,7 @@
    "where": "FormaHud.renderLedger"
   },
   {
-   "s": "Defense in",
+   "s": "Defense ends in",
    "kind": "T",
    "loc": [
     "src/ui/hud/FormaHud.hx"

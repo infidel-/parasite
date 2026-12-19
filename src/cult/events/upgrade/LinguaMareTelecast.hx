@@ -1,4 +1,4 @@
-// event definition for the lingua mare telecast media upgrade
+// event definition for the Lingua Mare telecast media upgrade
 package cult.events.upgrade;
 
 import game.Game;
@@ -10,7 +10,7 @@ import Const.d100;
 
 class LinguaMareTelecast
 {
-// builds the lingua mare telecast event descriptor
+// builds the Lingua Mare telecast event descriptor
   public static function create(): _CultEvent
     {
       return {
@@ -52,7 +52,7 @@ class LinguaMareTelecast
         }
       var amount = rollResourcePayout();
       cult.resources.inc('media', amount);
-      cult.logsg(T('{cult} lingua mare cascade grants {n, plural, one{+# media resource} other{+# media resources}}.', {
+      cult.logsg(T('{cult} Lingua Mare cascade grants {n, plural, one{+# media resource} other{+# media resources}}.', {
         cult: cult,
         n: amount,
       }));

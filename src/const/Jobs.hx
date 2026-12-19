@@ -244,7 +244,7 @@ class Jobs
         {
           group: GROUP_CIVILIAN,
           type: 'stewardess',
-          names: [ N('cabin attendant'), N('flight hostess'), N('sky steward') ],
+          names: [ N('cabin attendant'), N('flight hostess'), N('air stewardess') ],
           level: 1,
           minIncome: 2800,
           maxIncome: 3400,
@@ -1526,6 +1526,8 @@ class Jobs
       jobsByName.set(N('maid'), jobsByName.get('housekeeper'));
       jobsByName.set(N('courtesan'), jobsByName.get('independent escort'));
       jobsByName.set(N('club matriarch'), jobsByName.get('club proprietor'));
+      // old saves: male name dropped in 1.2.1 from a women-only list
+      jobsByName.set(N('sky steward'), jobsByName.get('cabin attendant'));
     }
 
   // get job info by name

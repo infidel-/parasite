@@ -64,6 +64,7 @@
   "2 by 2 tiles, grows to level {max}": "2 на 2 клетки, растет до уровня {max}",
   "2x: {power} PWR or {money}": "2x: {power} ед. силы или {money}",
   "3x: {power} PWR or {money}": "3x: {power} ед. силы или {money}",
+  "<b>↑↓</b> Cycle · <b>Enter</b> Select · <b>Esc</b> Clear": "<b>↑↓</b> Листать · <b>Enter</b> Выбрать · <b>Esc</b> Сбросить",
   "<b>↑↓</b> Rotate · <b>Enter</b> Select · <b>Esc</b> Clear": "<b>↑↓</b> Листать · <b>Enter</b> Выбрать · <b>Esc</b> Сбросить",
   "<i>It requires immense concentration and time</i>": "<i>Это требует огромной сосредоточенности и времени</i>",
   "<i>This action requires intense concentration and time</i>": "<i>Это действие требует полной сосредоточенности и времени</i>",
@@ -360,6 +361,7 @@
   "Back": "Назад",
   "Backchannel Litany": "Литания тайного канала",
   "Ballistospores": "Баллистоспоры",
+  "Bandits ambush {cult}, leaving {effect}.": "Бандиты нападают на {cult:acc} из засады. Последствия: {effect}.",
   "Bark": "Лаять",
   "Base attach grip: {grip}": "Базовая хватка при прикреплении: {grip}",
   "Base harden grip: {grip}": "Базовое усиление хватки: {grip}",
@@ -475,6 +477,7 @@
   "Channel the ritual in the habitat where it began.": "Проведи ритуал в обиталище, где он начался.",
   "Channel the ritual in the habitat where it began. Stage {stage}/{stages}.": "Проведи ритуал в обиталище, где он начался. Этап {stage}/{stages}.",
   "Choir of discord": "Хор раздора",
+  "Choose inventory (i) or body (b) first.": "Сначала выбери инвентарь (i) или тело (b).",
   "City Area": "Городская зона",
   "Claves": "Claves",
   "Cleanse subscriber rolls and prime vetted couriers for synchronized alerts.": "Вычисти списки подписчиков и подготовь проверенных курьеров к синхронным оповещениям.",
@@ -575,6 +578,7 @@
   "Defend Cor Nefandum": "Защитить Cor Nefandum",
   "Defend Cor Nefandum (The Group)": "Защитить Cor Nefandum (Группа)",
   "Defense": "Защита",
+  "Defense ends in": "Оборона закончится через",
   "Defense in": "Защита через",
   "Defenses {n}/5": "Защита {n}/5",
   "Delete preset": "Удалить пресет",
@@ -2224,6 +2228,7 @@
   "administrative assistant": "административный ассистент",
   "agent": "агент",
   "aide": "помощник",
+  "air stewardess": "стюардесса",
   "aircraft mechanic": "авиамеханик",
   "alcoholic": "алкоголизм",
   "alderman": "олдермен",
@@ -3296,8 +3301,9 @@
   "{ai:The} informs the HQ that the threat has been neutralized.": "{ai:Nom} сообщает в штаб, что угроза нейтрализована.",
   "{ai:The} informs the team leader that this was a dead end.": "{ai:Nom} сообщает командиру отряда, что это тупик.",
   "{ai:The} inhales solvent hymns and gains the addict flaw.": "{ai:Nom} вдыхает гимны растворителя и получает изъян «наркозависимость».",
+  "{ai:The} inhales solvent hymns and gains the drug addict flaw.": "{ai:Nom} вдыхает гимны из паров растворителя и получает изъян «наркозависимость».",
   "{ai:The} inhales the powder with unsettling confidence.": "{ai:Nom} вдыхает порошок с настораживающей уверенностью.",
-  "{ai:The} internalizes the {trait} trait as the os nativitas chamber seals.": "{ai:Nom} усваивает черту «{trait}», пока зал Os Nativitas запечатывается.",
+  "{ai:The} internalizes the {trait} trait as the Os Nativitas chamber seals.": "{ai:Nom} усваивает черту «{trait}», пока зал Os Nativitas запечатывается.",
   "{ai:The} internalizes the {trait} trait as the rite anchors their new tier.": "{ai:Nom} усваивает черту {trait}, пока обряд закрепляет новую ступень.",
   "{ai:The} internalizes the {trait} trait as the tissue briefs settle.": "{ai:Nom} усваивает черту «{trait}», пока записки из ткани оседают.",
   "{ai:The} internalizes {trait} as the os nativitas chamber seals.": "{ai:Nom} усваивает черту «{trait}», пока зал Os Nativitas запечатывается.",
@@ -3429,6 +3435,11 @@
   "{attacker:The} tries to stab {target:the}, but misses.": "{attacker:Nom} пытается ударить {target:acc} клинком, но промахивается.",
   "{attacker:The} tries to stun you, but misses.": "{attacker:Nom} пытается оглушить тебя, но промахивается.",
   "{attacker:The} tries to stun {target:the}, but misses.": "{attacker:Nom} пытается оглушить {target:acc}, но промахивается.",
+  "{cult} Lingua Mare cascade grants {n, plural, one{+# media resource} other{+# media resources}}.": "Каскад Lingua Mare {cult:gen} приносит {n, plural, one{+# ресурс СМИ} few{+# ресурса СМИ} many{+# ресурсов СМИ} other{+# ресурса СМИ}}.",
+  "{cult} Massa Liturgia chorus weaves {effect} for {turns, plural, one{# turn} other{# turns}}.": "Хор Massa Liturgia {cult:gen} сплетает эффект {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
+  "{cult} Os Nativitas hearing strengthens {effect} for {turns, plural, one{# turn} other{# turns}}.": "Слушание Os Nativitas {cult:gen} усиливает эффект «{effect}» на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
+  "{cult} Uterus Susurro harmonics awaken {effect} for {turns, plural, one{# turn} other{# turns}}.": "Гармоники Uterus Susurro {cult:gen} пробуждают эффект {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
+  "{cult} Vena Arcanum choir crowns {effect} for {turns, plural, one{# turn} other{# turns}}.": "Хор Vena Arcanum {cult:gen} дарует венец: {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
   "{cult} a bribed inspector skims {money}.": "Подкупленный инспектор прикарманивает {money} из казны {cult:gen}.",
   "{cult} activates {effect} for {turns, plural, one{# turn} other{# turns}}.": "{cult:Nom} активирует эффект «{effect}» на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
   "{cult} air-gapped array rots {n, plural, one{-# media resource} other{-# media resources}}.": "Изолированный массив {cult:gen} гниет: {n, plural, one{-# ресурс СМИ} few{-# ресурса СМИ} many{-# ресурсов СМИ} other{-# ресурса СМИ}}.",
@@ -3508,7 +3519,6 @@
   "{cult} is destroyed, forgotten by time.": "Культ {cult} уничтожен и забыт временем.",
   "{cult} is destroyed.": "Культ {cult} уничтожен.",
   "{cult} is temporarily out of action.": "{cult:Nom} временно не действует.",
-  "{cult} lingua mare cascade grants {n, plural, one{+# media resource} other{+# media resources}}.": "Каскад Lingua Mare {cult:gen} приносит {n, plural, one{+# ресурс СМИ} few{+# ресурса СМИ} many{+# ресурсов СМИ} other{+# ресурса СМИ}}.",
   "{cult} litany seal flares without gifting new insight.": "Печать литании {cult:gen} вспыхивает, но не дарует нового прозрения.",
   "{cult} loop fatigue breeds {effect}.": "Усталость от петли порождает у {cult:gen} эффект «{effect}».",
   "{cult} loses {money} to a bribed inspector.": "{cult:Nom} теряет {money}: инспектора пришлось подкупить.",
@@ -3516,7 +3526,6 @@
   "{cult} marrow vault crumbles {money}.": "Костномозговой сейф {cult:gen} рассыпается: {money}.",
   "{cult} marrow vault solidifies {money}.": "Костномозговой сейф {cult:gen} твердеет: {money}.",
   "{cult} masking storm overreaches into {effect}.": "Маскирующий шторм {cult:gen} заходит слишком далеко и оборачивается эффектом «{effect}».",
-  "{cult} massa liturgia chorus weaves {effect} for {turns, plural, one{# turn} other{# turns}}.": "Хор Massa Liturgia {cult:gen} сплетает эффект {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
   "{cult} member {ai:the} has been elevated to level {level}.": "{ai:Nom} из {cult:gen} {ai, select, f{возвышена} n{возвышено} other{возвышен}} до уровня {level}.",
   "{cult} memo choir overload births {effect}.": "Перегрузка хора записок {cult:gen} порождает эффект «{effect}».",
   "{cult} memorandum veil channels {effect} for {turns, plural, one{# turn} other{# turns}}.": "Завеса меморандума {cult:gen} проводит эффект «{effect}» на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
@@ -3530,7 +3539,6 @@
   "{cult} oath mark flickers without gifting new doctrine.": "Клеймо клятвы {cult:gen} мерцает, но не дарует новой доктрины.",
   "{cult} ordeal {ordeal} completed successfully.": "{cult}: испытание «{ordeal}» успешно пройдено.",
   "{cult} ordeal {ordeal} has failed.": "{cult}: испытание «{ordeal}» провалено.",
-  "{cult} os nativitas hearing strengthens {effect} for {turns, plural, one{# turn} other{# turns}}.": "Слушание Os Nativitas {cult:gen} усиливает эффект «{effect}» на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
   "{cult} overdrawn pulse bank bleeds {n, plural, one{-# combat resource} other{-# combat resources}}.": "Опустошенный банк пульса {cult:gen} истекает кровью: {n, plural, one{-# ресурс боя} few{-# ресурса боя} many{-# ресурсов боя} other{-# ресурса боя}}.",
   "{cult} overextensions bleed into {effect}.": "Перенапряжение {cult:gen} оборачивается эффектом «{effect}».",
   "{cult} overextensions bleed {n, plural, one{-# combat resource} other{-# combat resources}}.": "Перенапряжение сил {cult:gen} отнимает {n, plural, one{-# ресурс боя} few{-# ресурса боя} many{-# ресурсов боя} other{-# ресурса боя}}.",
@@ -3568,6 +3576,7 @@
   "{cult} seals the ticker node, but no new insight flows.": "{cult:Nom} запечатывает узел тикера, но новое прозрение не приходит.",
   "{cult} seized retainers bleed {n, plural, one{-# lawfare resource} other{-# lawfare resources}}.": "Изъятые гонорары {cult:gen} кровоточат: {n, plural, one{-# ресурс права} few{-# ресурса права} many{-# ресурсов права} other{-# ресурса права}}.",
   "{cult} sermon converts {n, plural, one{+# corporate resource} other{+# corporate resources}} into believers.": "Проповедь {cult:gen} обращает новых верующих: {n, plural, one{+# ресурс бизнеса} few{+# ресурса бизнеса} many{+# ресурсов бизнеса} other{+# ресурса бизнеса}}.",
+  "{cult} sermon wins converts, bringing {n, plural, one{+# corporate resource} other{+# corporate resources}}.": "Проповедь {cult:gen} привлекает новообращенных и приносит {n, plural, one{+# ресурс бизнеса} few{+# ресурса бизнеса} many{+# ресурсов бизнеса} other{+# ресурса бизнеса}}.",
   "{cult} shadow broadcast choirs weave {effect} for {turns, plural, one{# turn} other{# turns}}.": "Теневые эфирные хоры {cult:gen} сплетают эффект {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
   "{cult} shares schematics, enabling {effect} for {turns, plural, one{# turn} other{# turns}}.": "{cult:Nom} делится схемами: эффект {effect} действует {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
   "{cult} shell sponsors ghost in {money}.": "Подставные спонсоры незаметно приносят {cult:dat} {money}.",
@@ -3599,7 +3608,6 @@
   "{cult} trades {cost} {from} for {gain} {power} power.": "{cult} обменивает {cost} ед. «{from, select, combat{бой} media{СМИ} lawfare{право} corporate{бизнес} political{политика} other{прочее}}» на {gain} ед. силы «{power, select, combat{бой} media{СМИ} lawfare{право} corporate{бизнес} political{политика} other{прочее}}».",
   "{cult} trust charter remains unsigned.": "Устав траста {cult:gen} остается неподписанным.",
   "{cult} umbil feed secures {money}.": "Пуповина {cult:gen} приносит {money}.",
-  "{cult} uterus susurro harmonics awaken {effect} for {turns, plural, one{# turn} other{# turns}}.": "Гармоники Uterus Susurro {cult:gen} пробуждают эффект {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
   "{cult} vein ink binds {n, plural, one{+# lawfare resource} other{+# lawfare resources}}.": "Венозные чернила {cult:gen} скрепляют {n, plural, one{+# ресурс права} few{+# ресурса права} many{+# ресурсов права} other{+# ресурса права}}.",
   "{cult} vein ink bleeds {n, plural, one{-# lawfare resource} other{-# lawfare resources}}.": "Венозные чернила {cult:gen} кровоточат: {n, plural, one{-# ресурс права} few{-# ресурса права} many{-# ресурсов права} other{-# ресурса права}}.",
   "{cult} vein ledger closes without new devotion.": "Венозная книга {cult:gen} закрывается, не принеся новой преданности.",
@@ -3607,7 +3615,6 @@
   "{cult} vein quorum rejects the sutures, spreading {effect}.": "Венозный кворум {cult:gen} отторгает швы и распространяет эффект: {effect}.",
   "{cult} vein quorum votes in {effect} for {turns, plural, one{# turn} other{# turns}}.": "Венозный кворум {cult:gen} голосованием вводит эффект на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}: {effect}.",
   "{cult} vein whip lashes {effect} for {turns, plural, one{# turn} other{# turns}}.": "Венозный кнут {cult:gen} хлещет: {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
-  "{cult} vena arcanum choir crowns {effect} for {turns, plural, one{# turn} other{# turns}}.": "Хор Vena Arcanum {cult:gen} дарует венец: {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
   "{cult} vertebra mark fractures without gifting new insight.": "Метка позвонка {cult:gen} раскалывается, не даруя нового прозрения.",
   "{cult} vow echoes without gifting new insight.": "Обет {cult:gen} отдается эхом, не даруя нового прозрения.",
   "{cult} vow ledger closes without granting fresh doctrine.": "Книга обетов {cult:gen} закрывается, не даруя новой доктрины.",
@@ -3660,6 +3667,7 @@
   "{target:The} resists the caress.": "{target:Nom} не поддается ласке.",
   "{target:The} shrugs off the stun.": "{target:Nom} не поддается оглушению.",
   "{turns} turns to restore 1 health of host and parasite": "Ходов до восстановления 1 ед. здоровья носителя и паразита: {turns}",
+  "{used} / {total} in use": "{used} / {total} занято",
   "{used} / {total} used": "использовано: {used} / {total}",
   "{visio}: {title}": "{visio}: {title}",
   "{weapon} +{amount}% ({money}, {combat} COM)": "{weapon} +{amount}% ({money}, {combat} БОЙ)",
@@ -3894,6 +3902,25 @@
     "acc": "помощницу",
     "ins": "помощницей",
     "prep": "помощнице"
+   }
+  },
+  "air stewardess": {
+   "g": "f",
+   "s": "стюардесса",
+   "fs": "стюардесса",
+   "forms": {
+    "gen": "стюардессы",
+    "dat": "стюардессе",
+    "acc": "стюардессу",
+    "ins": "стюардессой",
+    "prep": "стюардессе"
+   },
+   "ff": {
+    "gen": "стюардессы",
+    "dat": "стюардессе",
+    "acc": "стюардессу",
+    "ins": "стюардессой",
+    "prep": "стюардессе"
    }
   },
   "aircraft mechanic": {
@@ -5833,6 +5860,25 @@
     "acc": "главу администрации",
     "ins": "главой администрации",
     "prep": "главе администрации"
+   }
+  },
+  "chief of the general staff": {
+   "g": "m",
+   "s": "начальник Генерального штаба",
+   "fs": "начальник Генерального штаба",
+   "forms": {
+    "gen": "начальника Генерального штаба",
+    "dat": "начальнику Генерального штаба",
+    "acc": "начальника Генерального штаба",
+    "ins": "начальником Генерального штаба",
+    "prep": "начальнике Генерального штаба"
+   },
+   "ff": {
+    "gen": "начальника Генерального штаба",
+    "dat": "начальнику Генерального штаба",
+    "acc": "начальника Генерального штаба",
+    "ins": "начальником Генерального штаба",
+    "prep": "начальнике Генерального штаба"
    }
   },
   "chief operating officer": {
@@ -18579,25 +18625,6 @@
     "acc": "молодежного пастора",
     "ins": "молодежным пастором",
     "prep": "молодежном пасторе"
-   }
-  },
-  "chief of the general staff": {
-   "g": "m",
-   "s": "начальник Генерального штаба",
-   "fs": "начальник Генерального штаба",
-   "forms": {
-    "gen": "начальника Генерального штаба",
-    "dat": "начальнику Генерального штаба",
-    "acc": "начальника Генерального штаба",
-    "ins": "начальником Генерального штаба",
-    "prep": "начальнике Генерального штаба"
-   },
-   "ff": {
-    "gen": "начальника Генерального штаба",
-    "dat": "начальнику Генерального штаба",
-    "acc": "начальника Генерального штаба",
-    "ins": "начальником Генерального штаба",
-    "prep": "начальнике Генерального штаба"
    }
   }
  },

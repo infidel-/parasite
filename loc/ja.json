@@ -40017,32 +40017,6 @@
     }
    ]
   },
-  "f2af70ec5ca41fb2": {
-   "s": "{cult} os nativitas hearing strengthens {effect} for {turns, plural, one{# turn} other{# turns}}.",
-   "loc": [
-    "src/cult/events/upgrade/OsNativitasHearing.hx"
-   ],
-   "where": "OsNativitasHearing.choice2",
-   "field": "log",
-   "vars": [
-    "cult",
-    "effect",
-    "turns"
-   ],
-   "kind": "T",
-   "t": "{cult}教団のOs Nativitasの審問が、{turns, plural, other{#ターン}}のあいだ{effect}を強めた。",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "{cult}教団のOs Nativitasの審問が、{turns, plural, other{#ターン}}のあいだ{effect}を強めた。"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "e56d16198090aa74": {
    "s": "{ai:The} cracks under vertebra pressure and inherits the dumb flaw.",
    "loc": [
@@ -40084,31 +40058,6 @@
     {
      "pass": 1,
      "t": "{cult}教団の椎骨の刻印は砕け、新たな洞察をもたらさなかった。"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "f1b0450665303d7d": {
-   "s": "{ai:The} internalizes the {trait} trait as the os nativitas chamber seals.",
-   "loc": [
-    "src/cult/events/upgrade/OsNativitasHearing.hx"
-   ],
-   "where": "OsNativitasHearing.choice3",
-   "field": "log",
-   "vars": [
-    "ai",
-    "trait"
-   ],
-   "kind": "T",
-   "t": "Os Nativitasの審問室が閉ざされると、{ai}は{trait}の特性を内に宿した。",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Os Nativitasの審問室が閉ざされると、{ai}は{trait}の特性を内に宿した。"
     },
     {
      "pass": 2,
@@ -43899,31 +43848,6 @@
     }
    ]
   },
-  "8f3780ebd3a14ee2": {
-   "s": "{cult} lingua mare cascade grants {n, plural, one{+# media resource} other{+# media resources}}.",
-   "loc": [
-    "src/cult/events/upgrade/LinguaMareTelecast.hx"
-   ],
-   "where": "LinguaMareTelecast.choice1",
-   "field": "logsg",
-   "vars": [
-    "cult",
-    "n"
-   ],
-   "kind": "T",
-   "t": "{cult}教団のLingua Mareの奔流により、{n, plural, other{メディア資源+#}}。",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "{cult}教団のLingua Mareの奔流により、{n, plural, other{メディア資源+#}}。"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "d34ad031e82c4bc0": {
    "s": "{cult} feedback howl births {effect}.",
    "loc": [
@@ -44284,32 +44208,6 @@
     {
      "pass": 1,
      "t": "{cult}教団の不協和なドローンが{effect}に火をつけた。"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "93109ada97f6a88a": {
-   "s": "{cult} massa liturgia chorus weaves {effect} for {turns, plural, one{# turn} other{# turns}}.",
-   "loc": [
-    "src/cult/events/upgrade/MassaLiturgiaStream.hx"
-   ],
-   "where": "MassaLiturgiaStream.choice2",
-   "field": "log",
-   "vars": [
-    "cult",
-    "effect",
-    "turns"
-   ],
-   "kind": "T",
-   "t": "{cult}教団のMassa Liturgiaの聖歌隊が、{turns, plural, other{#ターン}}のあいだ{effect}を紡いだ。",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "{cult}教団のMassa Liturgiaの聖歌隊が、{turns, plural, other{#ターン}}のあいだ{effect}を紡いだ。"
     },
     {
      "pass": 2,
@@ -46367,32 +46265,6 @@
     }
    ]
   },
-  "93169a35074838bf": {
-   "s": "{cult} uterus susurro harmonics awaken {effect} for {turns, plural, one{# turn} other{# turns}}.",
-   "loc": [
-    "src/cult/events/upgrade/UterusSusurroDrill.hx"
-   ],
-   "where": "UterusSusurroDrill.choice2",
-   "field": "log",
-   "vars": [
-    "cult",
-    "effect",
-    "turns"
-   ],
-   "kind": "T",
-   "t": "{cult}教団のUterus Susurroの和声が、{turns, plural, other{#ターン}}の間{effect}を目覚めさせた。",
-   "status": "reviewed",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "{cult}教団のuterus susurroの和声が、{turns, plural, other{#ターン}}の間{effect}を目覚めさせた。"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "4f9199823e22e9f5": {
    "s": "{ai:The} slips into stim reliance after corrupted spinal script, breath fogging {ai, select, m{his} f{her} other{its}} visor.",
    "loc": [
@@ -47386,32 +47258,6 @@
     {
      "pass": 1,
      "t": "{cult}教団のフィードバックの咆哮が腐食し、{effect}となった。"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "64437f58534b8adf": {
-   "s": "{cult} vena arcanum choir crowns {effect} for {turns, plural, one{# turn} other{# turns}}.",
-   "loc": [
-    "src/cult/events/upgrade/VenaArcanumWake.hx"
-   ],
-   "where": "VenaArcanumWake.choice2",
-   "field": "log",
-   "vars": [
-    "cult",
-    "effect",
-    "turns"
-   ],
-   "kind": "T",
-   "t": "{cult}教団のVena Arcanum聖歌隊が、{turns, plural, other{#ターン}}の間{effect}を冠として授ける。",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "{cult}教団のVena Arcanum聖歌隊が、{turns, plural, other{#ターン}}の間{effect}を冠として授ける。"
     },
     {
      "pass": 2,
@@ -76888,11 +76734,349 @@
      "t": null
     }
    ]
+  },
+  "8139dd9ecd74376d": {
+   "s": "{cult} Os Nativitas hearing strengthens {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "loc": [
+    "src/cult/events/upgrade/OsNativitasHearing.hx"
+   ],
+   "where": "OsNativitasHearing.choice2",
+   "field": "log",
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "kind": "T",
+   "t": "{cult}教団のOs Nativitasの審問が、{turns, plural, other{#ターン}}のあいだ{effect}を強めた。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult}教団のOs Nativitasの審問が、{turns, plural, other{#ターン}}のあいだ{effect}を強めた。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "19ca9ac18fd6476f": {
+   "s": "{ai:The} internalizes the {trait} trait as the Os Nativitas chamber seals.",
+   "loc": [
+    "src/cult/events/upgrade/OsNativitasHearing.hx"
+   ],
+   "where": "OsNativitasHearing.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "Os Nativitasの審問室が閉ざされると、{ai}は{trait}の特性を内に宿した。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Os Nativitasの審問室が閉ざされると、{ai}は{trait}の特性を内に宿した。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a09e28e039e8fe7d": {
+   "s": "{cult} Lingua Mare cascade grants {n, plural, one{+# media resource} other{+# media resources}}.",
+   "loc": [
+    "src/cult/events/upgrade/LinguaMareTelecast.hx"
+   ],
+   "where": "LinguaMareTelecast.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "n"
+   ],
+   "kind": "T",
+   "t": "{cult}教団のLingua Mareの奔流により、{n, plural, other{メディア資源+#}}。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult}教団のLingua Mareの奔流により、{n, plural, other{メディア資源+#}}。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "4441995ecb07ccdb": {
+   "s": "{cult} Massa Liturgia chorus weaves {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "loc": [
+    "src/cult/events/upgrade/MassaLiturgiaStream.hx"
+   ],
+   "where": "MassaLiturgiaStream.choice2",
+   "field": "log",
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "kind": "T",
+   "t": "{cult}教団のMassa Liturgiaの聖歌隊が、{turns, plural, other{#ターン}}のあいだ{effect}を紡いだ。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult}教団のMassa Liturgiaの聖歌隊が、{turns, plural, other{#ターン}}のあいだ{effect}を紡いだ。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "13fe90d47af0ca33": {
+   "s": "{cult} Uterus Susurro harmonics awaken {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "loc": [
+    "src/cult/events/upgrade/UterusSusurroDrill.hx"
+   ],
+   "where": "UterusSusurroDrill.choice2",
+   "field": "log",
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "kind": "T",
+   "t": "{cult}教団のUterus Susurroの和声が、{turns, plural, other{#ターン}}の間{effect}を目覚めさせた。",
+   "status": "reviewed",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult}教団のuterus susurroの和声が、{turns, plural, other{#ターン}}の間{effect}を目覚めさせた。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "941d331e8befd005": {
+   "s": "{cult} Vena Arcanum choir crowns {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "loc": [
+    "src/cult/events/upgrade/VenaArcanumWake.hx"
+   ],
+   "where": "VenaArcanumWake.choice2",
+   "field": "log",
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "kind": "T",
+   "t": "{cult}教団のVena Arcanum聖歌隊が、{turns, plural, other{#ターン}}の間{effect}を冠として授ける。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult}教団のVena Arcanum聖歌隊が、{turns, plural, other{#ターン}}の間{effect}を冠として授ける。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "4a9d8875ab510907": {
+   "s": "air stewardess",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "where": "Jobs.initJobTable",
+   "kind": "N",
+   "t": "客室乗務員",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "客室乗務員"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "fb1f84fedb52bd60": {
+   "s": "Bandits ambush {cult}, leaving {effect}.",
+   "loc": [
+    "src/cult/events/upgrade/BastionMidnight.hx"
+   ],
+   "where": "BastionMidnight.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "effect"
+   ],
+   "kind": "T",
+   "t": "山賊が{cult}教団を待ち伏せした（{effect}）。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "山賊が{cult}教団を待ち伏せした（{effect}）。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The kind of value {effect} holds is unclear: a noun phrase, or a resource change such as \"-1 combat resource\". I put it in parentheses after the sentence so the line reads for either kind."
+  },
+  "ee3723dbaa87264b": {
+   "s": "{cult} sermon wins converts, bringing {n, plural, one{+# corporate resource} other{+# corporate resources}}.",
+   "loc": [
+    "src/cult/events/upgrade/PulpitVein.hx"
+   ],
+   "where": "PulpitVein.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "n"
+   ],
+   "kind": "T",
+   "t": "{cult}教団の説教が改宗者を集め、{n, plural, other{企業資源+#}}をもたらした。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult}教団の説教が改宗者を集め、{n, plural, other{企業資源+#}}をもたらした。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "acbc3e631151e9d0": {
+   "s": "{ai:The} inhales solvent hymns and gains the drug addict flaw.",
+   "loc": [
+    "src/cult/events/upgrade/SudorSigillumMass.hx"
+   ],
+   "where": "SudorSigillumMass.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "{ai}は溶剤の聖歌を吸い込み、薬物中毒の欠点を得た。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}は溶剤の聖歌を吸い込み、薬物中毒の欠点を得た。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "「薬物中毒」 must match the drug addict entry in the trait list exactly. I could not check it against that list."
+  },
+  "a0a743a9d0e50bc2": {
+   "s": "{used} / {total} in use",
+   "loc": [
+    "src/objects/Biomineral.hx"
+   ],
+   "where": "Biomineral.getTooltipRows",
+   "field": "value",
+   "vars": [
+    "used",
+    "total"
+   ],
+   "kind": "T",
+   "t": "使用中：{used} / {total}",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "使用中：{used} / {total}"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "5c13ac69227a8f40": {
+   "s": "Choose inventory (i) or body (b) first.",
+   "loc": [
+    "src/ui/Body.hx"
+   ],
+   "where": "Body.action",
+   "field": "actionFailed",
+   "kind": "T",
+   "t": "先に所持品（i）か身体（b）を選択する必要がある。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "先に所持品（i）か身体（b）を選択する必要がある。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3585d3b10330b7fb": {
+   "s": "<b>↑↓</b> Cycle · <b>Enter</b> Select · <b>Esc</b> Clear",
+   "loc": [
+    "src/ui/hud/ActionsHud.hx"
+   ],
+   "where": "ActionsHud.updateActions",
+   "field": "innerHTML",
+   "kind": "T",
+   "t": "<b>↑↓</b>切替・<b>Enter</b>決定・<b>Esc</b>解除",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<b>↑↓</b>切替・<b>Enter</b>決定・<b>Esc</b>解除"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2ed55e2a55cf233b": {
+   "s": "Defense ends in",
+   "loc": [
+    "src/ui/hud/FormaHud.hx"
+   ],
+   "where": "FormaHud.renderLedger",
+   "kind": "T",
+   "t": "防衛終了まで",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "防衛終了まで"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "I assumed a remaining time or turn count follows the label, so 「防衛終了まで」 works as a label in front of that value."
   }
  },
  "totals": {
-  "calls": 129,
-  "input": 1550150,
-  "output": 380072
+  "calls": 131,
+  "input": 1566379,
+  "output": 382360
  }
 }

@@ -40882,31 +40882,6 @@
     }
    ]
   },
-  "8f3780ebd3a14ee2": {
-   "s": "{cult} lingua mare cascade grants {n, plural, one{+# media resource} other{+# media resources}}.",
-   "loc": [
-    "src/cult/events/upgrade/LinguaMareTelecast.hx"
-   ],
-   "where": "LinguaMareTelecast.choice1",
-   "field": "logsg",
-   "vars": [
-    "cult",
-    "n"
-   ],
-   "kind": "T",
-   "t": "Каскад Lingua Mare {cult:gen} приносит {n, plural, one{+# ресурс СМИ} few{+# ресурса СМИ} many{+# ресурсов СМИ} other{+# ресурса СМИ}}.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Каскад Lingua Mare {cult:gen} приносит {n, plural, one{+# ресурс СМИ} few{+# ресурса СМИ} many{+# ресурсов СМИ} other{+# ресурса СМИ}}."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "d34ad031e82c4bc0": {
    "s": "{cult} feedback howl births {effect}.",
    "loc": [
@@ -41274,32 +41249,6 @@
     }
    ]
   },
-  "93109ada97f6a88a": {
-   "s": "{cult} massa liturgia chorus weaves {effect} for {turns, plural, one{# turn} other{# turns}}.",
-   "loc": [
-    "src/cult/events/upgrade/MassaLiturgiaStream.hx"
-   ],
-   "where": "MassaLiturgiaStream.choice2",
-   "field": "log",
-   "vars": [
-    "cult",
-    "effect",
-    "turns"
-   ],
-   "kind": "T",
-   "t": "Хор Massa Liturgia {cult:gen} сплетает эффект {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Хор Massa Liturgia {cult:gen} сплетает эффект {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "526ec70ab36274c9": {
    "s": "{ai:The} stumbles through edit loops, conceding to the weak-willed flaw.",
    "loc": [
@@ -41609,32 +41558,6 @@
     {
      "pass": 1,
      "t": "Скелетная синхронизация {cult:gen} раскалывается, вызывая эффект «{effect}»."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "f2af70ec5ca41fb2": {
-   "s": "{cult} os nativitas hearing strengthens {effect} for {turns, plural, one{# turn} other{# turns}}.",
-   "loc": [
-    "src/cult/events/upgrade/OsNativitasHearing.hx"
-   ],
-   "where": "OsNativitasHearing.choice2",
-   "field": "log",
-   "vars": [
-    "cult",
-    "effect",
-    "turns"
-   ],
-   "kind": "T",
-   "t": "Слушание Os Nativitas {cult:gen} усиливает эффект «{effect}» на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Слушание Os Nativitas {cult:gen} усиливает эффект «{effect}» на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}."
     },
     {
      "pass": 2,
@@ -44083,32 +44006,6 @@
     {
      "pass": 1,
      "t": "Артериальный резервуар {cult:gen} набухает: {n, plural, one{+# ресурс боя} few{+# ресурса боя} many{+# ресурсов боя} other{+# ресурса боя}}."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "64437f58534b8adf": {
-   "s": "{cult} vena arcanum choir crowns {effect} for {turns, plural, one{# turn} other{# turns}}.",
-   "loc": [
-    "src/cult/events/upgrade/VenaArcanumWake.hx"
-   ],
-   "where": "VenaArcanumWake.choice2",
-   "field": "log",
-   "vars": [
-    "cult",
-    "effect",
-    "turns"
-   ],
-   "kind": "T",
-   "t": "Хор Vena Arcanum {cult:gen} дарует венец: {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Хор Vena Arcanum {cult:gen} дарует венец: {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}."
     },
     {
      "pass": 2,
@@ -49289,33 +49186,6 @@
      "t": null
     }
    ]
-  },
-  "93169a35074838bf": {
-   "s": "{cult} uterus susurro harmonics awaken {effect} for {turns, plural, one{# turn} other{# turns}}.",
-   "loc": [
-    "src/cult/events/upgrade/UterusSusurroDrill.hx"
-   ],
-   "where": "UterusSusurroDrill.choice2",
-   "field": "log",
-   "vars": [
-    "cult",
-    "effect",
-    "turns"
-   ],
-   "kind": "T",
-   "t": "Гармоники Uterus Susurro {cult:gen} пробуждают эффект {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Гармоники Uterus Susurro {cult:gen} пробуждают эффект {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "The English has lowercase \"uterus susurro\". I wrote it as the Latin name « Uterus Susurro », as in the title and the glossary list."
   },
   "4f9199823e22e9f5": {
    "s": "{ai:The} slips into stim reliance after corrupted spinal script, breath fogging {ai, select, m{his} f{her} other{its}} visor.",
@@ -77701,31 +77571,6 @@
     }
    ]
   },
-  "f1b0450665303d7d": {
-   "s": "{ai:The} internalizes the {trait} trait as the os nativitas chamber seals.",
-   "loc": [
-    "src/cult/events/upgrade/OsNativitasHearing.hx"
-   ],
-   "where": "OsNativitasHearing.choice3",
-   "field": "log",
-   "vars": [
-    "ai",
-    "trait"
-   ],
-   "kind": "T",
-   "t": "{ai:Nom} усваивает черту «{trait}», пока зал Os Nativitas запечатывается.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "{ai:Nom} усваивает черту «{trait}», пока зал Os Nativitas запечатывается."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "1a71449a49adcac9": {
    "s": "{ai:The} memorizes the {trait} trait as the sealed docket cools around them.",
    "loc": [
@@ -78675,11 +78520,349 @@
      "t": null
     }
    ]
+  },
+  "a09e28e039e8fe7d": {
+   "s": "{cult} Lingua Mare cascade grants {n, plural, one{+# media resource} other{+# media resources}}.",
+   "loc": [
+    "src/cult/events/upgrade/LinguaMareTelecast.hx"
+   ],
+   "where": "LinguaMareTelecast.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "n"
+   ],
+   "kind": "T",
+   "t": "Каскад Lingua Mare {cult:gen} приносит {n, plural, one{+# ресурс СМИ} few{+# ресурса СМИ} many{+# ресурсов СМИ} other{+# ресурса СМИ}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Каскад Lingua Mare {cult:gen} приносит {n, plural, one{+# ресурс СМИ} few{+# ресурса СМИ} many{+# ресурсов СМИ} other{+# ресурса СМИ}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "4441995ecb07ccdb": {
+   "s": "{cult} Massa Liturgia chorus weaves {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "loc": [
+    "src/cult/events/upgrade/MassaLiturgiaStream.hx"
+   ],
+   "where": "MassaLiturgiaStream.choice2",
+   "field": "log",
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "kind": "T",
+   "t": "Хор Massa Liturgia {cult:gen} сплетает эффект {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Хор Massa Liturgia {cult:gen} сплетает эффект {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "8139dd9ecd74376d": {
+   "s": "{cult} Os Nativitas hearing strengthens {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "loc": [
+    "src/cult/events/upgrade/OsNativitasHearing.hx"
+   ],
+   "where": "OsNativitasHearing.choice2",
+   "field": "log",
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "kind": "T",
+   "t": "Слушание Os Nativitas {cult:gen} усиливает эффект «{effect}» на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Слушание Os Nativitas {cult:gen} усиливает эффект «{effect}» на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "941d331e8befd005": {
+   "s": "{cult} Vena Arcanum choir crowns {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "loc": [
+    "src/cult/events/upgrade/VenaArcanumWake.hx"
+   ],
+   "where": "VenaArcanumWake.choice2",
+   "field": "log",
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "kind": "T",
+   "t": "Хор Vena Arcanum {cult:gen} дарует венец: {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Хор Vena Arcanum {cult:gen} дарует венец: {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "13fe90d47af0ca33": {
+   "s": "{cult} Uterus Susurro harmonics awaken {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "loc": [
+    "src/cult/events/upgrade/UterusSusurroDrill.hx"
+   ],
+   "where": "UterusSusurroDrill.choice2",
+   "field": "log",
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "kind": "T",
+   "t": "Гармоники Uterus Susurro {cult:gen} пробуждают эффект {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Гармоники Uterus Susurro {cult:gen} пробуждают эффект {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The English has lowercase \"uterus susurro\". I wrote it as the Latin name « Uterus Susurro », as in the title and the glossary list."
+  },
+  "19ca9ac18fd6476f": {
+   "s": "{ai:The} internalizes the {trait} trait as the Os Nativitas chamber seals.",
+   "loc": [
+    "src/cult/events/upgrade/OsNativitasHearing.hx"
+   ],
+   "where": "OsNativitasHearing.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} усваивает черту «{trait}», пока зал Os Nativitas запечатывается.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} усваивает черту «{trait}», пока зал Os Nativitas запечатывается."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "4a9d8875ab510907": {
+   "s": "air stewardess",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "where": "Jobs.initJobTable",
+   "kind": "N",
+   "t": "стюардесса",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "стюардесса"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "fb1f84fedb52bd60": {
+   "s": "Bandits ambush {cult}, leaving {effect}.",
+   "loc": [
+    "src/cult/events/upgrade/BastionMidnight.hx"
+   ],
+   "where": "BastionMidnight.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "effect"
+   ],
+   "kind": "T",
+   "t": "Бандиты нападают на {cult:acc} из засады. Последствия: {effect}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Бандиты нападают на {cult:acc} из засады. Последствия: {effect}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The value of {effect} is unclear: it may be an effect name or a phrase. I wrote « Последствия: {effect} » so the value can stay in the nominative."
+  },
+  "ee3723dbaa87264b": {
+   "s": "{cult} sermon wins converts, bringing {n, plural, one{+# corporate resource} other{+# corporate resources}}.",
+   "loc": [
+    "src/cult/events/upgrade/PulpitVein.hx"
+   ],
+   "where": "PulpitVein.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "n"
+   ],
+   "kind": "T",
+   "t": "Проповедь {cult:gen} привлекает новообращенных и приносит {n, plural, one{+# ресурс бизнеса} few{+# ресурса бизнеса} many{+# ресурсов бизнеса} other{+# ресурса бизнеса}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Проповедь {cult:gen} привлекает новообращенных и приносит {n, plural, one{+# ресурс бизнеса} few{+# ресурса бизнеса} many{+# ресурсов бизнеса} other{+# ресурса бизнеса}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "acbc3e631151e9d0": {
+   "s": "{ai:The} inhales solvent hymns and gains the drug addict flaw.",
+   "loc": [
+    "src/cult/events/upgrade/SudorSigillumMass.hx"
+   ],
+   "where": "SudorSigillumMass.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} вдыхает гимны из паров растворителя и получает изъян «наркозависимость».",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} вдыхает гимны из паров растворителя и получает изъян «наркозависимость»."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a0a743a9d0e50bc2": {
+   "s": "{used} / {total} in use",
+   "loc": [
+    "src/objects/Biomineral.hx"
+   ],
+   "where": "Biomineral.getTooltipRows",
+   "field": "value",
+   "vars": [
+    "used",
+    "total"
+   ],
+   "kind": "T",
+   "t": "{used} / {total} занято",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{used} / {total} занято"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "5c13ac69227a8f40": {
+   "s": "Choose inventory (i) or body (b) first.",
+   "loc": [
+    "src/ui/Body.hx"
+   ],
+   "where": "Body.action",
+   "field": "actionFailed",
+   "kind": "T",
+   "t": "Сначала выбери инвентарь (i) или тело (b).",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Сначала выбери инвентарь (i) или тело (b)."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3585d3b10330b7fb": {
+   "s": "<b>↑↓</b> Cycle · <b>Enter</b> Select · <b>Esc</b> Clear",
+   "loc": [
+    "src/ui/hud/ActionsHud.hx"
+   ],
+   "where": "ActionsHud.updateActions",
+   "field": "innerHTML",
+   "kind": "T",
+   "t": "<b>↑↓</b> Листать · <b>Enter</b> Выбрать · <b>Esc</b> Сбросить",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<b>↑↓</b> Листать · <b>Enter</b> Выбрать · <b>Esc</b> Сбросить"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2ed55e2a55cf233b": {
+   "s": "Defense ends in",
+   "loc": [
+    "src/ui/hud/FormaHud.hx"
+   ],
+   "where": "FormaHud.renderLedger",
+   "kind": "T",
+   "t": "Оборона закончится через",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Оборона закончится через"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "I assumed a duration follows this label (« через 3 хода »). If a date or turn number follows instead, the wording needs to change."
   }
  },
  "totals": {
-  "calls": 140,
-  "input": 1677779,
-  "output": 631496
+  "calls": 143,
+  "input": 1701760,
+  "output": 633894
  }
 }

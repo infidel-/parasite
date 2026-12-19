@@ -47,7 +47,7 @@ class BastionMidnight
           var failTurns = d100() < 5 ? 10 : 5;
           var drain = new LoseResource(game, failTurns, 'combat');
           cult.effects.add(drain);
-          cult.logsg(T('{cult} bandits ambush, leaving {effect}.', {
+          cult.logsg(T('Bandits ambush {cult}, leaving {effect}.', {
             cult: cult,
             effect: Const.col('cult-effect', drain.customName()),
           }));

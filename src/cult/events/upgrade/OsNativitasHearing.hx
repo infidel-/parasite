@@ -1,4 +1,4 @@
-// event definition for the os nativitas hearing lawfare upgrade
+// event definition for the Os Nativitas hearing lawfare upgrade
 package cult.events.upgrade;
 
 import cult.EventHelper.*;
@@ -7,7 +7,7 @@ import Const.d100;
 
 class OsNativitasHearing
 {
-// builds the os nativitas hearing event descriptor
+// builds the Os Nativitas hearing event descriptor
   public static function create(): _CultEvent
     {
       return {
@@ -72,7 +72,7 @@ class OsNativitasHearing
       var turns = d100() < 5 ? 10 : 5;
       var effect = new IncreaseIncome(game, turns);
       cult.effects.add(effect);
-      cult.log(T('{cult} os nativitas hearing strengthens {effect} for {turns, plural, one{# turn} other{# turns}}.', {
+      cult.log(T('{cult} Os Nativitas hearing strengthens {effect} for {turns, plural, one{# turn} other{# turns}}.', {
         cult: cult,
         effect: Const.col('cult-effect', effect.customName()),
         turns: turns,
@@ -98,7 +98,7 @@ class OsNativitasHearing
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} internalizes the {trait} trait as the os nativitas chamber seals.', {
+        ai.log(T('{ai:The} internalizes the {trait} trait as the Os Nativitas chamber seals.', {
           ai: ai,
           trait: granted.name,
         }));
