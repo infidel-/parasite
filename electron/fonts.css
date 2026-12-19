@@ -232,6 +232,42 @@
 }
 
 @font-face {
+  font-family: 'Handjet';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 120%;
+  src: url(./fonts/Handjet.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'RubikGlitch';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 100%;
+  src: url(./fonts/RubikGlitch.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Tektur';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 100%;
+  src: url(./fonts/Tektur.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Tiny5';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 110%;
+  src: url(./fonts/Tiny5.ttf) format('truetype');
+}
+
+@font-face {
   font-family: 'Xolonium';
   font-style: normal;
   font-weight: 400;

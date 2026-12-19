@@ -38,6 +38,8 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 FONT_DIR = path("app/fonts")
 CONFIG = ROOT / "src" / "Config.hx"
 LANG_OUT = ROOT / "electron" / "lang"
+# the first CJK code point: the bundled Noto CJK cut holds every character from here up
+CJK_START = 0x2E80
 RARE = 3  # characters used fewer times than this do not disqualify a font
 GAME_FONT, GAME_TITLE = "Virtucorp", "Cruiser2015"  # the game defaults (Loc.shownFont)
 PREFER = ["NotoSans", "Xolonium"]  # the language default when the game's cannot draw it: plain first
@@ -59,8 +61,8 @@ def offered() -> tuple:
 
 
 def charset(path: Path) -> set:
-    """Code points a font file covers, per fc-query."""
-    out = subprocess.run(["fc-query", "--format=%{charset}", str(path)],
+    """Code points a font file covers, per fc-query (face 0: a variable font lists every instance)."""
+    out = subprocess.run(["fc-query", "-i", "0", "--format=%{charset}", str(path)],
                          capture_output=True, text=True).stdout
     s = set()
     for part in out.split():
@@ -99,9 +101,10 @@ def needed(strings: list) -> Counter:
 
 def allowed(fonts: list, need: Counter, cover) -> tuple:
     """(fonts covering every character used RARE+ times, {font: missing chars}). A character no
-    font covers (CJK) does not count: the CSS fallback face draws it whatever the choice."""
+    font covers does not count, nor does one from CJK_START up (CJK punctuation a Latin font
+    happens to hold): the CSS fallback face draws it whatever the choice."""
     covered = set().union(*(cover(f) or set() for f in fonts))
-    must = {ch for ch, n in need.items() if n >= RARE and ord(ch) in covered}
+    must = {ch for ch, n in need.items() if n >= RARE and ord(ch) in covered and ord(ch) < CJK_START}
     ok, miss = [], {}
     for f in fonts:
         cs = cover(f)
@@ -120,7 +123,7 @@ def cjk_text(strings: list) -> str:
     """The CJK characters a cut must hold: the translation's, every native language name (the
     language select shows them in any language) and the size probe."""
     names = re.findall(r"'[\w-]+' => '([^']+)'", LOC_HX.read_text(encoding="utf-8"))
-    return "".join(sorted({ch for ch in "".join(strings + names) + CJK_PROBE if ord(ch) >= 0x2E80}))
+    return "".join(sorted({ch for ch in "".join(strings + names) + CJK_PROBE if ord(ch) >= CJK_START}))
 
 
 def cut_cjk(code: str, strings: list) -> None:
@@ -183,6 +186,9 @@ def selftest() -> None:
     assert ok == ["Full"] and miss["NoOe"] == "œ" and miss["Gone"] == "(no font file)", (ok, miss)
     ok, _ = allowed(["Full"], needed(["宿宿宿 Le"]), lambda f: covers[f])
     assert ok == ["Full"], ok
+    # CJK punctuation one font happens to hold does not cut every other font out
+    ok, _ = allowed(["Full", "Kana"], needed(["「」「」「」 Le"]), lambda f: covers["Full"] | {ord("「"), ord("」")} if f == "Kana" else covers[f])
+    assert ok == ["Full", "Kana"], ok
     cut = cjk_text(["宿主 the host、"])
     assert "宿" in cut and "主" in cut and "、" in cut and "简" in cut and "語" in cut and "h" not in cut, cut
     text, title = offered()

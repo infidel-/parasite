@@ -184,7 +184,8 @@ translation of the key.
   do this: several game fonts declare a cap/x-height far from what they draw (Virtucorp 0.68/0.54
   declared, 1.0/0.78 drawn), so `from-font` scales the chosen font itself.
 - CJK: no game font has it, so `fonts.py` ignores characters no offered font covers (the fallback
-  face draws them whatever the choice) and, for zh-CN/ja, cuts Noto Sans SC/JP
+  face draws them whatever the choice), and every character from U+2E80 up (Tiny5 holds 「」, and
+  counting them cut Japanese down to Tiny5 alone). For zh-CN/ja it cuts Noto Sans SC/JP
   (`ASSETS_SRC/Fonts/noto/`, fonttools) down to the CJK characters the translation uses plus every
   `Loc.NAMES` value and the `宿` probe, into `app/fonts/NotoSans{SC,JP}-sub.otf` (zh-CN: 2,071
   characters, 487 KB). `Config.fallbackFaces` puts the cut first in the `cjk` face's `src` (JP under
@@ -195,7 +196,11 @@ translation of the key.
 - Alien speech (`Lang.renderText`) scrambles every letter of a cased script, accents included, and
   every kana and CJK ideograph.
 - For later languages: full Europe incl. Greek/Cyrillic is Xolonium and NotoSans; all European Latin
-  is Orkney. Korean needs its own cut (Noto Sans KR), the CSS block extended, and
+  is Orkney. Cyrillic also: Tektur, Handjet, Tiny5 (text + title), RubikGlitch (title only), all OFL
+  from Google Fonts, kept in `ASSETS_SRC/Fonts/google/` with an `<Name>-OFL.txt` beside each, copied
+  as is to `app/fonts/`. Their `size-adjust` in `fonts.css` matches Noto Sans's cap height (Handjet
+  120%: it is narrow and read small at the measured 110%). `fonts.py` reads `fc-query -i 0`: a
+  variable font prints one charset per named instance otherwise. Korean needs its own cut (Noto Sans KR), the CSS block extended, and
   `word-break: keep-all`.
 
 ## Checks

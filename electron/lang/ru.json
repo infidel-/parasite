@@ -18629,10 +18629,17 @@
   }
  },
  "fonts": [
+  "Handjet",
   "NotoSans",
+  "Tektur",
+  "Tiny5",
   "Xolonium"
  ],
  "fontsTitle": [
+  "Handjet",
+  "RubikGlitch",
+  "Tektur",
+  "Tiny5",
   "Xolonium"
  ],
  "font": "NotoSans",
