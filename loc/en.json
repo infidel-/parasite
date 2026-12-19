@@ -1678,7 +1678,7 @@
    "where": "ChatConst.needStrings"
   },
   {
-   "s": "Analyzing {ai:the} tells you that {ai, select, m{he} f{she} other{it}} {aspect, select, none{} other{is {aspect}, who }}has a low self-esteem and believes {ai, select, m{he} f{she} other{it}} is incompetent.",
+   "s": "Analyzing {ai:the} tells you that {ai, select, m{he} f{she} other{it}} {aspect, select, none{} other{is {aspect}, who }}has low self-esteem and believes {ai, select, m{he} f{she} other{it}} is incompetent.",
    "kind": "T",
    "loc": [
     "src/const/ChatConst.hx"
@@ -17455,7 +17455,7 @@
    "field": "log"
   },
   {
-   "s": "{ai:The} blank stares replace brilliance, submitting to the dumb flaw.",
+   "s": "{ai:The} stares blankly as brilliance fades, submitting to the dumb flaw.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/CarnisSpeculumFeed.hx"
@@ -18120,7 +18120,7 @@
    "field": "logsg"
   },
   {
-   "s": "{ai:The} holds the {trait} trust, managing eternal assets.",
+   "s": "{ai:The} holds the {trait} trait in trust, managing eternal assets.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/FleshPortfolio.hx"
@@ -23691,7 +23691,7 @@
    "field": "name"
   },
   {
-   "s": "Corporate archiver catalogs our digital footprints between whiskey sips. His flesh becomes the parchment for our next legal maneuver. Silence him before deposition.",
+   "s": "Corporate archivist catalogs our digital footprints between whiskey sips. His flesh becomes the parchment for our next legal maneuver. Silence him before deposition.",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/profane/LawfareConst.hx"
@@ -26532,6 +26532,15 @@
   },
   {
    "s": "close",
+   "kind": "T",
+   "loc": [
+    "src/game/Group.hx"
+   ],
+   "vars": [],
+   "where": "Group.numToWordDistance"
+  },
+  {
+   "s": "mid-range",
    "kind": "T",
    "loc": [
     "src/game/Group.hx"

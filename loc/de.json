@@ -79710,11 +79710,126 @@
      "t": null
     }
    ]
+  },
+  "4d2006bf60c6ce60": {
+   "s": "{ai:The} stares blankly as brilliance fades, submitting to the dumb flaw.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisSpeculumFeed.hx"
+   ],
+   "where": "CarnisSpeculumFeed.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "Leere Blicke ersetzen die Brillanz {ai:des}; {ai, select, m{er} f{sie} n{es} other{er}} unterwirft sich dem Makel „dumm“.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Leere Blicke ersetzen die Brillanz {ai:des}; {ai, select, m{er} f{sie} n{es} other{er}} unterwirft sich dem Makel „dumm“."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3ff76b64c1a44025": {
+   "s": "Analyzing {ai:the} tells you that {ai, select, m{he} f{she} other{it}} {aspect, select, none{} other{is {aspect}, who }}has low self-esteem and believes {ai, select, m{he} f{she} other{it}} is incompetent.",
+   "loc": [
+    "src/const/ChatConst.hx"
+   ],
+   "where": "ChatConst.needStrings",
+   "vars": [
+    "ai",
+    "aspect"
+   ],
+   "kind": "T",
+   "t": "Du analysierst {ai:den} und erkennst, dass {ai, select, m{er} f{sie} n{es} other{er}}{aspect, select, none{} other{, {aspect},}} ein geringes Selbstwertgefühl hat und sich für inkompetent hält.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Du analysierst {ai:den} und erkennst, dass {ai, select, m{er} f{sie} n{es} other{er}}{aspect, select, none{} other{, {aspect},}} ein geringes Selbstwertgefühl hat und sich für inkompetent hält."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e4ee17f9262973a0": {
+   "s": "Corporate archivist catalogs our digital footprints between whiskey sips. His flesh becomes the parchment for our next legal maneuver. Silence him before deposition.",
+   "loc": [
+    "src/cult/ordeals/profane/LawfareConst.hx"
+   ],
+   "where": "LawfareConst.new",
+   "field": "note",
+   "kind": "N",
+   "t": "Ein Konzernarchivar katalogisiert zwischen Whiskeyschlucken unsere digitalen Spuren. Sein Fleisch wird zum Pergament für unser nächstes juristisches Manöver. Bring ihn vor der Aussage zum Schweigen.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Ein Konzernarchivar katalogisiert zwischen Whiskeyschlucken unsere digitalen Spuren. Sein Fleisch wird zum Pergament für unser nächstes juristisches Manöver. Bring ihn vor der Aussage zum Schweigen."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "725e19b7b029c774": {
+   "s": "{ai:The} holds the {trait} trait in trust, managing eternal assets.",
+   "loc": [
+    "src/cult/events/upgrade/FleshPortfolio.hx"
+   ],
+   "where": "FleshPortfolio.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Der} hält die Eigenschaft {trait} treuhänderisch und verwaltet ewige Vermögenswerte.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Der} hält die Eigenschaft {trait} treuhänderisch und verwaltet ewige Vermögenswerte."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "dd9e588cefd7ba0e": {
+   "s": "mid-range",
+   "loc": [
+    "src/game/Group.hx"
+   ],
+   "where": "Group.numToWordDistance",
+   "kind": "T",
+   "t": "mittlere Entfernung",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "mittlere Entfernung"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "„mid-range“ is probably slotted into a longer log sentence about the Group's distance. That sentence isn't in this batch. „mittlere Entfernung“ fits after „in“ („in mittlerer Entfernung“) only if the case is adjusted, and it doesn't fit as a predicate. Check against the line that uses it, alongside the other numToWordDistance values."
   }
  },
  "totals": {
-  "calls": 162,
-  "input": 1964941,
-  "output": 641230
+  "calls": 165,
+  "input": 1988274,
+  "output": 642683
  }
 }

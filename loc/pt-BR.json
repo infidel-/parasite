@@ -78131,11 +78131,126 @@
      "t": null
     }
    ]
+  },
+  "4d2006bf60c6ce60": {
+   "s": "{ai:The} stares blankly as brilliance fades, submitting to the dumb flaw.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisSpeculumFeed.hx"
+   ],
+   "where": "CarnisSpeculumFeed.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} troca o brilho por olhares vazios e se submete ao defeito da estupidez.",
+   "status": "reviewed",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} troca o brilho por olhares vazios e se submete ao defeito estupidez."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3ff76b64c1a44025": {
+   "s": "Analyzing {ai:the} tells you that {ai, select, m{he} f{she} other{it}} {aspect, select, none{} other{is {aspect}, who }}has low self-esteem and believes {ai, select, m{he} f{she} other{it}} is incompetent.",
+   "loc": [
+    "src/const/ChatConst.hx"
+   ],
+   "where": "ChatConst.needStrings",
+   "vars": [
+    "ai",
+    "aspect"
+   ],
+   "kind": "T",
+   "t": "A análise {ai:de} revela que {ai, select, m{ele} f{ela} other{ele}} {aspect, select, none{} other{é {aspect}, que }}tem baixa autoestima e acredita ser {ai, select, m{um incompetente} f{uma incompetente} other{um incompetente}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "A análise {ai:de} revela que {ai, select, m{ele} f{ela} other{ele}} {aspect, select, none{} other{é {aspect}, que }}tem baixa autoestima e acredita ser {ai, select, m{um incompetente} f{uma incompetente} other{um incompetente}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e4ee17f9262973a0": {
+   "s": "Corporate archivist catalogs our digital footprints between whiskey sips. His flesh becomes the parchment for our next legal maneuver. Silence him before deposition.",
+   "loc": [
+    "src/cult/ordeals/profane/LawfareConst.hx"
+   ],
+   "where": "LawfareConst.new",
+   "field": "note",
+   "kind": "N",
+   "t": "Arquivista corporativo cataloga nossas pegadas digitais entre goles de uísque. A carne dele se torna o pergaminho de nossa próxima manobra jurídica. Silencie-o antes do depoimento.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Arquivista corporativo cataloga nossas pegadas digitais entre goles de uísque. A carne dele se torna o pergaminho de nossa próxima manobra jurídica. Silencie-o antes do depoimento."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "725e19b7b029c774": {
+   "s": "{ai:The} holds the {trait} trait in trust, managing eternal assets.",
+   "loc": [
+    "src/cult/events/upgrade/FleshPortfolio.hx"
+   ],
+   "where": "FleshPortfolio.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} guarda o traço {trait} em fideicomisso, administrando ativos eternos.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} guarda o traço {trait} em fideicomisso, administrando ativos eternos."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "dd9e588cefd7ba0e": {
+   "s": "mid-range",
+   "loc": [
+    "src/game/Group.hx"
+   ],
+   "where": "Group.numToWordDistance",
+   "kind": "T",
+   "t": "média distância",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "média distância"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "Group.numToWordDistance: the sentence this word goes into is not shown. \"média distância\" works as a noun phrase (\"a média distância\"). If the game inserts it as an adjective after a noun (e.g. \"the Group is mid-range\"), it may need rephrasing."
   }
  },
  "totals": {
-  "calls": 138,
-  "input": 1652884,
-  "output": 480937
+  "calls": 140,
+  "input": 1668019,
+  "output": 481699
  }
 }

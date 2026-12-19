@@ -79918,11 +79918,126 @@
      "t": null
     }
    ]
+  },
+  "4d2006bf60c6ce60": {
+   "s": "{ai:The} stares blankly as brilliance fades, submitting to the dumb flaw.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisSpeculumFeed.hx:90"
+   ],
+   "where": "CarnisSpeculumFeed.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "Chez {ai:def}, le regard vide remplace l’éclat : soumission au défaut « bête ».",
+   "status": "reviewed",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Chez {ai:def}, le regard vide remplace l’éclat : soumission au défaut de la bêtise."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3ff76b64c1a44025": {
+   "s": "Analyzing {ai:the} tells you that {ai, select, m{he} f{she} other{it}} {aspect, select, none{} other{is {aspect}, who }}has low self-esteem and believes {ai, select, m{he} f{she} other{it}} is incompetent.",
+   "loc": [
+    "src/const/ChatConst.hx:164"
+   ],
+   "where": "ChatConst.needStrings",
+   "vars": [
+    "ai",
+    "aspect"
+   ],
+   "kind": "T",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{qu’{ai, select, f{elle} other{il}} } other{que c’est {aspect} qui }}a une faible estime de soi et se croit {ai, select, f{incompétente} other{incompétent}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "L’analyse {ai:de} vous apprend {aspect, select, none{qu’{ai, select, f{elle} other{il}} } other{que c’est {aspect} qui }}a une faible estime de soi et se croit {ai, select, f{incompétente} other{incompétent}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e4ee17f9262973a0": {
+   "s": "Corporate archivist catalogs our digital footprints between whiskey sips. His flesh becomes the parchment for our next legal maneuver. Silence him before deposition.",
+   "loc": [
+    "src/cult/ordeals/profane/LawfareConst.hx:53"
+   ],
+   "where": "LawfareConst.new",
+   "field": "note",
+   "kind": "N",
+   "t": "Un archiviste d’entreprise catalogue nos empreintes numériques entre deux gorgées de whisky. Sa chair devient le parchemin de notre prochaine manœuvre juridique. Faites-le taire avant sa déposition.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Un archiviste d’entreprise catalogue nos empreintes numériques entre deux gorgées de whisky. Sa chair devient le parchemin de notre prochaine manœuvre juridique. Faites-le taire avant sa déposition."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "725e19b7b029c774": {
+   "s": "{ai:The} holds the {trait} trait in trust, managing eternal assets.",
+   "loc": [
+    "src/cult/events/upgrade/FleshPortfolio.hx"
+   ],
+   "where": "FleshPortfolio.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} détient le trait {trait} en fiducie et gère des actifs éternels.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} détient le trait {trait} en fiducie et gère des actifs éternels."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "dd9e588cefd7ba0e": {
+   "s": "mid-range",
+   "loc": [
+    "src/game/Group.hx"
+   ],
+   "where": "Group.numToWordDistance",
+   "kind": "T",
+   "t": "moyenne distance",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "moyenne distance"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "Group.numToWordDistance probably slots into a sentence (for example « l’équipe est à … »). « moyenne distance » works if the sentence supplies « à ». Check the calling string; if the word is shown alone, it is fine as it is."
   }
  },
  "totals": {
-  "calls": 179,
-  "input": 1927477,
-  "output": 603029
+  "calls": 181,
+  "input": 1941368,
+  "output": 603872
  }
 }

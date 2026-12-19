@@ -87,7 +87,7 @@ class CarnisSpeculumFeed
           var ai = cult.getMemberByID(targetID);
           if (ai != null &&
               ai.addTrait(TRAIT_DUMB))
-            ai.log(T('{ai:The} blank stares replace brilliance, submitting to the dumb flaw.', { ai: ai }));
+            ai.log(T('{ai:The} stares blankly as brilliance fades, submitting to the dumb flaw.', { ai: ai }));
           return;
         }
       var granted = addTrait(cult, targetID, 'cultBasic', false);

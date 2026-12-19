@@ -50,7 +50,7 @@ class LawfareConst extends OrdealConst
         },
         {
           name: N("Subpoena in Crimson Ink"),
-          note: N("Corporate archiver catalogs our digital footprints between whiskey sips. His flesh becomes the parchment for our next legal maneuver. Silence him before deposition."),
+          note: N("Corporate archivist catalogs our digital footprints between whiskey sips. His flesh becomes the parchment for our next legal maneuver. Silence him before deposition."),
           success: T("Alley stench of iron and ozone. His credentials dissolve. Resignation typed on flayed skin."),
           fail: T("He vanishes into witness protection. Our attorneys find his signature on every restraining order. The hunt begins."),
           mission: MISSION_KILL,

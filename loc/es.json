@@ -78123,11 +78123,127 @@
      "t": null
     }
    ]
+  },
+  "4d2006bf60c6ce60": {
+   "s": "{ai:The} stares blankly as brilliance fades, submitting to the dumb flaw.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisSpeculumFeed.hx"
+   ],
+   "where": "CarnisSpeculumFeed.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "Las miradas vacías sustituyen a la brillantez {ai:de}, que sucumbe al defecto de torpeza.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Las miradas vacías sustituyen la brillantez {ai:de}, que sucumbe al defecto de torpeza."
+    },
+    {
+     "pass": 2,
+     "t": "Las miradas vacías sustituyen a la brillantez {ai:de}, que sucumbe al defecto de torpeza."
+    }
+   ],
+   "doubt": "\"dumb flaw\" is assumed to be the trait \"dumb\", rendered as « defecto de torpeza ». Adjust it to the trait's glossary name if one exists."
+  },
+  "3ff76b64c1a44025": {
+   "s": "Analyzing {ai:the} tells you that {ai, select, m{he} f{she} other{it}} {aspect, select, none{} other{is {aspect}, who }}has low self-esteem and believes {ai, select, m{he} f{she} other{it}} is incompetent.",
+   "loc": [
+    "src/const/ChatConst.hx"
+   ],
+   "where": "ChatConst.needStrings",
+   "vars": [
+    "ai",
+    "aspect"
+   ],
+   "kind": "T",
+   "t": "Al analizar {ai:a}, descubres que {aspect, select, none{} other{es {aspect} que }}tiene la autoestima baja y se cree incompetente.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Al analizar {ai:a}, descubres que {aspect, select, none{} other{es {aspect} que }}tiene la autoestima baja y se cree incompetente."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e4ee17f9262973a0": {
+   "s": "Corporate archivist catalogs our digital footprints between whiskey sips. His flesh becomes the parchment for our next legal maneuver. Silence him before deposition.",
+   "loc": [
+    "src/cult/ordeals/profane/LawfareConst.hx"
+   ],
+   "where": "LawfareConst.new",
+   "field": "note",
+   "kind": "N",
+   "t": "Un archivista corporativo cataloga nuestro rastro digital entre sorbo y sorbo de whisky. Su carne será el pergamino de nuestra próxima maniobra legal. Siléncialo antes de su declaración.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Un archivista corporativo cataloga nuestro rastro digital entre sorbo y sorbo de whisky. Su carne será el pergamino de nuestra próxima maniobra legal. Siléncialo antes de su declaración."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "725e19b7b029c774": {
+   "s": "{ai:The} holds the {trait} trait in trust, managing eternal assets.",
+   "loc": [
+    "src/cult/events/upgrade/FleshPortfolio.hx"
+   ],
+   "where": "FleshPortfolio.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} custodia en fideicomiso el rasgo {trait} y administra activos eternos.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} custodia en fideicomiso el rasgo {trait} y administra activos eternos."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "dd9e588cefd7ba0e": {
+   "s": "mid-range",
+   "loc": [
+    "src/game/Group.hx"
+   ],
+   "where": "Group.numToWordDistance",
+   "kind": "T",
+   "t": "media distancia",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "media distancia"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The string that uses this value isn't shown. «media distancia» works as a bare noun phrase. If the sentence that inserts it needs a prepositional phrase («a media distancia»), check the host string instead."
   }
  },
  "totals": {
-  "calls": 139,
-  "input": 1658388,
-  "output": 487069
+  "calls": 141,
+  "input": 1673528,
+  "output": 487710
  }
 }

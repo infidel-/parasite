@@ -110,6 +110,8 @@ Russian categories are `one` (1, 21, 31…), `few` (2–4, 22–24…), `many` (
 | conversation / chat | разговор | |
 | follower (cult) | последователь / последовательница | |
 | cult | культ (m) | |
+| Sanctum | Sanctum (m) | Latin, kept and not declined: « в Sanctum », « из Sanctum », never « Святилище » |
+| smash (the drug, its effect) | smash (m) | a street-drug name, kept |
 | ordeal | испытание | « общинное испытание », « нечестивое испытание » |
 | combat mission | боевое задание | |
 | power / resources (cult) | сила / ресурсы | |
@@ -126,6 +128,14 @@ Russian categories are `one` (1, 21, 31…), `few` (2–4, 22–24…), `many` (
 | striker (cult rank) | штурмовик | |
 | growth points | очки роста | |
 | slot (body feature) | ячейка | |
+| save slot | ячейка | « Игра сохранена в ячейку 2 » |
+| regional controller | региональный куратор | never « контролер » |
+| blackops (agent) | агент спецопераций | never « спецназ » |
+| mold (construction organ) | матрица | never « форма » |
+| camouflage layer | маскирующий слой | |
+| spine (turret shot) | шип | never « игла » |
+| dumb / weak-willed / drug addict (traits) | тугодумие / слабоволие / наркозависимость | flaw lines name the trait as in the trait list |
+| unaussprechliche kult | Unaussprechliche kult (m, sg.) | German, kept; « его », never « их » |
 | job (host) | профессия | |
 | Strength / Constitution / Intellect / Psyche | Сила / Телосложение / Интеллект / Психика | host attributes |
 | trait / attribute / effect / skill | черта / атрибут / эффект / навык | |

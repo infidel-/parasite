@@ -165,7 +165,7 @@ class Group extends _SaveObject
       return [
         Const.col('red', T('very close')),
         Const.col('red', T('close')),
-        Const.col('yellow', T('medium')),
+        Const.col('yellow', T('mid-range')),
         Const.col('white', T('far')),
         Const.col('white', T('very far')),
       ][distanceBand(val)];

@@ -78119,11 +78119,127 @@
      "t": null
     }
    ]
+  },
+  "4d2006bf60c6ce60": {
+   "s": "{ai:The} stares blankly as brilliance fades, submitting to the dumb flaw.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisSpeculumFeed.hx"
+   ],
+   "where": "CarnisSpeculumFeed.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "{ai}眼神空洞，才智尽失，屈从于愚钝缺陷。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}眼神空洞，才智尽失，屈从于愚钝缺陷。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3ff76b64c1a44025": {
+   "s": "Analyzing {ai:the} tells you that {ai, select, m{he} f{she} other{it}} {aspect, select, none{} other{is {aspect}, who }}has low self-esteem and believes {ai, select, m{he} f{she} other{it}} is incompetent.",
+   "loc": [
+    "src/const/ChatConst.hx"
+   ],
+   "where": "ChatConst.needStrings",
+   "vars": [
+    "ai",
+    "aspect"
+   ],
+   "kind": "T",
+   "t": "分析{ai}后，你得知{ai, select, m{他} f{她} other{它}}{aspect, select, none{} other{是{aspect}，}}自尊心低落，认为自己不称职。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "分析{ai}后，你得知{ai, select, m{他} f{她} other{它}}{aspect, select, none{} other{是{aspect}，}}自尊心低落，认为自己不称职。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e4ee17f9262973a0": {
+   "s": "Corporate archivist catalogs our digital footprints between whiskey sips. His flesh becomes the parchment for our next legal maneuver. Silence him before deposition.",
+   "loc": [
+    "src/cult/ordeals/profane/LawfareConst.hx"
+   ],
+   "where": "LawfareConst.new",
+   "field": "note",
+   "kind": "N",
+   "t": "企业档案员在啜饮威士忌的间隙编录我们的数字足迹。他的血肉将成为我们下一步法律攻势的羊皮纸。在他宣誓作证前让他闭嘴。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "企业档案员在啜饮威士忌的间隙编录我们的数字足迹。他的血肉将成为我们下一步法律攻势的羊皮纸。在他出庭作证前让他闭嘴。"
+    },
+    {
+     "pass": 2,
+     "t": "企业档案员在啜饮威士忌的间隙编录我们的数字足迹。他的血肉将成为我们下一步法律攻势的羊皮纸。在他宣誓作证前让他闭嘴。"
+    }
+   ],
+   "doubt": "A deposition is sworn testimony taken outside court. 出庭作证 means testifying in court, so I changed it to 宣誓作证."
+  },
+  "725e19b7b029c774": {
+   "s": "{ai:The} holds the {trait} trait in trust, managing eternal assets.",
+   "loc": [
+    "src/cult/events/upgrade/FleshPortfolio.hx"
+   ],
+   "where": "FleshPortfolio.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai}以信托形式持有{trait}特质，打理着永恒的资产。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}以信托形式持有{trait}特质，打理着永恒的资产。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "dd9e588cefd7ba0e": {
+   "s": "mid-range",
+   "loc": [
+    "src/game/Group.hx"
+   ],
+   "where": "Group.numToWordDistance",
+   "kind": "T",
+   "t": "中距离",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "中距离"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "No context beyond the function name numToWordDistance. I read it as a distance descriptor and used « 中距离 »."
   }
  },
  "totals": {
-  "calls": 133,
-  "input": 1528269,
-  "output": 325323
+  "calls": 135,
+  "input": 1541983,
+  "output": 325614
  }
 }

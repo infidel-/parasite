@@ -103,7 +103,7 @@ class FleshPortfolio
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} holds the {trait} trust, managing eternal assets.', {
+        ai.log(T('{ai:The} holds the {trait} trait in trust, managing eternal assets.', {
           ai: ai,
           trait: granted.name,
         }));
