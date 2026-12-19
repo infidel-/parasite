@@ -549,6 +549,10 @@ class Loc
   static function genderOf(n: _LocNoun): String
     {
       n = untagged(n);
+      // a phrase ('your host') agrees by its own grammatical gender, never by the host's sex
+      if (n.kind == LOC_PHRASE &&
+          nouns.exists(n.key))
+        return nouns.get(n.key).g;
       if (n.kind != LOC_NOUN ||
           code == 'en' ||
           code == 'pseudo' ||

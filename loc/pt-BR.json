@@ -2461,8 +2461,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult:Def} conduz pagãos rumo ao Santuário.",
-   "status": "done",
+   "t": "A seita {cult} conduz pagãos rumo ao Sanctum.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -2485,8 +2485,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult:Def} espalha pressão indireta.",
-   "status": "done",
+   "t": "A seita {cult} espalha pressão indireta.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -3050,8 +3050,8 @@
    ],
    "where": "CultBase.validateBuild",
    "kind": "T",
-   "t": "Porta Costarum deve substituir uma parede de costelas.",
-   "status": "done",
+   "t": "Porta Costarum deve substituir uma muralha de costelas.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -3309,8 +3309,8 @@
     "survived"
    ],
    "kind": "T",
-   "t": "Corpus Basilica: Coração {heart}/3, órgãos {organs}/10<br/>Crescimento {growth}, armazenamento {storage}, caldeirão {cauldron}<br/>Defesas {defenses}/5, sobrevivências {survived}/2",
-   "status": "done",
+   "t": "Corpus Basilica: Coração {heart}/3, órgãos {organs}/10<br/>Crescimento {growth}, armazenamento {storage}, caldeirão {cauldron}<br/>Defesas {defenses}/5, ataques repelidos {survived}/2",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -3320,8 +3320,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "It is unclear what \"survived\" counts (probably pressure waves or sieges). I chose the neutral noun « sobrevivências »."
+   ]
   },
   "fb360f9c09ac8c5e": {
    "s": "yes",
@@ -7096,8 +7095,8 @@
     "grip"
    ],
    "kind": "T",
-   "t": "Controle base ao se fixar: {grip}",
-   "status": "done",
+   "t": "Controle base ao se prender: {grip}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -7917,8 +7916,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "A análise {ai:de} revela que {ai, select, f{ela} other{ele}} {aspect, select, none{} other{é {aspect}, que }}tem uma ambição implacável de ofuscar e superar quem está ao seu redor.",
-   "status": "done",
+   "t": "A análise {ai:de} revela que {ai, select, f{ela} other{ele}} {aspect, select, none{} other{é {aspect}, que }}tem uma ambição implacável de ofuscar e superar quem está ao redor {ai, select, f{dela} other{dele}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -10665,8 +10664,8 @@
    "where": "LibrarianAI.turn",
    "field": "log",
    "kind": "T",
-   "t": "O sinal ancestral que o bibliotecário carrega queima sua mente.",
-   "status": "done",
+   "t": "O signo ancestral que o bibliotecário carrega queima sua mente.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -10676,8 +10675,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "“elder sign” is probably the Lovecraft Elder Sign. “sinal ancestral” is acceptable. If the developer wants the reference explicit, a capitalized proper name would fit, such as “o Sinal Ancião” or “o Signo Ancestral”."
+   ]
   },
   "45763cca3f186a99": {
    "s": "mordax",
@@ -12933,8 +12931,8 @@
    ],
    "where": "Jobs.initJobTable",
    "kind": "N",
-   "t": "governanta",
-   "status": "done",
+   "t": "camareiro",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -12944,8 +12942,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "“governanta” is feminine, but “housekeeper” in English is not. If a job name can go to a male host, the generated article would read “a governanta”. A neutral alternative would be “camareiro” (hotel) or “caseiro” (home). Check how the game assigns job names by sex. The same question applies to 70, “empregada doméstica”, though the English “maid” is itself feminine."
+   ]
   },
   "4d816d12fa7b2e36": {
    "s": "farm worker",
@@ -13971,8 +13968,8 @@
     "bonus"
    ],
    "kind": "T",
-   "t": "Aumento do tempo limite/distância da equipe: {bonus}<br/>Operações secretas: equipe desativada, prioridade do Grupo -25",
-   "status": "done",
+   "t": "Aumento do tempo de trégua/distância da equipe: {bonus}<br/>Agente de operações secretas: equipe desativada, prioridade do Grupo -25",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -13982,8 +13979,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"Blackops\" seems to be a Group state or stage. Translated as « Operações secretas ». Keep it in English if the game shows it as a proper label elsewhere."
+   ]
   },
   "6377f41f177608f4": {
    "s": "A small interface outgrowth on the side of hippocampus allows for one-time projection of a set of false memories into the host brain",
@@ -14837,8 +14833,8 @@
    ],
    "where": "EvolutionConst.epCostImprovement",
    "kind": "T",
-   "t": "Capacidade de colocar o ovum no modo região",
-   "status": "done",
+   "t": "Capacidade de colocar o ovum no modo de região",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29008,8 +29004,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "Esta janela do HUD mostra uma lista de ações adequadas ao contexto, com os atalhos de teclado à esquerda. Algumas ações têm atalhos fixos que não mudam. As outras são associadas dinamicamente às teclas de 1 a 9. Toda ação pode ter um custo de energia, que é indicado na lista. Se você mantiver a tecla Shift pressionada, verá que o atalho de algumas ações muda para S-[número]. Isso significa que a ação pode ser repetida: pressionar o número com Shift pressionado vai repeti-la até que uma condição específica dessa ação seja atingida. Por exemplo, repetir a ação Reforçar controle para quando o controle chega ao máximo, e assim por diante. Atenção: a sondagem cerebral pode matar o hospedeiro quando repetida.",
-   "status": "done",
+   "t": "Esta janela do HUD mostra uma lista de ações adequadas ao contexto, com os atalhos de teclado à esquerda. Algumas ações têm atalhos fixos que não mudam. As outras são associadas dinamicamente às teclas de 1 a 9. Toda ação pode ter um custo de energia, que é indicado na lista. Se você mantiver a tecla Shift pressionada, verá que o atalho de algumas ações muda para S-[número]. Isso significa que a ação pode ser repetida: pressionar o número com Shift pressionado vai repeti-la até que uma condição específica dessa ação seja atingida. Por exemplo, repetir a ação Firmar controle para quando o controle chega ao máximo, e assim por diante. Atenção: a sondagem cerebral pode matar o hospedeiro quando repetida.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29071,8 +29067,8 @@
    "where": "PediaConst.builtinContents",
    "field": "name",
    "kind": "T",
-   "t": "Info: Parasita",
-   "status": "done",
+   "t": "Info: parasita",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29082,8 +29078,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "“Info: Parasita” keeps a capital after the colon, as in the English. If the other “Info:” pedia titles use lowercase after the colon, align this one with them."
+   ]
   },
   "87eb34c8b7091917": {
    "s": "Host: Expiry",
@@ -29326,8 +29321,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>Nenhum humano ou animal reage muito bem ao ver o parasita. Um ícone ? aparece acima deles; ele pode ser branco ou amarelo, ou virar um ! vermelho. Isso indica o estado de alerta do NPC. Os NPCs têm visão e audição limitadas e reagem quando o alerta aumenta. Quando ele chega ao máximo (o ! vermelho), o NPC percebe plenamente que está presenciando algo estranho e reage de acordo: foge, chama a polícia ou ataca você.</p>\n\n<p>Enquanto um NPC calmo mantém você à vista, o alerta dele aumenta a cada turno. Quanto mais perto você estiver, mais rápido ele cresce; a mais de dez quadrados, a distância por si só já não o faz subir. Uma camada de camuflagem no hospedeiro retarda o aumento, enquanto as placas de armadura de uma cobertura protetora e uma arma grande carregada à vista o aceleram. Soldados em uma base militar desconfiam mais de qualquer pessoa sem uniforme. Com as informações de jogo estendidas ativadas nas opções, passar o mouse sobre um NPC mostra esse detalhamento em PERCEPÇÃO, terminando com o alerta que ele ganha por turno.</p>",
-   "status": "done",
+   "t": "<p>Nenhum humano ou animal reage muito bem ao ver o parasita. Um ícone ? aparece acima deles; ele pode ser branco ou amarelo, ou virar um ! vermelho. Isso indica o estado de alerta do NPC. Os NPCs têm visão e audição limitadas e reagem quando o alerta aumenta. Quando ele chega ao máximo (o ! vermelho), o NPC percebe plenamente que está presenciando algo estranho e reage de acordo: foge, chama a polícia ou ataca você.</p>\n\n<p>Enquanto um NPC calmo mantém você à vista, o alerta dele aumenta a cada turno. Quanto mais perto você estiver, mais rápido ele cresce; a mais de dez quadrados, a distância por si só já não o faz subir. Uma camada de camuflagem no hospedeiro retarda o aumento, enquanto as placas de armadura de uma cobertura protetora e uma arma grande carregada à vista o aceleram. Soldados em uma base militar desconfiam mais de qualquer pessoa sem uniforme. Com as informações de jogo detalhadas ativadas nas opções, passar o mouse sobre um NPC mostra esse detalhamento em PERCEPÇÃO, terminando com o alerta que ele ganha por turno.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29337,8 +29332,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "NOTICE is the label in the NPC hover tooltip. Check that « PERCEPÇÃO » matches the translation of that UI string."
+   ]
   },
   "388fc9a1fd4a0557": {
    "s": "NPCs: Interaction",
@@ -29432,8 +29426,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>Depois de concluir o tutorial, você chega ao cerne do jogo: coletar pistas para revelar a linha do tempo dos eventos que levaram à situação atual. A lista de eventos conhecidos aparece na janela da linha do tempo. Cada evento tem um local, um texto e NPCs participantes associados a ele. Investigar os eventos mais recentes por meio das pistas permite revelar eventos anteriores, até chegar ao evento-chave, que permitirá avançar para a parte final do jogo. Observe que os eventos são numerados em relação ao primeiro evento conhecido. O local de cada evento é marcado com um ícone no centro do seu quadrado no mapa regional. Uma nota rasgada laranja indica que há pistas a coletar naquela área. Uma nota cinza com um visto indica que você já coletou tudo o que podia. Quando um local com pistas restantes está fora da tela, sua nota rasgada aguarda na borda da tela, na direção dele.</p>\n\n<p>Há dois tipos de pistas legíveis: as curtas, como documentos e bilhetes, e as longas, como diários e livros. As do primeiro tipo podem ser lidas em qualquer lugar; as do segundo exigem que você esteja em um habitat, mas rendem mais pistas.</p>\n\n<p>A outra fonte de pistas de eventos são os NPCs. Primeiro, eles próprios precisam ser investigados (nome, foto e localização precisam ser conhecidos) por meio de outras pistas ou de pesquisa no computador. As áreas que contêm NPCs de eventos conhecidos são marcadas com um ícone de carinha sorridente. E, depois que você investiga o NPC, o ícone dele no modo de área também é marcado com uma carinha sorridente. Você pode descobrir o que o NPC sabe por meio da sondagem cerebral, depois de localizá-lo na área e invadi-lo.</p>\n\n<p>A pesquisa no computador (na verdade, mais uma pesquisa na internet) é uma fonte de pistas sobre NPCs. Por ser uma ação que exige grande concentração, ela só pode ser feita em um habitat. Você pode deixar o computador lá e, aliás, notebooks são mais eficientes para pesquisa.</p>",
-   "status": "done",
+   "t": "<p>Depois de concluir o tutorial, você chega ao cerne do jogo: coletar pistas para revelar a linha do tempo dos eventos que levaram à situação atual. A lista de eventos conhecidos aparece na janela da linha do tempo. Cada evento tem um local, um texto e NPCs participantes associados a ele. Investigar os eventos mais recentes por meio das pistas permite revelar eventos anteriores, até chegar ao evento-chave, que permitirá avançar para a parte final do jogo. Observe que os eventos são numerados em relação ao primeiro evento conhecido. O local de cada evento é marcado com um ícone no centro do seu quadrado no mapa regional. Um bilhete rasgado laranja indica que há pistas a coletar naquela área. Um bilhete cinza com um visto indica que você já coletou tudo o que podia. Quando um local com pistas restantes está fora da tela, seu bilhete rasgado aguarda na borda da tela, na direção dele.</p>\n\n<p>Há dois tipos de pistas legíveis: as curtas, como documentos e bilhetes, e as longas, como diários e livros. As do primeiro tipo podem ser lidas em qualquer lugar; as do segundo exigem que você esteja em um habitat, mas rendem mais pistas.</p>\n\n<p>A outra fonte de pistas de eventos são os NPCs. Primeiro, eles próprios precisam ser investigados (nome, foto e localização precisam ser conhecidos) por meio de outras pistas ou de pesquisa no computador. As áreas que contêm NPCs de eventos conhecidos são marcadas com um ícone de carinha sorridente. E, depois que você investiga o NPC, o ícone dele no modo de área também é marcado com uma carinha sorridente. Você pode descobrir o que o NPC sabe por meio da sondagem cerebral, depois de localizá-lo na área e invadi-lo.</p>\n\n<p>A pesquisa no computador (na verdade, mais uma pesquisa na internet) é uma fonte de pistas sobre NPCs. Por ser uma ação que exige grande concentração, ela só pode ser feita em um habitat. Você pode deixar o computador lá e, aliás, notebooks são mais eficientes para pesquisa.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29475,8 +29469,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "Para sobreviver no mundo hostil da humanidade, você precisará desenvolver novos conhecimentos e melhorias por meio do processo de evolução controlada. Você recebe o conjunto inicial de melhorias básicas durante o tutorial, mas as outras terá de caçar. A lista de melhorias disponíveis e o custo de pesquisa de cada uma aparecem na janela de evolução. Você pode iniciar e interromper a evolução a qualquer momento (existe até um atalho de teclado fixo para isso). Além de consumir a energia do hospedeiro, a evolução o degrada lentamente. Quando o hospedeiro estiver perto de morrer, você receberá a mensagem: “Seu hospedeiro se degrada até o ponto de ruptura e pode se deteriorar em breve.” Isso significa que, se você não interromper o processo, o hospedeiro pode morrer já no próximo turno. Decidir se interrompe ou não a evolução nesse momento depende inteiramente de você.",
-   "status": "done",
+   "t": "Para sobreviver no mundo hostil da humanidade, você precisará desenvolver novos conhecimentos e melhorias por meio do processo de evolução controlada. Você recebe o conjunto inicial de melhorias básicas durante o tutorial, mas as outras terá de caçar. A lista de melhorias disponíveis e o custo de pesquisa de cada uma aparecem na janela de evolução. Você pode iniciar e interromper a evolução a qualquer momento (existe até um atalho de teclado fixo para isso). Além de consumir a energia do hospedeiro, a evolução o degrada lentamente. Quando o hospedeiro estiver perto de morrer, você receberá a mensagem: “Seu hospedeiro se degrada até o limite e pode se deteriorar em breve.” Isso significa que, se você não interromper o processo, o hospedeiro pode morrer já no próximo turno. Decidir se interrompe ou não a evolução nesse momento depende inteiramente de você.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29486,8 +29480,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The quoted message must match the translated log line word for word. Check « Seu hospedeiro se degrada até o ponto de ruptura e pode se deteriorar em breve. » against that string."
+   ]
   },
   "eebe662bd8405e55": {
    "s": "Habitat",
@@ -29540,8 +29533,8 @@
    "where": "PediaConst.builtinContents",
    "field": "name",
    "kind": "T",
-   "t": "<i>Isso exige imensa concentração e tempo</i>",
-   "status": "done",
+   "t": "<i>Esta ação exige concentração intensa e tempo</i>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29710,8 +29703,8 @@
    "where": "PediaConst.builtinContents",
    "field": "name",
    "kind": "T",
-   "t": "<i>Você sente que alguém está observando</i>",
-   "status": "done",
+   "t": "<i>Você sente que está sendo observado</i>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29721,8 +29714,7 @@
      "pass": 2,
      "t": "<i>Você sente que alguém está observando</i>"
     }
-   ],
-   "doubt": "The English has no object. « alguém o observa » added one and made it masculine for the player, so I removed it. This title quotes a log message: check that it matches the translation of that log string word for word."
+   ]
   },
   "36fd06d25d07be60": {
    "s": "This message appears when you linger too much in one area and the Group is on your trail. You need to get out of there or you risk being ambushed.",
@@ -29817,8 +29809,8 @@
    "where": "PediaConst.builtinContents",
    "field": "name",
    "kind": "T",
-   "t": "Habitat: Cavidade de assimilação",
-   "status": "done",
+   "t": "Habitat: cavidade de assimilação",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29828,8 +29820,7 @@
      "pass": 2,
      "t": "Habitat: Cavidade de assimilação"
     }
-   ],
-   "doubt": "The English abbreviates to \"Assim.\", but in Portuguese \"assim.\" reads as the adverb \"assim\" (\"so/thus\"). I wrote the full term, about 133 % of the English length. If the pedia list truncates, \"Cav. de assimilação\" is a fallback."
+   ]
   },
   "cd005b111c6e7eba": {
    "s": "The assimilation cavity can be used to turn the normal hosts into the assimilated ones. Assimilation is a process that makes the host more compatible with the needs of the parasite. The most important feature of assimilated hosts is that they do not lose the energy passively, only through actions. If the assimilated host is in a habitat with free energy available, their energy will be restored gradually. Also, assimilated hosts have more body features and inventory slots available and you will have more control over them after you invade.",
@@ -29860,8 +29851,8 @@
    "where": "PediaConst.builtinContents",
    "field": "name",
    "kind": "T",
-   "t": "Habitat: Biomineral",
-   "status": "done",
+   "t": "Habitat: biomineral",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29902,8 +29893,8 @@
    "where": "PediaConst.builtinContents",
    "field": "name",
    "kind": "T",
-   "t": "Habitat: Destruição",
-   "status": "done",
+   "t": "Habitat: destruição",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29945,8 +29936,8 @@
    "where": "PediaConst.builtinContents",
    "field": "name",
    "kind": "T",
-   "t": "Habitat: Vigia",
-   "status": "done",
+   "t": "Habitat: vigia",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29987,8 +29978,8 @@
    "where": "PediaConst.builtinContents",
    "field": "name",
    "kind": "T",
-   "t": "Habitat: Preservador",
-   "status": "done",
+   "t": "Habitat: preservador",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -30030,8 +30021,8 @@
    "where": "PediaConst.builtinContents",
    "field": "name",
    "kind": "T",
-   "t": "Hospedeiro: Características corporais",
-   "status": "done",
+   "t": "Hospedeiro: características corporais",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -30072,8 +30063,8 @@
    "where": "PediaConst.builtinContents",
    "field": "name",
    "kind": "T",
-   "t": "Hospedeiro: Sondagem cerebral",
-   "status": "done",
+   "t": "Hospedeiro: sondagem cerebral",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -30114,8 +30105,8 @@
    "where": "PediaConst.builtinContents",
    "field": "name",
    "kind": "T",
-   "t": "Hospedeiro: Inventário",
-   "status": "done",
+   "t": "Hospedeiro: inventário",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -30156,8 +30147,8 @@
    "where": "PediaConst.builtinContents",
    "field": "name",
    "kind": "T",
-   "t": "Hospedeiro: Habilidades",
-   "status": "done",
+   "t": "Hospedeiro: habilidades",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -30220,8 +30211,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "Quando o parasita está controlando um hospedeiro, a janela de informações fica maior e acrescenta, após outro separador, as seguintes informações: o tipo ou o nome do hospedeiro, se for conhecido, os atributos do hospedeiro (se o cérebro dele tiver sido sondado no nível máximo de sondagem), os valores atual e máximo de saúde do hospedeiro, os valores atual e máximo de controle e os valores de energia. A linha de energia mostra o aumento ou gasto de energia do hospedeiro e, entre colchetes, os turnos de vida restantes com o gasto atual. Se você estiver evoluindo, a direção da evolução e os turnos restantes aparecem em seguida. Se estiver desenvolvendo uma característica corporal, ela aparece em seguida com os turnos restantes até a conclusão. Os ícones após o nome do hospedeiro indicam afinidade total, consentimento total, um hospedeiro da seita ou um hospedeiro em colapso. Passe o mouse sobre um deles para ver o que significa.",
-   "status": "done",
+   "t": "Quando o parasita está controlando um hospedeiro, a janela de informações fica maior e acrescenta, após outro separador, as seguintes informações: o tipo ou o nome do hospedeiro, se for conhecido, os atributos do hospedeiro (se o cérebro dele tiver sido sondado no nível máximo de sondagem), os valores atual e máximo de saúde do hospedeiro, os valores atual e máximo de controle e os valores de energia. A linha de energia mostra o aumento ou gasto de energia do hospedeiro e, entre colchetes, os turnos de vida restantes com o gasto atual. Se você estiver evoluindo, a direção da evolução e os turnos restantes aparecem em seguida. Se estiver desenvolvendo uma característica corporal, ela aparece em seguida com os turnos restantes até a conclusão. Os ícones após o nome do hospedeiro indicam afinidade total, consentimento total, um hospedeiro cultista ou um hospedeiro à beira do colapso. Passe o mouse sobre um deles para ver o que significa.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -30231,8 +30222,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "“breaking host”: the meaning is unclear (mental breakdown or physical decay). I chose « hospedeiro em colapso », which is neutral. If it means expiry, it should be « hospedeiro em deterioração »."
+   ]
   },
   "8bf95ea372568c7a": {
    "s": "Log",
@@ -32228,8 +32218,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>Os custodes são guardiões de carne cultivados no Sanctum. Eles precisam de um <span class=window-cult-ordeals-title>Caldarium</span> em funcionamento, e cada nível dele sustenta mais custodes. Em Forma, escolha um custos e coloque-o em uma casa livre, que se torna o posto dele.</p>",
-   "status": "done",
+   "t": "<p>Os custodes são guardiões de carne cultivados no Sanctum. Eles precisam de um <span class=window-cult-ordeals-title>Caldarium</span> em funcionamento, e cada nível dele sustenta mais custodes. Em Forma, escolha um custos e coloque-o em um quadrado livre, que se torna o posto dele.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32239,8 +32229,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "tile = « casa ». Check that the other Forma and Sanctum strings use the same word for a grid tile."
+   ]
   },
   "e5b448d28d372c41": {
    "s": "<p><span class=window-cult-ordeals-title>Firmus</span> is a sturdy guard that slams its foes and takes a beating. <span class=window-cult-ordeals-title>Mordax</span> is a savage one with a vicious bite: it hits harder but falls sooner. Stuns never take hold of a Firmus, and a Mordax sometimes shakes one off.</p>",
@@ -32332,8 +32321,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Desmascarar os hereges</span> revela mais sobre uma haeresis a cada sucesso. O primeiro sucesso permite expurgar seus membros, e o terceiro encontra seu falso altar. A janela da seita mostra quanto você já descobriu sobre cada haeresis.</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>Desmascarar os hereges</span> revela mais sobre uma haeresis a cada sucesso. O primeiro sucesso permite abater seus membros, e o terceiro encontra seu falso altar. A janela da seita mostra quanto você já descobriu sobre cada haeresis.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32352,8 +32341,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Expurgar os hereges</span> marca membros de uma haeresis na cidade. Matá-los os elimina para sempre e alivia a pressão sobre o Sanctum.</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>Abater os hereges</span> marca membros de uma haeresis na cidade. Matá-los os elimina para sempre e alivia a pressão sobre o Sanctum.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32435,8 +32424,8 @@
    "where": "TraitsConst.initTraits",
    "field": "note",
    "kind": "T",
-   "t": "Treinado com katanas.",
-   "status": "done",
+   "t": "Tem treino com katanas.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32477,8 +32466,8 @@
    "where": "TraitsConst.initTraits",
    "field": "note",
    "kind": "T",
-   "t": "Exímio atirador com pistolas.",
-   "status": "done",
+   "t": "Exímia pontaria com pistolas.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32519,8 +32508,8 @@
    "where": "TraitsConst.initTraits",
    "field": "note",
    "kind": "T",
-   "t": "Preciso com fuzis.",
-   "status": "done",
+   "t": "Tem precisão com fuzis.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32561,8 +32550,8 @@
    "where": "TraitsConst.initTraits",
    "field": "note",
    "kind": "T",
-   "t": "Hábil com espingardas.",
-   "status": "done",
+   "t": "Hábil com escopetas.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32603,8 +32592,8 @@
    "where": "TraitsConst.initTraits",
    "field": "note",
    "kind": "T",
-   "t": "Talentoso com computadores.",
-   "status": "done",
+   "t": "Tem talento com computadores.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34257,8 +34246,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>Provações comunais são rituais que você inicia para fazer a seita crescer e fortalecê-la. Elas exigem membros livres e recursos para serem concluídas. Enquanto uma provação está ativa, os membros designados ficam bloqueados e não podem contribuir com poder nem ser usados em outra tarefa.</p>",
-   "status": "done",
+   "t": "<p>Provações comunais são rituais que você inicia para fazer a seita crescer e fortalecê-la. Elas exigem membros livres e recursos para serem concluídas. Enquanto uma provação está ativa, os membros designados ficam travados e não podem contribuir com poder nem ser usados em outra tarefa.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34277,8 +34266,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Buscar os Puros</span> recruta novos membros para a seita. Você escolhe o tipo de poder a buscar, e a provação encontra um candidato adequado. Exige 1 membro livre, 2 de poder do tipo escolhido e 10.000 de dinheiro.</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>Buscar os puros</span> recruta novos membros para a seita. Você escolhe o tipo de poder a buscar, e a provação encontra um candidato adequado. Exige 1 membro livre, 2 de poder do tipo escolhido e 10.000 de dinheiro.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34297,8 +34286,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Elevar os Fiéis</span> promove um membro de nível 1 ao nível 2. Dois outros membros precisam auxiliar no ritual, então você precisa de 3 membros livres no total (2 auxiliares mais o alvo). Custa 3 de poder correspondente à categoria de emprego do alvo e 20.000 de dinheiro.</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>Elevar os fiéis</span> promove um membro de nível 1 ao nível 2. Dois outros membros precisam auxiliar no ritual, então você precisa de 3 membros livres no total (2 auxiliares mais o alvo). Custa 3 de poder correspondente à categoria de emprego do alvo e 20.000 de dinheiro.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34317,8 +34306,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Elevar os Fiéis II</span> promove um membro de nível 2 ao nível mais alto. Exige 3 membros livres de nível 2 (2 auxiliares mais o alvo). Custa 5 de poder e 100.000 de dinheiro. Ao final, ocorre um evento Occasio — um momento narrativo que apresenta escolhas capazes de conceder benefícios ou impor fardos à seita.</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>Elevar os fiéis II</span> promove um membro de nível 2 ao nível mais alto. Exige 3 membros livres de nível 2 (2 auxiliares mais o alvo). Custa 5 de poder e 100.000 de dinheiro. Ao final, ocorre um evento Occasio — um momento narrativo que apresenta escolhas capazes de conceder benefícios ou impor fardos à seita.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34357,8 +34346,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Enterrar o Arquivo</span> usa um membro de nível 3 e dois auxiliares de nível 2 para enterrar o arquivo do parasita nas profundezas da burocracia, para que o Grupo pare de caçar você. Custa 20 de poder de política, 20 de justiça e 10 de mídia, além de 500.000 de dinheiro. Só pode ser iniciada quando não há nenhuma equipe do Grupo ativa, e fracassa se uma nova equipe assumir a caçada antes da conclusão. Cada incidente que você causar depois disso volta a elevar a prioridade do Grupo e, quando ela chega ao máximo, o arquivo é reaberto.</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>Enterrar o dossiê</span> usa um membro de nível 3 e dois auxiliares de nível 2 para enterrar o dossiê do parasita nas profundezas da burocracia, para que o Grupo pare de caçar você. Custa 20 de poder político, 20 de poder de justiça e 10 de poder de mídia, além de 500.000 de dinheiro. Só pode ser iniciada quando não há nenhuma equipe do Grupo ativa, e fracassa se uma nova equipe assumir a caçada antes da conclusão. Cada incidente que você causar depois disso volta a elevar a prioridade do Grupo e, quando ela chega ao máximo, o dossiê é reaberto.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34368,8 +34357,7 @@
      "pass": 2,
      "t": "<p><span class=window-cult-ordeals-title>Enterrar o Arquivo</span> usa um membro de nível 3 e dois auxiliares de nível 2 para enterrar o arquivo do parasita nas profundezas da burocracia, para que o Grupo pare de caçar você. Custa 20 de poder de política, 20 de justiça e 10 de mídia, além de 500.000 de dinheiro. Só pode ser iniciada quando não há nenhuma equipe do Grupo ativa, e fracassa se uma nova equipe assumir a caçada antes da conclusão. Cada incidente que você causar depois disso volta a elevar a prioridade do Grupo e, quando ela chega ao máximo, o arquivo é reaberto.</p>"
     }
-   ],
-   "doubt": "\"20 political, 20 lawfare and 10 media power\" is rendered as \"20 de poder de política, 20 de justiça e 10 de mídia\", using the glossary resource names as nouns."
+   ]
   },
   "6802718b1b44491b": {
    "s": "<p><span class=window-cult-ordeals-title>Metamorphosis, Phase I</span> and <span class=window-cult-ordeals-title>Metamorphosis, Phase II</span> use your level 3 member to take the cult into its second form and grow its Sanctum.</p>",
@@ -34398,8 +34386,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Ceifar os Incautos</span> envia dois membros de nível 1 para reunir 4 corpos para o Cadaverum do Sanctum. Custa 100.000 de dinheiro ou 2 de poder em cada um de dois tipos. Veja o artigo Sanctum Carnis.</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>Ceifar os incautos</span> envia dois membros de nível 1 para reunir 4 corpos para o Cadaverum do Sanctum. Custa 100.000 de dinheiro ou 2 de poder em cada um de dois tipos. Veja o artigo Sanctum Carnis.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34418,8 +34406,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Desmascarar os Hereges</span>, <span class=window-cult-ordeals-title>Expurgar os Hereges</span> e <span class=window-cult-ordeals-title>Arrasar o Falso Altar</span> são as provações contra as haereses. Desmascarar exige 2 membros e custa 2 de poder de um tipo ou 40.000 de dinheiro; um expurgo exige 2 membros; e arrasar não exige membros, apenas a própria incursão. Veja o artigo Haereses.</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>Desmascarar os hereges</span>, <span class=window-cult-ordeals-title>Abater os hereges</span> e <span class=window-cult-ordeals-title>Arrasar o falso altar</span> são as provações contra as haereses. Desmascarar exige 2 membros e custa 2 de poder de um tipo ou 40.000 de dinheiro; abater exige 2 membros; e arrasar não exige membros, apenas a própria incursão. Veja o artigo Haereses.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34429,8 +34417,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "I kept \"Haereses\" and \"Sanctum Carnis\" as article titles. I treated \"haereses\" as Latin feminine plural (\"as haereses\")."
+   ]
   },
   "828c61961b8f2350": {
    "s": "<p>To complete any ordeal, you must spend the required resources by using the \"Wield\" actions in the ordeal menu. Each assigned member allows one action per cult turn. You can also annul an ordeal to cancel it, though this counts as failure.</p>",
@@ -34667,8 +34654,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><b>Enterrar o caso.</b> Uma seita com um membro de nível 3 pode, em vez disso, enterrar o caso do parasita nas profundezas da burocracia (veja as provações comunais).</p>",
-   "status": "done",
+   "t": "<p><b>Enterrar o dossiê.</b> Uma seita com um membro de nível 3 pode, em vez disso, enterrar o dossiê do parasita nas profundezas da burocracia (veja as provações comunais).</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -34678,8 +34665,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "“Bury the File” is probably the name of a communal ordeal. « Enterrar o caso » must match that ordeal's translated name."
+   ]
   },
   "98caeb0f7df93a9e": {
    "s": "<p>While the file is closed, the Group mark dims and no teams come for you. Every incident you cause still raises the Group priority, though, and once it reaches the maximum, the Group reopens the file and the hunt starts again.</p>",
@@ -35080,8 +35066,8 @@
    "where": "PediaConst.builtinContents",
    "field": "name",
    "kind": "T",
-   "t": "Comandos aos sectários",
-   "status": "done",
+   "t": "Comandos aos cultistas",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -35121,8 +35107,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>O conjunto de comandos é propositalmente compacto: ordene que os seguidores ataquem o alvo visível atual, ordene que deixem a área ou cancele. Ordens de ataque são recusadas contra outros sectários, e ordens de saída encerram a agressividade atual, para que seus seguidores se desengajem e se retirem.</p>",
-   "status": "done",
+   "t": "<p>O conjunto de comandos é propositalmente compacto: ordene que os seguidores ataquem o alvo visível atual, ordene que deixem a área ou cancele. Ordens de ataque são recusadas contra outros cultistas, e ordens de saída encerram a agressividade atual, para que seus seguidores se desengajem e se retirem.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -35245,8 +35231,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>Os corpos ficam guardados em <span class=window-cult-ordeals-title>Cadaverum</span>, que também pode drenar um deles de uma vez para obter sangue. Eles vêm da provação Ceifar os Incautos e dos mortos deixados para trás quando você defende o Sanctum ou arrasa um falso altar.</p>",
-   "status": "done",
+   "t": "<p>Os corpos ficam guardados em <span class=window-cult-ordeals-title>Cadaverum</span>, que também pode drenar um deles de uma vez para obter sangue. Eles vêm da provação Ceifar os incautos e dos mortos deixados para trás quando você defende o Sanctum ou arrasa um falso altar.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -35256,8 +35242,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "« Ceifar os Incautos » should match the name used for the Reap the Unwary ordeal in the cult/events strings; check it there."
+   ]
   },
   "b56f93a9b7b90d0e": {
    "s": "Bill Suture",
@@ -35859,8 +35844,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai:Def} se encolhe sob os açoites e ganha o defeito vontade fraca.",
-   "status": "done",
+   "t": "{ai:Def} se encolhe sob os açoites e ganha o defeito de vontade fraca.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -35910,8 +35895,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai:Def} sente {trait} queimar ao longo do estatuto clandestino.",
-   "status": "done",
+   "t": "{ai:Def} sente o traço {trait} queimar ao longo do estatuto clandestino.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -36204,8 +36189,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai:Def} troca o brilho por olhares vazios e se submete ao defeito estupidez.",
-   "status": "done",
+   "t": "{ai:Def} troca o brilho por olhares vazios e se submete ao defeito da estupidez.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -36253,8 +36238,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai:Def} registra a promoção enquanto pontos fixam {trait} sob a pele.",
-   "status": "done",
+   "t": "{ai:Def} registra a promoção enquanto pontos fixam o traço {trait} sob a pele.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -36264,8 +36249,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"upgrade\" here means the follower's rank upgrade, not an evolution improvement, so used \"promoção\" instead of \"melhoria\""
+   ]
   },
   "d4bb4565522ee547": {
    "s": "{effect} - {ai:The}",
@@ -36386,8 +36370,8 @@
    "where": "DecreaseTradeCost.init",
    "field": "name",
    "kind": "N",
-   "t": "redução do custo de comércio",
-   "status": "done",
+   "t": "redução do custo de troca",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -36409,8 +36393,8 @@
     "percent"
    ],
    "kind": "T",
-   "t": "-{percent}% no custo de comércio",
-   "status": "done",
+   "t": "-{percent}% no custo de troca",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -36650,8 +36634,8 @@
    "where": "IncreaseTradeCost.init",
    "field": "name",
    "kind": "N",
-   "t": "aumento do custo de comércio",
-   "status": "done",
+   "t": "aumento do custo de troca",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -36673,8 +36657,8 @@
     "percent"
    ],
    "kind": "T",
-   "t": "+{percent}% no custo de comércio",
-   "status": "done",
+   "t": "+{percent}% no custo de troca",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -37143,8 +37127,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai:Def} presta o juramento de {trait}, {ai, select, f{atada} other{atado}} à artéria.",
-   "status": "done",
+   "t": "{ai:Def} faz o juramento, recebe o traço {trait} e fica {ai, select, f{atada} other{atado}} à artéria.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -37490,8 +37474,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai:Def} guarda {trait} junto a si, {ai, select, f{jurada} other{jurado}} à litania oculta.",
-   "status": "done",
+   "t": "{ai:Def} guarda o traço {trait} junto a si, {ai, select, f{jurada} other{jurado}} à litania oculta.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -39690,8 +39674,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai:Def} deixa {trait} ecoar dentro da voz aprimorada.",
-   "status": "done",
+   "t": "{ai:Def} deixa o traço {trait} ecoar dentro da voz aprimorada.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -40008,8 +39992,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "O Rito do clipe {cult:de} se cristaliza sem conceder uma nova lembrança.",
-   "status": "done",
+   "t": "O rito do clipe {cult:de} se cristaliza sem conceder uma nova lembrança.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -40033,8 +40017,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai:Def} internaliza {trait} enquanto o rito ancora seu novo grau.",
-   "status": "done",
+   "t": "{ai:Def} internaliza o traço {trait} enquanto o rito ancora seu novo grau.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -41569,8 +41553,8 @@
     "money"
    ],
    "kind": "T",
-   "t": "O cofre de medula {cult:de} desmorona {money}.",
-   "status": "done",
+   "t": "O cofre de medula {cult:de} desmorona e perde {money}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -41594,8 +41578,8 @@
     "money"
    ],
    "kind": "T",
-   "t": "O cofre de medula {cult:de} se solidifica {money}.",
-   "status": "done",
+   "t": "O cofre de medula {cult:de} se solidifica e rende {money}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -43999,8 +43983,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai:Def} recebe a litania Especialista em facas, entalhada na empunhadura viva.",
-   "status": "done",
+   "t": "{ai:Def} recebe a litania de especialista em faca, entalhada na empunhadura viva.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -44010,8 +43994,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"Knife Expert\" is likely a skill name shown elsewhere. I wrote \"Especialista em facas\". Please align it with the skill's translated name."
+   ]
   },
   "dae1e2f1ba35ef16": {
    "s": "{cult} blade seal fails to graft the promised edge.",
@@ -44345,8 +44328,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai:Def} abraça {trait}, que se entrelaça pelos nervos aprimorados {ai, select, m{dele} f{dela} other{dele}}.",
-   "status": "done",
+   "t": "{ai:Def} abraça o traço {trait}, que se entrelaça pelos nervos aprimorados {ai, select, m{dele} f{dela} other{dele}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -44689,8 +44672,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai:Def} registra {trait} enquanto o precedente venoso se solidifica na memória.",
-   "status": "done",
+   "t": "{ai:Def} registra o traço {trait} enquanto o precedente venoso se solidifica na memória.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45327,8 +45310,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "Reforços {cult:de} invadem o covil.",
-   "status": "done",
+   "t": "Reforços da seita {cult} invadem o covil.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45564,8 +45547,8 @@
     "rival"
    ],
    "kind": "T",
-   "t": "{rival:Def} ataca Cor Nefandum. Se o tempo se esgotar, Cor Nefandum será destruído e tudo estará perdido.",
-   "status": "done",
+   "t": "A seita {rival} ataca Cor Nefandum. Se o tempo se esgotar, Cor Nefandum será destruído e tudo estará perdido.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45575,8 +45558,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "{rival} is assumed to be a noun (a rival cult or group) and gets {rival:Def}. Cor Nefandum is treated as masculine (« coração »), hence « destruído »."
+   ]
   },
   "76d264919f7f4bde": {
    "s": "{political} political, {lawfare} lawfare, {media} media, {money}",
@@ -45612,8 +45594,8 @@
    "where": "BuryTheFile.init",
    "field": "name",
    "kind": "N",
-   "t": "Enterrar o arquivo",
-   "status": "done",
+   "t": "Enterrar o dossiê",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45654,8 +45636,8 @@
    "where": "BuryTheFile.raceLost",
    "field": "text",
    "kind": "T",
-   "t": "O Grupo agiu primeiro. Uma nova equipe já assumiu meu arquivo.",
-   "status": "done",
+   "t": "O Grupo agiu primeiro. Uma nova equipe já assumiu meu dossiê.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45675,8 +45657,8 @@
    "where": "BuryTheFile.onSuccess",
    "field": "text",
    "kind": "T",
-   "t": "O arquivo está enterrado. O Grupo me esqueceu, por enquanto.",
-   "status": "done",
+   "t": "O dossiê está enterrado. O Grupo me esqueceu, por enquanto.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -46550,8 +46532,8 @@
     "ordeal"
    ],
    "kind": "T",
-   "t": "{cult:Def} levantou uma heresia contra nós: {ordeal}.",
-   "status": "done",
+   "t": "A seita {cult} levantou uma heresia contra nós: {ordeal}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -46619,8 +46601,8 @@
     "money"
    ],
    "kind": "T",
-   "t": "2x: {power} PDR ou {money}",
-   "status": "done",
+   "t": "2x: {power} POD ou {money}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -46630,8 +46612,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "PWR is rendered as « PDR » (poder). Check that every other price hint in the game uses this same abbreviation."
+   ]
   },
   "d0a11877c302cebc": {
    "s": "Placate the realm",
@@ -47118,8 +47099,8 @@
    "where": "MetamorphosisPhaseII.onSuccess",
    "field": "text",
    "kind": "T",
-   "t": "O Cor Nefandum se abre. O Cultus Carnis entra em sua segunda forma.",
-   "status": "done",
+   "t": "Cor Nefandum se abre. Cultus Carnis entra em sua segunda forma.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -47570,8 +47551,8 @@
    "where": "TeamBaseDefense.NOTE",
    "field": "NOTE",
    "kind": "N",
-   "t": "A equipe ataca o Cor Nefandum. Se o tempo se esgotar, o Cor Nefandum será destruído e tudo estará perdido.",
-   "status": "done",
+   "t": "A equipe ataca Cor Nefandum. Se o tempo se esgotar, Cor Nefandum será destruído e tudo estará perdido.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -47591,8 +47572,8 @@
    "where": "TeamBaseDefense.init",
    "field": "name",
    "kind": "N",
-   "t": "Defender o Cor Nefandum (o Grupo)",
-   "status": "done",
+   "t": "Defender Cor Nefandum (o Grupo)",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -48780,7 +48761,7 @@
     "cult"
    ],
    "kind": "T",
-   "t": "Os invasores {cult:de} entram no Sanctum.",
+   "t": "Os invasores da seita {cult} entram no Sanctum.",
    "status": "reviewed",
    "passes": [
     {
@@ -48938,8 +48919,8 @@
    "where": "BumCult.getInfo",
    "field": "note",
    "kind": "N",
-   "t": "O unaussprechliche kult semeou uma capela de sarjeta na carcaça da cidade baixa. Sua congregação entoa a liturgia da carne úmida entre carrinhos enferrujados e altares de colchonetes. A membrana sangra para dentro do concreto. Rompa o sacramento antes que a cruzada de rua endureça.",
-   "status": "done",
+   "t": "O unaussprechliche kult semeou uma capela de sarjeta na carcaça da cidade baixa. A congregação entoa a liturgia da carne úmida entre carrinhos enferrujados e altares de colchonetes. A membrana sangra para dentro do concreto. Rompa o sacramento antes que a cruzada de rua endureça.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -49486,8 +49467,8 @@
    "where": "CorpoConst.new",
    "field": "name",
    "kind": "N",
-   "t": "Indenização do delator",
-   "status": "done",
+   "t": "Indenização da delatora",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -50205,8 +50186,8 @@
    "where": "LawfareConst.new",
    "field": "note",
    "kind": "N",
-   "t": "Juiz redige a decisão. O escrevente catalogou o códice de carne entre as provas. Precedente de liberdade religiosa em jogo. Duas horas.",
-   "status": "done",
+   "t": "Juiz redige a decisão. Escrevente catalogou o códice de carne entre as provas. Precedente de liberdade religiosa em jogo. Duas horas.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -50712,8 +50693,8 @@
    "where": "MediaConst.new",
    "field": "success",
    "kind": "T",
-   "t": "Ela chora ao vivo, chama a própria pele de <q>uma casa de névoa.</q> Você fornece cirurgião, narrativa. Amanhã ela apresenta seu salmo.",
-   "status": "done",
+   "t": "Ela chora ao vivo, chama a própria pele de <q>uma casa de névoa</q>. Você fornece cirurgião, narrativa. Amanhã ela apresenta seu salmo.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -51258,8 +51239,8 @@
    "where": "PoliticalConst.new",
    "field": "name",
    "kind": "N",
-   "t": "Sacramento carmesim do lobista",
-   "status": "done",
+   "t": "Sacramento carmesim da lobista",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -51321,8 +51302,8 @@
    "where": "PoliticalConst.new",
    "field": "fail",
    "kind": "T",
-   "t": "Ela chama a segurança. <q>Canibais psicóticos,</q> diz o e-mail dela.",
-   "status": "done",
+   "t": "Ela chama a segurança. <q>Canibais psicóticos</q>, diz o e-mail dela.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -51405,8 +51386,8 @@
    "where": "PoliticalConst.new",
    "field": "fail",
    "kind": "T",
-   "t": "Ele alerta o prefeito. <q>Tentaram me fazer comer carne humana,</q> declara.",
-   "status": "done",
+   "t": "Ele alerta o prefeito. <q>Tentaram me fazer comer carne humana</q>, declara.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -52246,8 +52227,8 @@
    "where": "SewerSummoning.getInfo",
    "field": "note",
    "kind": "N",
-   "t": "O unaussprechliche kult se reúne sob a cidade, entoando cânticos em torno de um portal de membrana na pedra úmida. Seu cantor conduz o hino enquanto fanáticos guardam o círculo. Interrompa o ritual antes que a membrana se rompa.",
-   "status": "done",
+   "t": "O unaussprechliche kult se reúne sob a cidade, entoando cânticos em torno de um portal de membrana na pedra úmida. O cantor conduz o hino enquanto fanáticos guardam o círculo. Interrompa o ritual antes que a membrana se rompa.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -52393,8 +52374,8 @@
    "where": "ThugCult.getInfo",
    "field": "note",
    "kind": "N",
-   "t": "O unaussprechliche kult mantém uma capela de rua em pátios fechados. Seu sacerdote da katana conduz a liturgia do quarteirão enquanto atiradores dão cobertura. A membrana engrossa onde o território marca a carne.",
-   "status": "done",
+   "t": "O unaussprechliche kult mantém uma capela de rua em pátios fechados. O sacerdote da katana conduz a liturgia do quarteirão enquanto atiradores dão cobertura. A membrana engrossa onde o território marca a carne.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -54621,8 +54602,8 @@
    "where": "PlayerArea.updateActionList",
    "field": "name",
    "kind": "T",
-   "t": "Reforçar domínio",
-   "status": "done",
+   "t": "Reforçar controle",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -55075,8 +55056,8 @@
    "where": "PlayerArea.reinforceControlAction",
    "field": "log",
    "kind": "T",
-   "t": "Você reforça o domínio mental sobre o hospedeiro.",
-   "status": "done",
+   "t": "Você reforça o controle mental sobre o hospedeiro.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -56557,8 +56538,8 @@
    "where": "Team.destroyHabitat",
    "field": "log",
    "kind": "T",
-   "t": "Você sente seu domínio se esvaindo.",
-   "status": "done",
+   "t": "Você sente seu controle escapando.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -57185,8 +57166,8 @@
    ],
    "where": "Command.updateActions",
    "kind": "T",
-   "t": "\"Destruam aquilo!\"",
-   "status": "done",
+   "t": "“Destruam aquilo!”",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -57206,8 +57187,8 @@
    "where": "Command.updateActions",
    "field": "name",
    "kind": "T",
-   "t": "\"Retirem-se!\"",
-   "status": "done",
+   "t": "“Retirem-se!”",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -57470,8 +57451,8 @@
    ],
    "where": "EvolutionManager.getEvolutionDirectionInfo",
    "kind": "T",
-   "t": "Nenhuma",
-   "status": "done",
+   "t": "Nenhum",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -57481,8 +57462,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "« None » here is an evolution direction (« direção », feminine), so I used « Nenhuma ». The two other uses are unknown and might need « Nenhum »."
+   ]
   },
   "67f9fa6e994b78bc": {
    "s": "Improvements gained: {list}.",
@@ -57843,8 +57823,8 @@
    ],
    "where": "Game.deathText",
    "kind": "T",
-   "t": "Cor Nefandum foi destruído. <span class=cult>Cultus Carnis</span> morre sua morte final.",
-   "status": "done",
+   "t": "Cor Nefandum foi destruído. <span class=cult>Cultus Carnis</span> sofre sua morte definitiva.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -57993,8 +57973,8 @@
     "slot"
    ],
    "kind": "T",
-   "t": "Jogo salvo no slot {slot}. Salvamentos ilimitados.",
-   "status": "done",
+   "t": "Jogo salvo no espaço {slot}. Salvamentos ilimitados.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -58018,8 +57998,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "Jogo salvo no slot {slot}. {n, plural, =0{Nenhum salvamento restante} =1{Último salvamento restante} one{# salvamento restante} other{# salvamentos restantes}}.",
-   "status": "done",
+   "t": "Jogo salvo no espaço {slot}. {n, plural, =0{Nenhum salvamento restante} =1{Último salvamento restante} one{# salvamento restante} other{# salvamentos restantes}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -58333,8 +58313,8 @@
    "where": "Group.row",
    "field": "row",
    "kind": "T",
-   "t": "Prioridade do Grupo",
-   "status": "done",
+   "t": "Nível de prioridade",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -58504,8 +58484,8 @@
    ],
    "where": "Group.numToWord",
    "kind": "T",
-   "t": "muito baixa",
-   "status": "done",
+   "t": "muito baixo",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -58525,8 +58505,8 @@
    ],
    "where": "Group.numToWord",
    "kind": "T",
-   "t": "alta",
-   "status": "done",
+   "t": "alto",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -58545,8 +58525,8 @@
    ],
    "where": "Group.numToWord",
    "kind": "T",
-   "t": "muito alta",
-   "status": "done",
+   "t": "muito alto",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -58797,8 +58777,8 @@
    "where": "GroupDirector.start",
    "field": "text",
    "kind": "T",
-   "t": "Sei quem dirige a caçada: um controlador regional que opera a partir de uma base militar. Vai saber que estou a caminho.",
-   "status": "done",
+   "t": "Sei quem dirige a caçada: um controlador regional que opera a partir de uma base militar. Saberá que estou a caminho.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -59339,8 +59319,8 @@
     "item"
    ],
    "kind": "T",
-   "t": "Fumar {item:indef}",
-   "status": "done",
+   "t": "Fumar um {item}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -59350,8 +59330,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "{item} receives the word from string 22 (“cigarro”). I used {item:indef} to get “Fumar um cigarro”. If this value carries no gender, “Fumar {item}” is the fallback."
+   ]
   },
   "218a26ec6421cdd8": {
    "s": "cigarette",
@@ -65089,8 +65068,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "Sangue jorra em arco do altar falso e dilacera {ai:def}, suturando as próprias feridas enquanto se alimenta.",
-   "status": "done",
+   "t": "Sangue jorra em arco do altar falso e dilacera {ai:def}, fechando as feridas enquanto se alimenta.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -65100,8 +65079,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"knitting the wounds shut\" probably means the altar heals its own wounds by feeding. \"suturando as próprias feridas\" grammatically refers back to \"Sangue\". It works if the blood is read as part of the altar. Check in game whether the altar heals itself."
+   ]
   },
   "672f925193710e0c": {
    "s": "{attacker:The} tries to shoot a spine at {target:the}, but misses.",
@@ -65115,8 +65093,8 @@
     "target"
    ],
    "kind": "T",
-   "t": "{attacker:Def} tenta disparar uma espícula contra {target:def}, mas erra.",
-   "status": "done",
+   "t": "{attacker:Def} tenta disparar um espinho contra {target:def}, mas erra.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -65139,8 +65117,8 @@
     "attacker"
    ],
    "kind": "T",
-   "t": "{attacker:Def} tenta disparar uma espícula contra você, mas erra.",
-   "status": "done",
+   "t": "{attacker:Def} tenta disparar um espinho contra você, mas erra.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -75934,8 +75912,8 @@
    ],
    "where": "FormaHud.renderKeys",
    "kind": "T",
-   "t": "girar torre ou parede",
-   "status": "done",
+   "t": "girar torreta ou parede",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76311,8 +76289,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>Ter alta afinidade com o hospedeiro libera a ação de conversa. O objetivo principal da conversa é obter o consentimento do hospedeiro. O consentimento máximo é indicado por um ícone verde &#127282; no HUD, perto do nome do hospedeiro, e muda bastante a jogabilidade. Primeiro, o hospedeiro que concorda gasta muito menos energia em algumas ações (e no deslocamento no modo região). Segundo, a perda passiva de energia no modo área cai a zero, o que basicamente torna o movimento gratuito. Terceiro, o controle sobre hospedeiros que concordam cresce sozinho a cada turno. Quarto, um hospedeiro que concorda recupera energia em um habitat com energia biomineral livre, assim como um hospedeiro assimilado. Por fim, e mais importante, o consentimento dá ao parasita a capacidade de conversar com humanos usando a boca do hospedeiro. O segundo objetivo do consentimento é liberar ações secundárias. Entre elas estão interrogar para obter pistas, pedir itens, consultar para aprender habilidades, reduzir o alerta da área (com policiais) e subverter membros do Grupo para aumentar a distância da equipe (se você tiver coragem de falar com eles). Observe que membros do Grupo sempre sabem algo sobre algum evento da linha do tempo. Além disso, policiais sempre terão pistas sobre o evento se a área for local de um evento.</p>\n\n<p>A conversa usa quatro habilidades: psicologia e três habilidades do grupo de manipulação: persuasão, coerção e enganação. Cada ação de manipulação exige um teste bem-sucedido para funcionar como deve. A psicologia é usada no teste da ação Analisar. Essa ação descreve em texto o estado do interlocutor, dando dicas de como avançar. Cada NPC tem uma necessidade básica e um aspecto de caráter. A necessidade determina quais ações contam como positivas ou negativas para obter o consentimento. O aspecto altera ainda mais a rotina básica da conversa.</p>\n\n<p>A cada turno da conversa, a lista de ações é sorteada de novo. As ações ligadas às habilidades de persuasão e enganação geralmente aumentam ou diminuem o consentimento, conforme a necessidade do interlocutor. Na persuasão, são as ações Tranquilizar, Discutir e Encorajar. Na enganação, a lista é Distorcer, Bajular e Mentir. A habilidade de coerção tem mais quatro ações. Três delas, Ameaçar, Assustar e Chocar, fazem basicamente a mesma coisa quando bem-sucedidas: tiram o interlocutor do equilíbrio e funcionam como multiplicador da próxima ação de manipulação, seja o resultado positivo ou negativo. A ação de coerção restante, Provocar, serve para reduzir a fadiga da conversa.</p>\n\n<p>Algumas ações (sobretudo as coercitivas) correm o risco de deixar o interlocutor emotivo. Nesse caso, algumas ações de manipulação podem ser usadas para acalmá-lo. Se isso não acontecer, a emoção ficará mais forte e acabará levando a um resultado negativo na conversa. O comportamento das emoções quase sempre depende dos aspectos de caráter.</p>\n\n<p>Não é possível se mover nem salvar durante a conversa, e ela será interrompida e ficará indisponível por um tempo se algo acontecer por perto. Atingir a fadiga máxima tem o mesmo efeito. Observe que, durante a conversa, a IA fica alerta segundo as mesmas regras de antes. No entanto, ações de manipulação positivas e negativas diminuem ou aumentam, respectivamente, o alerta do interlocutor, o que permite que ele não fique alerta se a conversa for bem-sucedida. O conhecimento mais importante fica para o fim: durante a conversa, a energia gasta é sempre a do parasita, e não a do hospedeiro. Ou seja, no pior cenário, você pode morrer durante a conversa. Divirta-se!</p>",
-   "status": "done",
+   "t": "<p>Ter alta afinidade com o hospedeiro libera a ação de conversa. O objetivo principal da conversa é obter o consentimento do hospedeiro. O consentimento máximo é indicado por um ícone verde &#127282; no HUD, perto do nome do hospedeiro, e muda bastante a jogabilidade. Primeiro, o hospedeiro cooperativo gasta muito menos energia em algumas ações (e no deslocamento no modo região). Segundo, a perda passiva de energia no modo área cai a zero, o que basicamente torna o movimento gratuito. Terceiro, o controle sobre hospedeiros cooperativos cresce sozinho a cada turno. Quarto, um hospedeiro cooperativo recupera energia em um habitat com energia biomineral livre, assim como um hospedeiro assimilado. Por fim, e mais importante, o consentimento dá ao parasita a capacidade de conversar com humanos usando a boca do hospedeiro. O segundo objetivo do consentimento é liberar ações secundárias. Entre elas estão interrogar para obter pistas, pedir itens, consultar para aprender habilidades, reduzir o alerta da área (com policiais) e subverter membros do Grupo para aumentar a distância da equipe (se você tiver coragem de falar com eles). Observe que membros do Grupo sempre sabem algo sobre algum evento da linha do tempo. Além disso, policiais sempre terão pistas sobre o evento se a área for local de um evento.</p>\n\n<p>A conversa usa quatro habilidades: psicologia e três habilidades do grupo de manipulação: persuasão, coerção e enganação. Cada ação de manipulação exige um teste bem-sucedido para funcionar como deve. A psicologia é usada no teste da ação Analisar. Essa ação descreve em texto o estado do interlocutor, dando dicas de como avançar. Cada NPC tem uma necessidade básica e um aspecto de caráter. A necessidade determina quais ações contam como positivas ou negativas para obter o consentimento. O aspecto altera ainda mais a rotina básica da conversa.</p>\n\n<p>A cada turno da conversa, a lista de ações é sorteada de novo. As ações ligadas às habilidades de persuasão e enganação geralmente aumentam ou diminuem o consentimento, conforme a necessidade do interlocutor. Na persuasão, são as ações Tranquilizar, Debater e Encorajar. Na enganação, a lista é Distorcer, Bajular e Mentir. A habilidade de coerção tem mais quatro ações. Três delas, Ameaçar, Assustar e Chocar, fazem basicamente a mesma coisa quando bem-sucedidas: tiram o interlocutor do equilíbrio e funcionam como multiplicador da próxima ação de manipulação, seja o resultado positivo ou negativo. A ação de coerção restante, Provocar, serve para reduzir a fadiga da conversa.</p>\n\n<p>Algumas ações (sobretudo as coercitivas) correm o risco de deixar o interlocutor emotivo. Nesse caso, algumas ações de manipulação podem ser usadas para acalmá-lo. Se isso não acontecer, a emoção ficará mais forte e acabará levando a um resultado negativo na conversa. O comportamento das emoções quase sempre depende dos aspectos de caráter.</p>\n\n<p>Não é possível se mover nem salvar durante a conversa, e ela será interrompida e ficará indisponível por um tempo se algo acontecer por perto. Atingir a fadiga máxima tem o mesmo efeito. Observe que, durante a conversa, a IA fica alerta segundo as mesmas regras de antes. No entanto, ações de manipulação positivas e negativas diminuem ou aumentam, respectivamente, o alerta do interlocutor, o que permite que ele não fique alerta se a conversa for bem-sucedida. O conhecimento mais importante fica para o fim: durante a conversa, a energia gasta é sempre a do parasita, e não a do hospedeiro. Ou seja, no pior cenário, você pode morrer durante a conversa. Divirta-se!</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76322,8 +76300,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "Check that the conversation action and skill names (Analisar, Tranquilizar, Discutir, Encorajar, Distorcer, Bajular, Mentir, Ameaçar, Assustar, Chocar, Provocar; persuasão, coerção, enganação, psicologia) match the conversation UI strings. The translation already smooths over the English \"four more actions … Threaten, Scare and Shock\" count error, which is correct."
+   ]
   },
   "ab8e8a211dc4750d": {
    "s": "<p>The mission component, called a clavis, requires your personal physical action in the game world. Mission areas are marked on the regional map, and the target will spawn when you enter and remain in the area. Note that once you enter the mission area, you cannot save and cannot leave until the mission succeeds or fails. At this point the cult time also stops passing until the mission is over.</p>",
@@ -76353,8 +76330,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>A prioridade determina o nível da equipe de agentes que o Grupo encarrega do problema do parasita. No início do jogo, você tem um período de trégua até a equipe surgir, e cada equipe eliminada também resulta em trégua. Depois que a equipe é ativada, seus membros começam a investigar os fenômenos e as ocorrências estranhas. A partir daí, as ações descritas não aumentam mais a prioridade do Grupo: elas reduzem a distância entre a equipe e você. Quanto mais tempo você passa numa mesma área, maior a chance de um dos membros da equipe aparecer por perto.</p>\n\n<p>Quando um membro da equipe vê você, a seguinte mensagem aparece no registro: “Você sente que está sendo observado.” Isso significa que um dos NPCs visíveis na tela é membro da equipe. Nesse momento, o melhor a fazer é sair da área. Se o membro da equipe não entrar em alerta depois de ver você e desaparecer, isso conta como evasão. Escapar de membros da equipe aumenta um pouco a distância até a equipe.</p>\n\n<p>A marca do Grupo no topo da janela de informações do HUD acompanha a equipe. Ela fica cinza enquanto não há equipe, verde quando a equipe está longe, amarela a uma distância média, laranja quando a equipe está perto e vermelha quando está muito perto. Quando a equipe está quase em cima de você, a marca pulsa e o aviso EQUIPE MUITO PRÓXIMA! aparece na tela. Durante uma luta com a equipe, ou quando um vigia do habitat detecta uma emboscada, a marca pisca rapidamente. Na dificuldade difícil, a marca fica apagada e não informa nada.</p>",
-   "status": "done",
+   "t": "<p>A prioridade determina o nível da equipe de agentes que o Grupo encarrega do problema do parasita. No início do jogo, você tem um período de trégua até a equipe surgir, e cada equipe eliminada também resulta em trégua. Depois que a equipe é ativada, seus membros começam a investigar os fenômenos e as ocorrências estranhas. A partir daí, as ações descritas não aumentam mais a prioridade do Grupo: elas reduzem a distância entre a equipe e você. Quanto mais tempo você passa numa mesma área, maior a chance de um dos membros da equipe aparecer por perto.</p>\n\n<p>Quando um membro da equipe vê você, a seguinte mensagem aparece no registro: “Você sente que está sendo observado.” Isso significa que um dos NPCs visíveis na tela é membro da equipe. Nesse momento, o melhor a fazer é sair da área. Se o membro da equipe não entrar em alerta depois de ver você e desaparecer, isso conta como evasão. Escapar de membros da equipe aumenta um pouco a distância até a equipe.</p>\n\n<p>A marca do Grupo no topo da janela de informações do HUD acompanha a equipe. Ela fica cinza enquanto não há equipe, verde quando a equipe está longe, amarela a uma distância média, laranja quando a equipe está perto e vermelha quando está muito perto. Quando a equipe está quase em cima de você, a marca pulsa e o aviso A EQUIPE ESTÁ MUITO PERTO! aparece na tela. Durante uma luta com a equipe, ou quando um vigia do habitat detecta uma emboscada, a marca pisca rapidamente. Na dificuldade difícil, a marca fica apagada e não informa nada.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76364,8 +76341,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The warning “EQUIPE MUITO PRÓXIMA!” must match the HUD string word for word. That string is not in this batch, so check it."
+   ]
   },
   "b6c91ae9c85e9613": {
    "s": "Body feature. Direct synthesis of antibodies through specialized biofactories increases the response speed of adaptive immune system adding to overall host health.",
@@ -76544,8 +76520,8 @@
    "where": "LawfareConst.new",
    "field": "fail",
    "kind": "T",
-   "t": "O artigo é publicado. <q>Novos marcadores genéticos</q> viraliza. O interesse acadêmico floresce. Você é espécime.",
-   "status": "done",
+   "t": "O artigo é publicado. <q>Novos marcadores genéticos</q> viraliza. O interesse acadêmico floresce. Você é um espécime.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76742,8 +76718,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "A agenda de polpa {cult:de} vaza {n, plural, one{-# recurso empresarial} other{-# recursos empresariais}}.",
-   "status": "done",
+   "t": "A pauta macerada {cult:de} vaza {n, plural, one{-# recurso empresarial} other{-# recursos empresariais}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76767,8 +76743,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "A agenda de polpa {cult:de} gera {n, plural, one{+# recurso empresarial} other{+# recursos empresariais}}.",
-   "status": "done",
+   "t": "A pauta macerada {cult:de} gera {n, plural, one{+# recurso empresarial} other{+# recursos empresariais}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76892,8 +76868,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai:Def} sente {trait} se gravar a fogo no nó-conselho oculto.",
-   "status": "done",
+   "t": "{ai:Def} sente o traço {trait} se gravar a fogo no nó oculto da mesa.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,

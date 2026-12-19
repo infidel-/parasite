@@ -399,7 +399,7 @@ def problem(src: str, tr: str, note: str = "", code: str = "") -> str | None:
     return None
 
 
-RE_LEAD = re.compile(r"(?:<[^>]*>|\s|[«„‚\"(\[¿¡])*")
+RE_LEAD = re.compile(r"(?:<[^>]*>|\s|[«„‚“‘「『\"(\[¿¡])*")
 
 
 def starts_upper(s: str) -> bool:

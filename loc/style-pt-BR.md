@@ -108,6 +108,8 @@ the English only needs `other`.
 | conversation / chat | conversa | |
 | follower (cult) | seguidor / seguidora | |
 | cult | seita (f) | |
+| Sanctum | Sanctum (m) | Latin, kept: « o Sanctum », never « santuário » |
+| smash (the drug, its effect) | smash (m) | a street-drug name, kept |
 | ordeal | provação | « provação comunal », « provação profana » |
 | combat mission | missão de combate | |
 | power / resources (cult) | poder / recursos | |
@@ -120,6 +122,9 @@ the English only needs `other`.
 | goal | objetivo | |
 | HUD | HUD (m) | |
 | grip (on a host) | controle | |
+| control (of a host, the stat and « Reforçar controle ») | controle | the same word as grip: never « domínio » |
+| the Group's file (on the parasite) | dossiê (m) | « Enterrar o dossiê »; closing the file is the idiom « arquivar o caso » |
+| very low … very high (the shared scale) | muito baixo, baixo, médio, alto, muito alto | masculine always: one string fills many labels |
 | habitat growth | excrescência do habitat | |
 | striker (cult rank) | atacante | |
 | growth points | pontos de crescimento | |

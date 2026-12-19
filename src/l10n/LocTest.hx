@@ -150,6 +150,7 @@ class LocTest
       eq(Loc.fmt('{s:Der}|{s:ein}', { s: noun('dead agent', 'm') }), 'Der tote Agent|ein toter Agent');
       eq(Loc.fmt('{a:des}|{b:des}|{b:zum}', { a: name('Hans', 'm'), b: name('Anna', 'f') }), 'Hans’|Annas|zu Anna');
       eq(Loc.fmt('{p:Der}|{p:dem}|{p:beim}', { p: phrase('your host', 'f') }), 'Dein Wirt|deinem Wirt|bei deinem Wirt');
+      eq(Loc.fmt('{p, select, m{er} f{sie} other{es}}', { p: phrase('your host', 'f') }), 'er');
       eq(Loc.fmt('{s, select, m{er} f{sie} n{es} other{er}}', { s: noun('knife', 'm') }), 'es');
       eq(Loc.fmt(Loc.tr(STAB), {
         attacker: phrase('your host', 'm'),

@@ -780,8 +780,9 @@
   "fs": "crooner de boate"
  },
  "club matriarch": {
-  "g": "f",
-  "s": "matriarca de casa noturna"
+  "g": "m",
+  "s": "patriarca de casa noturna",
+  "fs": "matriarca de casa noturna"
  },
  "club proprietor": {
   "g": "m",
@@ -1036,8 +1037,9 @@
   "fs": "estenógrafa judicial"
  },
  "courtesan": {
-  "g": "f",
-  "s": "cortesã"
+  "g": "m",
+  "s": "acompanhante de luxo",
+  "fs": "cortesã"
  },
  "covert operations director": {
   "g": "m",
@@ -1984,9 +1986,9 @@
   "fs": "gerente do lar"
  },
  "housekeeper": {
-  "g": "f",
-  "s": "governanta",
-  "fs": "governanta"
+  "g": "m",
+  "s": "camareiro",
+  "fs": "camareira"
  },
  "human resources manager": {
   "g": "m",
@@ -2618,7 +2620,15 @@
  },
  "nutrients": {
   "g": "m",
-  "s": "nutrientes"
+  "s": "nutrientes",
+  "forms": {
+   "def": "os nutrientes",
+   "indef": "uns nutrientes",
+   "de": "dos nutrientes",
+   "em": "nos nutrientes",
+   "a": "aos nutrientes",
+   "por": "pelos nutrientes"
+  }
  },
  "object with many markings": {
   "g": "m",
