@@ -80033,11 +80033,442 @@
     }
    ],
    "doubt": "Group.numToWordDistance probably slots into a sentence (for example « l’équipe est à … »). « moyenne distance » works if the sentence supplies « à ». Check the calling string; if the word is shown alone, it is fine as it is."
+  },
+  "77fa8a167fb39c41": {
+   "s": "High amount of efficient emitters that have a wider range. Paralysis lasts longer",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "kind": "T",
+   "t": "Nombreux émetteurs efficaces à plus longue portée. La paralysie dure plus longtemps",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Nombreux émetteurs efficaces à plus longue portée. La paralysie dure plus longtemps"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "571071f99bae4c5e": {
+   "s": "Call a midnight proxy vote, pumping adrenal dividends through the boardroom membrane.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.create",
+   "field": "text",
+   "kind": "T",
+   "t": "Convoquez un vote par procuration à minuit et pompez des dividendes surrénaliens à travers la membrane du conseil d’administration.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Convoquez un vote par procuration à minuit et pompez des dividendes surrénaliens à travers la membrane du conseil d’administration."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e78b70bbec306b51": {
+   "s": "Run the flesh dividends through a shell subsidiary before the quarterly audit.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.create",
+   "field": "text",
+   "kind": "T",
+   "t": "Faites transiter les dividendes de chair par une filiale écran avant l’audit trimestriel.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Faites transiter les dividendes de chair par une filiale écran avant l’audit trimestriel."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b9267644b8129874": {
+   "s": "Seclude the promoted director with the stakeholder handlers to graft a silent controlling stake into their mind.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.create",
+   "field": "text",
+   "kind": "T",
+   "t": "Isolez le directeur promu avec les manipulateurs des parties prenantes pour greffer dans son esprit une participation de contrôle silencieuse.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Isolez le directeur promu avec les manipulateurs des parties prenantes pour greffer dans son esprit une participation de contrôle silencieuse."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "« le directeur promu » assumes a male director. The English \"their mind\" is neutral, and the string has no placeholder to select on. It is kept as the generic masculine. Confirm whether the promoted follower can be female in this event."
+  },
+  "282730b1daee7141": {
+   "s": "{cult} proxy vote splits the table, bleeding into {effect}.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "effect"
+   ],
+   "kind": "T",
+   "t": "Le vote par procuration {cult:de} divise la table et tourne à l’hémorragie : {effect}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Le vote par procuration {cult:de} divise la table et tourne à l’hémorragie : {effect}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "97d414f069cd5466": {
+   "s": "{cult} proxy vote carries, rallying {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "kind": "T",
+   "t": "Le vote par procuration {cult:de} l’emporte et rallie pendant {turns, plural, one{# tour} other{# tours}} : {effect}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Le vote par procuration {cult:de} l’emporte et rallie pendant {turns, plural, one{# tour} other{# tours}} : {effect}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d940770f558b5a10": {
+   "s": "The quarterly audit catches the shell subsidiary: {cult} loses {money}.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.choice2",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "money"
+   ],
+   "kind": "T",
+   "t": "L’audit trimestriel démasque la filiale écran : {cult:def} perd {money}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "L’audit trimestriel démasque la filiale écran : {cult:def} perd {money}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "aa45809e6813b100": {
+   "s": "{cult} flesh dividends clear the shell subsidiary: {money}.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.choice2",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "money"
+   ],
+   "kind": "T",
+   "t": "Les dividendes de chair {cult:de} transitent par la filiale écran : {money}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Les dividendes de chair {cult:de} transitent par la filiale écran : {money}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "75e2eeb01ad73425": {
+   "s": "{ai:The} buckles under the silent stake, inheriting the weak-willed flaw.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} ploie sous la participation silencieuse et hérite du défaut de faiblesse de volonté.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} ploie sous la participation silencieuse et hérite du défaut de faiblesse de volonté."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b630a37b9b3b21b0": {
+   "s": "{cult} silent stake takes no hold and yields no new insight.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.choice3",
+   "field": "logsg",
+   "vars": [
+    "cult"
+   ],
+   "kind": "T",
+   "t": "La participation silencieuse {cult:de} ne prend pas et n’apporte aucune révélation nouvelle.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "La participation silencieuse {cult:de} ne prend pas et n’apporte aucune révélation nouvelle."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "816e4b89911eacae": {
+   "s": "{ai:The} holds the {trait} trait as a silent stake in the hidden board.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} détient le trait {trait} comme participation silencieuse au conseil occulte.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} détient le trait {trait} comme participation silencieuse au conseil occulte."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "cc3b65896c6f5d2e": {
+   "s": "{cult} pumps the ticker too hard and the pulse crashes, leaving {effect}.",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "where": "VeinTicker.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "effect"
+   ],
+   "kind": "T",
+   "t": "{cult:Def} pompe trop fort le téléscripteur et le pouls s’effondre, laissant : {effect}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Def} pompe trop fort le téléscripteur et le pouls s’effondre, laissant : {effect}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "236eadbf6a4dacd7": {
+   "s": "{cult} rides the pumped pulse for {n, plural, one{+# corporate resource} other{+# corporate resources}}.",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "where": "VeinTicker.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "n"
+   ],
+   "kind": "T",
+   "t": "{cult:Def} chevauche le pouls dopé pour {n, plural, one{+# ressource d’entreprise} other{+# ressources d’entreprise}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Def} chevauche le pouls dopé pour {n, plural, one{+# ressource d’entreprise} other{+# ressources d’entreprise}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "ef2a497fc35eea81": {
+   "s": "{cult} shorts the wrong veins and bleeds {money}.",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "where": "VeinTicker.choice2",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "money"
+   ],
+   "kind": "T",
+   "t": "{cult:Def} vend à découvert les mauvaises veines et se vide de {money}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Def} vend à découvert les mauvaises veines et se vide de {money}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "fcd3625768ee0ebe": {
+   "s": "{cult} shorts the rival veins and pockets {money}.",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "where": "VeinTicker.choice2",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "money"
+   ],
+   "kind": "T",
+   "t": "{cult:Def} vend à découvert les veines rivales et empoche {money}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Def} vend à découvert les veines rivales et empoche {money}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "4dfe9e6f8dc2aa21": {
+   "s": "{ai:The} buckles inside the sealed ticker node, inheriting the weak-willed flaw.",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "where": "VeinTicker.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} ploie dans le nœud scellé du téléscripteur et hérite du défaut de faiblesse de volonté.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} ploie dans le nœud scellé du téléscripteur et hérite du défaut de faiblesse de volonté."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6438857f5f388c3c": {
+   "s": "{cult} seals the ticker node, but no new insight flows.",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "where": "VeinTicker.choice3",
+   "field": "logsg",
+   "vars": [
+    "cult"
+   ],
+   "kind": "T",
+   "t": "{cult:Def} scelle le nœud du téléscripteur, mais aucune révélation nouvelle ne s’écoule.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Def} scelle le nœud du téléscripteur, mais aucune révélation nouvelle ne s’écoule."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "abe142a2d982a722": {
+   "s": "{ai:The} reads the {trait} trait off the sealed ticker, sworn to vetted trades.",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "where": "VeinTicker.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} lit le trait {trait} sur le téléscripteur scellé, {ai, select, f{vouée} other{voué}} aux opérations agréées.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} lit le trait {trait} sur le téléscripteur scellé, {ai, select, f{vouée} other{voué}} aux opérations agréées."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 181,
-  "input": 1941368,
-  "output": 603872
+  "calls": 183,
+  "input": 1959016,
+  "output": 608246
  }
 }

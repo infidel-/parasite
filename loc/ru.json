@@ -78243,11 +78243,443 @@
     }
    ],
    "doubt": "The string where Group.numToWordDistance is inserted is not shown. « средняя дистанция » is correct as a standalone value. If the code inserts it into a sentence such as \"is {dist}\" or \"at {dist}\", the nominative may not fit there and an adverbial form like « на средней дистанции » could be needed."
+  },
+  "77fa8a167fb39c41": {
+   "s": "High amount of efficient emitters that have a wider range. Paralysis lasts longer",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "kind": "T",
+   "t": "Много эффективных излучателей с большей дальностью. Паралич длится дольше",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Много эффективных излучателей с большей дальностью. Паралич длится дольше"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "571071f99bae4c5e": {
+   "s": "Call a midnight proxy vote, pumping adrenal dividends through the boardroom membrane.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.create",
+   "field": "text",
+   "kind": "T",
+   "t": "Объяви полуночное голосование по доверенностям и прокачай надпочечниковые дивиденды сквозь мембрану зала совета.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Созови полуночное голосование по доверенностям и прокачай надпочечниковые дивиденды сквозь мембрану зала совета."
+    },
+    {
+     "pass": 2,
+     "t": "Объяви полуночное голосование по доверенностям и прокачай надпочечниковые дивиденды сквозь мембрану зала совета."
+    }
+   ],
+   "doubt": "In Russian you convene a meeting, not a vote, so « созвать голосование » is the wrong verb. Changed to « Объяви голосование », which keeps the meaning."
+  },
+  "e78b70bbec306b51": {
+   "s": "Run the flesh dividends through a shell subsidiary before the quarterly audit.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.create",
+   "field": "text",
+   "kind": "T",
+   "t": "Проведи дивиденды плоти через подставную дочернюю компанию до квартального аудита.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Проведи дивиденды плоти через подставную дочернюю компанию до квартального аудита."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b9267644b8129874": {
+   "s": "Seclude the promoted director with the stakeholder handlers to graft a silent controlling stake into their mind.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.create",
+   "field": "text",
+   "kind": "T",
+   "t": "Уедини директора, получившего повышение, с кураторами акционеров: пусть вживят в его разум безмолвный контрольный пакет.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Уедини директора, получившего повышение, с кураторами акционеров: пусть вживят в его разум безмолвный контрольный пакет."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"their mind\" is rendered as « его разум », which agrees with the masculine « директор ». I treated « директор » as a generic job noun."
+  },
+  "282730b1daee7141": {
+   "s": "{cult} proxy vote splits the table, bleeding into {effect}.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "effect"
+   ],
+   "kind": "T",
+   "t": "Голосование {cult:gen} по доверенностям раскалывает совет и кровоточит: {effect}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Голосование {cult:gen} по доверенностям раскалывает совет и кровоточит: {effect}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "97d414f069cd5466": {
+   "s": "{cult} proxy vote carries, rallying {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "kind": "T",
+   "t": "Голосование {cult:gen} по доверенностям проходит и сплачивает: {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Голосование {cult:gen} по доверенностям проходит и сплачивает: {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d940770f558b5a10": {
+   "s": "The quarterly audit catches the shell subsidiary: {cult} loses {money}.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.choice2",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "money"
+   ],
+   "kind": "T",
+   "t": "Квартальный аудит вскрывает подставную дочернюю компанию: {cult:nom} теряет {money}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Квартальный аудит вскрывает подставную дочернюю компанию: {cult:nom} теряет {money}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "aa45809e6813b100": {
+   "s": "{cult} flesh dividends clear the shell subsidiary: {money}.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.choice2",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "money"
+   ],
+   "kind": "T",
+   "t": "Дивиденды плоти {cult:gen} проходят через подставную дочернюю компанию: {money}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Дивиденды плоти {cult:gen} проходят через подставную дочернюю компанию: {money}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "75e2eeb01ad73425": {
+   "s": "{ai:The} buckles under the silent stake, inheriting the weak-willed flaw.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} ломается под безмолвным пакетом и обретает изъян: слабоволие.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} ломается под безмолвным пакетом и обретает изъян: слабоволие."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b630a37b9b3b21b0": {
+   "s": "{cult} silent stake takes no hold and yields no new insight.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.choice3",
+   "field": "logsg",
+   "vars": [
+    "cult"
+   ],
+   "kind": "T",
+   "t": "Безмолвный пакет {cult:gen} не приживается и не дает нового прозрения.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Безмолвный пакет {cult:gen} не приживается и не дает нового прозрения."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "816e4b89911eacae": {
+   "s": "{ai:The} holds the {trait} trait as a silent stake in the hidden board.",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "where": "StakeholderFlesh.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} хранит черту «{trait}» как безмолвный пакет в тайном совете.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} хранит черту «{trait}» как безмолвный пакет в тайном совете."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "cc3b65896c6f5d2e": {
+   "s": "{cult} pumps the ticker too hard and the pulse crashes, leaving {effect}.",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "where": "VeinTicker.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "effect"
+   ],
+   "kind": "T",
+   "t": "{cult:Nom} слишком сильно разгоняет тикер, и пульс обваливается. Последствия: {effect}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Nom} слишком сильно разгоняет тикер, и пульс обваливается. Последствия: {effect}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "236eadbf6a4dacd7": {
+   "s": "{cult} rides the pumped pulse for {n, plural, one{+# corporate resource} other{+# corporate resources}}.",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "where": "VeinTicker.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "n"
+   ],
+   "kind": "T",
+   "t": "{cult:Nom} оседлывает разогнанный пульс: {n, plural, one{+# ресурс бизнеса} few{+# ресурса бизнеса} many{+# ресурсов бизнеса} other{+# ресурса бизнеса}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Nom} оседлывает разогнанный пульс: {n, plural, one{+# ресурс бизнеса} few{+# ресурса бизнеса} many{+# ресурсов бизнеса} other{+# ресурса бизнеса}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "ef2a497fc35eea81": {
+   "s": "{cult} shorts the wrong veins and bleeds {money}.",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "where": "VeinTicker.choice2",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "money"
+   ],
+   "kind": "T",
+   "t": "{cult:Nom} играет на понижение не тех вен и истекает кровью: {money}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Nom} играет на понижение не тех вен и истекает кровью: {money}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "fcd3625768ee0ebe": {
+   "s": "{cult} shorts the rival veins and pockets {money}.",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "where": "VeinTicker.choice2",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "money"
+   ],
+   "kind": "T",
+   "t": "{cult:Nom} играет на понижение вен конкурентов и прикарманивает {money}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Nom} играет на понижение вен конкурентов и прикарманивает {money}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "4dfe9e6f8dc2aa21": {
+   "s": "{ai:The} buckles inside the sealed ticker node, inheriting the weak-willed flaw.",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "where": "VeinTicker.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} ломается внутри запечатанного узла тикера и обретает изъян: слабоволие.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} ломается внутри запечатанного узла тикера и обретает изъян: слабоволие."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6438857f5f388c3c": {
+   "s": "{cult} seals the ticker node, but no new insight flows.",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "where": "VeinTicker.choice3",
+   "field": "logsg",
+   "vars": [
+    "cult"
+   ],
+   "kind": "T",
+   "t": "{cult:Nom} запечатывает узел тикера, но новое прозрение не приходит.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Nom} запечатывает узел тикера, но новое прозрение не приходит."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "abe142a2d982a722": {
+   "s": "{ai:The} reads the {trait} trait off the sealed ticker, sworn to vetted trades.",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "where": "VeinTicker.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} считывает с запечатанного тикера черту «{trait}» и клянется заключать лишь проверенные сделки.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} считывает с запечатанного тикера черту «{trait}» и клянется заключать лишь проверенные сделки."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 138,
-  "input": 1658645,
-  "output": 626528
+  "calls": 140,
+  "input": 1677779,
+  "output": 631496
  }
 }

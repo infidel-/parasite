@@ -9,7 +9,7 @@
 - ui: pedia quotes action names as the buttons show them (French, German)
 
 ### Fixes
-- cult: Carnis Board outcomes name its own choices
+- cult: Carnis Board, Vein Ticker and Stakeholder Flesh have their own outcome text
 - game: men no longer work as waitresses, maids, courtesans or club matriarchs
 - ui: English typos and grammar
 - ui: translated lines about a female host agree with "your host"

@@ -434,7 +434,7 @@ class EvolutionConst
           T('No modifications'),
           T('Low amount of emitter organs with limited range and repeatability'),
           T('Medium amount of emitters with increased range and shorter time between emissions'),
-          T('High amount of efficient emitters that have a wider range. Spores have faster effect'),
+          T('High amount of efficient emitters that have a wider range. Paralysis lasts longer'),
         ],
         levelParams: [
           {

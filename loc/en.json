@@ -4306,7 +4306,7 @@
    "where": "EvolutionConst.improvements"
   },
   {
-   "s": "High amount of efficient emitters that have a wider range. Spores have faster effect",
+   "s": "High amount of efficient emitters that have a wider range. Paralysis lasts longer",
    "kind": "T",
    "loc": [
     "src/const/EvolutionConst.hx"
@@ -16772,8 +16772,7 @@
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/BackchannelLitany.hx",
-    "src/cult/events/upgrade/FleshPortfolio.hx",
-    "src/cult/events/upgrade/VeinTicker.hx"
+    "src/cult/events/upgrade/FleshPortfolio.hx"
    ],
    "vars": [
     "cult",
@@ -16786,8 +16785,7 @@
    "s": "{cult} backchannel invoices clear {money}.",
    "kind": "T",
    "loc": [
-    "src/cult/events/upgrade/BackchannelLitany.hx",
-    "src/cult/events/upgrade/VeinTicker.hx"
+    "src/cult/events/upgrade/BackchannelLitany.hx"
    ],
    "vars": [
     "cult",
@@ -16800,9 +16798,7 @@
    "s": "{ai:The} buckles under the sealed refrain, inheriting the weak-willed flaw.",
    "kind": "T",
    "loc": [
-    "src/cult/events/upgrade/BackchannelLitany.hx",
-    "src/cult/events/upgrade/StakeholderFlesh.hx",
-    "src/cult/events/upgrade/VeinTicker.hx"
+    "src/cult/events/upgrade/BackchannelLitany.hx"
    ],
    "vars": [
     "ai"
@@ -16958,8 +16954,7 @@
    "s": "{cult} stirs fury into {effect} for {turns, plural, one{# turn} other{# turns}}.",
    "kind": "T",
    "loc": [
-    "src/cult/events/upgrade/BastionMidnight.hx",
-    "src/cult/events/upgrade/StakeholderFlesh.hx"
+    "src/cult/events/upgrade/BastionMidnight.hx"
    ],
    "vars": [
     "cult",
@@ -20308,7 +20303,7 @@
    "field": "button"
   },
   {
-   "s": "Stage a midnight proxy rally, pumping adrenal hymnals through the corporate loudspeakers.",
+   "s": "Call a midnight proxy vote, pumping adrenal dividends through the boardroom membrane.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/StakeholderFlesh.hx"
@@ -20328,7 +20323,7 @@
    "field": "button"
   },
   {
-   "s": "Re-route flesh vans under police scanners to restock forward depots before the dawn curfew bites.",
+   "s": "Run the flesh dividends through a shell subsidiary before the quarterly audit.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/StakeholderFlesh.hx"
@@ -20348,7 +20343,7 @@
    "field": "button"
   },
   {
-   "s": "Seclude the promoted director with stakeholder handlers to stitch blackout routes and clandestine contact trees.",
+   "s": "Seclude the promoted director with the stakeholder handlers to graft a silent controlling stake into their mind.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/StakeholderFlesh.hx"
@@ -20358,7 +20353,7 @@
    "field": "text"
   },
   {
-   "s": "{cult} overextensions bleed into {effect}.",
+   "s": "{cult} proxy vote splits the table, bleeding into {effect}.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/StakeholderFlesh.hx"
@@ -20371,7 +20366,21 @@
    "field": "logsg"
   },
   {
-   "s": "{cult} bandits ambush, clipping {money}.",
+   "s": "{cult} proxy vote carries, rallying {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "kind": "T",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "where": "StakeholderFlesh.choice1",
+   "field": "logsg"
+  },
+  {
+   "s": "The quarterly audit catches the shell subsidiary: {cult} loses {money}.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/StakeholderFlesh.hx"
@@ -20384,7 +20393,7 @@
    "field": "logsg"
   },
   {
-   "s": "{cult} channels {money} into reserves.",
+   "s": "{cult} flesh dividends clear the shell subsidiary: {money}.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/StakeholderFlesh.hx"
@@ -20397,7 +20406,19 @@
    "field": "logsg"
   },
   {
-   "s": "{cult} stake dark flares without gifting new insight.",
+   "s": "{ai:The} buckles under the silent stake, inheriting the weak-willed flaw.",
+   "kind": "T",
+   "loc": [
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
+   ],
+   "vars": [
+    "ai"
+   ],
+   "where": "StakeholderFlesh.choice3",
+   "field": "log"
+  },
+  {
+   "s": "{cult} silent stake takes no hold and yields no new insight.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/StakeholderFlesh.hx"
@@ -20409,11 +20430,10 @@
    "field": "logsg"
   },
   {
-   "s": "{ai:The} holds the {trait} trait close, sworn to the hidden proxy.",
+   "s": "{ai:The} holds the {trait} trait as a silent stake in the hidden board.",
    "kind": "T",
    "loc": [
-    "src/cult/events/upgrade/StakeholderFlesh.hx",
-    "src/cult/events/upgrade/VeinTicker.hx"
+    "src/cult/events/upgrade/StakeholderFlesh.hx"
    ],
    "vars": [
     "ai",
@@ -21036,7 +21056,7 @@
    "field": "text"
   },
   {
-   "s": "{cult} audit ghosts ambush, leaving {effect}.",
+   "s": "{cult} pumps the ticker too hard and the pulse crashes, leaving {effect}.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/VeinTicker.hx"
@@ -21049,7 +21069,7 @@
    "field": "logsg"
   },
   {
-   "s": "{cult} channels {n, plural, one{+# corporate resource} other{+# corporate resources}} into reserves.",
+   "s": "{cult} rides the pumped pulse for {n, plural, one{+# corporate resource} other{+# corporate resources}}.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/VeinTicker.hx"
@@ -21062,7 +21082,45 @@
    "field": "logsg"
   },
   {
-   "s": "{cult} proxy seal flares without gifting new insight.",
+   "s": "{cult} shorts the wrong veins and bleeds {money}.",
+   "kind": "T",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "vars": [
+    "cult",
+    "money"
+   ],
+   "where": "VeinTicker.choice2",
+   "field": "logsg"
+  },
+  {
+   "s": "{cult} shorts the rival veins and pockets {money}.",
+   "kind": "T",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "vars": [
+    "cult",
+    "money"
+   ],
+   "where": "VeinTicker.choice2",
+   "field": "logsg"
+  },
+  {
+   "s": "{ai:The} buckles inside the sealed ticker node, inheriting the weak-willed flaw.",
+   "kind": "T",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "vars": [
+    "ai"
+   ],
+   "where": "VeinTicker.choice3",
+   "field": "log"
+  },
+  {
+   "s": "{cult} seals the ticker node, but no new insight flows.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/VeinTicker.hx"
@@ -21072,6 +21130,19 @@
    ],
    "where": "VeinTicker.choice3",
    "field": "logsg"
+  },
+  {
+   "s": "{ai:The} reads the {trait} trait off the sealed ticker, sworn to vetted trades.",
+   "kind": "T",
+   "loc": [
+    "src/cult/events/upgrade/VeinTicker.hx"
+   ],
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "where": "VeinTicker.choice3",
+   "field": "log"
   },
   {
    "s": "Vena Arcanum Wake",
