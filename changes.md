@@ -9,6 +9,9 @@
 - ui: pedia quotes action names as the buttons show them (French, German)
 
 ### Fixes
+- cult: Carnis Board outcomes name its own choices
+- game: men no longer work as waitresses or maids
+- ui: English typos
 - ui: translated logs about named people and rival cults agree in gender
 
 ## 1.2

@@ -503,7 +503,7 @@ class Goals
     GOAL_ENTER_SEWERS => {
       id: GOAL_ENTER_SEWERS,
       name: T('Enter the sewers'),
-      note: T('Find a sewers hatch and enter the sewers.'),
+      note: T('Find a sewer hatch and enter the sewers.'),
       onComplete: function (game, player) {
         if (game.scenarioStringID == 'alien')
           game.goals.receive(GOAL_TRAVEL_EVENT);
@@ -519,7 +519,7 @@ class Goals
     GOAL_TRAVEL_EVENT => {
       id: GOAL_TRAVEL_EVENT,
       name: T('Travel to the location you remember'),
-      note: T('Find the location you remember on region map and travel there.'),
+      note: T('Find the location you remember on the region map and travel there.'),
       messageComplete: T('I found the location. There should be some clues here.'),
       onComplete: function (game, player) {
         game.goals.receive(GOAL_LEARN_CLUE);

@@ -36,7 +36,7 @@ class CarnisBoard
       };
     }
 
-// handles the case draw choice outcome
+// handles the pulp agenda choice outcome
   public static function choice1(game: Game, cult: Cult, targetID: Int): Void
     {
       // 5% setback check
@@ -44,7 +44,7 @@ class CarnisBoard
         {
           var penalty = rollResourcePayout();
           cult.resources.dec('corporate', penalty);
-          cult.logsg(T('{cult} case draw leaks {n, plural, one{-# corporate resource} other{-# corporate resources}}.', {
+          cult.logsg(T('{cult} pulp agenda leaks {n, plural, one{-# corporate resource} other{-# corporate resources}}.', {
             cult: cult,
             n: penalty,
           }));
@@ -52,13 +52,13 @@ class CarnisBoard
         }
       var amount = rollResourcePayout();
       cult.resources.inc('corporate', amount);
-      cult.logsg(T('{cult} case draw locks {n, plural, one{+# corporate resource} other{+# corporate resources}}.', {
+      cult.logsg(T('{cult} pulp agenda spawns {n, plural, one{+# corporate resource} other{+# corporate resources}}.', {
         cult: cult,
         n: amount,
       }));
     }
 
-// handles the echo seal choice outcome
+// handles the vein quorum choice outcome
   public static function choice2(game: Game, cult: Cult, targetID: Int): Void
     {
       // 5% setback check
@@ -67,7 +67,7 @@ class CarnisBoard
           var failTurns = d100() < 5 ? 10 : 5;
           var drain = new DecreasePower(game, failTurns, 'corporate');
           cult.effects.add(drain);
-          cult.logsg(T('{cult} echo seal overreaches into {effect}.', {
+          cult.logsg(T('{cult} vein quorum rejects the sutures, spreading {effect}.', {
             cult: cult,
             effect: Const.col('cult-effect', drain.customName()),
           }));
@@ -76,14 +76,14 @@ class CarnisBoard
       var turns = d100() < 5 ? 10 : 5;
       var effect = new IncreasePower(game, turns, 'corporate');
       cult.effects.add(effect);
-      cult.log(T('{cult} memorandum veil channels {effect} for {turns, plural, one{# turn} other{# turns}}.', {
+      cult.log(T('{cult} vein quorum votes in {effect} for {turns, plural, one{# turn} other{# turns}}.', {
         cult: cult,
         effect: Const.col('cult-effect', effect.customName()),
         turns: turns,
       }));
     }
 
-// handles the script lash choice outcome
+// handles the seal minutes choice outcome
   public static function choice3(game: Game, cult: Cult, targetID: Int): Void
     {
       // 5% setback check
@@ -92,18 +92,18 @@ class CarnisBoard
           var aiNeg = cult.getMemberByID(targetID);
           if (aiNeg != null &&
               aiNeg.addTrait(TRAIT_WEAK_WILLED))
-            aiNeg.log(T('{ai:The} flinches from the lashes and gains the weak-willed flaw.', { ai: aiNeg }));
+            aiNeg.log(T('{ai:The} flinches from the carving and gains the weak-willed flaw.', { ai: aiNeg }));
           return;
         }
       var granted = addTrait(cult, targetID, 'mind', true);
       if (granted == null)
         {
-          cult.logsg(T('{cult} script lash fades without etching new recall.', { cult: cult }));
+          cult.logsg(T('{cult} sealed minutes close without carving new recall.', { cult: cult }));
           return;
         }
       var ai = cult.getMemberByID(targetID);
       if (ai != null)
-        ai.log(T('{ai:The} feels {trait} sear along the clandestine charter.', {
+        ai.log(T('{ai:The} feels {trait} sear into the hidden board-node.', {
           ai: ai,
           trait: granted.name,
         }));

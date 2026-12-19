@@ -18,7 +18,7 @@ class UterusSusurroDrill
       return {
         type: TYPE_OCCASIO,
         title: T('Uterus Susurro Drill'),
-        text: T('Rain-battered med hangar sits sealed behind blackout screens as the newly sworn squad leader sinks into an Uterus Susurro pod. Chaplain-engineers whisper fetal psalms through scrub masks while biotech interns braid fiber umbilicals along his spine. Only trusted handlers monitor the bio telemetry.'),
+        text: T('Rain-battered med hangar sits sealed behind blackout screens as the newly sworn squad leader sinks into a Uterus Susurro pod. Chaplain-engineers whisper fetal psalms through scrub masks while biotech interns braid fiber umbilicals along his spine. Only trusted handlers monitor the bio telemetry.'),
         choices: [
           {
             button: T('Umbil Feed'),

@@ -49,7 +49,7 @@ class InductionHangar
         {
           var loss = rollMoneyPayout();
           cult.resources.dec('money', loss);
-          cult.logsg(T('{cult} a bribed inspector skims {money}.', {
+          cult.logsg(T('{cult} loses {money} to a bribed inspector.', {
             cult: cult,
             money: Const.col('cult-power', '-' + loss) + Icon.money,
           }));

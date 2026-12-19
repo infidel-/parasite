@@ -6405,27 +6405,6 @@
     }
    ]
   },
-  "8cdd891e71b91417": {
-   "s": "Body feature. Direct synthesis of antibodies through specialized biofactories increases the responce speed of adaptive immune system adding to overall host health.",
-   "loc": [
-    "src/const/EvolutionConst.hx"
-   ],
-   "where": "EvolutionConst.improvements",
-   "field": "note",
-   "kind": "T",
-   "t": "身体特征。通过特化的生物工厂直接合成抗体，加快适应性免疫系统的反应速度，从而提高宿主的整体生命值。",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "身体特征。通过特化的生物工厂直接合成抗体，加快适应性免疫系统的反应速度，从而提高宿主的整体生命值。"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "388007094fb7615b": {
    "s": "+{health} health to host",
    "loc": [
@@ -7432,27 +7411,6 @@
     }
    ]
   },
-  "1ce6b77945609748": {
-   "s": "Functional miscrovascular networks throughout the muscle tissue enhance host body strength",
-   "loc": [
-    "src/const/EvolutionConst.hx"
-   ],
-   "where": "EvolutionConst.improvements",
-   "field": "note",
-   "kind": "T",
-   "t": "遍布肌肉组织的功能性微血管网络增强了宿主的身体力量",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "遍布肌肉组织的功能性微血管网络增强了宿主的身体力量"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "379fca598449854c": {
    "s": "Normal host strength",
    "loc": [
@@ -8073,26 +8031,6 @@
     {
      "pass": 1,
      "t": "毒针"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "69b49b2229c3bfdd": {
-   "s": "No modications",
-   "loc": [
-    "src/const/EvolutionConst.hx"
-   ],
-   "where": "EvolutionConst.improvements",
-   "kind": "T",
-   "t": "无改造",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "无改造"
     },
     {
      "pass": 2,
@@ -8949,26 +8887,6 @@
     {
      "pass": 1,
      "t": "控制强化改良"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "5a1452d7357c6e78": {
-   "s": "Efficient control reinfocement",
-   "loc": [
-    "src/const/EvolutionConst.hx"
-   ],
-   "where": "EvolutionConst.improvements",
-   "kind": "T",
-   "t": "高效控制强化",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "高效控制强化"
     },
     {
      "pass": 2,
@@ -12127,27 +12045,6 @@
     {
      "pass": 1,
      "t": "你的秘密将被揭开，你的生活将土崩瓦解。"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "41d8c96b1aa28a19": {
-   "s": "Find the location you remember on region map and travel there.",
-   "loc": [
-    "src/const/Goals.hx"
-   ],
-   "where": "Goals.map",
-   "field": "note",
-   "kind": "T",
-   "t": "在地区地图上找到记忆中的地点，然后前往。",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "在地区地图上找到记忆中的地点，然后前往。"
     },
     {
      "pass": 2,
@@ -15378,27 +15275,6 @@
     }
    ]
   },
-  "52d06ef589b296f9": {
-   "s": "Find a sewers hatch and enter the sewers.",
-   "loc": [
-    "src/const/Goals.hx"
-   ],
-   "where": "Goals.map",
-   "field": "note",
-   "kind": "T",
-   "t": "找到下水道检修口，进入下水道。",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "找到下水道检修口，进入下水道。"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "db1995c2a9607367": {
    "s": "I am now free to do as I see fit.",
    "loc": [
@@ -15728,28 +15604,6 @@
      "t": null
     }
    ]
-  },
-  "e863d27d6734d0b3": {
-   "s": "Knowledge. Direct control of the host's adrenal glands alows regulating the amount of produced dopamine which in turn removes the need to reinforce control of the host.",
-   "loc": [
-    "src/const/EvolutionConst.hx"
-   ],
-   "where": "EvolutionConst.improvements",
-   "field": "note",
-   "kind": "T",
-   "t": "知识。直接控制宿主的肾上腺，可以调节多巴胺的分泌量，从而无需再加强对宿主的控制。",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "知识。直接控制宿主的肾上腺，可以调节多巴胺的分泌量，从而无需再加强对宿主的控制。"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "The English has the typo \"alows\", and it links the adrenal glands to dopamine, which is biologically loose. The translation follows the source faithfully. Left as is."
   },
   "f36a2476e239ae98": {
    "s": "No regulation",
@@ -30226,28 +30080,6 @@
     }
    ]
   },
-  "54d09e239866a7c7": {
-   "s": "<p>Having high affinity with the host opens up the conversation action. The main purpose of the conversation is to gain host consent. Maximum consent is marked with a green &#127282; icon in the HUD near the host name and makes significant changes to the gameplay. Firstly, the agreeable host uses way less energy to do some actions (and movement in region mode). Secondly, passive energy loss in area mode is reduced to zero, which essentially means that movement becomes free. Thirdly, the host control grows by itself every turn for agreeable hosts. Fourthly, an agreeable host restores energy in a habitat with free biomineral energy, just like an assimilated one. Lastly, and most importantly, the host consent gives the parasite an ability to converse with humans using the mouth of the host. The second purpose of the consent is to open up secondary actions. Those include questioning for gathering clues, requesting items, consulting for learning skills, area alert de-escalation for police officers and subversion for the group members to raise the team distance (if you're bold enough to talk to them). Note that group members always have knowledge about some timeline event. Moreover, police officers will always have clues about the event if this area is an event location.</p>\n\n<p>The conversation uses four skills: psychology, and three skills from the manipulation group: coaxing, coercion and deception. Each of the manipulative actions requires a successful roll to be used properly. Psychology is used to roll for Analyze action. This action will report a textual description of the interlocutor state giving hints on how to progress. Each NPC has a basic need and a character aspect. The need changes which actions are treated as positive or negative for gaining consent. The aspect makes further changes into the basic conversation routine.</p>\n\n<p>Every conversation turn the list of actions is re-rolled. Each of the actions bound to the coaxing and deception skills usually increase or lower consent depending on the interlocutor need. For coaxing these are Assure, Discuss and Encourage actions. For deception skill the list is Distort, Flatter and Lie. There are four more actions in the coercion skill: Threaten, Scare and Shock. These do mostly the same thing if successful, they shake the interlocutor out of balance and act as a multiplier for the next manipulative action, whether the result was positive or negative. The remaining coercion action, Provoke, acts to reduce the conversation fatigue.</p>\n\n<p>Some of the actions (especially the coercive ones) risk making the interlocutor emotional. In this case, some manipulative actions can be used to calm them down. If that does not happen, the emotion will become stronger and eventually result in a negative conversation outcome. Emotions behavior almost always depends on character aspects.</p>\n\n<p>You cannot move or save during the conversation and it will be interrupted if something happens nearby putting it on a timeout. Reaching maximum fatigue will do the same thing. Note that during the conversation the AI is alerted using the same rules as before. However, positive and negative manipulative actions will respectively lower or raise the alertness of the interlocutor allowing them not to become alerted in case of successful conversation. The most important bit of knowledge is saved for last: during the conversation the parasite energy is always used instead of the host energy. That means that you can die during the conversation in the worst-case scenario. Have fun!</p>",
-   "loc": [
-    "src/const/PediaConst.hx"
-   ],
-   "where": "PediaConst.builtinContents",
-   "field": "text",
-   "kind": "T",
-   "t": "<p>与宿主的亲和度足够高时，会解锁对话行动。对话的主要目的是获得宿主的认同。认同达到最大值时，界面上宿主名字旁会显示绿色的&#127282;图标，游戏玩法也会随之发生重大变化。首先，已认同的宿主执行某些行动（以及在地区模式中移动）所消耗的能量大大减少。其次，区域模式中的被动能量流失降为零，这实际上意味着移动不再消耗能量。第三，已认同的宿主的控制力每回合会自行增长。第四，已认同的宿主在有空闲生物矿物能量的栖息地中会恢复能量，与已同化的宿主一样。最后也是最重要的一点，宿主的认同让寄生体能够借宿主之口与人类交谈。认同的第二个用途是解锁次要行动，包括：盘问以收集线索、索要物品、请教以学习技能、让警察降低区域警戒，以及策反组织成员以拉大小队距离（如果你胆子够大，敢和他们交谈的话）。注意，组织成员总是知道事件时间线中的某个事件。此外，如果当前区域是某个事件的发生地点，警察总会掌握有关该事件的线索。</p>\n\n<p>对话会用到四项技能：心理学，以及操纵类的三项技能：哄劝、胁迫和欺骗。每个操纵行动都需要掷骰成功才能生效。心理学用于“分析”行动的掷骰。该行动会以文字描述对话者的状态，提示你该如何推进。每个NPC都有一项基本需求和一个性格侧面。需求决定了哪些行动对获得认同有利或不利。性格侧面则会进一步改变基本的对话流程。</p>\n\n<p>对话每回合都会重新随机生成行动列表。哄劝和欺骗技能下的行动通常会根据对话者的需求提升或降低认同。哄劝对应“安抚”“讨论”和“鼓励”，欺骗对应“歪曲”“奉承”和“撒谎”。胁迫技能另有四个行动，其中“威胁”“恐吓”和“震慑”成功时的效果大致相同：让对话者失去平衡，并对下一个操纵行动产生倍增效果，无论其结果是正面还是负面。剩下的一个胁迫行动“挑衅”用于降低对话疲劳。</p>\n\n<p>某些行动（尤其是胁迫类行动）可能会让对话者情绪激动。此时可以用某些操纵行动让对方平静下来。如果做不到，情绪会愈发强烈，最终导致对话以失败告终。情绪的表现几乎总是取决于性格侧面。</p>\n\n<p>对话期间无法移动或存档；如果附近发生了什么事，对话会被打断并进入冷却。疲劳达到最大值也会如此。注意，对话期间AI仍按原有规则进入警觉状态。不过，正面和负面的操纵行动会分别降低或提高对话者的警觉度，因此对话顺利时对方可以不进入警觉状态。最重要的一点留到最后：对话期间消耗的始终是寄生体的能量，而不是宿主的能量。这意味着在最坏的情况下，你可能会在对话中死去。祝你玩得开心！</p>",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "<p>与宿主的亲和度足够高时，会解锁对话行动。对话的主要目的是获得宿主的认同。认同达到最大值时，界面上宿主名字旁会显示绿色的&#127282;图标，游戏玩法也会随之发生重大变化。首先，已认同的宿主执行某些行动（以及在地区模式中移动）所消耗的能量大大减少。其次，区域模式中的被动能量流失降为零，这实际上意味着移动不再消耗能量。第三，已认同的宿主的控制力每回合会自行增长。第四，已认同的宿主在有空闲生物矿物能量的栖息地中会恢复能量，与已同化的宿主一样。最后也是最重要的一点，宿主的认同让寄生体能够借宿主之口与人类交谈。认同的第二个用途是解锁次要行动，包括：盘问以收集线索、索要物品、请教以学习技能、让警察降低区域警戒，以及策反组织成员以拉大小队距离（如果你胆子够大，敢和他们交谈的话）。注意，组织成员总是知道事件时间线中的某个事件。此外，如果当前区域是某个事件的发生地点，警察总会掌握有关该事件的线索。</p>\n\n<p>对话会用到四项技能：心理学，以及操纵类的三项技能：哄劝、胁迫和欺骗。每个操纵行动都需要掷骰成功才能生效。心理学用于“分析”行动的掷骰。该行动会以文字描述对话者的状态，提示你该如何推进。每个NPC都有一项基本需求和一个性格侧面。需求决定了哪些行动对获得认同有利或不利。性格侧面则会进一步改变基本的对话流程。</p>\n\n<p>对话每回合都会重新随机生成行动列表。哄劝和欺骗技能下的行动通常会根据对话者的需求提升或降低认同。哄劝对应“安抚”“讨论”和“鼓励”，欺骗对应“歪曲”“奉承”和“撒谎”。胁迫技能另有四个行动，其中“威胁”“恐吓”和“震慑”成功时的效果大致相同：让对话者失去平衡，并对下一个操纵行动产生倍增效果，无论其结果是正面还是负面。剩下的一个胁迫行动“挑衅”用于降低对话疲劳。</p>\n\n<p>某些行动（尤其是胁迫类行动）可能会让对话者情绪激动。此时可以用某些操纵行动让对方平静下来。如果做不到，情绪会愈发强烈，最终导致对话以失败告终。情绪的表现几乎总是取决于性格侧面。</p>\n\n<p>对话期间无法移动或存档；如果附近发生了什么事，对话会被打断并进入冷却。疲劳达到最大值也会如此。注意，对话期间AI仍按原有规则进入警觉状态。不过，正面和负面的操纵行动会分别降低或提高对话者的警觉度，因此对话顺利时对方可以不进入警觉状态。最重要的一点留到最后：对话期间消耗的始终是寄生体的能量，而不是宿主的能量。这意味着在最坏的情况下，你可能会在对话中死去。祝你玩得开心！</p>"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "The English says \"four more actions in the coercion skill\" but lists only three, then names Provoke as the remaining one. I wrote “另有四个行动，其中……” so the count stays correct without inventing a fourth name."
-  },
   "87eb34c8b7091917": {
    "s": "Host: Expiry",
    "loc": [
@@ -30495,27 +30327,6 @@
     {
      "pass": 1,
      "t": "地区模式"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "d5e2a4049cf823a1": {
-   "s": "<p>After you first get into the sewers through the sewers hatch, the game switches into the region mode. Every area you can visit becomes a single tile on a grid. Time passes much faster in this mode, so your host can die quickly leaving you bare. The wilderness is harder still: an ordinary host spends twice as much energy travelling there as it does in the sewers under the city. In that case get out of the sewers with the \"Enter Area\" action and find another one. The movement is done the same way as in the area mode, with mouse and keyboard. Note that some areas have a colored ? symbol in the corner (or red ! in some cases). This shows the area alertness. High alertness increases police activity and the amount of armed civilians. If the alertness is close to maximum, you cannot enter this area until it subsides. Every turn the alertness lowers until the area is completely calm.</p>\n\n<p>Some areas might be marked with an orange torn note in a dark circle in the middle. This means that the area has clues to the event timeline that you can find. When you gather all the clues in the area, the note turns gray and gets a tick. If the area has a head and shoulders icon in the upper left corner, it means that there are one or more event NPCs there.</p>",
-   "loc": [
-    "src/const/PediaConst.hx"
-   ],
-   "where": "PediaConst.builtinContents",
-   "field": "text",
-   "kind": "T",
-   "t": "<p>你第一次通过下水道井盖进入下水道后，游戏会切换到地区模式。每个可前往的区域都会变成网格上的一格。此模式下时间流逝快得多，你的宿主可能很快死去，让你失去躯壳的庇护。荒野更加艰难：普通宿主在那里移动消耗的能量是在城市地下的下水道中的两倍。遇到这种情况，用“进入区域”行动离开下水道，另找一个宿主。移动方式与区域模式相同，使用鼠标和键盘。注意，有些区域的角落有一个彩色的?符号（有时是红色的!），表示该区域的警觉度。警觉度高时，警察活动会更频繁，持枪的平民也会更多。如果警觉度接近上限，在它回落之前你无法进入该区域。警觉度每回合都会下降，直到该区域完全平静下来。</p>\n\n<p>有些区域中央可能会有一个深色圆圈，里面是一张橙色的撕裂纸条，表示该区域有可找到的事件时间线线索。收集完该区域的所有线索后，纸条会变成灰色并打上勾。如果区域左上角有一个头肩图标，表示那里有一个或多个事件NPC。</p>",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "<p>你第一次通过下水道井盖进入下水道后，游戏会切换到地区模式。每个可前往的区域都会变成网格上的一格。此模式下时间流逝快得多，你的宿主可能很快死去，让你失去躯壳的庇护。荒野更加艰难：普通宿主在那里移动消耗的能量是在城市地下的下水道中的两倍。遇到这种情况，用“进入区域”行动离开下水道，另找一个宿主。移动方式与区域模式相同，使用鼠标和键盘。注意，有些区域的角落有一个彩色的?符号（有时是红色的!），表示该区域的警觉度。警觉度高时，警察活动会更频繁，持枪的平民也会更多。如果警觉度接近上限，在它回落之前你无法进入该区域。警觉度每回合都会下降，直到该区域完全平静下来。</p>\n\n<p>有些区域中央可能会有一个深色圆圈，里面是一张橙色的撕裂纸条，表示该区域有可找到的事件时间线线索。收集完该区域的所有线索后，纸条会变成灰色并打上勾。如果区域左上角有一个头肩图标，表示那里有一个或多个事件NPC。</p>"
     },
     {
      "pass": 2,
@@ -32381,28 +32192,6 @@
      "t": null
     }
    ]
-  },
-  "5d9f5cec03664a32": {
-   "s": "<p>The priority determines the level of the team of agents that the Group will task with the parasite problem. At the beginning of the game the player has some downtime until the team is spawned and each team wipe will also result in downtime. Once the team is activated, its members will start investigating the weird phenomena and occurences, and instead of raising the Group priority, the described player actions will count towards decreasing the distance between the team and the player. The longer the time the player spends in a given area, the more is the chance of one of the team members spawning around.</p>\n\n<p>Once the team member sees the player, the following message will be shown in a log: \"You feel someone is watching.\" This means that one of the NPCs currently visible on screen is a team member. At this point the best thing to do is to leave the area. If the team member is not alerted after seeing the player and despawns, this counts as evasion. Evading team members raises the distance to the team a little.</p>\n\n<p>The Group mark on top of the HUD information window follows the team. It is gray while there is no team, then green when the team is far away, yellow at medium distance, orange when it is close and red when it is very close. When the team is almost on you, the mark pulses and a TEAM IS VERY CLOSE! warning appears. During a fight with the team, or once a habitat watcher spots an ambush, the mark flashes rapidly. On hard difficulty the mark stays dim and tells nothing.</p>",
-   "loc": [
-    "src/const/PediaConst.hx"
-   ],
-   "where": "PediaConst.builtinContents",
-   "field": "text",
-   "kind": "T",
-   "t": "<p>优先级决定组织派来处理寄生体问题的特工小队的等级。游戏开始时，小队出现之前玩家有一段空窗期，每次全歼小队后也会有一段空窗期。小队激活后，其成员会开始调查各种怪异现象和事件，此时上述玩家行为不再提升组织优先级，而是缩短小队与玩家之间的距离。玩家在某个区域停留得越久，小队成员在附近出现的几率就越大。</p>\n\n<p>小队成员看到玩家时，日志中会显示这条消息：“你感觉有人在监视你。”这表示当前屏幕上可见的某个NPC是小队成员。此时最好离开该区域。如果小队成员看到玩家后没有进入警觉状态并消失，就算作成功躲避。躲避小队成员会使小队距离略微增加。</p>\n\n<p>界面信息窗口顶部的组织标记反映小队的动向。没有小队时为灰色，小队距离较远时为绿色，中等距离时为黄色，较近时为橙色，非常近时为红色。小队即将找上门时，标记会跳动，并出现“小队已非常接近！”的警告。与小队交战时，或栖息地守望者发现埋伏时，标记会快速闪烁。在困难难度下，标记始终暗淡，不提供任何信息。</p>",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "<p>优先级决定组织派来处理寄生体问题的特工小队的等级。游戏开始时，小队出现之前玩家有一段空窗期，每次全歼小队后也会有一段空窗期。小队激活后，其成员会开始调查各种怪异现象和事件，此时上述玩家行为不再提升组织优先级，而是缩短小队与玩家之间的距离。玩家在某个区域停留得越久，小队成员在附近出现的几率就越大。</p>\n\n<p>小队成员看到玩家时，日志中会显示这条消息：“你感觉有人在注视着你。”这表示当前屏幕上可见的某个NPC是小队成员。此时最好离开该区域。如果小队成员看到玩家后没有进入警觉状态并消失，就算作成功躲避。躲避小队成员会使小队距离略微增加。</p>\n\n<p>界面信息窗口顶部的组织标记反映小队的动向。没有小队时为灰色，小队距离较远时为绿色，中等距离时为黄色，较近时为橙色，非常近时为红色。小队即将找上门时，标记会跳动，并出现“小队已非常接近！”的警告。与小队交战时，或栖息地守望者发现埋伏时，标记会快速闪烁。在困难难度下，标记始终暗淡，不提供任何信息。</p>"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "The quoted log line \"You feel someone is watching.\" and the warning \"TEAM IS VERY CLOSE!\" should match their own translated strings elsewhere; I used “你感觉有人在注视着你。” and “小队已非常接近！”"
   },
   "ad8240ea322b463b": {
    "s": "Team: Deactivation",
@@ -35082,26 +34871,6 @@
     {
      "pass": 1,
      "t": "<p>完成亵渎试炼既需要资源，也需要完成任务。资源需求（力量和金钱）随教团实力增长——教团越强大，要求越苛刻。你必须像共同试炼一样，通过试炼菜单消耗这些资源。</p>"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "51c6bcdaf2629611": {
-   "s": "<p>The mission component, called a clavis, requires you personal physical action in the game world. Mission areas are marked on the regional map, and the target will spawn when you enter and remain in the area. Note that once you enter the mission area, you cannot save and cannot leave until the mission succeeds or fails. At this point the cult time also stops passing until the mission is over.</p>",
-   "loc": [
-    "src/const/PediaConst.hx"
-   ],
-   "where": "PediaConst.builtinContents",
-   "kind": "T",
-   "t": "<p>任务部分称为clavis，需要你亲自在游戏世界中行动。任务区域会在地区地图上标出，当你进入并停留在该区域时，目标就会出现。注意，一旦进入任务区域，你将无法存档，并且在任务成功或失败前无法离开。此时教团时间也会停止流逝，直到任务结束。</p>",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "<p>任务部分称为clavis，需要你亲自在游戏世界中行动。任务区域会在地区地图上标出，当你进入并停留在该区域时，目标就会出现。注意，一旦进入任务区域，你将无法存档，并且在任务成功或失败前无法离开。此时教团时间也会停止流逝，直到任务结束。</p>"
     },
     {
      "pass": 2,
@@ -42692,28 +42461,6 @@
     }
    ]
   },
-  "cd2f271e645d3527": {
-   "s": "Portable floodlights glare through the condemned cathedral nave as armored acolytes kneel beside the newly sworn Warmaker. Heart-rate monitors throb beneath tactical robes while medics arrange sealed scalpels and combat tourniquets, waiting to learn whether tonight's rite spills blood, ordinance, or bonded scars.",
-   "loc": [
-    "src/cult/events/upgrade/RedKnifeVigil.hx"
-   ],
-   "where": "RedKnifeVigil.create",
-   "field": "text",
-   "kind": "T",
-   "t": "便携泛光灯的强光刺透废弃大教堂的中殿，披甲侍僧跪在新宣誓的战争缔造者身旁。战术长袍下，心率监测仪搏动不止；医护人员摆放着密封手术刀和战斗止血带，等着看今夜的仪式洒下的是鲜血、军械，还是结成羁绊的伤疤。",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "便携泛光灯的强光刺透废弃大教堂的中殿，披甲侍僧跪在新宣誓的战争缔造者身旁。战术长袍下，心率监测仪搏动不止；医护人员摆放着密封手术刀和战斗止血带，等着看今夜的仪式洒下的是鲜血、军械，还是结成羁绊的伤疤。"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "\"ordinance\" looks like a typo for \"ordnance\". Translated as 军械."
-  },
   "fefc2957e4e26054": {
    "s": "Stockpile",
    "loc": [
@@ -44421,31 +44168,6 @@
     {
      "pass": 1,
      "t": "{cult}的动脉储液池膨胀，{n, plural, other{+#点战斗资源}}。"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "6294535cc1958d3c": {
-   "s": "{cult} feedback howls corrodes into {effect}.",
-   "loc": [
-    "src/cult/events/upgrade/VenaArcanumWake.hx"
-   ],
-   "where": "VenaArcanumWake.choice2",
-   "field": "logsg",
-   "vars": [
-    "cult",
-    "effect"
-   ],
-   "kind": "T",
-   "t": "{cult}的反馈啸叫腐化为{effect}。",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "{cult}的反馈啸叫腐化为{effect}。"
     },
     {
      "pass": 2,
@@ -46895,27 +46617,6 @@
     {
      "pass": 1,
      "t": "Uterus Susurro操演"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "9f67e81c5f1c6393": {
-   "s": "Rain-battered med hangar sits sealed behind blackout screens as the newly sworn squad leader sinks into an Uterus Susurro pod. Chaplain-engineers whisper fetal psalms through scrub masks while biotech interns braid fiber umbilicals along his spine. Only trusted handlers monitor the bio telemetry.",
-   "loc": [
-    "src/cult/events/upgrade/UterusSusurroDrill.hx"
-   ],
-   "where": "UterusSusurroDrill.create",
-   "field": "text",
-   "kind": "T",
-   "t": "风雨拍打的医疗机库被遮光幕严密封闭，新宣誓就任的小队长沉入一具Uterus Susurro舱。牧师兼工程师们隔着手术口罩低诵胎儿圣诗，生物技术实习生沿着他的脊柱编结纤维脐带。只有受信任的监管者监看着生物遥测数据。",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "风雨拍打的医疗机库被遮光幕严密封闭，新宣誓就任的小队长沉入一具Uterus Susurro舱。牧师兼工程师们隔着手术口罩低诵胎儿圣诗，生物技术实习生沿着他的脊柱编结纤维脐带。只有受信任的监管者监看着生物遥测数据。"
     },
     {
      "pass": 2,
@@ -49696,28 +49397,6 @@
     }
    ]
   },
-  "d35a057dc247ed2b": {
-   "s": "Term sheet signed. Our front company absorbed into portfolio. R&#38;D budget now funds the sacrament. She calls it <q>disruptive.</q>",
-   "loc": [
-    "src/cult/ordeals/profane/CorpoConst.hx"
-   ],
-   "where": "CorpoConst.new",
-   "field": "success",
-   "kind": "T",
-   "t": "投资条款书已签署。我们的幌子公司并入了投资组合。R&#38;D预算如今供养圣礼。她称之为<q>颠覆性创新</q>。",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "投资条款书已签署。我们的幌子公司并入了投资组合。R&#38;D预算如今供养圣礼。她称之为<q>颠覆性创新</q>。"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "&#38; is an ampersand, not a letter or apostrophe, so I kept it as-is per the validator; \"R&#38;D\" stays in Latin letters (研发 would be the natural Chinese)."
-  },
   "3a09ee9a22257df9": {
    "s": "Technical due diligence fails. Lab samples flagged as human origin. Deal collapses. Compliance opens investigation.",
    "loc": [
@@ -50534,27 +50213,6 @@
     {
      "pass": 1,
      "t": "他记录为<q>污染</q>。样本管蒸发。调查终止。信众仍是数据中的幽灵。"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "7468b504025147e5": {
-   "s": "Paper publishes. <q>Novel genetic markers</q> trends. Academic interest blooms. You are specimen.",
-   "loc": [
-    "src/cult/ordeals/profane/LawfareConst.hx"
-   ],
-   "where": "LawfareConst.new",
-   "field": "fail",
-   "kind": "T",
-   "t": "论文发表。<q>新型遗传标记</q>登上热搜。学界兴趣蓬勃滋长。你成了标本。",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "论文发表。<q>新型遗传标记</q>登上热搜。学界兴趣蓬勃滋长。你成了标本。"
     },
     {
      "pass": 2,
@@ -54581,27 +54239,6 @@
     }
    ]
   },
-  "3567202d3ddc65fa": {
-   "s": "Expos&#233; airs. Company named, flesh-sigils in HD. Credibility shatters. Initiates scatter like flayed tissue.",
-   "loc": [
-    "src/cult/ordeals/profane/MediaConst.hx"
-   ],
-   "where": "MediaConst.new",
-   "field": "fail",
-   "kind": "T",
-   "t": "曝光节目播出。公司被点名，血肉符印高清呈现。公信力崩塌。入会者如剥下的组织般四散。",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "曝光节目播出。公司被点名，血肉符印高清呈现。公信力崩塌。入会者如剥下的组织般四散。"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "553e1aa99b4f9325": {
    "s": "Teaching the Algorithm Prayer",
    "loc": [
@@ -55527,27 +55164,6 @@
     }
    ]
   },
-  "bd71aa17f7fe562c": {
-   "s": "The Lobbyist&#39;s Communion",
-   "loc": [
-    "src/cult/ordeals/profane/PoliticalConst.hx"
-   ],
-   "where": "PoliticalConst.new",
-   "field": "name",
-   "kind": "N",
-   "t": "说客的圣餐",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "说客的圣餐"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "b844e795f1123d3f": {
    "s": "He trades in favors and handshakes. We offer him a grip that leaves residue, a partnership sealed in sinew.",
    "loc": [
@@ -55604,27 +55220,6 @@
     {
      "pass": 1,
      "t": "他选择了更干净的钱。我们的利益仍无人代言。"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "965f3f931ed21c36": {
-   "s": "The Whistleblower&#39;s Silence",
-   "loc": [
-    "src/cult/ordeals/profane/PoliticalConst.hx"
-   ],
-   "where": "PoliticalConst.new",
-   "field": "name",
-   "kind": "N",
-   "t": "吹哨人的沉默",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "吹哨人的沉默"
     },
     {
      "pass": 2,
@@ -55814,27 +55409,6 @@
     {
      "pass": 1,
      "t": "参议员助理"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "b54a999912cc3e9f": {
-   "s": "The Inspector&#39;s Final Report",
-   "loc": [
-    "src/cult/ordeals/profane/PoliticalConst.hx"
-   ],
-   "where": "PoliticalConst.new",
-   "field": "name",
-   "kind": "N",
-   "t": "检查员的最终报告",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "检查员的最终报告"
     },
     {
      "pass": 2,
@@ -64583,27 +64157,6 @@
      "t": null
     }
    ]
-  },
-  "808e35cfb639bf0b": {
-   "s": "The largest object has received a speficic codename for future reference: %shipCode%.",
-   "loc": [
-    "src/scenario/ScenarioAlienCrashLanding.hx"
-   ],
-   "where": "ScenarioAlienCrashLanding.new",
-   "kind": "N",
-   "t": "最大的物体获得了一个专用代号，以便日后引用：%shipCode%。",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "最大的物体获得了一个专用代号，以便日后引用：%shipCode%。"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "The English source has a typo, \"speficic\" for \"specific\". The translation is unaffected, but the source should be fixed."
   },
   "06e02f99021e92a9": {
    "s": "Studying %shipCode% has proved to be extremely difficult.",
@@ -76696,11 +76249,683 @@
      "t": null
     }
    ]
+  },
+  "eb3bf288ac6c5675": {
+   "s": "<p>After you first get into the sewers through the sewer hatch, the game switches into the region mode. Every area you can visit becomes a single tile on a grid. Time passes much faster in this mode, so your host can die quickly leaving you bare. The wilderness is harder still: an ordinary host spends twice as much energy travelling there as it does in the sewers under the city. In that case get out of the sewers with the \"Enter Area\" action and find another one. The movement is done the same way as in the area mode, with mouse and keyboard. Note that some areas have a colored ? symbol in the corner (or red ! in some cases). This shows the area alertness. High alertness increases police activity and the amount of armed civilians. If the alertness is close to maximum, you cannot enter this area until it subsides. Every turn the alertness lowers until the area is completely calm.</p>\n\n<p>Some areas might be marked with an orange torn note in a dark circle in the middle. This means that the area has clues to the event timeline that you can find. When you gather all the clues in the area, the note turns gray and gets a tick. If the area has a head and shoulders icon in the upper left corner, it means that there are one or more event NPCs there.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "<p>你第一次通过下水道井盖进入下水道后，游戏会切换到地区模式。每个可前往的区域都会变成网格上的一格。此模式下时间流逝快得多，你的宿主可能很快死去，让你失去躯壳的庇护。荒野更加艰难：普通宿主在那里移动消耗的能量是在城市地下的下水道中的两倍。遇到这种情况，用“进入区域”行动离开下水道，另找一个宿主。移动方式与区域模式相同，使用鼠标和键盘。注意，有些区域的角落有一个彩色的?符号（有时是红色的!），表示该区域的警觉度。警觉度高时，警察活动会更频繁，持枪的平民也会更多。如果警觉度接近上限，在它回落之前你无法进入该区域。警觉度每回合都会下降，直到该区域完全平静下来。</p>\n\n<p>有些区域中央可能会有一个深色圆圈，里面是一张橙色的撕裂纸条，表示该区域有可找到的事件时间线线索。收集完该区域的所有线索后，纸条会变成灰色并打上勾。如果区域左上角有一个头肩图标，表示那里有一个或多个事件NPC。</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>你第一次通过下水道井盖进入下水道后，游戏会切换到地区模式。每个可前往的区域都会变成网格上的一格。此模式下时间流逝快得多，你的宿主可能很快死去，让你失去躯壳的庇护。荒野更加艰难：普通宿主在那里移动消耗的能量是在城市地下的下水道中的两倍。遇到这种情况，用“进入区域”行动离开下水道，另找一个宿主。移动方式与区域模式相同，使用鼠标和键盘。注意，有些区域的角落有一个彩色的?符号（有时是红色的!），表示该区域的警觉度。警觉度高时，警察活动会更频繁，持枪的平民也会更多。如果警觉度接近上限，在它回落之前你无法进入该区域。警觉度每回合都会下降，直到该区域完全平静下来。</p>\n\n<p>有些区域中央可能会有一个深色圆圈，里面是一张橙色的撕裂纸条，表示该区域有可找到的事件时间线线索。收集完该区域的所有线索后，纸条会变成灰色并打上勾。如果区域左上角有一个头肩图标，表示那里有一个或多个事件NPC。</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2bbc17173d8c3bcc": {
+   "s": "<p>Having high affinity with the host opens up the conversation action. The main purpose of the conversation is to gain host consent. Maximum consent is marked with a green &#127282; icon in the HUD near the host name and makes significant changes to the gameplay. Firstly, the agreeable host uses way less energy to do some actions (and movement in region mode). Secondly, passive energy loss in area mode is reduced to zero, which essentially means that movement becomes free. Thirdly, the host control grows by itself every turn for agreeable hosts. Fourthly, an agreeable host restores energy in a habitat with free biomineral energy, just like an assimilated one. Lastly, and most importantly, the host consent gives the parasite an ability to converse with humans using the mouth of the host. The second purpose of the consent is to open up secondary actions. Those include questioning for gathering clues, requesting items, consulting for learning skills, area alert de-escalation for police officers and subversion for the group members to raise the team distance (if you're bold enough to talk to them). Note that group members always have knowledge about some timeline event. Moreover, police officers will always have clues about the event if this area is an event location.</p>\n\n<p>The conversation uses four skills: psychology, and three skills from the manipulation group: coaxing, coercion and deception. Each of the manipulative actions requires a successful roll to be used properly. Psychology is used to roll for Analyze action. This action will report a textual description of the interlocutor state giving hints on how to progress. Each NPC has a basic need and a character aspect. The need changes which actions are treated as positive or negative for gaining consent. The aspect makes further changes into the basic conversation routine.</p>\n\n<p>Every conversation turn the list of actions is re-rolled. Each of the actions bound to the coaxing and deception skills usually increase or lower consent depending on the interlocutor need. For coaxing these are Assure, Discuss and Encourage actions. For deception skill the list is Distort, Flatter and Lie. There are four more actions in the coercion skill: Threaten, Scare, Shock and Provoke. The first three do mostly the same thing if successful, they shake the interlocutor out of balance and act as a multiplier for the next manipulative action, whether the result was positive or negative. The remaining coercion action, Provoke, acts to reduce the conversation fatigue.</p>\n\n<p>Some of the actions (especially the coercive ones) risk making the interlocutor emotional. In this case, some manipulative actions can be used to calm them down. If that does not happen, the emotion will become stronger and eventually result in a negative conversation outcome. Emotions behavior almost always depends on character aspects.</p>\n\n<p>You cannot move or save during the conversation and it will be interrupted if something happens nearby putting it on a timeout. Reaching maximum fatigue will do the same thing. Note that during the conversation the AI is alerted using the same rules as before. However, positive and negative manipulative actions will respectively lower or raise the alertness of the interlocutor allowing them not to become alerted in case of successful conversation. The most important bit of knowledge is saved for last: during the conversation the parasite energy is always used instead of the host energy. That means that you can die during the conversation in the worst-case scenario. Have fun!</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "<p>与宿主的亲和度足够高时，会解锁对话行动。对话的主要目的是获得宿主的认同。认同达到最大值时，界面上宿主名字旁会显示绿色的&#127282;图标，游戏玩法也会随之发生重大变化。首先，已认同的宿主执行某些行动（以及在地区模式中移动）所消耗的能量大大减少。其次，区域模式中的被动能量流失降为零，这实际上意味着移动不再消耗能量。第三，已认同的宿主的控制力每回合会自行增长。第四，已认同的宿主在有空闲生物矿物能量的栖息地中会恢复能量，与已同化的宿主一样。最后也是最重要的一点，宿主的认同让寄生体能够借宿主之口与人类交谈。认同的第二个用途是解锁次要行动，包括：盘问以收集线索、索要物品、请教以学习技能、让警察降低区域警戒，以及策反组织成员以拉大小队距离（如果你胆子够大，敢和他们交谈的话）。注意，组织成员总是知道事件时间线中的某个事件。此外，如果当前区域是某个事件的发生地点，警察总会掌握有关该事件的线索。</p>\n\n<p>对话会用到四项技能：心理学，以及操纵类的三项技能：哄劝、胁迫和欺骗。每个操纵行动都需要掷骰成功才能生效。心理学用于“分析”行动的掷骰。该行动会以文字描述对话者的状态，提示你该如何推进。每个NPC都有一项基本需求和一个性格侧面。需求决定了哪些行动对获得认同有利或不利。性格侧面则会进一步改变基本的对话流程。</p>\n\n<p>对话每回合都会重新随机生成行动列表。哄劝和欺骗技能下的行动通常会根据对话者的需求提升或降低认同。哄劝对应“安抚”“讨论”和“鼓励”，欺骗对应“歪曲”“奉承”和“撒谎”。胁迫技能另有四个行动，其中“威胁”“恐吓”和“震慑”成功时的效果大致相同：让对话者失去平衡，并对下一个操纵行动产生倍增效果，无论其结果是正面还是负面。剩下的一个胁迫行动“挑衅”用于降低对话疲劳。</p>\n\n<p>某些行动（尤其是胁迫类行动）可能会让对话者情绪激动。此时可以用某些操纵行动让对方平静下来。如果做不到，情绪会愈发强烈，最终导致对话以失败告终。情绪的表现几乎总是取决于性格侧面。</p>\n\n<p>对话期间无法移动或存档；如果附近发生了什么事，对话会被打断并进入冷却。疲劳达到最大值也会如此。注意，对话期间AI仍按原有规则进入警觉状态。不过，正面和负面的操纵行动会分别降低或提高对话者的警觉度，因此对话顺利时对方可以不进入警觉状态。最重要的一点留到最后：对话期间消耗的始终是寄生体的能量，而不是宿主的能量。这意味着在最坏的情况下，你可能会在对话中死去。祝你玩得开心！</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>与宿主的亲和度足够高时，会解锁对话行动。对话的主要目的是获得宿主的认同。认同达到最大值时，界面上宿主名字旁会显示绿色的&#127282;图标，游戏玩法也会随之发生重大变化。首先，已认同的宿主执行某些行动（以及在地区模式中移动）所消耗的能量大大减少。其次，区域模式中的被动能量流失降为零，这实际上意味着移动不再消耗能量。第三，已认同的宿主的控制力每回合会自行增长。第四，已认同的宿主在有空闲生物矿物能量的栖息地中会恢复能量，与已同化的宿主一样。最后也是最重要的一点，宿主的认同让寄生体能够借宿主之口与人类交谈。认同的第二个用途是解锁次要行动，包括：盘问以收集线索、索要物品、请教以学习技能、让警察降低区域警戒，以及策反组织成员以拉大小队距离（如果你胆子够大，敢和他们交谈的话）。注意，组织成员总是知道事件时间线中的某个事件。此外，如果当前区域是某个事件的发生地点，警察总会掌握有关该事件的线索。</p>\n\n<p>对话会用到四项技能：心理学，以及操纵类的三项技能：哄劝、胁迫和欺骗。每个操纵行动都需要掷骰成功才能生效。心理学用于“分析”行动的掷骰。该行动会以文字描述对话者的状态，提示你该如何推进。每个NPC都有一项基本需求和一个性格侧面。需求决定了哪些行动对获得认同有利或不利。性格侧面则会进一步改变基本的对话流程。</p>\n\n<p>对话每回合都会重新随机生成行动列表。哄劝和欺骗技能下的行动通常会根据对话者的需求提升或降低认同。哄劝对应“安抚”“讨论”和“鼓励”，欺骗对应“歪曲”“奉承”和“撒谎”。胁迫技能另有四个行动，其中“威胁”“恐吓”和“震慑”成功时的效果大致相同：让对话者失去平衡，并对下一个操纵行动产生倍增效果，无论其结果是正面还是负面。剩下的一个胁迫行动“挑衅”用于降低对话疲劳。</p>\n\n<p>某些行动（尤其是胁迫类行动）可能会让对话者情绪激动。此时可以用某些操纵行动让对方平静下来。如果做不到，情绪会愈发强烈，最终导致对话以失败告终。情绪的表现几乎总是取决于性格侧面。</p>\n\n<p>对话期间无法移动或存档；如果附近发生了什么事，对话会被打断并进入冷却。疲劳达到最大值也会如此。注意，对话期间AI仍按原有规则进入警觉状态。不过，正面和负面的操纵行动会分别降低或提高对话者的警觉度，因此对话顺利时对方可以不进入警觉状态。最重要的一点留到最后：对话期间消耗的始终是寄生体的能量，而不是宿主的能量。这意味着在最坏的情况下，你可能会在对话中死去。祝你玩得开心！</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The English says \"four more actions in the coercion skill\" but lists only three, then names Provoke as the remaining one. I wrote “另有四个行动，其中……” so the count stays correct without inventing a fourth name."
+  },
+  "ab8e8a211dc4750d": {
+   "s": "<p>The mission component, called a clavis, requires your personal physical action in the game world. Mission areas are marked on the regional map, and the target will spawn when you enter and remain in the area. Note that once you enter the mission area, you cannot save and cannot leave until the mission succeeds or fails. At this point the cult time also stops passing until the mission is over.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>任务部分称为clavis，需要你亲自在游戏世界中行动。任务区域会在地区地图上标出，当你进入并停留在该区域时，目标就会出现。注意，一旦进入任务区域，你将无法存档，并且在任务成功或失败前无法离开。此时教团时间也会停止流逝，直到任务结束。</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>任务部分称为clavis，需要你亲自在游戏世界中行动。任务区域会在地区地图上标出，当你进入并停留在该区域时，目标就会出现。注意，一旦进入任务区域，你将无法存档，并且在任务成功或失败前无法离开。此时教团时间也会停止流逝，直到任务结束。</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e8ab75f19aa20fa8": {
+   "s": "<p>The priority determines the level of the team of agents that the Group will task with the parasite problem. At the beginning of the game the player has some downtime until the team is spawned and each team wipe will also result in downtime. Once the team is activated, its members will start investigating the weird phenomena and occurrences, and instead of raising the Group priority, the described player actions will count towards decreasing the distance between the team and the player. The longer the time the player spends in a given area, the more is the chance of one of the team members spawning around.</p>\n\n<p>Once the team member sees the player, the following message will be shown in a log: \"You feel someone is watching.\" This means that one of the NPCs currently visible on screen is a team member. At this point the best thing to do is to leave the area. If the team member is not alerted after seeing the player and despawns, this counts as evasion. Evading team members raises the distance to the team a little.</p>\n\n<p>The Group mark on top of the HUD information window follows the team. It is gray while there is no team, then green when the team is far away, yellow at medium distance, orange when it is close and red when it is very close. When the team is almost on you, the mark pulses and a TEAM IS VERY CLOSE! warning appears. During a fight with the team, or once a habitat watcher spots an ambush, the mark flashes rapidly. On hard difficulty the mark stays dim and tells nothing.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "<p>优先级决定组织派来处理寄生体问题的特工小队的等级。游戏开始时，小队出现之前玩家有一段空窗期，每次全歼小队后也会有一段空窗期。小队激活后，其成员会开始调查各种怪异现象和事件，此时上述玩家行为不再提升组织优先级，而是缩短小队与玩家之间的距离。玩家在某个区域停留得越久，小队成员在附近出现的几率就越大。</p>\n\n<p>小队成员看到玩家时，日志中会显示这条消息：“你感觉有人在监视你。”这表示当前屏幕上可见的某个NPC是小队成员。此时最好离开该区域。如果小队成员看到玩家后没有进入警觉状态并消失，就算作成功躲避。躲避小队成员会使小队距离略微增加。</p>\n\n<p>界面信息窗口顶部的组织标记反映小队的动向。没有小队时为灰色，小队距离较远时为绿色，中等距离时为黄色，较近时为橙色，非常近时为红色。小队即将找上门时，标记会跳动，并出现“小队已非常接近！”的警告。与小队交战时，或栖息地守望者发现埋伏时，标记会快速闪烁。在困难难度下，标记始终暗淡，不提供任何信息。</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>优先级决定组织派来处理寄生体问题的特工小队的等级。游戏开始时，小队出现之前玩家有一段空窗期，每次全歼小队后也会有一段空窗期。小队激活后，其成员会开始调查各种怪异现象和事件，此时上述玩家行为不再提升组织优先级，而是缩短小队与玩家之间的距离。玩家在某个区域停留得越久，小队成员在附近出现的几率就越大。</p>\n\n<p>小队成员看到玩家时，日志中会显示这条消息：“你感觉有人在注视着你。”这表示当前屏幕上可见的某个NPC是小队成员。此时最好离开该区域。如果小队成员看到玩家后没有进入警觉状态并消失，就算作成功躲避。躲避小队成员会使小队距离略微增加。</p>\n\n<p>界面信息窗口顶部的组织标记反映小队的动向。没有小队时为灰色，小队距离较远时为绿色，中等距离时为黄色，较近时为橙色，非常近时为红色。小队即将找上门时，标记会跳动，并出现“小队已非常接近！”的警告。与小队交战时，或栖息地守望者发现埋伏时，标记会快速闪烁。在困难难度下，标记始终暗淡，不提供任何信息。</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The quoted log line \"You feel someone is watching.\" and the warning \"TEAM IS VERY CLOSE!\" should match their own translated strings elsewhere; I used “你感觉有人在注视着你。” and “小队已非常接近！”"
+  },
+  "b6c91ae9c85e9613": {
+   "s": "Body feature. Direct synthesis of antibodies through specialized biofactories increases the response speed of adaptive immune system adding to overall host health.",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "field": "note",
+   "kind": "T",
+   "t": "身体特征。通过特化的生物工厂直接合成抗体，加快适应性免疫系统的反应速度，从而提高宿主的整体生命值。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "身体特征。通过特化的生物工厂直接合成抗体，加快适应性免疫系统的反应速度，从而提高宿主的整体生命值。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "dbcfa3a6733a94b7": {
+   "s": "Efficient control reinforcement",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "kind": "T",
+   "t": "高效控制强化",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "高效控制强化"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "c9cf14c1155b67d9": {
+   "s": "Exposé airs. Company named, flesh-sigils in HD. Credibility shatters. Initiates scatter like flayed tissue.",
+   "loc": [
+    "src/cult/ordeals/profane/MediaConst.hx"
+   ],
+   "where": "MediaConst.new",
+   "field": "fail",
+   "kind": "T",
+   "t": "曝光节目播出。公司被点名，血肉符印高清呈现。公信力崩塌。入会者如剥下的组织般四散。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "曝光节目播出。公司被点名，血肉符印高清呈现。公信力崩塌。入会者如剥下的组织般四散。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "5244f8d6d2da4339": {
+   "s": "Find a sewer hatch and enter the sewers.",
+   "loc": [
+    "src/const/Goals.hx"
+   ],
+   "where": "Goals.map",
+   "field": "note",
+   "kind": "T",
+   "t": "找到下水道检修口，进入下水道。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "找到下水道检修口，进入下水道。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "7c4f6cb499e7ffa1": {
+   "s": "Find the location you remember on the region map and travel there.",
+   "loc": [
+    "src/const/Goals.hx"
+   ],
+   "where": "Goals.map",
+   "field": "note",
+   "kind": "T",
+   "t": "在地区地图上找到记忆中的地点，然后前往。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "在地区地图上找到记忆中的地点，然后前往。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "16f31dd8866536cf": {
+   "s": "Functional microvascular networks throughout the muscle tissue enhance host body strength",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "field": "note",
+   "kind": "T",
+   "t": "遍布肌肉组织的功能性微血管网络增强了宿主的身体力量",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "遍布肌肉组织的功能性微血管网络增强了宿主的身体力量"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "8a1b160e46fa089a": {
+   "s": "Knowledge. Direct control of the host's adrenal glands allows regulating the amount of produced dopamine which in turn removes the need to reinforce control of the host.",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "field": "note",
+   "kind": "T",
+   "t": "知识。直接控制宿主的肾上腺，可以调节多巴胺的分泌量，从而无需再加强对宿主的控制。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "知识。直接控制宿主的肾上腺，可以调节多巴胺的分泌量，从而无需再加强对宿主的控制。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The English has the typo \"alows\", and it links the adrenal glands to dopamine, which is biologically loose. The translation follows the source faithfully. Left as is."
+  },
+  "f159de32f3d33781": {
+   "s": "No modifications",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "kind": "T",
+   "t": "无改造",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "无改造"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "5cc4f7a2cce77526": {
+   "s": "Paper publishes. <q>Novel genetic markers</q> trends. Academic interest blooms. You are a specimen.",
+   "loc": [
+    "src/cult/ordeals/profane/LawfareConst.hx"
+   ],
+   "where": "LawfareConst.new",
+   "field": "fail",
+   "kind": "T",
+   "t": "论文发表。<q>新型遗传标记</q>登上热搜。学界兴趣蓬勃滋长。你成了标本。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "论文发表。<q>新型遗传标记</q>登上热搜。学界兴趣蓬勃滋长。你成了标本。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a3c37ed600789dd5": {
+   "s": "Portable floodlights glare through the condemned cathedral nave as armored acolytes kneel beside the newly sworn Warmaker. Heart-rate monitors throb beneath tactical robes while medics arrange sealed scalpels and combat tourniquets, waiting to learn whether tonight's rite spills blood, ordnance, or bonded scars.",
+   "loc": [
+    "src/cult/events/upgrade/RedKnifeVigil.hx"
+   ],
+   "where": "RedKnifeVigil.create",
+   "field": "text",
+   "kind": "T",
+   "t": "便携泛光灯的强光刺透废弃大教堂的中殿，披甲侍僧跪在新宣誓的战争缔造者身旁。战术长袍下，心率监测仪搏动不止；医护人员摆放着密封手术刀和战斗止血带，等着看今夜的仪式洒下的是鲜血、军械，还是结成羁绊的伤疤。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "便携泛光灯的强光刺透废弃大教堂的中殿，披甲侍僧跪在新宣誓的战争缔造者身旁。战术长袍下，心率监测仪搏动不止；医护人员摆放着密封手术刀和战斗止血带，等着看今夜的仪式洒下的是鲜血、军械，还是结成羁绊的伤疤。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"ordinance\" looks like a typo for \"ordnance\". Translated as 军械."
+  },
+  "fa7469250bf9a368": {
+   "s": "Rain-battered med hangar sits sealed behind blackout screens as the newly sworn squad leader sinks into a Uterus Susurro pod. Chaplain-engineers whisper fetal psalms through scrub masks while biotech interns braid fiber umbilicals along his spine. Only trusted handlers monitor the bio telemetry.",
+   "loc": [
+    "src/cult/events/upgrade/UterusSusurroDrill.hx"
+   ],
+   "where": "UterusSusurroDrill.create",
+   "field": "text",
+   "kind": "T",
+   "t": "风雨拍打的医疗机库被遮光幕严密封闭，新宣誓就任的小队长沉入一具Uterus Susurro舱。牧师兼工程师们隔着手术口罩低诵胎儿圣诗，生物技术实习生沿着他的脊柱编结纤维脐带。只有受信任的监管者监看着生物遥测数据。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "风雨拍打的医疗机库被遮光幕严密封闭，新宣誓就任的小队长沉入一具Uterus Susurro舱。牧师兼工程师们隔着手术口罩低诵胎儿圣诗，生物技术实习生沿着他的脊柱编结纤维脐带。只有受信任的监管者监看着生物遥测数据。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a6e35dc55b1ae354": {
+   "s": "Term sheet signed. Our front company absorbed into portfolio. R&D budget now funds the sacrament. She calls it <q>disruptive.</q>",
+   "loc": [
+    "src/cult/ordeals/profane/CorpoConst.hx"
+   ],
+   "where": "CorpoConst.new",
+   "field": "success",
+   "kind": "T",
+   "t": "投资条款书已签署。我们的幌子公司并入了投资组合。R&D预算如今供养圣礼。她称之为<q>颠覆性创新</q>。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "投资条款书已签署。我们的幌子公司并入了投资组合。R&#38;D预算如今供养圣礼。她称之为<q>颠覆性创新</q>。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "&#38; is an ampersand, not a letter or apostrophe, so I kept it as-is per the validator; \"R&#38;D\" stays in Latin letters (研发 would be the natural Chinese)."
+  },
+  "3aa22b2e61486727": {
+   "s": "The Inspector's Final Report",
+   "loc": [
+    "src/cult/ordeals/profane/PoliticalConst.hx"
+   ],
+   "where": "PoliticalConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "检查员的最终报告",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "检查员的最终报告"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "bced7ab52c2f4923": {
+   "s": "The Lobbyist's Communion",
+   "loc": [
+    "src/cult/ordeals/profane/PoliticalConst.hx"
+   ],
+   "where": "PoliticalConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "说客的圣餐",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "说客的圣餐"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "8b28ef622c8b5e38": {
+   "s": "The Whistleblower's Silence",
+   "loc": [
+    "src/cult/ordeals/profane/PoliticalConst.hx"
+   ],
+   "where": "PoliticalConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "吹哨人的沉默",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "吹哨人的沉默"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "296dd8fbee9c6070": {
+   "s": "The largest object has received a specific codename for future reference: %shipCode%.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "最大的物体获得了一个专用代号，以便日后引用：%shipCode%。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "最大的物体获得了一个专用代号，以便日后引用：%shipCode%。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The English source has a typo, \"speficic\" for \"specific\". The translation is unaffected, but the source should be fixed."
+  },
+  "c625abc030d157c1": {
+   "s": "{cult} feedback howls corrode into {effect}.",
+   "loc": [
+    "src/cult/events/upgrade/VenaArcanumWake.hx"
+   ],
+   "where": "VenaArcanumWake.choice2",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "effect"
+   ],
+   "kind": "T",
+   "t": "{cult}的反馈啸叫腐化为{effect}。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult}的反馈啸叫腐化为{effect}。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "0c0d6a4c6026b23c": {
+   "s": "{cult} pulp agenda leaks {n, plural, one{-# corporate resource} other{-# corporate resources}}.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "n"
+   ],
+   "kind": "T",
+   "t": "{cult}的肉浆议程渗漏，{n, plural, other{企业资源-#}}。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult}的肉浆议程渗漏，{n, plural, other{企业资源-#}}。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "0e2390a8de5a7c9d": {
+   "s": "{cult} pulp agenda spawns {n, plural, one{+# corporate resource} other{+# corporate resources}}.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "n"
+   ],
+   "kind": "T",
+   "t": "{cult}的肉浆议程孳生，{n, plural, other{企业资源+#}}。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult}的肉浆议程孳生，{n, plural, other{企业资源+#}}。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2b006bdf2497dd22": {
+   "s": "{cult} vein quorum rejects the sutures, spreading {effect}.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice2",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "effect"
+   ],
+   "kind": "T",
+   "t": "{cult}的脉管议事会排斥缝合，{effect}随之蔓延。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult}的脉管议事会排斥缝合，{effect}随之蔓延。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "7ada2bf05342fe84": {
+   "s": "{cult} vein quorum votes in {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice2",
+   "field": "log",
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "kind": "T",
+   "t": "{cult}的脉管议事会投票通过了{effect}，持续{turns, plural, other{#回合}}。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult}的脉管议事会投票通过了{effect}，持续{turns, plural, other{#回合}}。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "21b0fbac6aaae329": {
+   "s": "{ai:The} flinches from the carving and gains the weak-willed flaw.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "{ai}在刻制中畏缩，染上了“意志薄弱”的缺陷。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}在刻制中畏缩，染上了“意志薄弱”的缺陷。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "“意志薄弱”被当作缺陷名加了引号。如果游戏中该特质的标签另有既定译名（特质/效果列表中），这里应改用同一译名。"
+  },
+  "b742c933cc1044b2": {
+   "s": "{cult} sealed minutes close without carving new recall.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice3",
+   "field": "logsg",
+   "vars": [
+    "cult"
+   ],
+   "kind": "T",
+   "t": "{cult}的密封会议记录就此合拢，未刻下新的记忆。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult}的密封会议记录就此合拢，未刻下新的记忆。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "05584af30c111126": {
+   "s": "{ai:The} feels {trait} sear into the hidden board-node.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai}感到{trait}烙进了隐秘的董事节点。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}感到{trait}烙进了隐秘的董事节点。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "f98ed489bc16eaee": {
+   "s": "{ai:The} vein ledger consumes mind, spawning voracious accounts.",
+   "loc": [
+    "src/cult/events/upgrade/FundGraft.hx"
+   ],
+   "where": "FundGraft.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "{ai}的脉管账本吞噬心智，孳生出贪婪的账户。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai}的脉管账本吞噬心智，孳生出贪婪的账户。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"consumes mind\" could mean the Psyche attribute or mind in general. I used 心智, which matches the glossary term for Psyche."
+  },
+  "62619626fd03a669": {
+   "s": "{cult} loses {money} to a bribed inspector.",
+   "loc": [
+    "src/cult/events/upgrade/InductionHangar.hx"
+   ],
+   "where": "InductionHangar.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "money"
+   ],
+   "kind": "T",
+   "t": "{cult}被一名受贿的检查员拿走了{money}。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult}被一名受贿的检查员拿走了{money}。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 129,
-  "input": 1497167,
-  "output": 321548
+  "calls": 131,
+  "input": 1512542,
+  "output": 323541
  }
 }

@@ -5618,27 +5618,6 @@
     }
    ]
   },
-  "8cdd891e71b91417": {
-   "s": "Body feature. Direct synthesis of antibodies through specialized biofactories increases the responce speed of adaptive immune system adding to overall host health.",
-   "loc": [
-    "src/const/EvolutionConst.hx"
-   ],
-   "where": "EvolutionConst.improvements",
-   "field": "note",
-   "kind": "T",
-   "t": "Особенность тела. Прямой синтез антител в специализированных биофабриках ускоряет ответ адаптивной иммунной системы и повышает общее здоровье носителя.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Особенность тела. Прямой синтез антител в специализированных биофабриках ускоряет ответ адаптивной иммунной системы и повышает общее здоровье носителя."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "388007094fb7615b": {
    "s": "+{health} health to host",
    "loc": [
@@ -6645,27 +6624,6 @@
     }
    ]
   },
-  "1ce6b77945609748": {
-   "s": "Functional miscrovascular networks throughout the muscle tissue enhance host body strength",
-   "loc": [
-    "src/const/EvolutionConst.hx"
-   ],
-   "where": "EvolutionConst.improvements",
-   "field": "note",
-   "kind": "T",
-   "t": "Функциональные микрососудистые сети по всей мышечной ткани повышают силу тела носителя",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Функциональные микрососудистые сети по всей мышечной ткани повышают силу тела носителя"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "379fca598449854c": {
    "s": "Normal host strength",
    "loc": [
@@ -7287,26 +7245,6 @@
     {
      "pass": 1,
      "t": "Игла"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "69b49b2229c3bfdd": {
-   "s": "No modications",
-   "loc": [
-    "src/const/EvolutionConst.hx"
-   ],
-   "where": "EvolutionConst.improvements",
-   "kind": "T",
-   "t": "Без изменений",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Без изменений"
     },
     {
      "pass": 2,
@@ -8163,26 +8101,6 @@
     {
      "pass": 1,
      "t": "Улучшенное укрепление контроля"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "5a1452d7357c6e78": {
-   "s": "Efficient control reinfocement",
-   "loc": [
-    "src/const/EvolutionConst.hx"
-   ],
-   "where": "EvolutionConst.improvements",
-   "kind": "T",
-   "t": "Эффективное укрепление контроля",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Эффективное укрепление контроля"
     },
     {
      "pass": 2,
@@ -10731,27 +10649,6 @@
     }
    ]
   },
-  "e863d27d6734d0b3": {
-   "s": "Knowledge. Direct control of the host's adrenal glands alows regulating the amount of produced dopamine which in turn removes the need to reinforce control of the host.",
-   "loc": [
-    "src/const/EvolutionConst.hx"
-   ],
-   "where": "EvolutionConst.improvements",
-   "field": "note",
-   "kind": "T",
-   "t": "Знание. Прямой контроль над надпочечниками носителя позволяет регулировать выработку дофамина, и укреплять контроль над носителем больше не нужно.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Знание. Прямой контроль над надпочечниками носителя позволяет регулировать выработку дофамина, и укреплять контроль над носителем больше не нужно."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "f36a2476e239ae98": {
    "s": "No regulation",
    "loc": [
@@ -11801,27 +11698,6 @@
     {
      "pass": 1,
      "t": "Доступ к мини-карте (через компьютер)"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "41d8c96b1aa28a19": {
-   "s": "Find the location you remember on region map and travel there.",
-   "loc": [
-    "src/const/Goals.hx"
-   ],
-   "where": "Goals.map",
-   "field": "note",
-   "kind": "T",
-   "t": "Найди на карте региона место, которое ты помнишь, и отправляйся туда.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Найди на карте региона место, которое ты помнишь, и отправляйся туда."
     },
     {
      "pass": 2,
@@ -16646,27 +16522,6 @@
     {
      "pass": 1,
      "t": "Спуститься в канализацию"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "52d06ef589b296f9": {
-   "s": "Find a sewers hatch and enter the sewers.",
-   "loc": [
-    "src/const/Goals.hx"
-   ],
-   "where": "Goals.map",
-   "field": "note",
-   "kind": "T",
-   "t": "Найди канализационный люк и спустись в канализацию.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Найди канализационный люк и спустись в канализацию."
     },
     {
      "pass": 2,
@@ -29488,28 +29343,6 @@
     }
    ]
   },
-  "54d09e239866a7c7": {
-   "s": "<p>Having high affinity with the host opens up the conversation action. The main purpose of the conversation is to gain host consent. Maximum consent is marked with a green &#127282; icon in the HUD near the host name and makes significant changes to the gameplay. Firstly, the agreeable host uses way less energy to do some actions (and movement in region mode). Secondly, passive energy loss in area mode is reduced to zero, which essentially means that movement becomes free. Thirdly, the host control grows by itself every turn for agreeable hosts. Fourthly, an agreeable host restores energy in a habitat with free biomineral energy, just like an assimilated one. Lastly, and most importantly, the host consent gives the parasite an ability to converse with humans using the mouth of the host. The second purpose of the consent is to open up secondary actions. Those include questioning for gathering clues, requesting items, consulting for learning skills, area alert de-escalation for police officers and subversion for the group members to raise the team distance (if you're bold enough to talk to them). Note that group members always have knowledge about some timeline event. Moreover, police officers will always have clues about the event if this area is an event location.</p>\n\n<p>The conversation uses four skills: psychology, and three skills from the manipulation group: coaxing, coercion and deception. Each of the manipulative actions requires a successful roll to be used properly. Psychology is used to roll for Analyze action. This action will report a textual description of the interlocutor state giving hints on how to progress. Each NPC has a basic need and a character aspect. The need changes which actions are treated as positive or negative for gaining consent. The aspect makes further changes into the basic conversation routine.</p>\n\n<p>Every conversation turn the list of actions is re-rolled. Each of the actions bound to the coaxing and deception skills usually increase or lower consent depending on the interlocutor need. For coaxing these are Assure, Discuss and Encourage actions. For deception skill the list is Distort, Flatter and Lie. There are four more actions in the coercion skill: Threaten, Scare and Shock. These do mostly the same thing if successful, they shake the interlocutor out of balance and act as a multiplier for the next manipulative action, whether the result was positive or negative. The remaining coercion action, Provoke, acts to reduce the conversation fatigue.</p>\n\n<p>Some of the actions (especially the coercive ones) risk making the interlocutor emotional. In this case, some manipulative actions can be used to calm them down. If that does not happen, the emotion will become stronger and eventually result in a negative conversation outcome. Emotions behavior almost always depends on character aspects.</p>\n\n<p>You cannot move or save during the conversation and it will be interrupted if something happens nearby putting it on a timeout. Reaching maximum fatigue will do the same thing. Note that during the conversation the AI is alerted using the same rules as before. However, positive and negative manipulative actions will respectively lower or raise the alertness of the interlocutor allowing them not to become alerted in case of successful conversation. The most important bit of knowledge is saved for last: during the conversation the parasite energy is always used instead of the host energy. That means that you can die during the conversation in the worst-case scenario. Have fun!</p>",
-   "loc": [
-    "src/const/PediaConst.hx"
-   ],
-   "where": "PediaConst.builtinContents",
-   "field": "text",
-   "kind": "T",
-   "t": "<p>Высокое сродство с носителем открывает доступ к разговору. Главная цель разговора — получить согласие носителя. Максимальное согласие отмечается зеленым значком &#127282; в интерфейсе рядом с именем носителя и серьезно меняет игровой процесс. Во-первых, согласный носитель тратит гораздо меньше энергии на некоторые действия (и на перемещение в режиме региона). Во-вторых, пассивная потеря энергии в режиме зоны падает до нуля, то есть передвижение по сути становится бесплатным. В-третьих, контроль над согласным носителем сам растет с каждым ходом. В-четвертых, согласный носитель восстанавливает энергию в обиталище со свободной энергией биоминеральных образований, так же как ассимилированный. И наконец, самое важное: согласие носителя позволяет паразиту говорить с людьми устами носителя. Вторая цель согласия — открыть дополнительные действия. Среди них расспросы для сбора улик, просьбы о предметах, консультации для изучения навыков, снижение тревоги в зоне у полицейских и подрыв у членов Группы, чтобы увеличить дистанцию отряда (если хватит смелости с ними заговорить). Учти, что члены Группы всегда знают о каком-нибудь событии из хронологии. Кроме того, у полицейских всегда есть улики о событии, если эта зона — место события.</p>\n\n<p>В разговоре используются четыре навыка: психология и три навыка из группы манипуляции — уговоры, принуждение и обман. Каждое манипулятивное действие требует успешного броска, чтобы сработать как надо. Психология используется для броска при действии «Анализ». Оно выдает текстовое описание состояния собеседника с подсказками, как действовать дальше. У каждого NPC есть базовая потребность и аспект характера. Потребность определяет, какие действия считаются положительными или отрицательными для получения согласия. Аспект характера дополнительно меняет обычный ход разговора.</p>\n\n<p>Каждый ход разговора список действий выпадает заново. Действия, связанные с навыками уговоров и обмана, обычно повышают или понижают согласие в зависимости от потребности собеседника. Для уговоров это «Заверить», «Обсудить» и «Подбодрить». Для обмана — «Исказить», «Польстить» и «Солгать». Навыку принуждения соответствуют еще четыре действия: «Пригрозить», «Напугать» и «Шокировать». При успехе они делают почти одно и то же: выводят собеседника из равновесия и служат множителем для следующего манипулятивного действия, каким бы ни был его результат — положительным или отрицательным. Оставшееся действие принуждения, «Спровоцировать», снижает усталость от разговора.</p>\n\n<p>Некоторые действия (особенно принуждающие) рискуют вызвать у собеседника эмоции. В этом случае его можно успокоить некоторыми манипулятивными действиями. Если этого не сделать, эмоция усилится и в итоге приведет к неудачному исходу разговора. Поведение эмоций почти всегда зависит от аспектов характера.</p>\n\n<p>Во время разговора нельзя перемещаться и сохраняться, а если поблизости что-то случится, разговор прервется на время. То же произойдет при достижении максимальной усталости. Учти, что во время разговора ИИ поднимает тревогу по тем же правилам, что и раньше. Однако положительные и отрицательные манипулятивные действия соответственно снижают или повышают бдительность собеседника, так что при удачном разговоре он может так и не встревожиться. Самое важное оставлено напоследок: во время разговора всегда тратится энергия паразита, а не носителя. Это значит, что в худшем случае ты можешь умереть прямо посреди разговора. Развлекайся!</p>",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "<p>Высокое сродство с носителем открывает доступ к разговору. Главная цель разговора — получить согласие носителя. Максимальное согласие отмечается зеленым значком &#127282; в интерфейсе рядом с именем носителя и серьезно меняет игровой процесс. Во-первых, согласный носитель тратит гораздо меньше энергии на некоторые действия (и на перемещение в режиме региона). Во-вторых, пассивная потеря энергии в режиме зоны падает до нуля, то есть передвижение по сути становится бесплатным. В-третьих, контроль над согласным носителем сам растет с каждым ходом. В-четвертых, согласный носитель восстанавливает энергию в обиталище со свободной энергией биоминеральных образований, так же как ассимилированный. И наконец, самое важное: согласие носителя позволяет паразиту говорить с людьми устами носителя. Вторая цель согласия — открыть дополнительные действия. Среди них расспросы для сбора улик, просьбы о предметах, консультации для изучения навыков, снижение тревоги в зоне у полицейских и подрыв у членов Группы, чтобы увеличить дистанцию отряда (если хватит смелости с ними заговорить). Учти, что члены Группы всегда знают о каком-нибудь событии из хронологии. Кроме того, у полицейских всегда есть улики о событии, если эта зона — место события.</p>\n\n<p>В разговоре используются четыре навыка: психология и три навыка из группы манипуляции — уговоры, принуждение и обман. Каждое манипулятивное действие требует успешного броска, чтобы сработать как надо. Психология используется для броска при действии «Анализ». Оно выдает текстовое описание состояния собеседника с подсказками, как действовать дальше. У каждого NPC есть базовая потребность и аспект характера. Потребность определяет, какие действия считаются положительными или отрицательными для получения согласия. Аспект характера дополнительно меняет обычный ход разговора.</p>\n\n<p>Каждый ход разговора список действий выпадает заново. Действия, связанные с навыками уговоров и обмана, обычно повышают или понижают согласие в зависимости от потребности собеседника. Для уговоров это «Заверить», «Обсудить» и «Подбодрить». Для обмана — «Исказить», «Польстить» и «Солгать». Навыку принуждения соответствуют еще четыре действия: «Пригрозить», «Напугать» и «Шокировать». При успехе они делают почти одно и то же: выводят собеседника из равновесия и служат множителем для следующего манипулятивного действия, каким бы ни был его результат — положительным или отрицательным. Оставшееся действие принуждения, «Спровоцировать», снижает усталость от разговора.</p>\n\n<p>Некоторые действия (особенно принуждающие) рискуют вызвать у собеседника эмоции. В этом случае его можно успокоить некоторыми манипулятивными действиями. Если этого не сделать, эмоция усилится и в итоге приведет к неудачному исходу разговора. Поведение эмоций почти всегда зависит от аспектов характера.</p>\n\n<p>Во время разговора нельзя перемещаться и сохраняться, а если поблизости что-то случится, разговор прервется на время. То же произойдет при достижении максимальной усталости. Учти, что во время разговора ИИ поднимает тревогу по тем же правилам, что и раньше. Однако положительные и отрицательные манипулятивные действия соответственно снижают или повышают бдительность собеседника, так что при удачном разговоре он может так и не встревожиться. Самое важное оставлено напоследок: во время разговора всегда тратится энергия паразита, а не носителя. Это значит, что в худшем случае ты можешь умереть прямо посреди разговора. Развлекайся!</p>"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "The English says \"four more actions in the coercion skill\" but lists only three (Threaten, Scare, Shock). Provoke is named separately as \"the remaining coercion action\". The translation keeps « еще четыре действия » as in the source, which is correct if the four include Provoke. Please check with the developer."
-  },
   "87eb34c8b7091917": {
    "s": "Host: Expiry",
    "loc": [
@@ -29763,28 +29596,6 @@
      "t": null
     }
    ]
-  },
-  "d5e2a4049cf823a1": {
-   "s": "<p>After you first get into the sewers through the sewers hatch, the game switches into the region mode. Every area you can visit becomes a single tile on a grid. Time passes much faster in this mode, so your host can die quickly leaving you bare. The wilderness is harder still: an ordinary host spends twice as much energy travelling there as it does in the sewers under the city. In that case get out of the sewers with the \"Enter Area\" action and find another one. The movement is done the same way as in the area mode, with mouse and keyboard. Note that some areas have a colored ? symbol in the corner (or red ! in some cases). This shows the area alertness. High alertness increases police activity and the amount of armed civilians. If the alertness is close to maximum, you cannot enter this area until it subsides. Every turn the alertness lowers until the area is completely calm.</p>\n\n<p>Some areas might be marked with an orange torn note in a dark circle in the middle. This means that the area has clues to the event timeline that you can find. When you gather all the clues in the area, the note turns gray and gets a tick. If the area has a head and shoulders icon in the upper left corner, it means that there are one or more event NPCs there.</p>",
-   "loc": [
-    "src/const/PediaConst.hx"
-   ],
-   "where": "PediaConst.builtinContents",
-   "field": "text",
-   "kind": "T",
-   "t": "<p>Когда ты впервые попадаешь в канализацию через люк, игра переходит в режим региона. Каждая зона, которую можно посетить, становится одной клеткой на сетке. В этом режиме время идет гораздо быстрее, поэтому твой носитель может быстро умереть и оставить тебя без тела. В дикой местности еще тяжелее: обычный носитель тратит там на перемещение вдвое больше энергии, чем в канализации под городом. В таком случае выберись из канализации действием «Войти в зону» и найди нового носителя. Передвижение устроено так же, как в режиме зоны: мышью и клавиатурой. Обрати внимание, что у некоторых зон в углу есть цветной символ ? (а иногда красный !). Он показывает бдительность в зоне. Высокая бдительность усиливает активность полиции и увеличивает число вооруженных гражданских. Если бдительность близка к максимуму, войти в зону нельзя, пока она не спадет. Каждый ход бдительность снижается, пока зона полностью не успокоится.</p>\n\n<p>Некоторые зоны могут быть отмечены оранжевой рваной запиской в темном круге посередине. Это значит, что в зоне можно найти улики к хронологии событий. Когда ты соберешь все улики в зоне, записка становится серой и получает галочку. Если в левом верхнем углу зоны есть значок с головой и плечами, значит, там находятся один или несколько NPC событий.</p>",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "<p>Когда ты впервые попадаешь в канализацию через люк, игра переходит в режим региона. Каждая зона, которую можно посетить, становится одной клеткой на сетке. В этом режиме время идет гораздо быстрее, поэтому твой носитель может быстро умереть и оставить тебя без тела. В дикой местности еще тяжелее: обычный носитель тратит там на перемещение вдвое больше энергии, чем в канализации под городом. В таком случае выберись из канализации действием «Войти в зону» и найди нового носителя. Передвижение устроено так же, как в режиме зоны: мышью и клавиатурой. Обрати внимание, что у некоторых зон в углу есть цветной символ ? (а иногда красный !). Он показывает бдительность в зоне. Высокая бдительность усиливает активность полиции и увеличивает число вооруженных гражданских. Если бдительность близка к максимуму, войти в зону нельзя, пока она не спадет. Каждый ход бдительность снижается, пока зона полностью не успокоится.</p>\n\n<p>Некоторые зоны могут быть отмечены оранжевой рваной запиской в темном круге посередине. Это значит, что в зоне можно найти улики к хронологии событий. Когда ты соберешь все улики в зоне, записка становится серой и получает галочку. Если в левом верхнем углу зоны есть значок с головой и плечами, значит, там находятся один или несколько NPC событий.</p>"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "The action name «Войти в зона» was not used; I wrote «Войти в зону». It should match the UI label for \"Enter Area\"."
   },
   "0e8c6c51921d02c4": {
    "s": "Sandbox Mode",
@@ -30902,28 +30713,6 @@
      "t": null
     }
    ]
-  },
-  "5d9f5cec03664a32": {
-   "s": "<p>The priority determines the level of the team of agents that the Group will task with the parasite problem. At the beginning of the game the player has some downtime until the team is spawned and each team wipe will also result in downtime. Once the team is activated, its members will start investigating the weird phenomena and occurences, and instead of raising the Group priority, the described player actions will count towards decreasing the distance between the team and the player. The longer the time the player spends in a given area, the more is the chance of one of the team members spawning around.</p>\n\n<p>Once the team member sees the player, the following message will be shown in a log: \"You feel someone is watching.\" This means that one of the NPCs currently visible on screen is a team member. At this point the best thing to do is to leave the area. If the team member is not alerted after seeing the player and despawns, this counts as evasion. Evading team members raises the distance to the team a little.</p>\n\n<p>The Group mark on top of the HUD information window follows the team. It is gray while there is no team, then green when the team is far away, yellow at medium distance, orange when it is close and red when it is very close. When the team is almost on you, the mark pulses and a TEAM IS VERY CLOSE! warning appears. During a fight with the team, or once a habitat watcher spots an ambush, the mark flashes rapidly. On hard difficulty the mark stays dim and tells nothing.</p>",
-   "loc": [
-    "src/const/PediaConst.hx"
-   ],
-   "where": "PediaConst.builtinContents",
-   "field": "text",
-   "kind": "T",
-   "t": "<p>Приоритет определяет уровень отряда агентов, которому Группа поручит проблему паразита. В начале игры у тебя есть передышка, пока отряд не появился, и каждое уничтожение отряда тоже дает передышку. Когда отряд активирован, его члены начинают расследовать странные явления и происшествия. С этого момента описанные действия не повышают приоритет Группы, а сокращают расстояние между отрядом и тобой. Чем дольше ты остаешься в одной зоне, тем выше шанс, что поблизости появится один из членов отряда.</p>\n\n<p>Когда член отряда видит тебя, в журнале появляется сообщение: «Ты чувствуешь, что за тобой кто-то наблюдает». Это значит, что один из NPC на экране — член отряда. Лучше всего в этот момент покинуть зону. Если член отряда увидел тебя, но не встревожился и исчез, это считается уклонением. Уклонение от членов отряда немного увеличивает расстояние до отряда.</p>\n\n<p>Метка Группы в верхней части информационного окна интерфейса отслеживает отряд. Пока отряда нет, она серая. Когда отряд далеко, метка зеленая, на среднем расстоянии желтая, вблизи оранжевая, а совсем вблизи красная. Когда отряд почти настиг тебя, метка пульсирует и появляется предупреждение «ОТРЯД СОВСЕМ БЛИЗКО!». Во время боя с отрядом или когда наблюдатель обиталища замечает засаду, метка часто мигает. На высокой сложности метка остается тусклой и ничего не сообщает.</p>",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "<p>Приоритет определяет уровень отряда агентов, которому Группа поручит проблему паразита. В начале игры у тебя есть передышка, пока отряд не появился, и каждое уничтожение отряда тоже дает передышку. Когда отряд активирован, его члены начинают расследовать странные явления и происшествия. С этого момента описанные действия не повышают приоритет Группы, а сокращают расстояние между отрядом и тобой. Чем дольше ты остаешься в одной зоне, тем выше шанс, что поблизости появится один из членов отряда.</p>\n\n<p>Когда член отряда видит тебя, в журнале появляется сообщение: «Ты чувствуешь, что за тобой кто-то следит». Это значит, что один из NPC на экране — член отряда. Лучше всего в этот момент покинуть зону. Если член отряда увидел тебя, но не встревожился и исчез, это считается уклонением. Уклонение от членов отряда немного увеличивает расстояние до отряда.</p>\n\n<p>Метка Группы в верхней части информационного окна интерфейса отслеживает отряд. Пока отряда нет, она серая. Когда отряд далеко, метка зеленая, на среднем расстоянии желтая, вблизи оранжевая, а совсем вблизи красная. Когда отряд почти настиг тебя, метка пульсирует и появляется предупреждение «ОТРЯД СОВСЕМ БЛИЗКО!». Во время боя с отрядом или когда наблюдатель обиталища замечает засаду, метка часто мигает. На высокой сложности метка остается тусклой и ничего не сообщает.</p>"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "The warning « ОТРЯД СОВСЕМ БЛИЗКО! » must match the translation of the actual HUD warning string elsewhere in the game."
   },
   "ad8240ea322b463b": {
    "s": "Team: Deactivation",
@@ -35461,26 +35250,6 @@
     {
      "pass": 2,
      "t": null
-    }
-   ]
-  },
-  "51c6bcdaf2629611": {
-   "s": "<p>The mission component, called a clavis, requires you personal physical action in the game world. Mission areas are marked on the regional map, and the target will spawn when you enter and remain in the area. Note that once you enter the mission area, you cannot save and cannot leave until the mission succeeds or fails. At this point the cult time also stops passing until the mission is over.</p>",
-   "loc": [
-    "src/const/PediaConst.hx"
-   ],
-   "where": "PediaConst.builtinContents",
-   "kind": "T",
-   "t": "<p>Часть с заданием, называемая clavis, требует твоих личных действий в игровом мире. Зоны заданий отмечены на карте региона, а цель появляется, когда ты входишь в зону и остаешься в ней. Учти: войдя в зону задания, ты не сможешь ни сохраниться, ни уйти, пока задание не завершится успехом или провалом. С этого момента время культа тоже останавливается до конца задания.</p>",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "<p>Часть с заданием, называемая clavis, требует твоих личных действий в игровом мире. Зоны заданий отмечены на карте региона, а цель появляется, когда ты входишь в зону и остаешься в ней. Учти: войдя в зону задания, ты не сможешь сохраниться и уйти, пока задание не завершится успехом или провалом. С этого момента время культа тоже останавливается до конца задания.</p>"
-    },
-    {
-     "pass": 2,
-     "t": "<p>Часть с заданием, называемая clavis, требует твоих личных действий в игровом мире. Зоны заданий отмечены на карте региона, а цель появляется, когда ты входишь в зону и остаешься в ней. Учти: войдя в зону задания, ты не сможешь ни сохраниться, ни уйти, пока задание не завершится успехом или провалом. С этого момента время культа тоже останавливается до конца задания.</p>"
     }
    ]
   },
@@ -42617,28 +42386,6 @@
     }
    ]
   },
-  "cd2f271e645d3527": {
-   "s": "Portable floodlights glare through the condemned cathedral nave as armored acolytes kneel beside the newly sworn Warmaker. Heart-rate monitors throb beneath tactical robes while medics arrange sealed scalpels and combat tourniquets, waiting to learn whether tonight's rite spills blood, ordinance, or bonded scars.",
-   "loc": [
-    "src/cult/events/upgrade/RedKnifeVigil.hx"
-   ],
-   "where": "RedKnifeVigil.create",
-   "field": "text",
-   "kind": "T",
-   "t": "Переносные прожекторы бьют светом в неф заброшенного собора, где бронированные аколиты стоят на коленях рядом с новоприсягнувшим Вершителем войны. Под тактическими рясами пульсируют кардиомониторы, а медики раскладывают запечатанные скальпели и боевые жгуты и ждут: прольет ли сегодняшний обряд кровь, принесет ли боеприпасы или скрепит братство шрамами.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Переносные прожекторы бьют светом в неф заброшенного собора, где бронированные аколиты стоят на коленях рядом с новоприсягнувшим Вершителем войны. Под тактическими рясами пульсируют кардиомониторы, а медики раскладывают запечатанные скальпели и боевые жгуты и ждут: прольет ли сегодняшний обряд кровь, принесет ли боеприпасы или скрепит братство шрамами."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "\"ordinance\" in the source reads as a typo for \"ordnance\"; translated as боеприпасы"
-  },
   "fefc2957e4e26054": {
    "s": "Stockpile",
    "loc": [
@@ -44348,31 +44095,6 @@
     {
      "pass": 1,
      "t": "Артериальный резервуар {cult:gen} набухает: {n, plural, one{+# ресурс боя} few{+# ресурса боя} many{+# ресурсов боя} other{+# ресурса боя}}."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "6294535cc1958d3c": {
-   "s": "{cult} feedback howls corrodes into {effect}.",
-   "loc": [
-    "src/cult/events/upgrade/VenaArcanumWake.hx"
-   ],
-   "where": "VenaArcanumWake.choice2",
-   "field": "logsg",
-   "vars": [
-    "cult",
-    "effect"
-   ],
-   "kind": "T",
-   "t": "Вой обратной связи {cult:gen} оборачивается гнилью: {effect}.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Вой обратной связи {cult:gen} оборачивается гнилью: {effect}."
     },
     {
      "pass": 2,
@@ -48547,28 +48269,6 @@
     }
    ]
   },
-  "d35a057dc247ed2b": {
-   "s": "Term sheet signed. Our front company absorbed into portfolio. R&#38;D budget now funds the sacrament. She calls it <q>disruptive.</q>",
-   "loc": [
-    "src/cult/ordeals/profane/CorpoConst.hx"
-   ],
-   "where": "CorpoConst.new",
-   "field": "success",
-   "kind": "T",
-   "t": "Термшит подписан. Наша подставная фирма вошла в портфель. Бюджет R&#38;D теперь финансирует таинство. Она называет это <q>прорывным</q>.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Термшит подписан. Наша подставная фирма вошла в портфель. Бюджет R&#38;D теперь финансирует таинство. Она называет это <q>прорывным</q>."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "Kept R&#38;D as written so the entity survives. « R&D » is common in Russian corporate speech. The alternative would be « НИОКР », with no entity."
-  },
   "3a09ee9a22257df9": {
    "s": "Technical due diligence fails. Lab samples flagged as human origin. Deal collapses. Compliance opens investigation.",
    "loc": [
@@ -49396,27 +49096,6 @@
     {
      "pass": 1,
      "t": "Учения Uterus Susurro"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "9f67e81c5f1c6393": {
-   "s": "Rain-battered med hangar sits sealed behind blackout screens as the newly sworn squad leader sinks into an Uterus Susurro pod. Chaplain-engineers whisper fetal psalms through scrub masks while biotech interns braid fiber umbilicals along his spine. Only trusted handlers monitor the bio telemetry.",
-   "loc": [
-    "src/cult/events/upgrade/UterusSusurroDrill.hx"
-   ],
-   "where": "UterusSusurroDrill.create",
-   "field": "text",
-   "kind": "T",
-   "t": "Исхлестанный дождем медицинский ангар запечатан за светомаскировочными экранами: новоприсягнувший командир отряда погружается в капсулу Uterus Susurro. Капелланы-инженеры шепчут эмбриональные псалмы сквозь хирургические маски, а стажеры-биотехники заплетают волоконные пуповины вдоль его позвоночника. За биотелеметрией следят лишь доверенные кураторы.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Исхлестанный дождем медицинский ангар запечатан за светомаскировочными экранами: новоприсягнувший командир отряда погружается в капсулу Uterus Susurro. Капелланы-инженеры шепчут эмбриональные псалмы сквозь хирургические маски, а стажеры-биотехники заплетают волоконные пуповины вдоль его позвоночника. За биотелеметрией следят лишь доверенные кураторы."
     },
     {
      "pass": 2,
@@ -50468,27 +50147,6 @@
     }
    ]
   },
-  "7468b504025147e5": {
-   "s": "Paper publishes. <q>Novel genetic markers</q> trends. Academic interest blooms. You are specimen.",
-   "loc": [
-    "src/cult/ordeals/profane/LawfareConst.hx"
-   ],
-   "where": "LawfareConst.new",
-   "field": "fail",
-   "kind": "T",
-   "t": "Статья опубликована. <q>Новые генетические маркеры</q> в трендах. Академический интерес расцветает. Ты — образец.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Статья опубликована. <q>Новые генетические маркеры</q> в трендах. Академический интерес расцветает. Ты — образец."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "90705a05afbc0b6c": {
    "s": "forensic scientist",
    "loc": [
@@ -51056,27 +50714,6 @@
     {
      "pass": 2,
      "t": "Она плачет в эфире, называет свою кожу <q>домом из тумана</q>. Ты даешь хирурга, нарратив. Завтра она читает твой псалом в прямом эфире."
-    }
-   ]
-  },
-  "3567202d3ddc65fa": {
-   "s": "Expos&#233; airs. Company named, flesh-sigils in HD. Credibility shatters. Initiates scatter like flayed tissue.",
-   "loc": [
-    "src/cult/ordeals/profane/MediaConst.hx"
-   ],
-   "where": "MediaConst.new",
-   "field": "fail",
-   "kind": "T",
-   "t": "Разоблачение в эфире. Компания названа, сигилы на плоти в HD. Доверие рушится. Посвященные разлетаются, как содранные лоскуты ткани.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Разоблачение в эфире. Компания названа, сигилы на плоти в HD. Доверие рушится. Посвященные разлетаются, как содранные лоскуты ткани."
-    },
-    {
-     "pass": 2,
-     "t": null
     }
    ]
   },
@@ -52007,27 +51644,6 @@
     }
    ]
   },
-  "bd71aa17f7fe562c": {
-   "s": "The Lobbyist&#39;s Communion",
-   "loc": [
-    "src/cult/ordeals/profane/PoliticalConst.hx"
-   ],
-   "where": "PoliticalConst.new",
-   "field": "name",
-   "kind": "N",
-   "t": "Причастие лоббиста",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Причастие лоббиста"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "b844e795f1123d3f": {
    "s": "He trades in favors and handshakes. We offer him a grip that leaves residue, a partnership sealed in sinew.",
    "loc": [
@@ -52084,27 +51700,6 @@
     {
      "pass": 1,
      "t": "Он выбирает деньги почище. Наши интересы остаются непредставленными."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "965f3f931ed21c36": {
-   "s": "The Whistleblower&#39;s Silence",
-   "loc": [
-    "src/cult/ordeals/profane/PoliticalConst.hx"
-   ],
-   "where": "PoliticalConst.new",
-   "field": "name",
-   "kind": "N",
-   "t": "Молчание информатора",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Молчание информатора"
     },
     {
      "pass": 2,
@@ -52294,27 +51889,6 @@
     {
      "pass": 1,
      "t": "помощник сенатора"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "b54a999912cc3e9f": {
-   "s": "The Inspector&#39;s Final Report",
-   "loc": [
-    "src/cult/ordeals/profane/PoliticalConst.hx"
-   ],
-   "where": "PoliticalConst.new",
-   "field": "name",
-   "kind": "N",
-   "t": "Последний отчет инспектора",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Последний отчет инспектора"
     },
     {
      "pass": 2,
@@ -69430,27 +69004,6 @@
     }
    ]
   },
-  "808e35cfb639bf0b": {
-   "s": "The largest object has received a speficic codename for future reference: %shipCode%.",
-   "loc": [
-    "src/scenario/ScenarioAlienCrashLanding.hx"
-   ],
-   "where": "ScenarioAlienCrashLanding.new",
-   "kind": "N",
-   "t": "Самому крупному объекту присвоено особое кодовое имя для дальнейших упоминаний: %shipCode%.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Самый крупный объект получил особое кодовое имя: %shipCode%."
-    },
-    {
-     "pass": 2,
-     "t": "Самому крупному объекту присвоено особое кодовое имя для дальнейших упоминаний: %shipCode%."
-    }
-   ],
-   "doubt": "\"for future reference\" was dropped, now restored. \"speficic\" in the English is a typo for \"specific\"."
-  },
   "06e02f99021e92a9": {
    "s": "Studying %shipCode% has proved to be extremely difficult.",
    "loc": [
@@ -76725,11 +76278,684 @@
      "t": null
     }
    ]
+  },
+  "eb3bf288ac6c5675": {
+   "s": "<p>After you first get into the sewers through the sewer hatch, the game switches into the region mode. Every area you can visit becomes a single tile on a grid. Time passes much faster in this mode, so your host can die quickly leaving you bare. The wilderness is harder still: an ordinary host spends twice as much energy travelling there as it does in the sewers under the city. In that case get out of the sewers with the \"Enter Area\" action and find another one. The movement is done the same way as in the area mode, with mouse and keyboard. Note that some areas have a colored ? symbol in the corner (or red ! in some cases). This shows the area alertness. High alertness increases police activity and the amount of armed civilians. If the alertness is close to maximum, you cannot enter this area until it subsides. Every turn the alertness lowers until the area is completely calm.</p>\n\n<p>Some areas might be marked with an orange torn note in a dark circle in the middle. This means that the area has clues to the event timeline that you can find. When you gather all the clues in the area, the note turns gray and gets a tick. If the area has a head and shoulders icon in the upper left corner, it means that there are one or more event NPCs there.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "<p>Когда ты впервые попадаешь в канализацию через люк, игра переходит в режим региона. Каждая зона, которую можно посетить, становится одной клеткой на сетке. В этом режиме время идет гораздо быстрее, поэтому твой носитель может быстро умереть и оставить тебя без тела. В дикой местности еще тяжелее: обычный носитель тратит там на перемещение вдвое больше энергии, чем в канализации под городом. В таком случае выберись из канализации действием «Войти в зону» и найди нового носителя. Передвижение устроено так же, как в режиме зоны: мышью и клавиатурой. Обрати внимание, что у некоторых зон в углу есть цветной символ ? (а иногда красный !). Он показывает бдительность в зоне. Высокая бдительность усиливает активность полиции и увеличивает число вооруженных гражданских. Если бдительность близка к максимуму, войти в зону нельзя, пока она не спадет. Каждый ход бдительность снижается, пока зона полностью не успокоится.</p>\n\n<p>Некоторые зоны могут быть отмечены оранжевой рваной запиской в темном круге посередине. Это значит, что в зоне можно найти улики к хронологии событий. Когда ты соберешь все улики в зоне, записка становится серой и получает галочку. Если в левом верхнем углу зоны есть значок с головой и плечами, значит, там находятся один или несколько NPC событий.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Когда ты впервые попадаешь в канализацию через люк, игра переходит в режим региона. Каждая зона, которую можно посетить, становится одной клеткой на сетке. В этом режиме время идет гораздо быстрее, поэтому твой носитель может быстро умереть и оставить тебя без тела. В дикой местности еще тяжелее: обычный носитель тратит там на перемещение вдвое больше энергии, чем в канализации под городом. В таком случае выберись из канализации действием «Войти в зону» и найди нового носителя. Передвижение устроено так же, как в режиме зоны: мышью и клавиатурой. Обрати внимание, что у некоторых зон в углу есть цветной символ ? (а иногда красный !). Он показывает бдительность в зоне. Высокая бдительность усиливает активность полиции и увеличивает число вооруженных гражданских. Если бдительность близка к максимуму, войти в зону нельзя, пока она не спадет. Каждый ход бдительность снижается, пока зона полностью не успокоится.</p>\n\n<p>Некоторые зоны могут быть отмечены оранжевой рваной запиской в темном круге посередине. Это значит, что в зоне можно найти улики к хронологии событий. Когда ты соберешь все улики в зоне, записка становится серой и получает галочку. Если в левом верхнем углу зоны есть значок с головой и плечами, значит, там находятся один или несколько NPC событий.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The action name «Войти в зона» was not used; I wrote «Войти в зону». It should match the UI label for \"Enter Area\"."
+  },
+  "2bbc17173d8c3bcc": {
+   "s": "<p>Having high affinity with the host opens up the conversation action. The main purpose of the conversation is to gain host consent. Maximum consent is marked with a green &#127282; icon in the HUD near the host name and makes significant changes to the gameplay. Firstly, the agreeable host uses way less energy to do some actions (and movement in region mode). Secondly, passive energy loss in area mode is reduced to zero, which essentially means that movement becomes free. Thirdly, the host control grows by itself every turn for agreeable hosts. Fourthly, an agreeable host restores energy in a habitat with free biomineral energy, just like an assimilated one. Lastly, and most importantly, the host consent gives the parasite an ability to converse with humans using the mouth of the host. The second purpose of the consent is to open up secondary actions. Those include questioning for gathering clues, requesting items, consulting for learning skills, area alert de-escalation for police officers and subversion for the group members to raise the team distance (if you're bold enough to talk to them). Note that group members always have knowledge about some timeline event. Moreover, police officers will always have clues about the event if this area is an event location.</p>\n\n<p>The conversation uses four skills: psychology, and three skills from the manipulation group: coaxing, coercion and deception. Each of the manipulative actions requires a successful roll to be used properly. Psychology is used to roll for Analyze action. This action will report a textual description of the interlocutor state giving hints on how to progress. Each NPC has a basic need and a character aspect. The need changes which actions are treated as positive or negative for gaining consent. The aspect makes further changes into the basic conversation routine.</p>\n\n<p>Every conversation turn the list of actions is re-rolled. Each of the actions bound to the coaxing and deception skills usually increase or lower consent depending on the interlocutor need. For coaxing these are Assure, Discuss and Encourage actions. For deception skill the list is Distort, Flatter and Lie. There are four more actions in the coercion skill: Threaten, Scare, Shock and Provoke. The first three do mostly the same thing if successful, they shake the interlocutor out of balance and act as a multiplier for the next manipulative action, whether the result was positive or negative. The remaining coercion action, Provoke, acts to reduce the conversation fatigue.</p>\n\n<p>Some of the actions (especially the coercive ones) risk making the interlocutor emotional. In this case, some manipulative actions can be used to calm them down. If that does not happen, the emotion will become stronger and eventually result in a negative conversation outcome. Emotions behavior almost always depends on character aspects.</p>\n\n<p>You cannot move or save during the conversation and it will be interrupted if something happens nearby putting it on a timeout. Reaching maximum fatigue will do the same thing. Note that during the conversation the AI is alerted using the same rules as before. However, positive and negative manipulative actions will respectively lower or raise the alertness of the interlocutor allowing them not to become alerted in case of successful conversation. The most important bit of knowledge is saved for last: during the conversation the parasite energy is always used instead of the host energy. That means that you can die during the conversation in the worst-case scenario. Have fun!</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "<p>Высокое сродство с носителем открывает доступ к разговору. Главная цель разговора — получить согласие носителя. Максимальное согласие отмечается зеленым значком &#127282; в интерфейсе рядом с именем носителя и серьезно меняет игровой процесс. Во-первых, согласный носитель тратит гораздо меньше энергии на некоторые действия (и на перемещение в режиме региона). Во-вторых, пассивная потеря энергии в режиме зоны падает до нуля, то есть передвижение по сути становится бесплатным. В-третьих, контроль над согласным носителем сам растет с каждым ходом. В-четвертых, согласный носитель восстанавливает энергию в обиталище со свободной энергией биоминеральных образований, так же как ассимилированный. И наконец, самое важное: согласие носителя позволяет паразиту говорить с людьми устами носителя. Вторая цель согласия — открыть дополнительные действия. Среди них расспросы для сбора улик, просьбы о предметах, консультации для изучения навыков, снижение тревоги в зоне у полицейских и подрыв у членов Группы, чтобы увеличить дистанцию отряда (если хватит смелости с ними заговорить). Учти, что члены Группы всегда знают о каком-нибудь событии из хронологии. Кроме того, у полицейских всегда есть улики о событии, если эта зона — место события.</p>\n\n<p>В разговоре используются четыре навыка: психология и три навыка из группы манипуляции — уговоры, принуждение и обман. Каждое манипулятивное действие требует успешного броска, чтобы сработать как надо. Психология используется для броска при действии «Анализ». Оно выдает текстовое описание состояния собеседника с подсказками, как действовать дальше. У каждого NPC есть базовая потребность и аспект характера. Потребность определяет, какие действия считаются положительными или отрицательными для получения согласия. Аспект характера дополнительно меняет обычный ход разговора.</p>\n\n<p>Каждый ход разговора список действий выпадает заново. Действия, связанные с навыками уговоров и обмана, обычно повышают или понижают согласие в зависимости от потребности собеседника. Для уговоров это «Заверить», «Обсудить» и «Подбодрить». Для обмана — «Исказить», «Польстить» и «Солгать». Навыку принуждения соответствуют еще четыре действия: «Пригрозить», «Напугать», «Шокировать» и «Спровоцировать». При успехе первые три делают почти одно и то же: выводят собеседника из равновесия и служат множителем для следующего манипулятивного действия, каким бы ни был его результат — положительным или отрицательным. Оставшееся действие принуждения, «Спровоцировать», снижает усталость от разговора.</p>\n\n<p>Некоторые действия (особенно принуждающие) рискуют вызвать у собеседника эмоции. В этом случае его можно успокоить некоторыми манипулятивными действиями. Если этого не сделать, эмоция усилится и в итоге приведет к неудачному исходу разговора. Поведение эмоций почти всегда зависит от аспектов характера.</p>\n\n<p>Во время разговора нельзя перемещаться и сохраняться, а если поблизости что-то случится, разговор прервется на время. То же произойдет при достижении максимальной усталости. Учти, что во время разговора ИИ поднимает тревогу по тем же правилам, что и раньше. Однако положительные и отрицательные манипулятивные действия соответственно снижают или повышают бдительность собеседника, так что при удачном разговоре он может так и не встревожиться. Самое важное оставлено напоследок: во время разговора всегда тратится энергия паразита, а не носителя. Это значит, что в худшем случае ты можешь умереть прямо посреди разговора. Развлекайся!</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Высокое сродство с носителем открывает доступ к разговору. Главная цель разговора — получить согласие носителя. Максимальное согласие отмечается зеленым значком &#127282; в интерфейсе рядом с именем носителя и серьезно меняет игровой процесс. Во-первых, согласный носитель тратит гораздо меньше энергии на некоторые действия (и на перемещение в режиме региона). Во-вторых, пассивная потеря энергии в режиме зоны падает до нуля, то есть передвижение по сути становится бесплатным. В-третьих, контроль над согласным носителем сам растет с каждым ходом. В-четвертых, согласный носитель восстанавливает энергию в обиталище со свободной энергией биоминеральных образований, так же как ассимилированный. И наконец, самое важное: согласие носителя позволяет паразиту говорить с людьми устами носителя. Вторая цель согласия — открыть дополнительные действия. Среди них расспросы для сбора улик, просьбы о предметах, консультации для изучения навыков, снижение тревоги в зоне у полицейских и подрыв у членов Группы, чтобы увеличить дистанцию отряда (если хватит смелости с ними заговорить). Учти, что члены Группы всегда знают о каком-нибудь событии из хронологии. Кроме того, у полицейских всегда есть улики о событии, если эта зона — место события.</p>\n\n<p>В разговоре используются четыре навыка: психология и три навыка из группы манипуляции — уговоры, принуждение и обман. Каждое манипулятивное действие требует успешного броска, чтобы сработать как надо. Психология используется для броска при действии «Анализ». Оно выдает текстовое описание состояния собеседника с подсказками, как действовать дальше. У каждого NPC есть базовая потребность и аспект характера. Потребность определяет, какие действия считаются положительными или отрицательными для получения согласия. Аспект характера дополнительно меняет обычный ход разговора.</p>\n\n<p>Каждый ход разговора список действий выпадает заново. Действия, связанные с навыками уговоров и обмана, обычно повышают или понижают согласие в зависимости от потребности собеседника. Для уговоров это «Заверить», «Обсудить» и «Подбодрить». Для обмана — «Исказить», «Польстить» и «Солгать». Навыку принуждения соответствуют еще четыре действия: «Пригрозить», «Напугать» и «Шокировать». При успехе они делают почти одно и то же: выводят собеседника из равновесия и служат множителем для следующего манипулятивного действия, каким бы ни был его результат — положительным или отрицательным. Оставшееся действие принуждения, «Спровоцировать», снижает усталость от разговора.</p>\n\n<p>Некоторые действия (особенно принуждающие) рискуют вызвать у собеседника эмоции. В этом случае его можно успокоить некоторыми манипулятивными действиями. Если этого не сделать, эмоция усилится и в итоге приведет к неудачному исходу разговора. Поведение эмоций почти всегда зависит от аспектов характера.</p>\n\n<p>Во время разговора нельзя перемещаться и сохраняться, а если поблизости что-то случится, разговор прервется на время. То же произойдет при достижении максимальной усталости. Учти, что во время разговора ИИ поднимает тревогу по тем же правилам, что и раньше. Однако положительные и отрицательные манипулятивные действия соответственно снижают или повышают бдительность собеседника, так что при удачном разговоре он может так и не встревожиться. Самое важное оставлено напоследок: во время разговора всегда тратится энергия паразита, а не носителя. Это значит, что в худшем случае ты можешь умереть прямо посреди разговора. Развлекайся!</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The English says \"four more actions in the coercion skill\" but lists only three (Threaten, Scare, Shock). Provoke is named separately as \"the remaining coercion action\". The translation keeps « еще четыре действия » as in the source, which is correct if the four include Provoke. Please check with the developer."
+  },
+  "ab8e8a211dc4750d": {
+   "s": "<p>The mission component, called a clavis, requires your personal physical action in the game world. Mission areas are marked on the regional map, and the target will spawn when you enter and remain in the area. Note that once you enter the mission area, you cannot save and cannot leave until the mission succeeds or fails. At this point the cult time also stops passing until the mission is over.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>Часть с заданием, называемая clavis, требует твоих личных действий в игровом мире. Зоны заданий отмечены на карте региона, а цель появляется, когда ты входишь в зону и остаешься в ней. Учти: войдя в зону задания, ты не сможешь ни сохраниться, ни уйти, пока задание не завершится успехом или провалом. С этого момента время культа тоже останавливается до конца задания.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Часть с заданием, называемая clavis, требует твоих личных действий в игровом мире. Зоны заданий отмечены на карте региона, а цель появляется, когда ты входишь в зону и остаешься в ней. Учти: войдя в зону задания, ты не сможешь сохраниться и уйти, пока задание не завершится успехом или провалом. С этого момента время культа тоже останавливается до конца задания.</p>"
+    },
+    {
+     "pass": 2,
+     "t": "<p>Часть с заданием, называемая clavis, требует твоих личных действий в игровом мире. Зоны заданий отмечены на карте региона, а цель появляется, когда ты входишь в зону и остаешься в ней. Учти: войдя в зону задания, ты не сможешь ни сохраниться, ни уйти, пока задание не завершится успехом или провалом. С этого момента время культа тоже останавливается до конца задания.</p>"
+    }
+   ]
+  },
+  "e8ab75f19aa20fa8": {
+   "s": "<p>The priority determines the level of the team of agents that the Group will task with the parasite problem. At the beginning of the game the player has some downtime until the team is spawned and each team wipe will also result in downtime. Once the team is activated, its members will start investigating the weird phenomena and occurrences, and instead of raising the Group priority, the described player actions will count towards decreasing the distance between the team and the player. The longer the time the player spends in a given area, the more is the chance of one of the team members spawning around.</p>\n\n<p>Once the team member sees the player, the following message will be shown in a log: \"You feel someone is watching.\" This means that one of the NPCs currently visible on screen is a team member. At this point the best thing to do is to leave the area. If the team member is not alerted after seeing the player and despawns, this counts as evasion. Evading team members raises the distance to the team a little.</p>\n\n<p>The Group mark on top of the HUD information window follows the team. It is gray while there is no team, then green when the team is far away, yellow at medium distance, orange when it is close and red when it is very close. When the team is almost on you, the mark pulses and a TEAM IS VERY CLOSE! warning appears. During a fight with the team, or once a habitat watcher spots an ambush, the mark flashes rapidly. On hard difficulty the mark stays dim and tells nothing.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "<p>Приоритет определяет уровень отряда агентов, которому Группа поручит проблему паразита. В начале игры у тебя есть передышка, пока отряд не появился, и каждое уничтожение отряда тоже дает передышку. Когда отряд активирован, его члены начинают расследовать странные явления и происшествия. С этого момента описанные действия не повышают приоритет Группы, а сокращают расстояние между отрядом и тобой. Чем дольше ты остаешься в одной зоне, тем выше шанс, что поблизости появится один из членов отряда.</p>\n\n<p>Когда член отряда видит тебя, в журнале появляется сообщение: «Ты чувствуешь, что за тобой кто-то наблюдает». Это значит, что один из NPC на экране — член отряда. Лучше всего в этот момент покинуть зону. Если член отряда увидел тебя, но не встревожился и исчез, это считается уклонением. Уклонение от членов отряда немного увеличивает расстояние до отряда.</p>\n\n<p>Метка Группы в верхней части информационного окна интерфейса отслеживает отряд. Пока отряда нет, она серая. Когда отряд далеко, метка зеленая, на среднем расстоянии желтая, вблизи оранжевая, а совсем вблизи красная. Когда отряд почти настиг тебя, метка пульсирует и появляется предупреждение «ОТРЯД СОВСЕМ БЛИЗКО!». Во время боя с отрядом или когда наблюдатель обиталища замечает засаду, метка часто мигает. На высокой сложности метка остается тусклой и ничего не сообщает.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Приоритет определяет уровень отряда агентов, которому Группа поручит проблему паразита. В начале игры у тебя есть передышка, пока отряд не появился, и каждое уничтожение отряда тоже дает передышку. Когда отряд активирован, его члены начинают расследовать странные явления и происшествия. С этого момента описанные действия не повышают приоритет Группы, а сокращают расстояние между отрядом и тобой. Чем дольше ты остаешься в одной зоне, тем выше шанс, что поблизости появится один из членов отряда.</p>\n\n<p>Когда член отряда видит тебя, в журнале появляется сообщение: «Ты чувствуешь, что за тобой кто-то следит». Это значит, что один из NPC на экране — член отряда. Лучше всего в этот момент покинуть зону. Если член отряда увидел тебя, но не встревожился и исчез, это считается уклонением. Уклонение от членов отряда немного увеличивает расстояние до отряда.</p>\n\n<p>Метка Группы в верхней части информационного окна интерфейса отслеживает отряд. Пока отряда нет, она серая. Когда отряд далеко, метка зеленая, на среднем расстоянии желтая, вблизи оранжевая, а совсем вблизи красная. Когда отряд почти настиг тебя, метка пульсирует и появляется предупреждение «ОТРЯД СОВСЕМ БЛИЗКО!». Во время боя с отрядом или когда наблюдатель обиталища замечает засаду, метка часто мигает. На высокой сложности метка остается тусклой и ничего не сообщает.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The warning « ОТРЯД СОВСЕМ БЛИЗКО! » must match the translation of the actual HUD warning string elsewhere in the game."
+  },
+  "b6c91ae9c85e9613": {
+   "s": "Body feature. Direct synthesis of antibodies through specialized biofactories increases the response speed of adaptive immune system adding to overall host health.",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "field": "note",
+   "kind": "T",
+   "t": "Особенность тела. Прямой синтез антител в специализированных биофабриках ускоряет ответ адаптивной иммунной системы и повышает общее здоровье носителя.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Особенность тела. Прямой синтез антител в специализированных биофабриках ускоряет ответ адаптивной иммунной системы и повышает общее здоровье носителя."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "dbcfa3a6733a94b7": {
+   "s": "Efficient control reinforcement",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "kind": "T",
+   "t": "Эффективное укрепление контроля",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Эффективное укрепление контроля"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "c9cf14c1155b67d9": {
+   "s": "Exposé airs. Company named, flesh-sigils in HD. Credibility shatters. Initiates scatter like flayed tissue.",
+   "loc": [
+    "src/cult/ordeals/profane/MediaConst.hx"
+   ],
+   "where": "MediaConst.new",
+   "field": "fail",
+   "kind": "T",
+   "t": "Разоблачение в эфире. Компания названа, сигилы на плоти в HD. Доверие рушится. Посвященные разлетаются, как содранные лоскуты ткани.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Разоблачение в эфире. Компания названа, сигилы на плоти в HD. Доверие рушится. Посвященные разлетаются, как содранные лоскуты ткани."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "5244f8d6d2da4339": {
+   "s": "Find a sewer hatch and enter the sewers.",
+   "loc": [
+    "src/const/Goals.hx"
+   ],
+   "where": "Goals.map",
+   "field": "note",
+   "kind": "T",
+   "t": "Найди канализационный люк и спустись в канализацию.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Найди канализационный люк и спустись в канализацию."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "7c4f6cb499e7ffa1": {
+   "s": "Find the location you remember on the region map and travel there.",
+   "loc": [
+    "src/const/Goals.hx"
+   ],
+   "where": "Goals.map",
+   "field": "note",
+   "kind": "T",
+   "t": "Найди на карте региона место, которое ты помнишь, и отправляйся туда.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Найди на карте региона место, которое ты помнишь, и отправляйся туда."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "16f31dd8866536cf": {
+   "s": "Functional microvascular networks throughout the muscle tissue enhance host body strength",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "field": "note",
+   "kind": "T",
+   "t": "Функциональные микрососудистые сети по всей мышечной ткани повышают силу тела носителя",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Функциональные микрососудистые сети по всей мышечной ткани повышают силу тела носителя"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "8a1b160e46fa089a": {
+   "s": "Knowledge. Direct control of the host's adrenal glands allows regulating the amount of produced dopamine which in turn removes the need to reinforce control of the host.",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "field": "note",
+   "kind": "T",
+   "t": "Знание. Прямой контроль над надпочечниками носителя позволяет регулировать выработку дофамина, и укреплять контроль над носителем больше не нужно.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Знание. Прямой контроль над надпочечниками носителя позволяет регулировать выработку дофамина, и укреплять контроль над носителем больше не нужно."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "f159de32f3d33781": {
+   "s": "No modifications",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "kind": "T",
+   "t": "Без изменений",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Без изменений"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "5cc4f7a2cce77526": {
+   "s": "Paper publishes. <q>Novel genetic markers</q> trends. Academic interest blooms. You are a specimen.",
+   "loc": [
+    "src/cult/ordeals/profane/LawfareConst.hx"
+   ],
+   "where": "LawfareConst.new",
+   "field": "fail",
+   "kind": "T",
+   "t": "Статья опубликована. <q>Новые генетические маркеры</q> в трендах. Академический интерес расцветает. Ты — образец.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Статья опубликована. <q>Новые генетические маркеры</q> в трендах. Академический интерес расцветает. Ты — образец."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a3c37ed600789dd5": {
+   "s": "Portable floodlights glare through the condemned cathedral nave as armored acolytes kneel beside the newly sworn Warmaker. Heart-rate monitors throb beneath tactical robes while medics arrange sealed scalpels and combat tourniquets, waiting to learn whether tonight's rite spills blood, ordnance, or bonded scars.",
+   "loc": [
+    "src/cult/events/upgrade/RedKnifeVigil.hx"
+   ],
+   "where": "RedKnifeVigil.create",
+   "field": "text",
+   "kind": "T",
+   "t": "Переносные прожекторы бьют светом в неф заброшенного собора, где бронированные аколиты стоят на коленях рядом с новоприсягнувшим Вершителем войны. Под тактическими рясами пульсируют кардиомониторы, а медики раскладывают запечатанные скальпели и боевые жгуты и ждут: прольет ли сегодняшний обряд кровь, принесет ли боеприпасы или скрепит братство шрамами.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Переносные прожекторы бьют светом в неф заброшенного собора, где бронированные аколиты стоят на коленях рядом с новоприсягнувшим Вершителем войны. Под тактическими рясами пульсируют кардиомониторы, а медики раскладывают запечатанные скальпели и боевые жгуты и ждут: прольет ли сегодняшний обряд кровь, принесет ли боеприпасы или скрепит братство шрамами."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"ordinance\" in the source reads as a typo for \"ordnance\"; translated as боеприпасы"
+  },
+  "fa7469250bf9a368": {
+   "s": "Rain-battered med hangar sits sealed behind blackout screens as the newly sworn squad leader sinks into a Uterus Susurro pod. Chaplain-engineers whisper fetal psalms through scrub masks while biotech interns braid fiber umbilicals along his spine. Only trusted handlers monitor the bio telemetry.",
+   "loc": [
+    "src/cult/events/upgrade/UterusSusurroDrill.hx"
+   ],
+   "where": "UterusSusurroDrill.create",
+   "field": "text",
+   "kind": "T",
+   "t": "Исхлестанный дождем медицинский ангар запечатан за светомаскировочными экранами: новоприсягнувший командир отряда погружается в капсулу Uterus Susurro. Капелланы-инженеры шепчут эмбриональные псалмы сквозь хирургические маски, а стажеры-биотехники заплетают волоконные пуповины вдоль его позвоночника. За биотелеметрией следят лишь доверенные кураторы.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Исхлестанный дождем медицинский ангар запечатан за светомаскировочными экранами: новоприсягнувший командир отряда погружается в капсулу Uterus Susurro. Капелланы-инженеры шепчут эмбриональные псалмы сквозь хирургические маски, а стажеры-биотехники заплетают волоконные пуповины вдоль его позвоночника. За биотелеметрией следят лишь доверенные кураторы."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a6e35dc55b1ae354": {
+   "s": "Term sheet signed. Our front company absorbed into portfolio. R&D budget now funds the sacrament. She calls it <q>disruptive.</q>",
+   "loc": [
+    "src/cult/ordeals/profane/CorpoConst.hx"
+   ],
+   "where": "CorpoConst.new",
+   "field": "success",
+   "kind": "T",
+   "t": "Термшит подписан. Наша подставная фирма вошла в портфель. Бюджет R&D теперь финансирует таинство. Она называет это <q>прорывным</q>.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Термшит подписан. Наша подставная фирма вошла в портфель. Бюджет R&#38;D теперь финансирует таинство. Она называет это <q>прорывным</q>."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "Kept R&#38;D as written so the entity survives. « R&D » is common in Russian corporate speech. The alternative would be « НИОКР », with no entity."
+  },
+  "3aa22b2e61486727": {
+   "s": "The Inspector's Final Report",
+   "loc": [
+    "src/cult/ordeals/profane/PoliticalConst.hx"
+   ],
+   "where": "PoliticalConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "Последний отчет инспектора",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Последний отчет инспектора"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "bced7ab52c2f4923": {
+   "s": "The Lobbyist's Communion",
+   "loc": [
+    "src/cult/ordeals/profane/PoliticalConst.hx"
+   ],
+   "where": "PoliticalConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "Причастие лоббиста",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Причастие лоббиста"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "8b28ef622c8b5e38": {
+   "s": "The Whistleblower's Silence",
+   "loc": [
+    "src/cult/ordeals/profane/PoliticalConst.hx"
+   ],
+   "where": "PoliticalConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "Молчание информатора",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Молчание информатора"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "296dd8fbee9c6070": {
+   "s": "The largest object has received a specific codename for future reference: %shipCode%.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "Самому крупному объекту присвоено особое кодовое имя для дальнейших упоминаний: %shipCode%.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Самый крупный объект получил особое кодовое имя: %shipCode%."
+    },
+    {
+     "pass": 2,
+     "t": "Самому крупному объекту присвоено особое кодовое имя для дальнейших упоминаний: %shipCode%."
+    }
+   ],
+   "doubt": "\"for future reference\" was dropped, now restored. \"speficic\" in the English is a typo for \"specific\"."
+  },
+  "c625abc030d157c1": {
+   "s": "{cult} feedback howls corrode into {effect}.",
+   "loc": [
+    "src/cult/events/upgrade/VenaArcanumWake.hx"
+   ],
+   "where": "VenaArcanumWake.choice2",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "effect"
+   ],
+   "kind": "T",
+   "t": "Вой обратной связи {cult:gen} оборачивается гнилью: {effect}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Вой обратной связи {cult:gen} оборачивается гнилью: {effect}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "0c0d6a4c6026b23c": {
+   "s": "{cult} pulp agenda leaks {n, plural, one{-# corporate resource} other{-# corporate resources}}.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "n"
+   ],
+   "kind": "T",
+   "t": "Пульпозная повестка {cult:gen} упускает {n, plural, one{-# ресурс бизнеса} few{-# ресурса бизнеса} many{-# ресурсов бизнеса} other{-# ресурса бизнеса}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Пульпозная повестка {cult:gen} упускает {n, plural, one{-# ресурс бизнеса} few{-# ресурса бизнеса} many{-# ресурсов бизнеса} other{-# ресурса бизнеса}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "« упускает » for \"leaks\" is acceptable but a little weak. « теряет » would be plainer. I kept it as a matter of taste."
+  },
+  "0e2390a8de5a7c9d": {
+   "s": "{cult} pulp agenda spawns {n, plural, one{+# corporate resource} other{+# corporate resources}}.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "n"
+   ],
+   "kind": "T",
+   "t": "Пульпозная повестка {cult:gen} порождает {n, plural, one{+# ресурс бизнеса} few{+# ресурса бизнеса} many{+# ресурсов бизнеса} other{+# ресурса бизнеса}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Пульпозная повестка {cult:gen} порождает {n, plural, one{+# ресурс бизнеса} few{+# ресурса бизнеса} many{+# ресурсов бизнеса} other{+# ресурса бизнеса}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2b006bdf2497dd22": {
+   "s": "{cult} vein quorum rejects the sutures, spreading {effect}.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice2",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "effect"
+   ],
+   "kind": "T",
+   "t": "Венозный кворум {cult:gen} отторгает швы и распространяет эффект: {effect}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Венозный кворум {cult:gen} отторгает швы и распространяет эффект: {effect}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "7ada2bf05342fe84": {
+   "s": "{cult} vein quorum votes in {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice2",
+   "field": "log",
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "kind": "T",
+   "t": "Венозный кворум {cult:gen} голосованием вводит эффект на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}: {effect}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Венозный кворум {cult:gen} голосованием вводит эффект на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}: {effect}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "21b0fbac6aaae329": {
+   "s": "{ai:The} flinches from the carving and gains the weak-willed flaw.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} отшатывается от резца и обретает изъян — слабоволие.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} отшатывается от резца и обретает изъян — слабоволие."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"weak-willed flaw\" is taken as a trait name. Rendered as the flaw « слабоволие »."
+  },
+  "b742c933cc1044b2": {
+   "s": "{cult} sealed minutes close without carving new recall.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice3",
+   "field": "logsg",
+   "vars": [
+    "cult"
+   ],
+   "kind": "T",
+   "t": "Запечатанный протокол {cult:gen} закрывается, не вырезав новых воспоминаний.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Запечатанный протокол {cult:gen} закрывается, не вырезав новых воспоминаний."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "05584af30c111126": {
+   "s": "{ai:The} feels {trait} sear into the hidden board-node.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} чувствует, как в скрытый узел правления вжигается черта: {trait}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} чувствует, как в скрытый узел правления вжигается черта: {trait}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "f98ed489bc16eaee": {
+   "s": "{ai:The} vein ledger consumes mind, spawning voracious accounts.",
+   "loc": [
+    "src/cult/events/upgrade/FundGraft.hx"
+   ],
+   "where": "FundGraft.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "{ai:Nom} отдает разум венозному гроссбуху, и тот порождает ненасытные счета.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Nom} отдает разум венозному гроссбуху, и тот порождает ненасытные счета."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The English says the ledger *consumes* the mind. « отдает разум » makes the host give it up willingly, which is a shift in agency. I kept it because the host stays the subject, so a name in `{ai}` does not have to decline. A closer wording would be « Венозный гроссбух {ai:gen} пожирает разум… », but a name would then appear undeclined."
+  },
+  "62619626fd03a669": {
+   "s": "{cult} loses {money} to a bribed inspector.",
+   "loc": [
+    "src/cult/events/upgrade/InductionHangar.hx"
+   ],
+   "where": "InductionHangar.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "money"
+   ],
+   "kind": "T",
+   "t": "{cult:Nom} теряет {money}: инспектора пришлось подкупить.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Nom} теряет {money}: инспектора пришлось подкупить."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 132,
-  "input": 1609927,
-  "output": 619091
+  "calls": 134,
+  "input": 1626478,
+  "output": 623151
  }
 }

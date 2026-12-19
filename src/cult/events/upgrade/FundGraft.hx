@@ -90,7 +90,7 @@ class FundGraft
           var aiNeg = cult.getMemberByID(targetID);
           if (aiNeg != null &&
               aiNeg.addTrait(TRAIT_VORACIOUS_ACCOUNTS))
-            aiNeg.log(T('{ai:The} vein ledger consumes mind, spawning voracious flaw.', { ai: aiNeg }));
+            aiNeg.log(T('{ai:The} vein ledger consumes mind, spawning voracious accounts.', { ai: aiNeg }));
           return;
         }
       var granted = addTrait(cult, targetID, 'cultBasic', true);

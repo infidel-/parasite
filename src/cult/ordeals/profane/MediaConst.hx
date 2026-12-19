@@ -25,7 +25,7 @@ class MediaConst extends OrdealConst
           name: N("Anchor's Burden, Unspoken"),
           note: N("Scar photographs in her purse. Testimonies on her phone. Two million viewers tonight. Will she speak, or will truth break her?"),
           success: T("She weeps on air, calls her skin <q>a house of fog.</q> You provide surgeon, narrative. Tomorrow she anchors your psalm."),
-          fail: T("Expos&#233; airs. Company named, flesh-sigils in HD. Credibility shatters. Initiates scatter like flayed tissue."),
+          fail: T("Exposé airs. Company named, flesh-sigils in HD. Credibility shatters. Initiates scatter like flayed tissue."),
           mission: MISSION_PERSUADE,
           target: {
             isMale: false,

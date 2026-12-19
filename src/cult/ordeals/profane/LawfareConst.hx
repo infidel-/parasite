@@ -25,7 +25,7 @@ class LawfareConst extends OrdealConst
           name: N('Tissue Sample Gospel'),
           note: N('Vial of marrow on his bench. DNA spirals into your sigil. Peer review in six hours. His tenure review next month.'),
           success: T('He logs <q>contamination</q>. Vial evaporates. Inquiry terminates. Flock remains ghosts in data.'),
-          fail: T('Paper publishes. <q>Novel genetic markers</q> trends. Academic interest blooms. You are specimen.'),
+          fail: T('Paper publishes. <q>Novel genetic markers</q> trends. Academic interest blooms. You are a specimen.'),
           mission: MISSION_PERSUADE,
           target: {
             isMale: true,

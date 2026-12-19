@@ -38,7 +38,7 @@ class CorpoConst extends OrdealConst
         {
           name: N("Synergy of the Opened Vein"),
           note: N("VP of acquisitions hunts startups. We pitch: biotech firm specializing in <q>regenerative tissue.</q> Her bonus depends on deal flow. Pitch meeting at noon."),
-          success: T("Term sheet signed. Our front company absorbed into portfolio. R&#38;D budget now funds the sacrament. She calls it <q>disruptive.</q>"),
+          success: T("Term sheet signed. Our front company absorbed into portfolio. R&D budget now funds the sacrament. She calls it <q>disruptive.</q>"),
           fail: T("Technical due diligence fails. Lab samples flagged as human origin. Deal collapses. Compliance opens investigation."),
           mission: MISSION_PERSUADE,
           target: {

@@ -16,7 +16,7 @@ class RedKnifeVigil
       return {
         type: TYPE_OCCASIO,
         title: T('Red Knife Vigil'),
-        text: T('Portable floodlights glare through the condemned cathedral nave as armored acolytes kneel beside the newly sworn Warmaker. Heart-rate monitors throb beneath tactical robes while medics arrange sealed scalpels and combat tourniquets, waiting to learn whether tonight\'s rite spills blood, ordinance, or bonded scars.'),
+        text: T('Portable floodlights glare through the condemned cathedral nave as armored acolytes kneel beside the newly sworn Warmaker. Heart-rate monitors throb beneath tactical robes while medics arrange sealed scalpels and combat tourniquets, waiting to learn whether tonight\'s rite spills blood, ordnance, or bonded scars.'),
         choices: [
           {
             button: T('Stockpile'),

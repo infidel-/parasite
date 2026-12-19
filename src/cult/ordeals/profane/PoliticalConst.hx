@@ -78,7 +78,7 @@ class PoliticalConst extends OrdealConst
           },
         },
         {
-          name: N("The Lobbyist&#39;s Communion"),
+          name: N("The Lobbyist's Communion"),
           note: N("He trades in favors and handshakes. We offer him a grip that leaves residue, a partnership sealed in sinew."),
           success: T("His client list now includes names that writhe when spoken aloud."),
           fail: T("He chooses cleaner money. Our interests remain unrepresented."),
@@ -92,7 +92,7 @@ class PoliticalConst extends OrdealConst
           },
         },
         {
-          name: N("The Whistleblower&#39;s Silence"),
+          name: N("The Whistleblower's Silence"),
           note: N("She has documents. Names of flesh patrons in high office. Her testimony before the committee is scheduled for dawn."),
           success: T("Found in an alley, throat opened like an envelope. Documents scattered, illegible with rain and red."),
           fail: T("She testifies. Names read into record. Patrons exposed. The flock loses its shepherds in high places."),
@@ -120,7 +120,7 @@ class PoliticalConst extends OrdealConst
           },
         },
         {
-          name: N("The Inspector&#39;s Final Report"),
+          name: N("The Inspector's Final Report"),
           note: N("He found the basement. Photographed the tables. His report uploads to federal servers at midnight."),
           success: T("Cardiac event in an alley. Camera destroyed. Report corrupted. The basement remains our secret."),
           fail: T("Report uploads. Federal agents descend. The basement is emptied, catalogued, condemned."),

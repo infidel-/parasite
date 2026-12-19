@@ -67,7 +67,7 @@ class VenaArcanumWake
           var penaltyTurns = d100() < 5 ? 10 : 5;
           var setback = new DecreasePower(game, penaltyTurns, 'combat');
           cult.effects.add(setback);
-          cult.logsg(T('{cult} feedback howls corrodes into {effect}.', {
+          cult.logsg(T('{cult} feedback howls corrode into {effect}.', {
             cult: cult,
             effect: Const.col('cult-effect', setback.customName()),
           }));

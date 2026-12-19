@@ -109,7 +109,7 @@ class EvolutionConst
         type: TYPE_BASIC,
         id: IMP_HEALTH,
         name: T('Antibody generators'),
-        note: T('Body feature. Direct synthesis of antibodies through specialized biofactories increases the responce speed of adaptive immune system adding to overall host health.'),
+        note: T('Body feature. Direct synthesis of antibodies through specialized biofactories increases the response speed of adaptive immune system adding to overall host health.'),
         maxLevel: 3,
         noteFunc: function (l: Dynamic, l2: Dynamic) {
           return T('+{health} health to host', {
@@ -179,7 +179,7 @@ class EvolutionConst
         },
         organ: {
           name: T('Microvascular networks'),
-          note: T('Functional miscrovascular networks throughout the muscle tissue enhance host body strength'),
+          note: T('Functional microvascular networks throughout the muscle tissue enhance host body strength'),
           gp: 120
         },
         levelNotes: [
@@ -323,7 +323,7 @@ class EvolutionConst
           },
         },
         levelNotes: [
-          T('No modications'),
+          T('No modifications'),
           T('Small cirrus and weak neurotoxin resulting in limited effectiveness'),
           T('Strengthened cirrus and more potent neurotoxin'),
           T('Highly enhanced cirrus and strong neurotoxin'),
@@ -375,7 +375,7 @@ class EvolutionConst
           },
         },
         levelNotes: [
-          T('No modications'),
+          T('No modifications'),
           T('Small gas section with low effective radius and strength'),
           T('Moderate gas section with increased effective radius and strength'),
           T('Large gas section with high effective radius and strength'),
@@ -431,7 +431,7 @@ class EvolutionConst
           },
         },
         levelNotes: [
-          T('No modications'),
+          T('No modifications'),
           T('Low amount of emitter organs with limited range and repeatability'),
           T('Medium amount of emitters with increased range and time between emissions'),
           T('High amount of efficient emitters that have a wider range. Spores have faster effect'),
@@ -525,7 +525,7 @@ class EvolutionConst
           T('Natural control reinforcing process'),
           T('Increased control reinforcing mechanism'),
           T('Improved control reinforcement'),
-          T('Efficient control reinfocement'),
+          T('Efficient control reinforcement'),
         ],
         levelParams: [
           { reinforceControlBase: 20 },
@@ -670,7 +670,7 @@ class EvolutionConst
         type: TYPE_SPECIAL,
         id: IMP_DOPAMINE,
         name: T('Dopamine regulation'),
-        note: T('Knowledge. Direct control of the host\'s adrenal glands alows regulating the amount of produced dopamine which in turn removes the need to reinforce control of the host.'),
+        note: T('Knowledge. Direct control of the host\'s adrenal glands allows regulating the amount of produced dopamine which in turn removes the need to reinforce control of the host.'),
         maxLevel: 1,
         levelNotes: [
           T('No regulation'),

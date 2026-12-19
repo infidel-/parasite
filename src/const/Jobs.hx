@@ -146,7 +146,6 @@ class Jobs
             N('laundry worker'),
             N('retail salesperson'),
             N('waiter'),
-            N('waitress'),
             N('bartender'),
             N('hotel clerk'),
             N('childcare worker'),
@@ -162,7 +161,6 @@ class Jobs
             N('teacher\'s aide'),
             N('delivery driver'),
             N('gardener'),
-            N('maid'),
             N('cleaner'),
             N('cafeteria attendant'),
             N('car wash attendant'),
@@ -1522,6 +1520,10 @@ class Jobs
             }
           groupList.push(info);
         }
+
+      // old saves: female-only names the casualCivilian list dropped in 1.2.1 (men drew them too)
+      jobsByName.set(N('waitress'), jobsByName.get('waiter'));
+      jobsByName.set(N('maid'), jobsByName.get('housekeeper'));
     }
 
   // get job info by name

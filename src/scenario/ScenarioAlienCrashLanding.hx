@@ -206,7 +206,7 @@ class ScenarioAlienCrashLanding extends Scenario
           next: 'alienShipStudy',
           notes: [
             N('Everything recovered from the scene was successfully transported to %facility1%.'),
-            N('The largest object has received a speficic codename for future reference: %shipCode%.')
+            N('The largest object has received a specific codename for future reference: %shipCode%.')
             ],
           npc: [ N('agent') => 5 ],
         },

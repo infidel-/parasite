@@ -700,6 +700,11 @@
   "s": "Stabschef",
   "fs": "Stabschefin"
  },
+ "chief of the general staff": {
+  "g": "m",
+  "s": "Generalstabschef",
+  "fs": "Generalstabschefin"
+ },
  "chief operating officer": {
   "g": "m",
   "s": "Betriebsvorstand",
@@ -4827,10 +4832,5 @@
   "g": "m",
   "s": "Jugendpfarrer",
   "fs": "Jugendpfarrerin"
- },
- "chief of the general staff": {
-  "g": "m",
-  "s": "Generalstabschef",
-  "fs": "Generalstabschefin"
  }
 }

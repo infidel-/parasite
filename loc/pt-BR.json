@@ -5620,27 +5620,6 @@
     }
    ]
   },
-  "8cdd891e71b91417": {
-   "s": "Body feature. Direct synthesis of antibodies through specialized biofactories increases the responce speed of adaptive immune system adding to overall host health.",
-   "loc": [
-    "src/const/EvolutionConst.hx"
-   ],
-   "where": "EvolutionConst.improvements",
-   "field": "note",
-   "kind": "T",
-   "t": "Característica corporal. A síntese direta de anticorpos por biofábricas especializadas aumenta a velocidade de resposta do sistema imune adaptativo, elevando a saúde geral do hospedeiro.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Característica corporal. A síntese direta de anticorpos por biofábricas especializadas aumenta a velocidade de resposta do sistema imune adaptativo, elevando a saúde geral do hospedeiro."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "388007094fb7615b": {
    "s": "+{health} health to host",
    "loc": [
@@ -5990,27 +5969,6 @@
     {
      "pass": 1,
      "t": "+{strength} de força para o hospedeiro"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "1ce6b77945609748": {
-   "s": "Functional miscrovascular networks throughout the muscle tissue enhance host body strength",
-   "loc": [
-    "src/const/EvolutionConst.hx"
-   ],
-   "where": "EvolutionConst.improvements",
-   "field": "note",
-   "kind": "T",
-   "t": "Redes microvasculares funcionais em todo o tecido muscular aumentam a força do corpo do hospedeiro",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Redes microvasculares funcionais em todo o tecido muscular aumentam a força do corpo do hospedeiro"
     },
     {
      "pass": 2,
@@ -6638,26 +6596,6 @@
     {
      "pass": 1,
      "t": "Agulha"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "69b49b2229c3bfdd": {
-   "s": "No modications",
-   "loc": [
-    "src/const/EvolutionConst.hx"
-   ],
-   "where": "EvolutionConst.improvements",
-   "kind": "T",
-   "t": "Sem modificações",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Sem modificações"
     },
     {
      "pass": 2,
@@ -7514,26 +7452,6 @@
     {
      "pass": 1,
      "t": "Reforço do controle aprimorado"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "5a1452d7357c6e78": {
-   "s": "Efficient control reinfocement",
-   "loc": [
-    "src/const/EvolutionConst.hx"
-   ],
-   "where": "EvolutionConst.improvements",
-   "kind": "T",
-   "t": "Reforço do controle eficiente",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Reforço do controle eficiente"
     },
     {
      "pass": 2,
@@ -12075,27 +11993,6 @@
     }
    ]
   },
-  "41d8c96b1aa28a19": {
-   "s": "Find the location you remember on region map and travel there.",
-   "loc": [
-    "src/const/Goals.hx"
-   ],
-   "where": "Goals.map",
-   "field": "note",
-   "kind": "T",
-   "t": "Encontre no mapa da região o local de que você se lembra e viaje até lá.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Encontre no mapa da região o local de que você se lembra e viaje até lá."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "30c9a396792c6ae5": {
    "s": "I found the location. There should be some clues here.",
    "loc": [
@@ -13980,28 +13877,6 @@
      "t": null
     }
    ]
-  },
-  "e863d27d6734d0b3": {
-   "s": "Knowledge. Direct control of the host's adrenal glands alows regulating the amount of produced dopamine which in turn removes the need to reinforce control of the host.",
-   "loc": [
-    "src/const/EvolutionConst.hx"
-   ],
-   "where": "EvolutionConst.improvements",
-   "field": "note",
-   "kind": "T",
-   "t": "Conhecimento. O controle direto das glândulas suprarrenais do hospedeiro permite regular a quantidade de dopamina produzida, o que elimina a necessidade de reforçar o controle sobre o hospedeiro.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Conhecimento. O controle direto das glândulas suprarrenais do hospedeiro permite regular a quantidade de dopamina produzida, o que elimina a necessidade de reforçar o controle sobre o hospedeiro."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "The source says \"adrenal glands\" regulate dopamine, which is biologically loose. The translation keeps it faithfully as « glândulas suprarrenais ». Leave it unless the developer corrects the English."
   },
   "f36a2476e239ae98": {
    "s": "No regulation",
@@ -19889,28 +19764,6 @@
      "t": null
     }
    ]
-  },
-  "52d06ef589b296f9": {
-   "s": "Find a sewers hatch and enter the sewers.",
-   "loc": [
-    "src/const/Goals.hx"
-   ],
-   "where": "Goals.map",
-   "field": "note",
-   "kind": "T",
-   "t": "Encontre uma tampa de bueiro e entre nos esgotos.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Encontre uma tampa de bueiro e entre nos esgotos."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "I rendered \"sewers hatch\" as « tampa de bueiro » (natural pt-BR). If the map object already has a translated name, such as « escotilha do esgoto », align this string with it."
   },
   "db1995c2a9607367": {
    "s": "I am now free to do as I see fit.",
@@ -29232,28 +29085,6 @@
    ],
    "doubt": "“Info: Parasita” keeps a capital after the colon, as in the English. If the other “Info:” pedia titles use lowercase after the colon, align this one with them."
   },
-  "54d09e239866a7c7": {
-   "s": "<p>Having high affinity with the host opens up the conversation action. The main purpose of the conversation is to gain host consent. Maximum consent is marked with a green &#127282; icon in the HUD near the host name and makes significant changes to the gameplay. Firstly, the agreeable host uses way less energy to do some actions (and movement in region mode). Secondly, passive energy loss in area mode is reduced to zero, which essentially means that movement becomes free. Thirdly, the host control grows by itself every turn for agreeable hosts. Fourthly, an agreeable host restores energy in a habitat with free biomineral energy, just like an assimilated one. Lastly, and most importantly, the host consent gives the parasite an ability to converse with humans using the mouth of the host. The second purpose of the consent is to open up secondary actions. Those include questioning for gathering clues, requesting items, consulting for learning skills, area alert de-escalation for police officers and subversion for the group members to raise the team distance (if you're bold enough to talk to them). Note that group members always have knowledge about some timeline event. Moreover, police officers will always have clues about the event if this area is an event location.</p>\n\n<p>The conversation uses four skills: psychology, and three skills from the manipulation group: coaxing, coercion and deception. Each of the manipulative actions requires a successful roll to be used properly. Psychology is used to roll for Analyze action. This action will report a textual description of the interlocutor state giving hints on how to progress. Each NPC has a basic need and a character aspect. The need changes which actions are treated as positive or negative for gaining consent. The aspect makes further changes into the basic conversation routine.</p>\n\n<p>Every conversation turn the list of actions is re-rolled. Each of the actions bound to the coaxing and deception skills usually increase or lower consent depending on the interlocutor need. For coaxing these are Assure, Discuss and Encourage actions. For deception skill the list is Distort, Flatter and Lie. There are four more actions in the coercion skill: Threaten, Scare and Shock. These do mostly the same thing if successful, they shake the interlocutor out of balance and act as a multiplier for the next manipulative action, whether the result was positive or negative. The remaining coercion action, Provoke, acts to reduce the conversation fatigue.</p>\n\n<p>Some of the actions (especially the coercive ones) risk making the interlocutor emotional. In this case, some manipulative actions can be used to calm them down. If that does not happen, the emotion will become stronger and eventually result in a negative conversation outcome. Emotions behavior almost always depends on character aspects.</p>\n\n<p>You cannot move or save during the conversation and it will be interrupted if something happens nearby putting it on a timeout. Reaching maximum fatigue will do the same thing. Note that during the conversation the AI is alerted using the same rules as before. However, positive and negative manipulative actions will respectively lower or raise the alertness of the interlocutor allowing them not to become alerted in case of successful conversation. The most important bit of knowledge is saved for last: during the conversation the parasite energy is always used instead of the host energy. That means that you can die during the conversation in the worst-case scenario. Have fun!</p>",
-   "loc": [
-    "src/const/PediaConst.hx"
-   ],
-   "where": "PediaConst.builtinContents",
-   "field": "text",
-   "kind": "T",
-   "t": "<p>Ter alta afinidade com o hospedeiro libera a ação de conversa. O objetivo principal da conversa é obter o consentimento do hospedeiro. O consentimento máximo é indicado por um ícone verde &#127282; no HUD, perto do nome do hospedeiro, e muda bastante a jogabilidade. Primeiro, o hospedeiro que concorda gasta muito menos energia em algumas ações (e no deslocamento no modo região). Segundo, a perda passiva de energia no modo área cai a zero, o que basicamente torna o movimento gratuito. Terceiro, o controle sobre hospedeiros que concordam cresce sozinho a cada turno. Quarto, um hospedeiro que concorda recupera energia em um habitat com energia biomineral livre, assim como um hospedeiro assimilado. Por fim, e mais importante, o consentimento dá ao parasita a capacidade de conversar com humanos usando a boca do hospedeiro. O segundo objetivo do consentimento é liberar ações secundárias. Entre elas estão interrogar para obter pistas, pedir itens, consultar para aprender habilidades, reduzir o alerta da área (com policiais) e subverter membros do Grupo para aumentar a distância da equipe (se você tiver coragem de falar com eles). Observe que membros do Grupo sempre sabem algo sobre algum evento da linha do tempo. Além disso, policiais sempre terão pistas sobre o evento se a área for local de um evento.</p>\n\n<p>A conversa usa quatro habilidades: psicologia e três habilidades do grupo de manipulação: persuasão, coerção e enganação. Cada ação de manipulação exige um teste bem-sucedido para funcionar como deve. A psicologia é usada no teste da ação Analisar. Essa ação descreve em texto o estado do interlocutor, dando dicas de como avançar. Cada NPC tem uma necessidade básica e um aspecto de caráter. A necessidade determina quais ações contam como positivas ou negativas para obter o consentimento. O aspecto altera ainda mais a rotina básica da conversa.</p>\n\n<p>A cada turno da conversa, a lista de ações é sorteada de novo. As ações ligadas às habilidades de persuasão e enganação geralmente aumentam ou diminuem o consentimento, conforme a necessidade do interlocutor. Na persuasão, são as ações Tranquilizar, Discutir e Encorajar. Na enganação, a lista é Distorcer, Bajular e Mentir. A habilidade de coerção tem mais quatro ações. Três delas, Ameaçar, Assustar e Chocar, fazem basicamente a mesma coisa quando bem-sucedidas: tiram o interlocutor do equilíbrio e funcionam como multiplicador da próxima ação de manipulação, seja o resultado positivo ou negativo. A ação de coerção restante, Provocar, serve para reduzir a fadiga da conversa.</p>\n\n<p>Algumas ações (sobretudo as coercitivas) correm o risco de deixar o interlocutor emotivo. Nesse caso, algumas ações de manipulação podem ser usadas para acalmá-lo. Se isso não acontecer, a emoção ficará mais forte e acabará levando a um resultado negativo na conversa. O comportamento das emoções quase sempre depende dos aspectos de caráter.</p>\n\n<p>Não é possível se mover nem salvar durante a conversa, e ela será interrompida e ficará indisponível por um tempo se algo acontecer por perto. Atingir a fadiga máxima tem o mesmo efeito. Observe que, durante a conversa, a IA fica alerta segundo as mesmas regras de antes. No entanto, ações de manipulação positivas e negativas diminuem ou aumentam, respectivamente, o alerta do interlocutor, o que permite que ele não fique alerta se a conversa for bem-sucedida. O conhecimento mais importante fica para o fim: durante a conversa, a energia gasta é sempre a do parasita, e não a do hospedeiro. Ou seja, no pior cenário, você pode morrer durante a conversa. Divirta-se!</p>",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "<p>Ter alta afinidade com o hospedeiro libera a ação de conversa. O objetivo principal da conversa é obter o consentimento do hospedeiro. O consentimento máximo é indicado por um ícone verde &#127282; no HUD, perto do nome do hospedeiro, e muda bastante a jogabilidade. Primeiro, o hospedeiro que concorda gasta muito menos energia em algumas ações (e no deslocamento no modo região). Segundo, a perda passiva de energia no modo área cai a zero, o que basicamente torna o movimento gratuito. Terceiro, o controle sobre hospedeiros que concordam cresce sozinho a cada turno. Quarto, um hospedeiro que concorda recupera energia em um habitat com energia biomineral livre, assim como um hospedeiro assimilado. Por fim, e mais importante, o consentimento dá ao parasita a capacidade de conversar com humanos usando a boca do hospedeiro. O segundo objetivo do consentimento é liberar ações secundárias. Entre elas estão interrogar para obter pistas, pedir itens, consultar para aprender habilidades, reduzir o alerta da área (com policiais) e subverter membros do Grupo para aumentar a distância da equipe (se você tiver coragem de falar com eles). Observe que membros do Grupo sempre sabem algo sobre algum evento da linha do tempo. Além disso, policiais sempre terão pistas sobre o evento se a área for local de um evento.</p>\n\n<p>A conversa usa quatro habilidades: psicologia e três habilidades do grupo de manipulação: persuasão, coerção e enganação. Cada ação de manipulação exige um teste bem-sucedido para funcionar como deve. A psicologia é usada no teste da ação Analisar. Essa ação descreve em texto o estado do interlocutor, dando dicas de como avançar. Cada NPC tem uma necessidade básica e um aspecto de caráter. A necessidade determina quais ações contam como positivas ou negativas para obter o consentimento. O aspecto altera ainda mais a rotina básica da conversa.</p>\n\n<p>A cada turno da conversa, a lista de ações é sorteada de novo. As ações ligadas às habilidades de persuasão e enganação geralmente aumentam ou diminuem o consentimento, conforme a necessidade do interlocutor. Na persuasão, são as ações Tranquilizar, Discutir e Encorajar. Na enganação, a lista é Distorcer, Bajular e Mentir. A habilidade de coerção tem mais quatro ações. Três delas, Ameaçar, Assustar e Chocar, fazem basicamente a mesma coisa quando bem-sucedidas: tiram o interlocutor do equilíbrio e funcionam como multiplicador da próxima ação de manipulação, seja o resultado positivo ou negativo. A ação de coerção restante, Provocar, serve para reduzir a fadiga da conversa.</p>\n\n<p>Algumas ações (sobretudo as coercitivas) correm o risco de deixar o interlocutor emotivo. Nesse caso, algumas ações de manipulação podem ser usadas para acalmá-lo. Se isso não acontecer, a emoção ficará mais forte e acabará levando a um resultado negativo na conversa. O comportamento das emoções quase sempre depende dos aspectos de caráter.</p>\n\n<p>Não é possível se mover nem salvar durante a conversa, e ela será interrompida e ficará indisponível por um tempo se algo acontecer por perto. Atingir a fadiga máxima tem o mesmo efeito. Observe que, durante a conversa, a IA fica alerta segundo as mesmas regras de antes. No entanto, ações de manipulação positivas e negativas diminuem ou aumentam, respectivamente, o alerta do interlocutor, o que permite que ele não fique alerta se a conversa for bem-sucedida. O conhecimento mais importante fica para o fim: durante a conversa, a energia gasta é sempre a do parasita, e não a do hospedeiro. Ou seja, no pior cenário, você pode morrer durante a conversa. Divirta-se!</p>"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "Check that the conversation action and skill names (Analisar, Tranquilizar, Discutir, Encorajar, Distorcer, Bajular, Mentir, Ameaçar, Assustar, Chocar, Provocar; persuasão, coerção, enganação, psicologia) match the conversation UI strings. The translation already smooths over the English \"four more actions … Threaten, Scare and Shock\" count error, which is correct."
-  },
   "87eb34c8b7091917": {
    "s": "Host: Expiry",
    "loc": [
@@ -29779,27 +29610,6 @@
     {
      "pass": 1,
      "t": "Modo de região"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "d5e2a4049cf823a1": {
-   "s": "<p>After you first get into the sewers through the sewers hatch, the game switches into the region mode. Every area you can visit becomes a single tile on a grid. Time passes much faster in this mode, so your host can die quickly leaving you bare. The wilderness is harder still: an ordinary host spends twice as much energy travelling there as it does in the sewers under the city. In that case get out of the sewers with the \"Enter Area\" action and find another one. The movement is done the same way as in the area mode, with mouse and keyboard. Note that some areas have a colored ? symbol in the corner (or red ! in some cases). This shows the area alertness. High alertness increases police activity and the amount of armed civilians. If the alertness is close to maximum, you cannot enter this area until it subsides. Every turn the alertness lowers until the area is completely calm.</p>\n\n<p>Some areas might be marked with an orange torn note in a dark circle in the middle. This means that the area has clues to the event timeline that you can find. When you gather all the clues in the area, the note turns gray and gets a tick. If the area has a head and shoulders icon in the upper left corner, it means that there are one or more event NPCs there.</p>",
-   "loc": [
-    "src/const/PediaConst.hx"
-   ],
-   "where": "PediaConst.builtinContents",
-   "field": "text",
-   "kind": "T",
-   "t": "<p>Depois que você entra nos esgotos pela primeira vez pela tampa de bueiro, o jogo muda para o modo de região. Cada área que você pode visitar vira um único quadrado numa grade. O tempo passa muito mais rápido nesse modo, então seu hospedeiro pode morrer depressa e deixar você exposto. As áreas selvagens são ainda mais difíceis: um hospedeiro comum gasta o dobro de energia para viajar por lá do que nos esgotos sob a cidade. Nesse caso, saia dos esgotos com a ação “Entrar na área” e encontre outro hospedeiro. O movimento funciona como no modo de área, com mouse e teclado. Observe que algumas áreas têm um símbolo ? colorido no canto (ou um ! vermelho, em alguns casos). Ele mostra o alerta da área. Um alerta alto aumenta a atividade policial e a quantidade de civis armados. Se o alerta estiver perto do máximo, você não pode entrar na área até que ele diminua. A cada turno o alerta cai, até a área ficar completamente calma.</p>\n\n<p>Algumas áreas podem ter, no meio, um bilhete rasgado laranja dentro de um círculo escuro. Isso significa que a área tem pistas da linha do tempo de eventos para você encontrar. Quando você reúne todas as pistas da área, o bilhete fica cinza e ganha um visto. Se a área tiver um ícone de cabeça e ombros no canto superior esquerdo, há um ou mais NPCs de evento ali.</p>",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "<p>Depois que você entra nos esgotos pela primeira vez pela tampa de bueiro, o jogo muda para o modo de região. Cada área que você pode visitar vira um único quadrado numa grade. O tempo passa muito mais rápido nesse modo, então seu hospedeiro pode morrer depressa e deixar você exposto. As áreas selvagens são ainda mais difíceis: um hospedeiro comum gasta o dobro de energia para viajar por lá do que nos esgotos sob a cidade. Nesse caso, saia dos esgotos com a ação “Entrar na área” e encontre outro hospedeiro. O movimento funciona como no modo de área, com mouse e teclado. Observe que algumas áreas têm um símbolo ? colorido no canto (ou um ! vermelho, em alguns casos). Ele mostra o alerta da área. Um alerta alto aumenta a atividade policial e a quantidade de civis armados. Se o alerta estiver perto do máximo, você não pode entrar na área até que ele diminua. A cada turno o alerta cai, até a área ficar completamente calma.</p>\n\n<p>Algumas áreas podem ter, no meio, um bilhete rasgado laranja dentro de um círculo escuro. Isso significa que a área tem pistas da linha do tempo de eventos para você encontrar. Quando você reúne todas as pistas da área, o bilhete fica cinza e ganha um visto. Se a área tiver um ícone de cabeça e ombros no canto superior esquerdo, há um ou mais NPCs de evento ali.</p>"
     },
     {
      "pass": 2,
@@ -34724,48 +34534,6 @@
      "t": null
     }
    ]
-  },
-  "51c6bcdaf2629611": {
-   "s": "<p>The mission component, called a clavis, requires you personal physical action in the game world. Mission areas are marked on the regional map, and the target will spawn when you enter and remain in the area. Note that once you enter the mission area, you cannot save and cannot leave until the mission succeeds or fails. At this point the cult time also stops passing until the mission is over.</p>",
-   "loc": [
-    "src/const/PediaConst.hx"
-   ],
-   "where": "PediaConst.builtinContents",
-   "kind": "T",
-   "t": "<p>O componente de missão, chamado clavis, exige sua ação física pessoal no mundo do jogo. As áreas de missão são marcadas no mapa regional, e o alvo aparece quando você entra na área e permanece nela. Observe que, depois de entrar na área da missão, você não pode salvar nem sair até que a missão seja bem-sucedida ou fracasse. A partir desse momento, o tempo da seita também para de passar até o fim da missão.</p>",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "<p>O componente de missão, chamado clavis, exige sua ação física pessoal no mundo do jogo. As áreas de missão são marcadas no mapa regional, e o alvo aparece quando você entra na área e permanece nela. Observe que, depois de entrar na área da missão, você não pode salvar nem sair até que a missão seja bem-sucedida ou fracasse. A partir desse momento, o tempo da seita também para de passar até o fim da missão.</p>"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "5d9f5cec03664a32": {
-   "s": "<p>The priority determines the level of the team of agents that the Group will task with the parasite problem. At the beginning of the game the player has some downtime until the team is spawned and each team wipe will also result in downtime. Once the team is activated, its members will start investigating the weird phenomena and occurences, and instead of raising the Group priority, the described player actions will count towards decreasing the distance between the team and the player. The longer the time the player spends in a given area, the more is the chance of one of the team members spawning around.</p>\n\n<p>Once the team member sees the player, the following message will be shown in a log: \"You feel someone is watching.\" This means that one of the NPCs currently visible on screen is a team member. At this point the best thing to do is to leave the area. If the team member is not alerted after seeing the player and despawns, this counts as evasion. Evading team members raises the distance to the team a little.</p>\n\n<p>The Group mark on top of the HUD information window follows the team. It is gray while there is no team, then green when the team is far away, yellow at medium distance, orange when it is close and red when it is very close. When the team is almost on you, the mark pulses and a TEAM IS VERY CLOSE! warning appears. During a fight with the team, or once a habitat watcher spots an ambush, the mark flashes rapidly. On hard difficulty the mark stays dim and tells nothing.</p>",
-   "loc": [
-    "src/const/PediaConst.hx"
-   ],
-   "where": "PediaConst.builtinContents",
-   "field": "text",
-   "kind": "T",
-   "t": "<p>A prioridade determina o nível da equipe de agentes que o Grupo encarrega do problema do parasita. No início do jogo, você tem um período de trégua até a equipe surgir, e cada equipe eliminada também resulta em trégua. Depois que a equipe é ativada, seus membros começam a investigar os fenômenos e as ocorrências estranhas. A partir daí, as ações descritas não aumentam mais a prioridade do Grupo: elas reduzem a distância entre a equipe e você. Quanto mais tempo você passa numa mesma área, maior a chance de um dos membros da equipe aparecer por perto.</p>\n\n<p>Quando um membro da equipe vê você, a seguinte mensagem aparece no registro: “Você sente que está sendo observado.” Isso significa que um dos NPCs visíveis na tela é membro da equipe. Nesse momento, o melhor a fazer é sair da área. Se o membro da equipe não entrar em alerta depois de ver você e desaparecer, isso conta como evasão. Escapar de membros da equipe aumenta um pouco a distância até a equipe.</p>\n\n<p>A marca do Grupo no topo da janela de informações do HUD acompanha a equipe. Ela fica cinza enquanto não há equipe, verde quando a equipe está longe, amarela a uma distância média, laranja quando a equipe está perto e vermelha quando está muito perto. Quando a equipe está quase em cima de você, a marca pulsa e o aviso EQUIPE MUITO PRÓXIMA! aparece na tela. Durante uma luta com a equipe, ou quando um vigia do habitat detecta uma emboscada, a marca pisca rapidamente. Na dificuldade difícil, a marca fica apagada e não informa nada.</p>",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "<p>A prioridade determina o nível da equipe de agentes que o Grupo encarrega do problema do parasita. No início do jogo, você tem um período de trégua até a equipe surgir, e cada equipe eliminada também resulta em trégua. Depois que a equipe é ativada, seus membros começam a investigar os fenômenos e as ocorrências estranhas. A partir daí, as ações descritas não aumentam mais a prioridade do Grupo: elas reduzem a distância entre a equipe e você. Quanto mais tempo você passa numa mesma área, maior a chance de um dos membros da equipe aparecer por perto.</p>\n\n<p>Quando um membro da equipe vê você, a seguinte mensagem aparece no registro: “Você sente que alguém está observando.” Isso significa que um dos NPCs visíveis na tela é membro da equipe. Nesse momento, o melhor a fazer é sair da área. Se o membro da equipe não entrar em alerta depois de ver você e desaparecer, isso conta como evasão. Escapar de membros da equipe aumenta um pouco a distância até a equipe.</p>\n\n<p>A marca do Grupo no topo da janela de informações do HUD acompanha a equipe. Ela fica cinza enquanto não há equipe, verde quando a equipe está longe, amarela a uma distância média, laranja quando a equipe está perto e vermelha quando está muito perto. Quando a equipe está quase em cima de você, a marca pulsa e o aviso EQUIPE MUITO PRÓXIMA! aparece na tela. Durante uma luta com a equipe, ou quando um vigia do habitat detecta uma emboscada, a marca pisca rapidamente. Na dificuldade difícil, a marca fica apagada e não informa nada.</p>"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "The warning “EQUIPE MUITO PRÓXIMA!” must match the HUD string word for word. That string is not in this batch, so check it."
   },
   "ad8240ea322b463b": {
    "s": "Team: Deactivation",
@@ -42620,28 +42388,6 @@
     }
    ]
   },
-  "cd2f271e645d3527": {
-   "s": "Portable floodlights glare through the condemned cathedral nave as armored acolytes kneel beside the newly sworn Warmaker. Heart-rate monitors throb beneath tactical robes while medics arrange sealed scalpels and combat tourniquets, waiting to learn whether tonight's rite spills blood, ordinance, or bonded scars.",
-   "loc": [
-    "src/cult/events/upgrade/RedKnifeVigil.hx"
-   ],
-   "where": "RedKnifeVigil.create",
-   "field": "text",
-   "kind": "T",
-   "t": "Holofotes portáteis ofuscam a nave da catedral condenada enquanto acólitos blindados se ajoelham ao lado do Belicista recém-juramentado. Monitores cardíacos pulsam sob mantos táticos enquanto médicos dispõem bisturis lacrados e torniquetes de combate, esperando saber se o rito desta noite derramará sangue, munição ou cicatrizes de vínculo.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Holofotes portáteis ofuscam a nave da catedral condenada enquanto acólitos blindados se ajoelham ao lado do Belicista recém-juramentado. Monitores cardíacos pulsam sob mantos táticos enquanto médicos dispõem bisturis lacrados e torniquetes de combate, esperando saber se o rito desta noite derramará sangue, munição ou cicatrizes de vínculo."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "« Belicista » for \"Warmaker\" is capitalized as a rank title. The term is not in the glossary. Check it against other strings that use \"Warmaker\"."
-  },
   "fefc2957e4e26054": {
    "s": "Stockpile",
    "loc": [
@@ -44305,27 +44051,6 @@
     {
      "pass": 1,
      "t": "Treinamento do Uterus Susurro"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "9f67e81c5f1c6393": {
-   "s": "Rain-battered med hangar sits sealed behind blackout screens as the newly sworn squad leader sinks into an Uterus Susurro pod. Chaplain-engineers whisper fetal psalms through scrub masks while biotech interns braid fiber umbilicals along his spine. Only trusted handlers monitor the bio telemetry.",
-   "loc": [
-    "src/cult/events/upgrade/UterusSusurroDrill.hx"
-   ],
-   "where": "UterusSusurroDrill.create",
-   "field": "text",
-   "kind": "T",
-   "t": "Um hangar médico castigado pela chuva permanece selado atrás de telas de blecaute enquanto o líder de esquadrão recém-juramentado afunda numa cápsula Uterus Susurro. Capelães-engenheiros sussurram salmos fetais através de máscaras cirúrgicas enquanto estagiários de biotecnologia trançam cordões umbilicais de fibra ao longo da coluna dele. Apenas controladores de confiança monitoram a biotelemetria.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Um hangar médico castigado pela chuva permanece selado atrás de telas de blecaute enquanto o líder de esquadrão recém-juramentado afunda numa cápsula Uterus Susurro. Capelães-engenheiros sussurram salmos fetais através de máscaras cirúrgicas enquanto estagiários de biotecnologia trançam cordões umbilicais de fibra ao longo da coluna dele. Apenas controladores de confiança monitoram a biotelemetria."
     },
     {
      "pass": 2,
@@ -48586,31 +48311,6 @@
     }
    ]
   },
-  "6294535cc1958d3c": {
-   "s": "{cult} feedback howls corrodes into {effect}.",
-   "loc": [
-    "src/cult/events/upgrade/VenaArcanumWake.hx"
-   ],
-   "where": "VenaArcanumWake.choice2",
-   "field": "logsg",
-   "vars": [
-    "cult",
-    "effect"
-   ],
-   "kind": "T",
-   "t": "O uivo de microfonia {cult:de} se degrada no efeito {effect}.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "O uivo de microfonia {cult:de} se degrada no efeito {effect}."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "64437f58534b8adf": {
    "s": "{cult} vena arcanum choir crowns {effect} for {turns, plural, one{# turn} other{# turns}}.",
    "loc": [
@@ -49630,27 +49330,6 @@
     }
    ]
   },
-  "d35a057dc247ed2b": {
-   "s": "Term sheet signed. Our front company absorbed into portfolio. R&#38;D budget now funds the sacrament. She calls it <q>disruptive.</q>",
-   "loc": [
-    "src/cult/ordeals/profane/CorpoConst.hx"
-   ],
-   "where": "CorpoConst.new",
-   "field": "success",
-   "kind": "T",
-   "t": "Carta de intenções assinada. Nossa empresa de fachada é absorvida pelo portfólio. O orçamento de P&#38;D agora financia o sacramento. Ela chama de <q>disruptivo</q>.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "Carta de intenções assinada. Nossa empresa de fachada é absorvida pelo portfólio. O orçamento de P&#38;D agora financia o sacramento. Ela chama de <q>disruptivo</q>."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "3a09ee9a22257df9": {
    "s": "Technical due diligence fails. Lab samples flagged as human origin. Deal collapses. Compliance opens investigation.",
    "loc": [
@@ -50476,27 +50155,6 @@
     }
    ]
   },
-  "7468b504025147e5": {
-   "s": "Paper publishes. <q>Novel genetic markers</q> trends. Academic interest blooms. You are specimen.",
-   "loc": [
-    "src/cult/ordeals/profane/LawfareConst.hx"
-   ],
-   "where": "LawfareConst.new",
-   "field": "fail",
-   "kind": "T",
-   "t": "O artigo é publicado. <q>Novos marcadores genéticos</q> viraliza. O interesse acadêmico floresce. Você é espécime.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "O artigo é publicado. <q>Novos marcadores genéticos</q> viraliza. O interesse acadêmico floresce. Você é espécime."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "90705a05afbc0b6c": {
    "s": "forensic scientist",
    "loc": [
@@ -51066,28 +50724,6 @@
      "t": null
     }
    ]
-  },
-  "3567202d3ddc65fa": {
-   "s": "Expos&#233; airs. Company named, flesh-sigils in HD. Credibility shatters. Initiates scatter like flayed tissue.",
-   "loc": [
-    "src/cult/ordeals/profane/MediaConst.hx"
-   ],
-   "where": "MediaConst.new",
-   "field": "fail",
-   "kind": "T",
-   "t": "A denúncia vai ao ar. Empresa identificada, sigilos de carne em HD. A credibilidade se estilhaça. Iniciados se dispersam como tecido esfolado.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "A denúncia vai ao ar. Empresa nomeada, sigilos de carne em HD. A credibilidade se estilhaça. Iniciados se dispersam como tecido esfolado."
-    },
-    {
-     "pass": 2,
-     "t": "A denúncia vai ao ar. Empresa identificada, sigilos de carne em HD. A credibilidade se estilhaça. Iniciados se dispersam como tecido esfolado."
-    }
-   ],
-   "doubt": "The English entity &#233; is only the é in \"Exposé\". Translating the word (\"denúncia\") drops it, just as 54, 58 and 68 drop &#39;. I treated that as correct."
   },
   "553e1aa99b4f9325": {
    "s": "Teaching the Algorithm Prayer",
@@ -52013,27 +51649,6 @@
     }
    ]
   },
-  "bd71aa17f7fe562c": {
-   "s": "The Lobbyist&#39;s Communion",
-   "loc": [
-    "src/cult/ordeals/profane/PoliticalConst.hx"
-   ],
-   "where": "PoliticalConst.new",
-   "field": "name",
-   "kind": "N",
-   "t": "A comunhão do lobista",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "A comunhão do lobista"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
   "b844e795f1123d3f": {
    "s": "He trades in favors and handshakes. We offer him a grip that leaves residue, a partnership sealed in sinew.",
    "loc": [
@@ -52090,27 +51705,6 @@
     {
      "pass": 1,
      "t": "Ele escolhe dinheiro mais limpo. Nossos interesses seguem sem representação."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "965f3f931ed21c36": {
-   "s": "The Whistleblower&#39;s Silence",
-   "loc": [
-    "src/cult/ordeals/profane/PoliticalConst.hx"
-   ],
-   "where": "PoliticalConst.new",
-   "field": "name",
-   "kind": "N",
-   "t": "O silêncio da denunciante",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "O silêncio da denunciante"
     },
     {
      "pass": 2,
@@ -52301,27 +51895,6 @@
     {
      "pass": 1,
      "t": "assessor de senador"
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ]
-  },
-  "b54a999912cc3e9f": {
-   "s": "The Inspector&#39;s Final Report",
-   "loc": [
-    "src/cult/ordeals/profane/PoliticalConst.hx"
-   ],
-   "where": "PoliticalConst.new",
-   "field": "name",
-   "kind": "N",
-   "t": "O relatório final do fiscal",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "O relatório final do fiscal"
     },
     {
      "pass": 2,
@@ -69438,27 +69011,6 @@
     }
    ]
   },
-  "808e35cfb639bf0b": {
-   "s": "The largest object has received a speficic codename for future reference: %shipCode%.",
-   "loc": [
-    "src/scenario/ScenarioAlienCrashLanding.hx"
-   ],
-   "where": "ScenarioAlienCrashLanding.new",
-   "kind": "N",
-   "t": "O maior objeto recebeu um codinome específico para referência futura: %shipCode%.",
-   "status": "done",
-   "passes": [
-    {
-     "pass": 1,
-     "t": "O maior objeto recebeu um codinome específico para referência futura: %shipCode%."
-    },
-    {
-     "pass": 2,
-     "t": null
-    }
-   ],
-   "doubt": "The English source has a typo, \"speficic\". The translation reads correctly as « específico »."
-  },
   "06e02f99021e92a9": {
    "s": "Studying %shipCode% has proved to be extremely difficult.",
    "loc": [
@@ -76729,11 +76281,683 @@
      "t": null
     }
    ]
+  },
+  "eb3bf288ac6c5675": {
+   "s": "<p>After you first get into the sewers through the sewer hatch, the game switches into the region mode. Every area you can visit becomes a single tile on a grid. Time passes much faster in this mode, so your host can die quickly leaving you bare. The wilderness is harder still: an ordinary host spends twice as much energy travelling there as it does in the sewers under the city. In that case get out of the sewers with the \"Enter Area\" action and find another one. The movement is done the same way as in the area mode, with mouse and keyboard. Note that some areas have a colored ? symbol in the corner (or red ! in some cases). This shows the area alertness. High alertness increases police activity and the amount of armed civilians. If the alertness is close to maximum, you cannot enter this area until it subsides. Every turn the alertness lowers until the area is completely calm.</p>\n\n<p>Some areas might be marked with an orange torn note in a dark circle in the middle. This means that the area has clues to the event timeline that you can find. When you gather all the clues in the area, the note turns gray and gets a tick. If the area has a head and shoulders icon in the upper left corner, it means that there are one or more event NPCs there.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "<p>Depois que você entra nos esgotos pela primeira vez pela tampa de bueiro, o jogo muda para o modo de região. Cada área que você pode visitar vira um único quadrado numa grade. O tempo passa muito mais rápido nesse modo, então seu hospedeiro pode morrer depressa e deixar você exposto. As áreas selvagens são ainda mais difíceis: um hospedeiro comum gasta o dobro de energia para viajar por lá do que nos esgotos sob a cidade. Nesse caso, saia dos esgotos com a ação “Entrar na área” e encontre outro hospedeiro. O movimento funciona como no modo de área, com mouse e teclado. Observe que algumas áreas têm um símbolo ? colorido no canto (ou um ! vermelho, em alguns casos). Ele mostra o alerta da área. Um alerta alto aumenta a atividade policial e a quantidade de civis armados. Se o alerta estiver perto do máximo, você não pode entrar na área até que ele diminua. A cada turno o alerta cai, até a área ficar completamente calma.</p>\n\n<p>Algumas áreas podem ter, no meio, um bilhete rasgado laranja dentro de um círculo escuro. Isso significa que a área tem pistas da linha do tempo de eventos para você encontrar. Quando você reúne todas as pistas da área, o bilhete fica cinza e ganha um visto. Se a área tiver um ícone de cabeça e ombros no canto superior esquerdo, há um ou mais NPCs de evento ali.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Depois que você entra nos esgotos pela primeira vez pela tampa de bueiro, o jogo muda para o modo de região. Cada área que você pode visitar vira um único quadrado numa grade. O tempo passa muito mais rápido nesse modo, então seu hospedeiro pode morrer depressa e deixar você exposto. As áreas selvagens são ainda mais difíceis: um hospedeiro comum gasta o dobro de energia para viajar por lá do que nos esgotos sob a cidade. Nesse caso, saia dos esgotos com a ação “Entrar na área” e encontre outro hospedeiro. O movimento funciona como no modo de área, com mouse e teclado. Observe que algumas áreas têm um símbolo ? colorido no canto (ou um ! vermelho, em alguns casos). Ele mostra o alerta da área. Um alerta alto aumenta a atividade policial e a quantidade de civis armados. Se o alerta estiver perto do máximo, você não pode entrar na área até que ele diminua. A cada turno o alerta cai, até a área ficar completamente calma.</p>\n\n<p>Algumas áreas podem ter, no meio, um bilhete rasgado laranja dentro de um círculo escuro. Isso significa que a área tem pistas da linha do tempo de eventos para você encontrar. Quando você reúne todas as pistas da área, o bilhete fica cinza e ganha um visto. Se a área tiver um ícone de cabeça e ombros no canto superior esquerdo, há um ou mais NPCs de evento ali.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2bbc17173d8c3bcc": {
+   "s": "<p>Having high affinity with the host opens up the conversation action. The main purpose of the conversation is to gain host consent. Maximum consent is marked with a green &#127282; icon in the HUD near the host name and makes significant changes to the gameplay. Firstly, the agreeable host uses way less energy to do some actions (and movement in region mode). Secondly, passive energy loss in area mode is reduced to zero, which essentially means that movement becomes free. Thirdly, the host control grows by itself every turn for agreeable hosts. Fourthly, an agreeable host restores energy in a habitat with free biomineral energy, just like an assimilated one. Lastly, and most importantly, the host consent gives the parasite an ability to converse with humans using the mouth of the host. The second purpose of the consent is to open up secondary actions. Those include questioning for gathering clues, requesting items, consulting for learning skills, area alert de-escalation for police officers and subversion for the group members to raise the team distance (if you're bold enough to talk to them). Note that group members always have knowledge about some timeline event. Moreover, police officers will always have clues about the event if this area is an event location.</p>\n\n<p>The conversation uses four skills: psychology, and three skills from the manipulation group: coaxing, coercion and deception. Each of the manipulative actions requires a successful roll to be used properly. Psychology is used to roll for Analyze action. This action will report a textual description of the interlocutor state giving hints on how to progress. Each NPC has a basic need and a character aspect. The need changes which actions are treated as positive or negative for gaining consent. The aspect makes further changes into the basic conversation routine.</p>\n\n<p>Every conversation turn the list of actions is re-rolled. Each of the actions bound to the coaxing and deception skills usually increase or lower consent depending on the interlocutor need. For coaxing these are Assure, Discuss and Encourage actions. For deception skill the list is Distort, Flatter and Lie. There are four more actions in the coercion skill: Threaten, Scare, Shock and Provoke. The first three do mostly the same thing if successful, they shake the interlocutor out of balance and act as a multiplier for the next manipulative action, whether the result was positive or negative. The remaining coercion action, Provoke, acts to reduce the conversation fatigue.</p>\n\n<p>Some of the actions (especially the coercive ones) risk making the interlocutor emotional. In this case, some manipulative actions can be used to calm them down. If that does not happen, the emotion will become stronger and eventually result in a negative conversation outcome. Emotions behavior almost always depends on character aspects.</p>\n\n<p>You cannot move or save during the conversation and it will be interrupted if something happens nearby putting it on a timeout. Reaching maximum fatigue will do the same thing. Note that during the conversation the AI is alerted using the same rules as before. However, positive and negative manipulative actions will respectively lower or raise the alertness of the interlocutor allowing them not to become alerted in case of successful conversation. The most important bit of knowledge is saved for last: during the conversation the parasite energy is always used instead of the host energy. That means that you can die during the conversation in the worst-case scenario. Have fun!</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "<p>Ter alta afinidade com o hospedeiro libera a ação de conversa. O objetivo principal da conversa é obter o consentimento do hospedeiro. O consentimento máximo é indicado por um ícone verde &#127282; no HUD, perto do nome do hospedeiro, e muda bastante a jogabilidade. Primeiro, o hospedeiro que concorda gasta muito menos energia em algumas ações (e no deslocamento no modo região). Segundo, a perda passiva de energia no modo área cai a zero, o que basicamente torna o movimento gratuito. Terceiro, o controle sobre hospedeiros que concordam cresce sozinho a cada turno. Quarto, um hospedeiro que concorda recupera energia em um habitat com energia biomineral livre, assim como um hospedeiro assimilado. Por fim, e mais importante, o consentimento dá ao parasita a capacidade de conversar com humanos usando a boca do hospedeiro. O segundo objetivo do consentimento é liberar ações secundárias. Entre elas estão interrogar para obter pistas, pedir itens, consultar para aprender habilidades, reduzir o alerta da área (com policiais) e subverter membros do Grupo para aumentar a distância da equipe (se você tiver coragem de falar com eles). Observe que membros do Grupo sempre sabem algo sobre algum evento da linha do tempo. Além disso, policiais sempre terão pistas sobre o evento se a área for local de um evento.</p>\n\n<p>A conversa usa quatro habilidades: psicologia e três habilidades do grupo de manipulação: persuasão, coerção e enganação. Cada ação de manipulação exige um teste bem-sucedido para funcionar como deve. A psicologia é usada no teste da ação Analisar. Essa ação descreve em texto o estado do interlocutor, dando dicas de como avançar. Cada NPC tem uma necessidade básica e um aspecto de caráter. A necessidade determina quais ações contam como positivas ou negativas para obter o consentimento. O aspecto altera ainda mais a rotina básica da conversa.</p>\n\n<p>A cada turno da conversa, a lista de ações é sorteada de novo. As ações ligadas às habilidades de persuasão e enganação geralmente aumentam ou diminuem o consentimento, conforme a necessidade do interlocutor. Na persuasão, são as ações Tranquilizar, Discutir e Encorajar. Na enganação, a lista é Distorcer, Bajular e Mentir. A habilidade de coerção tem mais quatro ações. Três delas, Ameaçar, Assustar e Chocar, fazem basicamente a mesma coisa quando bem-sucedidas: tiram o interlocutor do equilíbrio e funcionam como multiplicador da próxima ação de manipulação, seja o resultado positivo ou negativo. A ação de coerção restante, Provocar, serve para reduzir a fadiga da conversa.</p>\n\n<p>Algumas ações (sobretudo as coercitivas) correm o risco de deixar o interlocutor emotivo. Nesse caso, algumas ações de manipulação podem ser usadas para acalmá-lo. Se isso não acontecer, a emoção ficará mais forte e acabará levando a um resultado negativo na conversa. O comportamento das emoções quase sempre depende dos aspectos de caráter.</p>\n\n<p>Não é possível se mover nem salvar durante a conversa, e ela será interrompida e ficará indisponível por um tempo se algo acontecer por perto. Atingir a fadiga máxima tem o mesmo efeito. Observe que, durante a conversa, a IA fica alerta segundo as mesmas regras de antes. No entanto, ações de manipulação positivas e negativas diminuem ou aumentam, respectivamente, o alerta do interlocutor, o que permite que ele não fique alerta se a conversa for bem-sucedida. O conhecimento mais importante fica para o fim: durante a conversa, a energia gasta é sempre a do parasita, e não a do hospedeiro. Ou seja, no pior cenário, você pode morrer durante a conversa. Divirta-se!</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>Ter alta afinidade com o hospedeiro libera a ação de conversa. O objetivo principal da conversa é obter o consentimento do hospedeiro. O consentimento máximo é indicado por um ícone verde &#127282; no HUD, perto do nome do hospedeiro, e muda bastante a jogabilidade. Primeiro, o hospedeiro que concorda gasta muito menos energia em algumas ações (e no deslocamento no modo região). Segundo, a perda passiva de energia no modo área cai a zero, o que basicamente torna o movimento gratuito. Terceiro, o controle sobre hospedeiros que concordam cresce sozinho a cada turno. Quarto, um hospedeiro que concorda recupera energia em um habitat com energia biomineral livre, assim como um hospedeiro assimilado. Por fim, e mais importante, o consentimento dá ao parasita a capacidade de conversar com humanos usando a boca do hospedeiro. O segundo objetivo do consentimento é liberar ações secundárias. Entre elas estão interrogar para obter pistas, pedir itens, consultar para aprender habilidades, reduzir o alerta da área (com policiais) e subverter membros do Grupo para aumentar a distância da equipe (se você tiver coragem de falar com eles). Observe que membros do Grupo sempre sabem algo sobre algum evento da linha do tempo. Além disso, policiais sempre terão pistas sobre o evento se a área for local de um evento.</p>\n\n<p>A conversa usa quatro habilidades: psicologia e três habilidades do grupo de manipulação: persuasão, coerção e enganação. Cada ação de manipulação exige um teste bem-sucedido para funcionar como deve. A psicologia é usada no teste da ação Analisar. Essa ação descreve em texto o estado do interlocutor, dando dicas de como avançar. Cada NPC tem uma necessidade básica e um aspecto de caráter. A necessidade determina quais ações contam como positivas ou negativas para obter o consentimento. O aspecto altera ainda mais a rotina básica da conversa.</p>\n\n<p>A cada turno da conversa, a lista de ações é sorteada de novo. As ações ligadas às habilidades de persuasão e enganação geralmente aumentam ou diminuem o consentimento, conforme a necessidade do interlocutor. Na persuasão, são as ações Tranquilizar, Discutir e Encorajar. Na enganação, a lista é Distorcer, Bajular e Mentir. A habilidade de coerção tem mais quatro ações. Três delas, Ameaçar, Assustar e Chocar, fazem basicamente a mesma coisa quando bem-sucedidas: tiram o interlocutor do equilíbrio e funcionam como multiplicador da próxima ação de manipulação, seja o resultado positivo ou negativo. A ação de coerção restante, Provocar, serve para reduzir a fadiga da conversa.</p>\n\n<p>Algumas ações (sobretudo as coercitivas) correm o risco de deixar o interlocutor emotivo. Nesse caso, algumas ações de manipulação podem ser usadas para acalmá-lo. Se isso não acontecer, a emoção ficará mais forte e acabará levando a um resultado negativo na conversa. O comportamento das emoções quase sempre depende dos aspectos de caráter.</p>\n\n<p>Não é possível se mover nem salvar durante a conversa, e ela será interrompida e ficará indisponível por um tempo se algo acontecer por perto. Atingir a fadiga máxima tem o mesmo efeito. Observe que, durante a conversa, a IA fica alerta segundo as mesmas regras de antes. No entanto, ações de manipulação positivas e negativas diminuem ou aumentam, respectivamente, o alerta do interlocutor, o que permite que ele não fique alerta se a conversa for bem-sucedida. O conhecimento mais importante fica para o fim: durante a conversa, a energia gasta é sempre a do parasita, e não a do hospedeiro. Ou seja, no pior cenário, você pode morrer durante a conversa. Divirta-se!</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "Check that the conversation action and skill names (Analisar, Tranquilizar, Discutir, Encorajar, Distorcer, Bajular, Mentir, Ameaçar, Assustar, Chocar, Provocar; persuasão, coerção, enganação, psicologia) match the conversation UI strings. The translation already smooths over the English \"four more actions … Threaten, Scare and Shock\" count error, which is correct."
+  },
+  "ab8e8a211dc4750d": {
+   "s": "<p>The mission component, called a clavis, requires your personal physical action in the game world. Mission areas are marked on the regional map, and the target will spawn when you enter and remain in the area. Note that once you enter the mission area, you cannot save and cannot leave until the mission succeeds or fails. At this point the cult time also stops passing until the mission is over.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<p>O componente de missão, chamado clavis, exige sua ação física pessoal no mundo do jogo. As áreas de missão são marcadas no mapa regional, e o alvo aparece quando você entra na área e permanece nela. Observe que, depois de entrar na área da missão, você não pode salvar nem sair até que a missão seja bem-sucedida ou fracasse. A partir desse momento, o tempo da seita também para de passar até o fim da missão.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>O componente de missão, chamado clavis, exige sua ação física pessoal no mundo do jogo. As áreas de missão são marcadas no mapa regional, e o alvo aparece quando você entra na área e permanece nela. Observe que, depois de entrar na área da missão, você não pode salvar nem sair até que a missão seja bem-sucedida ou fracasse. A partir desse momento, o tempo da seita também para de passar até o fim da missão.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e8ab75f19aa20fa8": {
+   "s": "<p>The priority determines the level of the team of agents that the Group will task with the parasite problem. At the beginning of the game the player has some downtime until the team is spawned and each team wipe will also result in downtime. Once the team is activated, its members will start investigating the weird phenomena and occurrences, and instead of raising the Group priority, the described player actions will count towards decreasing the distance between the team and the player. The longer the time the player spends in a given area, the more is the chance of one of the team members spawning around.</p>\n\n<p>Once the team member sees the player, the following message will be shown in a log: \"You feel someone is watching.\" This means that one of the NPCs currently visible on screen is a team member. At this point the best thing to do is to leave the area. If the team member is not alerted after seeing the player and despawns, this counts as evasion. Evading team members raises the distance to the team a little.</p>\n\n<p>The Group mark on top of the HUD information window follows the team. It is gray while there is no team, then green when the team is far away, yellow at medium distance, orange when it is close and red when it is very close. When the team is almost on you, the mark pulses and a TEAM IS VERY CLOSE! warning appears. During a fight with the team, or once a habitat watcher spots an ambush, the mark flashes rapidly. On hard difficulty the mark stays dim and tells nothing.</p>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "field": "text",
+   "kind": "T",
+   "t": "<p>A prioridade determina o nível da equipe de agentes que o Grupo encarrega do problema do parasita. No início do jogo, você tem um período de trégua até a equipe surgir, e cada equipe eliminada também resulta em trégua. Depois que a equipe é ativada, seus membros começam a investigar os fenômenos e as ocorrências estranhas. A partir daí, as ações descritas não aumentam mais a prioridade do Grupo: elas reduzem a distância entre a equipe e você. Quanto mais tempo você passa numa mesma área, maior a chance de um dos membros da equipe aparecer por perto.</p>\n\n<p>Quando um membro da equipe vê você, a seguinte mensagem aparece no registro: “Você sente que está sendo observado.” Isso significa que um dos NPCs visíveis na tela é membro da equipe. Nesse momento, o melhor a fazer é sair da área. Se o membro da equipe não entrar em alerta depois de ver você e desaparecer, isso conta como evasão. Escapar de membros da equipe aumenta um pouco a distância até a equipe.</p>\n\n<p>A marca do Grupo no topo da janela de informações do HUD acompanha a equipe. Ela fica cinza enquanto não há equipe, verde quando a equipe está longe, amarela a uma distância média, laranja quando a equipe está perto e vermelha quando está muito perto. Quando a equipe está quase em cima de você, a marca pulsa e o aviso EQUIPE MUITO PRÓXIMA! aparece na tela. Durante uma luta com a equipe, ou quando um vigia do habitat detecta uma emboscada, a marca pisca rapidamente. Na dificuldade difícil, a marca fica apagada e não informa nada.</p>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<p>A prioridade determina o nível da equipe de agentes que o Grupo encarrega do problema do parasita. No início do jogo, você tem um período de trégua até a equipe surgir, e cada equipe eliminada também resulta em trégua. Depois que a equipe é ativada, seus membros começam a investigar os fenômenos e as ocorrências estranhas. A partir daí, as ações descritas não aumentam mais a prioridade do Grupo: elas reduzem a distância entre a equipe e você. Quanto mais tempo você passa numa mesma área, maior a chance de um dos membros da equipe aparecer por perto.</p>\n\n<p>Quando um membro da equipe vê você, a seguinte mensagem aparece no registro: “Você sente que alguém está observando.” Isso significa que um dos NPCs visíveis na tela é membro da equipe. Nesse momento, o melhor a fazer é sair da área. Se o membro da equipe não entrar em alerta depois de ver você e desaparecer, isso conta como evasão. Escapar de membros da equipe aumenta um pouco a distância até a equipe.</p>\n\n<p>A marca do Grupo no topo da janela de informações do HUD acompanha a equipe. Ela fica cinza enquanto não há equipe, verde quando a equipe está longe, amarela a uma distância média, laranja quando a equipe está perto e vermelha quando está muito perto. Quando a equipe está quase em cima de você, a marca pulsa e o aviso EQUIPE MUITO PRÓXIMA! aparece na tela. Durante uma luta com a equipe, ou quando um vigia do habitat detecta uma emboscada, a marca pisca rapidamente. Na dificuldade difícil, a marca fica apagada e não informa nada.</p>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The warning “EQUIPE MUITO PRÓXIMA!” must match the HUD string word for word. That string is not in this batch, so check it."
+  },
+  "b6c91ae9c85e9613": {
+   "s": "Body feature. Direct synthesis of antibodies through specialized biofactories increases the response speed of adaptive immune system adding to overall host health.",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "field": "note",
+   "kind": "T",
+   "t": "Característica corporal. A síntese direta de anticorpos por biofábricas especializadas aumenta a velocidade de resposta do sistema imune adaptativo, elevando a saúde geral do hospedeiro.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Característica corporal. A síntese direta de anticorpos por biofábricas especializadas aumenta a velocidade de resposta do sistema imune adaptativo, elevando a saúde geral do hospedeiro."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "dbcfa3a6733a94b7": {
+   "s": "Efficient control reinforcement",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "kind": "T",
+   "t": "Reforço do controle eficiente",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Reforço do controle eficiente"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "c9cf14c1155b67d9": {
+   "s": "Exposé airs. Company named, flesh-sigils in HD. Credibility shatters. Initiates scatter like flayed tissue.",
+   "loc": [
+    "src/cult/ordeals/profane/MediaConst.hx"
+   ],
+   "where": "MediaConst.new",
+   "field": "fail",
+   "kind": "T",
+   "t": "A denúncia vai ao ar. Empresa identificada, sigilos de carne em HD. A credibilidade se estilhaça. Iniciados se dispersam como tecido esfolado.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "A denúncia vai ao ar. Empresa nomeada, sigilos de carne em HD. A credibilidade se estilhaça. Iniciados se dispersam como tecido esfolado."
+    },
+    {
+     "pass": 2,
+     "t": "A denúncia vai ao ar. Empresa identificada, sigilos de carne em HD. A credibilidade se estilhaça. Iniciados se dispersam como tecido esfolado."
+    }
+   ],
+   "doubt": "The English entity &#233; is only the é in \"Exposé\". Translating the word (\"denúncia\") drops it, just as 54, 58 and 68 drop &#39;. I treated that as correct."
+  },
+  "5244f8d6d2da4339": {
+   "s": "Find a sewer hatch and enter the sewers.",
+   "loc": [
+    "src/const/Goals.hx"
+   ],
+   "where": "Goals.map",
+   "field": "note",
+   "kind": "T",
+   "t": "Encontre uma tampa de bueiro e entre nos esgotos.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Encontre uma tampa de bueiro e entre nos esgotos."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "I rendered \"sewers hatch\" as « tampa de bueiro » (natural pt-BR). If the map object already has a translated name, such as « escotilha do esgoto », align this string with it."
+  },
+  "7c4f6cb499e7ffa1": {
+   "s": "Find the location you remember on the region map and travel there.",
+   "loc": [
+    "src/const/Goals.hx"
+   ],
+   "where": "Goals.map",
+   "field": "note",
+   "kind": "T",
+   "t": "Encontre no mapa da região o local de que você se lembra e viaje até lá.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Encontre no mapa da região o local de que você se lembra e viaje até lá."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "16f31dd8866536cf": {
+   "s": "Functional microvascular networks throughout the muscle tissue enhance host body strength",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "field": "note",
+   "kind": "T",
+   "t": "Redes microvasculares funcionais em todo o tecido muscular aumentam a força do corpo do hospedeiro",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Redes microvasculares funcionais em todo o tecido muscular aumentam a força do corpo do hospedeiro"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "8a1b160e46fa089a": {
+   "s": "Knowledge. Direct control of the host's adrenal glands allows regulating the amount of produced dopamine which in turn removes the need to reinforce control of the host.",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "field": "note",
+   "kind": "T",
+   "t": "Conhecimento. O controle direto das glândulas suprarrenais do hospedeiro permite regular a quantidade de dopamina produzida, o que elimina a necessidade de reforçar o controle sobre o hospedeiro.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Conhecimento. O controle direto das glândulas suprarrenais do hospedeiro permite regular a quantidade de dopamina produzida, o que elimina a necessidade de reforçar o controle sobre o hospedeiro."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The source says \"adrenal glands\" regulate dopamine, which is biologically loose. The translation keeps it faithfully as « glândulas suprarrenais ». Leave it unless the developer corrects the English."
+  },
+  "f159de32f3d33781": {
+   "s": "No modifications",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "kind": "T",
+   "t": "Sem modificações",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Sem modificações"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "5cc4f7a2cce77526": {
+   "s": "Paper publishes. <q>Novel genetic markers</q> trends. Academic interest blooms. You are a specimen.",
+   "loc": [
+    "src/cult/ordeals/profane/LawfareConst.hx"
+   ],
+   "where": "LawfareConst.new",
+   "field": "fail",
+   "kind": "T",
+   "t": "O artigo é publicado. <q>Novos marcadores genéticos</q> viraliza. O interesse acadêmico floresce. Você é espécime.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "O artigo é publicado. <q>Novos marcadores genéticos</q> viraliza. O interesse acadêmico floresce. Você é espécime."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a3c37ed600789dd5": {
+   "s": "Portable floodlights glare through the condemned cathedral nave as armored acolytes kneel beside the newly sworn Warmaker. Heart-rate monitors throb beneath tactical robes while medics arrange sealed scalpels and combat tourniquets, waiting to learn whether tonight's rite spills blood, ordnance, or bonded scars.",
+   "loc": [
+    "src/cult/events/upgrade/RedKnifeVigil.hx"
+   ],
+   "where": "RedKnifeVigil.create",
+   "field": "text",
+   "kind": "T",
+   "t": "Holofotes portáteis ofuscam a nave da catedral condenada enquanto acólitos blindados se ajoelham ao lado do Belicista recém-juramentado. Monitores cardíacos pulsam sob mantos táticos enquanto médicos dispõem bisturis lacrados e torniquetes de combate, esperando saber se o rito desta noite derramará sangue, munição ou cicatrizes de vínculo.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Holofotes portáteis ofuscam a nave da catedral condenada enquanto acólitos blindados se ajoelham ao lado do Belicista recém-juramentado. Monitores cardíacos pulsam sob mantos táticos enquanto médicos dispõem bisturis lacrados e torniquetes de combate, esperando saber se o rito desta noite derramará sangue, munição ou cicatrizes de vínculo."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "« Belicista » for \"Warmaker\" is capitalized as a rank title. The term is not in the glossary. Check it against other strings that use \"Warmaker\"."
+  },
+  "fa7469250bf9a368": {
+   "s": "Rain-battered med hangar sits sealed behind blackout screens as the newly sworn squad leader sinks into a Uterus Susurro pod. Chaplain-engineers whisper fetal psalms through scrub masks while biotech interns braid fiber umbilicals along his spine. Only trusted handlers monitor the bio telemetry.",
+   "loc": [
+    "src/cult/events/upgrade/UterusSusurroDrill.hx"
+   ],
+   "where": "UterusSusurroDrill.create",
+   "field": "text",
+   "kind": "T",
+   "t": "Um hangar médico castigado pela chuva permanece selado atrás de telas de blecaute enquanto o líder de esquadrão recém-juramentado afunda numa cápsula Uterus Susurro. Capelães-engenheiros sussurram salmos fetais através de máscaras cirúrgicas enquanto estagiários de biotecnologia trançam cordões umbilicais de fibra ao longo da coluna dele. Apenas controladores de confiança monitoram a biotelemetria.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Um hangar médico castigado pela chuva permanece selado atrás de telas de blecaute enquanto o líder de esquadrão recém-juramentado afunda numa cápsula Uterus Susurro. Capelães-engenheiros sussurram salmos fetais através de máscaras cirúrgicas enquanto estagiários de biotecnologia trançam cordões umbilicais de fibra ao longo da coluna dele. Apenas controladores de confiança monitoram a biotelemetria."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a6e35dc55b1ae354": {
+   "s": "Term sheet signed. Our front company absorbed into portfolio. R&D budget now funds the sacrament. She calls it <q>disruptive.</q>",
+   "loc": [
+    "src/cult/ordeals/profane/CorpoConst.hx"
+   ],
+   "where": "CorpoConst.new",
+   "field": "success",
+   "kind": "T",
+   "t": "Carta de intenções assinada. Nossa empresa de fachada é absorvida pelo portfólio. O orçamento de P&D agora financia o sacramento. Ela chama de <q>disruptivo</q>.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Carta de intenções assinada. Nossa empresa de fachada é absorvida pelo portfólio. O orçamento de P&#38;D agora financia o sacramento. Ela chama de <q>disruptivo</q>."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3aa22b2e61486727": {
+   "s": "The Inspector's Final Report",
+   "loc": [
+    "src/cult/ordeals/profane/PoliticalConst.hx"
+   ],
+   "where": "PoliticalConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "O relatório final do fiscal",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "O relatório final do fiscal"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "bced7ab52c2f4923": {
+   "s": "The Lobbyist's Communion",
+   "loc": [
+    "src/cult/ordeals/profane/PoliticalConst.hx"
+   ],
+   "where": "PoliticalConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "A comunhão do lobista",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "A comunhão do lobista"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "8b28ef622c8b5e38": {
+   "s": "The Whistleblower's Silence",
+   "loc": [
+    "src/cult/ordeals/profane/PoliticalConst.hx"
+   ],
+   "where": "PoliticalConst.new",
+   "field": "name",
+   "kind": "N",
+   "t": "O silêncio da denunciante",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "O silêncio da denunciante"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "296dd8fbee9c6070": {
+   "s": "The largest object has received a specific codename for future reference: %shipCode%.",
+   "loc": [
+    "src/scenario/ScenarioAlienCrashLanding.hx"
+   ],
+   "where": "ScenarioAlienCrashLanding.new",
+   "kind": "N",
+   "t": "O maior objeto recebeu um codinome específico para referência futura: %shipCode%.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "O maior objeto recebeu um codinome específico para referência futura: %shipCode%."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The English source has a typo, \"speficic\". The translation reads correctly as « específico »."
+  },
+  "c625abc030d157c1": {
+   "s": "{cult} feedback howls corrode into {effect}.",
+   "loc": [
+    "src/cult/events/upgrade/VenaArcanumWake.hx"
+   ],
+   "where": "VenaArcanumWake.choice2",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "effect"
+   ],
+   "kind": "T",
+   "t": "O uivo de microfonia {cult:de} se degrada no efeito {effect}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "O uivo de microfonia {cult:de} se degrada no efeito {effect}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "0c0d6a4c6026b23c": {
+   "s": "{cult} pulp agenda leaks {n, plural, one{-# corporate resource} other{-# corporate resources}}.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "n"
+   ],
+   "kind": "T",
+   "t": "A agenda de polpa {cult:de} vaza {n, plural, one{-# recurso empresarial} other{-# recursos empresariais}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "A agenda de polpa {cult:de} vaza {n, plural, one{-# recurso empresarial} other{-# recursos empresariais}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "0e2390a8de5a7c9d": {
+   "s": "{cult} pulp agenda spawns {n, plural, one{+# corporate resource} other{+# corporate resources}}.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "n"
+   ],
+   "kind": "T",
+   "t": "A agenda de polpa {cult:de} gera {n, plural, one{+# recurso empresarial} other{+# recursos empresariais}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "A agenda de polpa {cult:de} gera {n, plural, one{+# recurso empresarial} other{+# recursos empresariais}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2b006bdf2497dd22": {
+   "s": "{cult} vein quorum rejects the sutures, spreading {effect}.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice2",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "effect"
+   ],
+   "kind": "T",
+   "t": "O quórum venoso {cult:de} rejeita as suturas, espalhando {effect}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "O quórum venoso {cult:de} rejeita as suturas, espalhando {effect}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "7ada2bf05342fe84": {
+   "s": "{cult} vein quorum votes in {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice2",
+   "field": "log",
+   "vars": [
+    "cult",
+    "effect",
+    "turns"
+   ],
+   "kind": "T",
+   "t": "O quórum venoso {cult:de} aprova {effect} por {turns, plural, one{# turno} other{# turnos}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "O quórum venoso {cult:de} aprova {effect} por {turns, plural, one{# turno} other{# turnos}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "21b0fbac6aaae329": {
+   "s": "{ai:The} flinches from the carving and gains the weak-willed flaw.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} recua diante do entalhe e ganha o defeito de vontade fraca.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} recua diante do entalhe e ganha o defeito de vontade fraca."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "“weak-willed flaw” may be the display name of a trait. I translated it descriptively as « defeito de vontade fraca ». If the trait has a fixed glossary name, align it with that name."
+  },
+  "b742c933cc1044b2": {
+   "s": "{cult} sealed minutes close without carving new recall.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice3",
+   "field": "logsg",
+   "vars": [
+    "cult"
+   ],
+   "kind": "T",
+   "t": "As atas seladas {cult:de} se encerram sem entalhar nova lembrança.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "As atas seladas {cult:de} se encerram sem entalhar nova lembrança."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "05584af30c111126": {
+   "s": "{ai:The} feels {trait} sear into the hidden board-node.",
+   "loc": [
+    "src/cult/events/upgrade/CarnisBoard.hx"
+   ],
+   "where": "CarnisBoard.choice3",
+   "field": "log",
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "kind": "T",
+   "t": "{ai:Def} sente {trait} se gravar a fogo no nó-conselho oculto.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{ai:Def} sente {trait} se gravar a fogo no nó-conselho oculto."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "f98ed489bc16eaee": {
+   "s": "{ai:The} vein ledger consumes mind, spawning voracious accounts.",
+   "loc": [
+    "src/cult/events/upgrade/FundGraft.hx"
+   ],
+   "where": "FundGraft.choice3",
+   "field": "log",
+   "vars": [
+    "ai"
+   ],
+   "kind": "T",
+   "t": "O livro-razão venoso {ai:de} consome a mente, gerando contas vorazes.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "O livro-razão venoso {ai:de} consome a mente, gerando contas vorazes."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "62619626fd03a669": {
+   "s": "{cult} loses {money} to a bribed inspector.",
+   "loc": [
+    "src/cult/events/upgrade/InductionHangar.hx"
+   ],
+   "where": "InductionHangar.choice1",
+   "field": "logsg",
+   "vars": [
+    "cult",
+    "money"
+   ],
+   "kind": "T",
+   "t": "{cult:Def} perde {money} para um inspetor subornado.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Def} perde {money} para um inspetor subornado."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 133,
-  "input": 1612312,
-  "output": 476588
+  "calls": 135,
+  "input": 1628727,
+  "output": 478654
  }
 }

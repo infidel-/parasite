@@ -3620,7 +3620,7 @@
    "field": "name"
   },
   {
-   "s": "Body feature. Direct synthesis of antibodies through specialized biofactories increases the responce speed of adaptive immune system adding to overall host health.",
+   "s": "Body feature. Direct synthesis of antibodies through specialized biofactories increases the response speed of adaptive immune system adding to overall host health.",
    "kind": "T",
    "loc": [
     "src/const/EvolutionConst.hx"
@@ -3795,7 +3795,7 @@
    "where": "EvolutionConst.improvements"
   },
   {
-   "s": "Functional miscrovascular networks throughout the muscle tissue enhance host body strength",
+   "s": "Functional microvascular networks throughout the muscle tissue enhance host body strength",
    "kind": "T",
    "loc": [
     "src/const/EvolutionConst.hx"
@@ -4099,7 +4099,7 @@
    "field": "name"
   },
   {
-   "s": "No modications",
+   "s": "No modifications",
    "kind": "T",
    "loc": [
     "src/const/EvolutionConst.hx"
@@ -4507,7 +4507,7 @@
    "where": "EvolutionConst.improvements"
   },
   {
-   "s": "Efficient control reinfocement",
+   "s": "Efficient control reinforcement",
    "kind": "T",
    "loc": [
     "src/const/EvolutionConst.hx"
@@ -4703,7 +4703,7 @@
    "field": "name"
   },
   {
-   "s": "Knowledge. Direct control of the host's adrenal glands alows regulating the amount of produced dopamine which in turn removes the need to reinforce control of the host.",
+   "s": "Knowledge. Direct control of the host's adrenal glands allows regulating the amount of produced dopamine which in turn removes the need to reinforce control of the host.",
    "kind": "T",
    "loc": [
     "src/const/EvolutionConst.hx"
@@ -5986,7 +5986,7 @@
    "field": "name"
   },
   {
-   "s": "Find a sewers hatch and enter the sewers.",
+   "s": "Find a sewer hatch and enter the sewers.",
    "kind": "T",
    "loc": [
     "src/const/Goals.hx"
@@ -6016,7 +6016,7 @@
    "field": "name"
   },
   {
-   "s": "Find the location you remember on region map and travel there.",
+   "s": "Find the location you remember on the region map and travel there.",
    "kind": "T",
    "loc": [
     "src/const/Goals.hx"
@@ -6506,15 +6506,6 @@
    "where": "Jobs.initJobTable"
   },
   {
-   "s": "waitress",
-   "kind": "N",
-   "loc": [
-    "src/const/Jobs.hx"
-   ],
-   "vars": [],
-   "where": "Jobs.initJobTable"
-  },
-  {
    "s": "bartender",
    "kind": "N",
    "loc": [
@@ -6642,15 +6633,6 @@
   },
   {
    "s": "gardener",
-   "kind": "N",
-   "loc": [
-    "src/const/Jobs.hx"
-   ],
-   "vars": [],
-   "where": "Jobs.initJobTable"
-  },
-  {
-   "s": "maid",
    "kind": "N",
    "loc": [
     "src/const/Jobs.hx"
@@ -11951,6 +11933,26 @@
    "where": "Jobs.initJobTable"
   },
   {
+   "s": "waitress",
+   "kind": "N",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "vars": [],
+   "where": "Jobs.initJobTable",
+   "field": "set"
+  },
+  {
+   "s": "maid",
+   "kind": "N",
+   "loc": [
+    "src/const/Jobs.hx"
+   ],
+   "vars": [],
+   "where": "Jobs.initJobTable",
+   "field": "set"
+  },
+  {
    "s": "<li>Increases maximum health and energy</li>",
    "kind": "T",
    "loc": [
@@ -12187,7 +12189,7 @@
    "field": "name"
   },
   {
-   "s": "<p>Having high affinity with the host opens up the conversation action. The main purpose of the conversation is to gain host consent. Maximum consent is marked with a green &#127282; icon in the HUD near the host name and makes significant changes to the gameplay. Firstly, the agreeable host uses way less energy to do some actions (and movement in region mode). Secondly, passive energy loss in area mode is reduced to zero, which essentially means that movement becomes free. Thirdly, the host control grows by itself every turn for agreeable hosts. Fourthly, an agreeable host restores energy in a habitat with free biomineral energy, just like an assimilated one. Lastly, and most importantly, the host consent gives the parasite an ability to converse with humans using the mouth of the host. The second purpose of the consent is to open up secondary actions. Those include questioning for gathering clues, requesting items, consulting for learning skills, area alert de-escalation for police officers and subversion for the group members to raise the team distance (if you're bold enough to talk to them). Note that group members always have knowledge about some timeline event. Moreover, police officers will always have clues about the event if this area is an event location.</p>\n\n<p>The conversation uses four skills: psychology, and three skills from the manipulation group: coaxing, coercion and deception. Each of the manipulative actions requires a successful roll to be used properly. Psychology is used to roll for Analyze action. This action will report a textual description of the interlocutor state giving hints on how to progress. Each NPC has a basic need and a character aspect. The need changes which actions are treated as positive or negative for gaining consent. The aspect makes further changes into the basic conversation routine.</p>\n\n<p>Every conversation turn the list of actions is re-rolled. Each of the actions bound to the coaxing and deception skills usually increase or lower consent depending on the interlocutor need. For coaxing these are Assure, Discuss and Encourage actions. For deception skill the list is Distort, Flatter and Lie. There are four more actions in the coercion skill: Threaten, Scare and Shock. These do mostly the same thing if successful, they shake the interlocutor out of balance and act as a multiplier for the next manipulative action, whether the result was positive or negative. The remaining coercion action, Provoke, acts to reduce the conversation fatigue.</p>\n\n<p>Some of the actions (especially the coercive ones) risk making the interlocutor emotional. In this case, some manipulative actions can be used to calm them down. If that does not happen, the emotion will become stronger and eventually result in a negative conversation outcome. Emotions behavior almost always depends on character aspects.</p>\n\n<p>You cannot move or save during the conversation and it will be interrupted if something happens nearby putting it on a timeout. Reaching maximum fatigue will do the same thing. Note that during the conversation the AI is alerted using the same rules as before. However, positive and negative manipulative actions will respectively lower or raise the alertness of the interlocutor allowing them not to become alerted in case of successful conversation. The most important bit of knowledge is saved for last: during the conversation the parasite energy is always used instead of the host energy. That means that you can die during the conversation in the worst-case scenario. Have fun!</p>",
+   "s": "<p>Having high affinity with the host opens up the conversation action. The main purpose of the conversation is to gain host consent. Maximum consent is marked with a green &#127282; icon in the HUD near the host name and makes significant changes to the gameplay. Firstly, the agreeable host uses way less energy to do some actions (and movement in region mode). Secondly, passive energy loss in area mode is reduced to zero, which essentially means that movement becomes free. Thirdly, the host control grows by itself every turn for agreeable hosts. Fourthly, an agreeable host restores energy in a habitat with free biomineral energy, just like an assimilated one. Lastly, and most importantly, the host consent gives the parasite an ability to converse with humans using the mouth of the host. The second purpose of the consent is to open up secondary actions. Those include questioning for gathering clues, requesting items, consulting for learning skills, area alert de-escalation for police officers and subversion for the group members to raise the team distance (if you're bold enough to talk to them). Note that group members always have knowledge about some timeline event. Moreover, police officers will always have clues about the event if this area is an event location.</p>\n\n<p>The conversation uses four skills: psychology, and three skills from the manipulation group: coaxing, coercion and deception. Each of the manipulative actions requires a successful roll to be used properly. Psychology is used to roll for Analyze action. This action will report a textual description of the interlocutor state giving hints on how to progress. Each NPC has a basic need and a character aspect. The need changes which actions are treated as positive or negative for gaining consent. The aspect makes further changes into the basic conversation routine.</p>\n\n<p>Every conversation turn the list of actions is re-rolled. Each of the actions bound to the coaxing and deception skills usually increase or lower consent depending on the interlocutor need. For coaxing these are Assure, Discuss and Encourage actions. For deception skill the list is Distort, Flatter and Lie. There are four more actions in the coercion skill: Threaten, Scare, Shock and Provoke. The first three do mostly the same thing if successful, they shake the interlocutor out of balance and act as a multiplier for the next manipulative action, whether the result was positive or negative. The remaining coercion action, Provoke, acts to reduce the conversation fatigue.</p>\n\n<p>Some of the actions (especially the coercive ones) risk making the interlocutor emotional. In this case, some manipulative actions can be used to calm them down. If that does not happen, the emotion will become stronger and eventually result in a negative conversation outcome. Emotions behavior almost always depends on character aspects.</p>\n\n<p>You cannot move or save during the conversation and it will be interrupted if something happens nearby putting it on a timeout. Reaching maximum fatigue will do the same thing. Note that during the conversation the AI is alerted using the same rules as before. However, positive and negative manipulative actions will respectively lower or raise the alertness of the interlocutor allowing them not to become alerted in case of successful conversation. The most important bit of knowledge is saved for last: during the conversation the parasite energy is always used instead of the host energy. That means that you can die during the conversation in the worst-case scenario. Have fun!</p>",
    "kind": "T",
    "loc": [
     "src/const/PediaConst.hx"
@@ -12628,7 +12630,7 @@
    "field": "name"
   },
   {
-   "s": "<p>After you first get into the sewers through the sewers hatch, the game switches into the region mode. Every area you can visit becomes a single tile on a grid. Time passes much faster in this mode, so your host can die quickly leaving you bare. The wilderness is harder still: an ordinary host spends twice as much energy travelling there as it does in the sewers under the city. In that case get out of the sewers with the \"Enter Area\" action and find another one. The movement is done the same way as in the area mode, with mouse and keyboard. Note that some areas have a colored ? symbol in the corner (or red ! in some cases). This shows the area alertness. High alertness increases police activity and the amount of armed civilians. If the alertness is close to maximum, you cannot enter this area until it subsides. Every turn the alertness lowers until the area is completely calm.</p>\n\n<p>Some areas might be marked with an orange torn note in a dark circle in the middle. This means that the area has clues to the event timeline that you can find. When you gather all the clues in the area, the note turns gray and gets a tick. If the area has a head and shoulders icon in the upper left corner, it means that there are one or more event NPCs there.</p>",
+   "s": "<p>After you first get into the sewers through the sewer hatch, the game switches into the region mode. Every area you can visit becomes a single tile on a grid. Time passes much faster in this mode, so your host can die quickly leaving you bare. The wilderness is harder still: an ordinary host spends twice as much energy travelling there as it does in the sewers under the city. In that case get out of the sewers with the \"Enter Area\" action and find another one. The movement is done the same way as in the area mode, with mouse and keyboard. Note that some areas have a colored ? symbol in the corner (or red ! in some cases). This shows the area alertness. High alertness increases police activity and the amount of armed civilians. If the alertness is close to maximum, you cannot enter this area until it subsides. Every turn the alertness lowers until the area is completely calm.</p>\n\n<p>Some areas might be marked with an orange torn note in a dark circle in the middle. This means that the area has clues to the event timeline that you can find. When you gather all the clues in the area, the note turns gray and gets a tick. If the area has a head and shoulders icon in the upper left corner, it means that there are one or more event NPCs there.</p>",
    "kind": "T",
    "loc": [
     "src/const/PediaConst.hx"
@@ -13041,7 +13043,7 @@
    "field": "name"
   },
   {
-   "s": "<p>The priority determines the level of the team of agents that the Group will task with the parasite problem. At the beginning of the game the player has some downtime until the team is spawned and each team wipe will also result in downtime. Once the team is activated, its members will start investigating the weird phenomena and occurences, and instead of raising the Group priority, the described player actions will count towards decreasing the distance between the team and the player. The longer the time the player spends in a given area, the more is the chance of one of the team members spawning around.</p>\n\n<p>Once the team member sees the player, the following message will be shown in a log: \"You feel someone is watching.\" This means that one of the NPCs currently visible on screen is a team member. At this point the best thing to do is to leave the area. If the team member is not alerted after seeing the player and despawns, this counts as evasion. Evading team members raises the distance to the team a little.</p>\n\n<p>The Group mark on top of the HUD information window follows the team. It is gray while there is no team, then green when the team is far away, yellow at medium distance, orange when it is close and red when it is very close. When the team is almost on you, the mark pulses and a TEAM IS VERY CLOSE! warning appears. During a fight with the team, or once a habitat watcher spots an ambush, the mark flashes rapidly. On hard difficulty the mark stays dim and tells nothing.</p>",
+   "s": "<p>The priority determines the level of the team of agents that the Group will task with the parasite problem. At the beginning of the game the player has some downtime until the team is spawned and each team wipe will also result in downtime. Once the team is activated, its members will start investigating the weird phenomena and occurrences, and instead of raising the Group priority, the described player actions will count towards decreasing the distance between the team and the player. The longer the time the player spends in a given area, the more is the chance of one of the team members spawning around.</p>\n\n<p>Once the team member sees the player, the following message will be shown in a log: \"You feel someone is watching.\" This means that one of the NPCs currently visible on screen is a team member. At this point the best thing to do is to leave the area. If the team member is not alerted after seeing the player and despawns, this counts as evasion. Evading team members raises the distance to the team a little.</p>\n\n<p>The Group mark on top of the HUD information window follows the team. It is gray while there is no team, then green when the team is far away, yellow at medium distance, orange when it is close and red when it is very close. When the team is almost on you, the mark pulses and a TEAM IS VERY CLOSE! warning appears. During a fight with the team, or once a habitat watcher spots an ambush, the mark flashes rapidly. On hard difficulty the mark stays dim and tells nothing.</p>",
    "kind": "T",
    "loc": [
     "src/const/PediaConst.hx"
@@ -13381,7 +13383,7 @@
    "where": "PediaConst.builtinContents"
   },
   {
-   "s": "<p>The mission component, called a clavis, requires you personal physical action in the game world. Mission areas are marked on the regional map, and the target will spawn when you enter and remain in the area. Note that once you enter the mission area, you cannot save and cannot leave until the mission succeeds or fails. At this point the cult time also stops passing until the mission is over.</p>",
+   "s": "<p>The mission component, called a clavis, requires your personal physical action in the game world. Mission areas are marked on the regional map, and the target will spawn when you enter and remain in the area. Note that once you enter the mission area, you cannot save and cannot leave until the mission succeeds or fails. At this point the cult time also stops passing until the mission is over.</p>",
    "kind": "T",
    "loc": [
     "src/const/PediaConst.hx"
@@ -17228,7 +17230,7 @@
    "field": "text"
   },
   {
-   "s": "{cult} case draw leaks {n, plural, one{-# corporate resource} other{-# corporate resources}}.",
+   "s": "{cult} pulp agenda leaks {n, plural, one{-# corporate resource} other{-# corporate resources}}.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/CarnisBoard.hx"
@@ -17241,7 +17243,7 @@
    "field": "logsg"
   },
   {
-   "s": "{cult} case draw locks {n, plural, one{+# corporate resource} other{+# corporate resources}}.",
+   "s": "{cult} pulp agenda spawns {n, plural, one{+# corporate resource} other{+# corporate resources}}.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/CarnisBoard.hx"
@@ -17254,7 +17256,7 @@
    "field": "logsg"
   },
   {
-   "s": "{cult} echo seal overreaches into {effect}.",
+   "s": "{cult} vein quorum rejects the sutures, spreading {effect}.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/CarnisBoard.hx"
@@ -17267,7 +17269,7 @@
    "field": "logsg"
   },
   {
-   "s": "{cult} memorandum veil channels {effect} for {turns, plural, one{# turn} other{# turns}}.",
+   "s": "{cult} vein quorum votes in {effect} for {turns, plural, one{# turn} other{# turns}}.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/CarnisBoard.hx"
@@ -17281,11 +17283,10 @@
    "field": "log"
   },
   {
-   "s": "{ai:The} flinches from the lashes and gains the weak-willed flaw.",
+   "s": "{ai:The} flinches from the carving and gains the weak-willed flaw.",
    "kind": "T",
    "loc": [
-    "src/cult/events/upgrade/CarnisBoard.hx",
-    "src/cult/events/upgrade/EffigyArbitrament.hx"
+    "src/cult/events/upgrade/CarnisBoard.hx"
    ],
    "vars": [
     "ai"
@@ -17294,11 +17295,10 @@
    "field": "log"
   },
   {
-   "s": "{cult} script lash fades without etching new recall.",
+   "s": "{cult} sealed minutes close without carving new recall.",
    "kind": "T",
    "loc": [
-    "src/cult/events/upgrade/CarnisBoard.hx",
-    "src/cult/events/upgrade/EffigyArbitrament.hx"
+    "src/cult/events/upgrade/CarnisBoard.hx"
    ],
    "vars": [
     "cult"
@@ -17307,11 +17307,10 @@
    "field": "logsg"
   },
   {
-   "s": "{ai:The} feels {trait} sear along the clandestine charter.",
+   "s": "{ai:The} feels {trait} sear into the hidden board-node.",
    "kind": "T",
    "loc": [
-    "src/cult/events/upgrade/CarnisBoard.hx",
-    "src/cult/events/upgrade/EffigyArbitrament.hx"
+    "src/cult/events/upgrade/CarnisBoard.hx"
    ],
    "vars": [
     "ai",
@@ -17938,6 +17937,43 @@
    "field": "log"
   },
   {
+   "s": "{ai:The} flinches from the lashes and gains the weak-willed flaw.",
+   "kind": "T",
+   "loc": [
+    "src/cult/events/upgrade/EffigyArbitrament.hx"
+   ],
+   "vars": [
+    "ai"
+   ],
+   "where": "EffigyArbitrament.choice3",
+   "field": "log"
+  },
+  {
+   "s": "{cult} script lash fades without etching new recall.",
+   "kind": "T",
+   "loc": [
+    "src/cult/events/upgrade/EffigyArbitrament.hx"
+   ],
+   "vars": [
+    "cult"
+   ],
+   "where": "EffigyArbitrament.choice3",
+   "field": "logsg"
+  },
+  {
+   "s": "{ai:The} feels {trait} sear along the clandestine charter.",
+   "kind": "T",
+   "loc": [
+    "src/cult/events/upgrade/EffigyArbitrament.hx"
+   ],
+   "vars": [
+    "ai",
+    "trait"
+   ],
+   "where": "EffigyArbitrament.choice3",
+   "field": "log"
+  },
+  {
    "s": "Flesh Portfolio",
    "kind": "T",
    "loc": [
@@ -18397,7 +18433,7 @@
    "field": "logsg"
   },
   {
-   "s": "{ai:The} vein ledger consumes mind, spawning voracious flaw.",
+   "s": "{ai:The} vein ledger consumes mind, spawning voracious accounts.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/FundGraft.hx"
@@ -18841,7 +18877,7 @@
    "field": "text"
   },
   {
-   "s": "{cult} a bribed inspector skims {money}.",
+   "s": "{cult} loses {money} to a bribed inspector.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/InductionHangar.hx"
@@ -19753,7 +19789,7 @@
    "field": "title"
   },
   {
-   "s": "Portable floodlights glare through the condemned cathedral nave as armored acolytes kneel beside the newly sworn Warmaker. Heart-rate monitors throb beneath tactical robes while medics arrange sealed scalpels and combat tourniquets, waiting to learn whether tonight's rite spills blood, ordinance, or bonded scars.",
+   "s": "Portable floodlights glare through the condemned cathedral nave as armored acolytes kneel beside the newly sworn Warmaker. Heart-rate monitors throb beneath tactical robes while medics arrange sealed scalpels and combat tourniquets, waiting to learn whether tonight's rite spills blood, ordnance, or bonded scars.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/RedKnifeVigil.hx"
@@ -20588,7 +20624,7 @@
    "field": "title"
   },
   {
-   "s": "Rain-battered med hangar sits sealed behind blackout screens as the newly sworn squad leader sinks into an Uterus Susurro pod. Chaplain-engineers whisper fetal psalms through scrub masks while biotech interns braid fiber umbilicals along his spine. Only trusted handlers monitor the bio telemetry.",
+   "s": "Rain-battered med hangar sits sealed behind blackout screens as the newly sworn squad leader sinks into a Uterus Susurro pod. Chaplain-engineers whisper fetal psalms through scrub masks while biotech interns braid fiber umbilicals along his spine. Only trusted handlers monitor the bio telemetry.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/UterusSusurroDrill.hx"
@@ -21142,7 +21178,7 @@
    "field": "logsg"
   },
   {
-   "s": "{cult} feedback howls corrodes into {effect}.",
+   "s": "{cult} feedback howls corrode into {effect}.",
    "kind": "T",
    "loc": [
     "src/cult/events/upgrade/VenaArcanumWake.hx"
@@ -23173,7 +23209,7 @@
    "field": "note"
   },
   {
-   "s": "Term sheet signed. Our front company absorbed into portfolio. R&#38;D budget now funds the sacrament. She calls it <q>disruptive.</q>",
+   "s": "Term sheet signed. Our front company absorbed into portfolio. R&D budget now funds the sacrament. She calls it <q>disruptive.</q>",
    "kind": "T",
    "loc": [
     "src/cult/ordeals/profane/CorpoConst.hx"
@@ -23573,7 +23609,7 @@
    "field": "success"
   },
   {
-   "s": "Paper publishes. <q>Novel genetic markers</q> trends. Academic interest blooms. You are specimen.",
+   "s": "Paper publishes. <q>Novel genetic markers</q> trends. Academic interest blooms. You are a specimen.",
    "kind": "T",
    "loc": [
     "src/cult/ordeals/profane/LawfareConst.hx"
@@ -23853,7 +23889,7 @@
    "field": "success"
   },
   {
-   "s": "Expos&#233; airs. Company named, flesh-sigils in HD. Credibility shatters. Initiates scatter like flayed tissue.",
+   "s": "Exposé airs. Company named, flesh-sigils in HD. Credibility shatters. Initiates scatter like flayed tissue.",
    "kind": "T",
    "loc": [
     "src/cult/ordeals/profane/MediaConst.hx"
@@ -24303,7 +24339,7 @@
    "field": "job"
   },
   {
-   "s": "The Lobbyist&#39;s Communion",
+   "s": "The Lobbyist's Communion",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/profane/PoliticalConst.hx"
@@ -24343,7 +24379,7 @@
    "field": "fail"
   },
   {
-   "s": "The Whistleblower&#39;s Silence",
+   "s": "The Whistleblower's Silence",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/profane/PoliticalConst.hx"
@@ -24443,7 +24479,7 @@
    "field": "job"
   },
   {
-   "s": "The Inspector&#39;s Final Report",
+   "s": "The Inspector's Final Report",
    "kind": "N",
    "loc": [
     "src/cult/ordeals/profane/PoliticalConst.hx"
@@ -31921,7 +31957,7 @@
    "where": "ScenarioAlienCrashLanding.new"
   },
   {
-   "s": "The largest object has received a speficic codename for future reference: %shipCode%.",
+   "s": "The largest object has received a specific codename for future reference: %shipCode%.",
    "kind": "N",
    "loc": [
     "src/scenario/ScenarioAlienCrashLanding.hx"

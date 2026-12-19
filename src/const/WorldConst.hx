@@ -425,7 +425,7 @@ typedef AreaInfo = {
   var lawResponseTime: Int; // number of turns until backup shows up
   var lawResponseAmount: Int; // amount of backup ai that shows up
   var lawResponseMax: Int; // maximum amount of law ai on screen during response
-  var lawResponseEnabled: Bool; // law responce enabled?
+  var lawResponseEnabled: Bool; // law response enabled?
   var isHighRisk: Bool; // is this area type considered high risk?
   @:optional var isSmall: Bool; // does this area double AI sight and hearing?
   var ai: Map<String, Int>; // ai spawn probability
