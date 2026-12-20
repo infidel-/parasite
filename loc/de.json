@@ -3156,8 +3156,8 @@
     "pressure"
    ],
    "kind": "T",
-   "t": "Körper {bodies}/{capacity}, Custodes {custodes}/{custosCap}, Druck {pressure}",
-   "status": "done",
+   "t": "Leichen {bodies}/{capacity}, Custodes {custodes}/{custosCap}, Druck {pressure}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -5077,7 +5077,7 @@
     "death"
    ],
    "kind": "T",
-   "t": "Volle Affinität: Diesen Wirt zu verlassen senkt die maximale Energie um {leave}, sein Tod um {death}.",
+   "t": "Volle Affinität: Diesen Wirt zu verlassen, senkt die maximale Energie um {leave}, sein Tod um {death}.",
    "status": "reviewed",
    "passes": [
     {
@@ -9826,8 +9826,8 @@
     "turns"
    ],
    "kind": "T",
-   "t": "Leichen verschwinden nach {turns} Runden",
-   "status": "done",
+   "t": "Leichen verschwinden nach {turns, plural, one{# Runde} other{# Runden}}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -10180,8 +10180,8 @@
     "turns"
    ],
    "kind": "T",
-   "t": "1 Gesundheit für Wirt und Parasit alle {turns} Runden",
-   "status": "done",
+   "t": "Wirt und Parasit regenerieren in {turns, plural, one{# Runde} other{# Runden}} je 1 Gesundheitspunkt",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -11522,8 +11522,8 @@
    "where": "Goals.map",
    "field": "note",
    "kind": "T",
-   "t": "Ihm falsche Erinnerungen einzupflanzen, schließt meine Akte. Ihn zu töten genügt ebenfalls.",
-   "status": "done",
+   "t": "Ihm falsche Erinnerungen einzupflanzen, schließt meine Akte. Ihn zu töten, genügt ebenfalls.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -11533,8 +11533,7 @@
      "pass": 2,
      "t": "Ihm falsche Erinnerungen einzupflanzen, schließt meine Akte. Ihn zu töten genügt ebenfalls."
     }
-   ],
-   "doubt": "The source is first person (\"my file\") even though it is a `note`, and other notes are in the du form. I kept the first person as in the English. I put the dropped object back (\"into them\" → „Ihm“, „Ihn“). The regional controller is assumed to be masculine („der Regionalleiter“)."
+   ]
   },
   "e00f53319e639498": {
    "s": "While investigating humans I've used their maps. If I could reliably store that data in the host brain...",
@@ -12156,8 +12155,8 @@
    "where": "Goals.map",
    "field": "note",
    "kind": "T",
-   "t": "Finde einen Laptop oder ein Smartphone und benutze es erfolgreich. Das geht nur in einem Habitat.",
-   "status": "done",
+   "t": "Finde einen Laptop oder ein Smartphone und benutze das Gerät erfolgreich. Das geht nur in einem Habitat.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -12745,7 +12744,7 @@
    ],
    "where": "EvolutionConst.epCostImprovement",
    "kind": "T",
-   "t": "Der Wächter lockt den Hinterhalt an, verringert den Verlust an maximaler Energie und verschafft noch mehr Abstand",
+   "t": "Der Wächter lenkt den Hinterhalt auf sich, verringert den Verlust an maximaler Energie und verschafft noch mehr Abstand",
    "status": "reviewed",
    "passes": [
     {
@@ -13167,8 +13166,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Dieser Wirt ist verfallen, und seine Leiche wird gefunden werden. Lästig.",
-   "status": "done",
+   "t": "Dieser Wirt ist dem Verfall erlegen. Seine Leiche wird gefunden werden. Lästig.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -13188,8 +13187,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Dieser Wirt ist in der Kanalisation verfallen. Seine Leiche wird keine Probleme bereiten.",
-   "status": "done",
+   "t": "Dieser Wirt ist in der Kanalisation dem Verfall erlegen. Seine Leiche wird keine Probleme bereiten.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -13209,8 +13208,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Dieser Wirt verfällt bald. Zeit, einen anderen zu suchen.",
-   "status": "done",
+   "t": "Dieser Wirt wird bald dem Verfall erliegen. Zeit, einen anderen zu suchen.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -13230,8 +13229,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Dieses Gebiet zu betreten wird gefährlich. Besser warten, bis sich die Lage beruhigt.",
-   "status": "done",
+   "t": "Dieses Gebiet zu betreten, wird gefährlich. Besser warten, bis sich die Lage beruhigt.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -13272,8 +13271,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Die Evolution hat diesen Wirt fast vollständig zersetzt. Er verfällt bald, wenn ich nicht aufhöre.",
-   "status": "done",
+   "t": "Die Evolution hat diesen Wirt fast vollständig zersetzt. Er wird bald dem Verfall erliegen, wenn ich nicht aufhöre.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -13314,8 +13313,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Ich habe die vollkommene Verbindung zu diesem Wirt erreicht. Ich werde leiden, wenn er verfällt, während ich an ihm hafte.",
-   "status": "done",
+   "t": "Ich habe die vollkommene Verbindung zu diesem Wirt erreicht. Ich werde leiden, wenn er dem Verfall erliegt, während ich an ihm hafte.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -13860,8 +13859,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Körpermerkmale wachsen zu lassen und mich zu entwickeln ist in einer feindlichen Umgebung sehr ineffizient. Ich brauche ein Mikrohabitat.",
-   "status": "done",
+   "t": "Körpermerkmale wachsen zu lassen und mich zu entwickeln, ist in einer feindlichen Umgebung sehr ineffizient. Ich brauche ein Mikrohabitat.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -21748,8 +21747,8 @@
    ],
    "where": "Jobs.initJobTable",
    "kind": "N",
-   "t": "Hafenschiffer",
-   "status": "done",
+   "t": "Hafenschiffsführer",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -21759,8 +21758,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "„Hafenschiffer“ usually means a harbour barge hand rather than a skipper in command. I kept it because it is close enough, but „Hafenskipper“ or „Hafenschiffsführer“ would be more precise."
+   ]
   },
   "0f34c6e295d60080": {
    "s": "transit pilot",
@@ -26706,8 +26704,8 @@
    ],
    "where": "PediaConst.hostAttrNoteIntellect",
    "kind": "T",
-   "t": "<li>Steigert das Fertigkeitstraining, wenn du kooperative Wirte befragst</li>",
-   "status": "done",
+   "t": "<li>Verbessert das Fertigkeitstraining, wenn du zustimmende Wirte konsultierst</li>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -26717,8 +26715,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"agreeable hosts\" is read as cooperative hosts (possibly tied to consent). I chose „kooperative Wirte“."
+   ]
   },
   "b847c832143d2034": {
    "s": "<li>Measures host mental will</li>",
@@ -29082,8 +29079,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "Leertaste - Taktikmodus umschalten<br>\nESC/Enter - jedes Fenster schließen, auch Nachrichtendialoge<br>\nNumPad - Bewegung<br>\nNumPad5, Z - eine Runde warten<br>\n1-3 - Option im Nachrichten-/Schwierigkeits-/Ja-Nein-Dialog wählen. 1 ist Schließen/Ja, 2 ist Nein, bei der Wahl des Schwierigkeitsgrads von links nach rechts: leicht, normal, schwer<br>\n; - öffnet die Konsole (vor allem zum Debuggen), gib „help“ ein und drücke Enter, um die Befehle der normalen Version zu sehen<br>\n<br>\n<b>Schnellaktionen:</b><br>\nQ + B - Körperfenster<br>\nQ + C - Kultfenster<br><br>\nQ + E - Evolutionsfenster<br>\nQ + G - Zielfenster<br>\nQ + L - Protokollfenster<br>\nQ + T - Zeitleistenfenster<br>\n<br>\n<b>Zielerfassung:</b><br>\nT - Zielmodus aktivieren, während du im Gebietsmodus einen Wirt kontrollierst<br>\nPfeiltasten / NumPad - zwischen sichtbaren Zielen wechseln<br>\nEnter / NumPad5 / Linksklick auf Ziel - gewähltes Ziel bestätigen<br>\nESC - Ziel aufheben<br>\n<br>\n<b>Untersuchung:</b><br>\nMauszeiger über einen NPC oder ein Objekt - Tooltip mit deinem Wissen darüber anzeigen<br>",
-   "status": "done",
+   "t": "Leertaste - Taktikmodus umschalten<br>\nESC/Enter - jedes Fenster schließen, auch Nachrichtendialoge<br>\nNumPad - Bewegung<br>\nNumPad5, Z - eine Runde warten<br>\n1-3 - Option im Nachrichten-/Schwierigkeits-/Ja-Nein-Dialog wählen. 1 ist Schließen/Ja, 2 ist Nein, bei der Wahl des Schwierigkeitsgrads von links nach rechts: leicht, normal, schwer<br>\n; - öffnet die Konsole (vor allem zum Debuggen), gib „help“ ein und drücke Enter, um die Befehle der normalen Version zu sehen<br>\n<br>\n<b>Schnellaktionen:</b><br>\nQ + B - Körperfenster<br>\nQ + C - Kultfenster<br><br>\nQ + E - Evolutionsfenster<br>\nQ + G - Fenster „Ziele“<br>\nQ + L - Protokollfenster<br>\nQ + T - Zeitleistenfenster<br>\n<br>\n<b>Zielerfassung:</b><br>\nT - Zielmodus aktivieren, während du im Gebietsmodus einen Wirt kontrollierst<br>\nPfeiltasten / NumPad - zwischen sichtbaren Zielen wechseln<br>\nEnter / NumPad5 / Linksklick auf Ziel - gewähltes Ziel bestätigen<br>\nESC - Ziel aufheben<br>\n<br>\n<b>Untersuchung:</b><br>\nMauszeiger über einen NPC oder ein Objekt - Tooltip mit deinem Wissen darüber anzeigen<br>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29093,8 +29090,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "„Zielfenster“ (Goals window) sits right next to the „Zielerfassung“ (Targeting) section. Check that it matches the Goals window title, and consider „Ziele-Fenster“ if the title is plural."
+   ]
   },
   "799e64c6338305d4": {
    "s": "Life of a Parasite",
@@ -29359,7 +29355,7 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "Um in der feindseligen Welt der Menschheit zu überleben, musst du durch kontrollierte Evolution neues Wissen und neue Verbesserungen entwickeln. Die grundlegenden Startverbesserungen erhältst du im Tutorial, alle weiteren musst du erst aufspüren. Die verfügbaren Verbesserungen und ihre Forschungskosten werden im Evolutionsfenster angezeigt. Du kannst die Evolution jederzeit starten und anhalten (dafür gibt es sogar ein festes Tastenkürzel). Die Evolution verbraucht nicht nur die Energie des Wirts, sie baut ihn auch langsam ab. Steht der Wirt kurz vor dem Tod, erhältst du die Meldung: „Dein Wirt degeneriert bis an die Belastungsgrenze und könnte bald verfallen.“ Hältst du den Prozess dann nicht an, kann der Wirt schon in der nächsten Runde sterben. Ob du die Evolution an diesem Punkt abbrichst, liegt ganz bei dir.",
+   "t": "Um in der feindseligen Welt der Menschheit zu überleben, musst du durch kontrollierte Evolution neues Wissen und neue Verbesserungen entwickeln. Die grundlegenden Startverbesserungen erhältst du im Tutorial, alle weiteren musst du erst aufspüren. Die verfügbaren Verbesserungen und ihre Forschungskosten werden im Evolutionsfenster angezeigt. Du kannst die Evolution jederzeit starten und anhalten (dafür gibt es sogar ein festes Tastenkürzel). Die Evolution verbraucht nicht nur die Energie des Wirts, sie baut ihn auch langsam ab. Steht der Wirt kurz vor dem Tod, erhältst du die Meldung: „Dein Wirt ist am Ende seiner Kräfte und könnte bald dem Verfall erliegen.“ Hältst du den Prozess dann nicht an, kann der Wirt schon in der nächsten Runde sterben. Ob du die Evolution an diesem Punkt abbrichst, liegt ganz bei dir.",
    "status": "reviewed",
    "passes": [
     {
@@ -30331,8 +30327,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>Sobald die Teamdistanz niedrig genug ist, entdeckt das Team eines deiner Habitate, falls du welche hast. Sichere Habitate, also die Berghöhlen weit genug außerhalb der Stadt, werden nie entdeckt. Das Team legt sich dann in einen Hinterhalt. Es wartet eine Weile und brennt danach im Cowboy-Stil einfach alles nieder. Die Zerstörung eines Habitats ist für den Parasiten ein zutiefst traumatisches Ereignis. Sie senkt seine maximale Energie dauerhaft und bringt weitere vorübergehende Nachteile. Gerätst du in einen Hinterhalt, beginnt der Kampf. Du musst drei Runden überleben, bevor du das Habitat verlassen kannst. Verlässt du das Habitat, wird es ebenfalls sofort zerstört. Das einzig Gute an diesem Ereignis ist, dass die Teamdistanz steigt und du etwas Luft zum Atmen bekommst.</p>\n\n<p>Die Agenten im Hinterhalt zu töten ist möglich, aber sehr schwer. In diesem Fall wird das Habitat nicht zerstört. Stattdessen steigt die Gruppenpriorität, aber die Team-Wartezeit beginnt von vorn. Hast du keine Habitate oder nur sichere, bleibt die Logik dieselbe. Der Hinterhalt findet dann allerdings direkt auf der Straße in der Stadt statt. Entkommst du ihm, steigt die Distanz genauso wie bei der Flucht aus einem Hinterhalt im Habitat.</p>",
-   "status": "done",
+   "t": "<p>Sobald die Teamdistanz niedrig genug ist, entdeckt das Team eines deiner Habitate, falls du welche hast. Sichere Habitate, also die Berghöhlen weit genug außerhalb der Stadt, werden nie entdeckt. Das Team legt sich dann in einen Hinterhalt. Es wartet eine Weile und brennt danach im Cowboy-Stil einfach alles nieder. Die Zerstörung eines Habitats ist für den Parasiten ein zutiefst traumatisches Ereignis. Sie senkt seine maximale Energie dauerhaft und bringt weitere vorübergehende Nachteile. Gerätst du in einen Hinterhalt, beginnt der Kampf. Du musst drei Runden überleben, bevor du das Habitat verlassen kannst. Verlässt du das Habitat, wird es ebenfalls sofort zerstört. Das einzig Gute an diesem Ereignis ist, dass die Teamdistanz steigt und du etwas Luft zum Atmen bekommst.</p>\n\n<p>Die Agenten im Hinterhalt zu töten, ist möglich, aber sehr schwer. In diesem Fall wird das Habitat nicht zerstört. Stattdessen steigt die Gruppenpriorität, aber die Team-Wartezeit beginnt von vorn. Hast du keine Habitate oder nur sichere, bleibt die Logik dieselbe. Der Hinterhalt findet dann allerdings direkt auf der Straße in der Stadt statt. Entkommst du ihm, steigt die Distanz genauso wie bei der Flucht aus einem Hinterhalt im Habitat.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -30478,7 +30474,7 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><b>Der Regionalleiter.</b> Die erste Hirnsondierung jedes Gruppenagenten liefert dir Erkenntnisse über die Gruppe: Ein Teammitglied bringt einen Punkt, ein Blackops-Agent zwei. Die Blackops-Agenten erfahrenerer Teams tragen außerdem ein Dossier bei sich, das drei Punkte bringt, wenn du es in einem Habitat liest. Sobald du genug gesammelt hast (die Menge hängt vom Schwierigkeitsgrad der Gruppe ab), erfährst du, von welcher Militärbasis aus der Regionalleiter arbeitet. Das Leck bleibt nicht unbemerkt: Die Gruppenpriorität springt auf das Maximum und das aktive Team kommt dir deutlich näher. Der Regionalleiter wartet in einem verschlossenen Raum, bewacht von Blackops-Agenten. Die Wache vor der Tür trägt die Schlüsselkarte, ebenso jeder Offizier auf dieser Basis. Sobald Alarm ausgelöst ist, kannst du die Basis erst verlassen, wenn der Regionalleiter erledigt ist. Pflanzt du ihm falsche Erinnerungen ein, wird die Akte still und leise geschlossen. Tötest du ihn, wird sie ebenfalls geschlossen, aber erst, nachdem seine Leute mit ihrem stärksten Team einen letzten Versuch unternommen haben, dich zu erwischen.</p>",
+   "t": "<p><b>Der Regionalleiter.</b> Die erste Hirnsondierung jedes Gruppenagenten liefert dir Erkenntnisse über die Gruppe: Ein Teammitglied bringt einen Punkt, ein Blackops-Agent zwei. Die Blackops-Agenten erfahrenerer Teams tragen außerdem ein Dossier bei sich, das drei Punkte bringt, wenn du es in einem Habitat liest. Sobald du genug gesammelt hast (die Menge hängt vom Schwierigkeitsgrad der Gruppe ab), erfährst du, von welcher Militärbasis aus der Regionalleiter arbeitet. Das Leck bleibt nicht unbemerkt: Die Gruppenpriorität springt auf das Maximum und das aktive Team kommt dir deutlich näher. Der Regionalleiter wartet in einem verschlossenen Raum, bewacht von Blackops-Agenten. Die Wache vor der Tür trägt die Schlüsselkarte, ebenso jeder Offizier auf dieser Basis. Sobald Alarm ausgelöst ist, kannst du die Basis erst verlassen, wenn du dich um den Regionalleiter gekümmert hast. Pflanzt du ihm falsche Erinnerungen ein, wird die Akte still und leise geschlossen. Tötest du ihn, wird sie ebenfalls geschlossen, aber erst, nachdem seine Leute mit ihrem stärksten Team einen letzten Versuch unternommen haben, dich zu erwischen.</p>",
    "status": "reviewed",
    "passes": [
     {
@@ -30683,8 +30679,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>In der Praxis belohnen Kampfeinsätze gute Vorbereitung: Komm mit einem stabilen Wirt, einem gut ausgerüsteten Team und einem Fluchtplan. Das Einsatzziel zu erfüllen ist nur eine Seite des Erfolgs, denn die übergeordnete Prüfung verlangt weiterhin, dass ihre geforderten Ressourcen durch Kultaktionen aufgebracht werden.</p>",
-   "status": "done",
+   "t": "<p>In der Praxis belohnen Kampfeinsätze gute Vorbereitung: Komm mit einem stabilen Wirt, einem gut ausgerüsteten Team und einem Fluchtplan. Das Einsatzziel zu erfüllen, ist nur eine Seite des Erfolgs, denn die übergeordnete Prüfung verlangt weiterhin, dass ihre geforderten Ressourcen durch Kultaktionen aufgebracht werden.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -31192,7 +31188,7 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Die Akte begraben</span> nutzt ein Mitglied der Stufe 3 und zwei Helfer der Stufe 2, um die Parasitenakte tief in der Bürokratie zu begraben, damit die Gruppe die Jagd auf dich einstellt. Kostet 20 Politik-, 20 Justiz- und 10 Medienmacht sowie 500.000 Geld. Die Prüfung kann nur begonnen werden, wenn kein Team der Gruppe aktiv ist, und scheitert, wenn ein neues Team die Jagd aufnimmt, bevor sie abgeschlossen ist. Jeder Vorfall, den du danach verursachst, erhöht die Priorität der Gruppe wieder, und beim Höchstwert wird die Akte erneut geöffnet.</p>",
+   "t": "<p><span class=window-cult-ordeals-title>Die Akte begraben</span> nutzt ein Mitglied der Stufe 3 und zwei Helfer der Stufe 2, um die Parasitenakte tief in der Bürokratie zu begraben, damit die Gruppe die Jagd auf dich einstellt. Kostet 20 politische Macht, 20 Justizmacht und 10 Medienmacht sowie 500.000 Geld. Die Prüfung kann nur begonnen werden, wenn kein Team der Gruppe aktiv ist, und scheitert, wenn ein neues Team die Jagd aufnimmt, bevor sie abgeschlossen ist. Jeder Vorfall, den du danach verursachst, erhöht die Priorität der Gruppe wieder, und beim Höchstwert wird die Akte erneut geöffnet.</p>",
    "status": "reviewed",
    "passes": [
     {
@@ -35317,8 +35313,8 @@
     "cult"
    ],
    "kind": "T",
-   "t": "{cult}: Der Skripthieb verblasst, ohne neue Erinnerung einzuprägen.",
-   "status": "done",
+   "t": "{cult}: Die Skriptgeißel verblasst, ohne neue Erinnerung einzuprägen.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -40477,8 +40473,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai:Der} knickt ein, als Rauschen das Credo vernarbt, und verfällt der Willensschwäche.",
-   "status": "done",
+   "t": "{ai:Der} knickt ein, als das Rauschen Narben im Credo hinterlässt, und erbt den Makel „willensschwach“.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -43703,8 +43699,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai:Der} gleitet nach fehlerhaftem Wirbelskript in Stimulanzienabhängigkeit ab, der Atem beschlägt {ai, select, m{sein} f{ihr} n{sein} other{sein}} Visier.",
-   "status": "done",
+   "t": "{ai:Der} gleitet nach fehlerhaftem Wirbelskript in Stimulanzienabhängigkeit ab. Vom Atem beschlägt {ai, select, m{sein} f{ihr} n{sein} other{sein}} Visier.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -43794,7 +43790,7 @@
    "where": "VeinPrecedentRitual.create",
    "field": "text",
    "kind": "T",
-   "t": "Eine verborgene Tribunalkammer pocht, während der frisch erhobene Magistrat vor einer Richterbank steht, die aus einer einzigen pulsierenden Arterie geschnitzt ist. Gerichtsschreiber murmeln Zeugenaussagen durch Schleier, während sich Präzedenzrollen in blutwarmer Kaskade entrollen. Kronleuchter aus Ligaturfäden schwingen über ihnen und werfen wandernde Schatten über das lebende Register, das kein Publikum auf einer Zuschauertribüne je zu sehen bekäme.",
+   "t": "Eine verborgene Tribunalkammer pocht, während der frisch erhobene Amtsrichter vor einer Richterbank steht, die aus einer einzigen pulsierenden Arterie geschnitzt ist. Gerichtsstenografen murmeln Zeugenaussagen durch Schleier, während sich Präzedenzrollen in blutwarmer Kaskade entrollen. Kronleuchter aus Ligaturfäden schwingen über ihnen und werfen wandernde Schatten über das lebende Register, das kein Publikum auf einer Zuschauertribüne je zu sehen bekäme.",
    "status": "reviewed",
    "passes": [
     {
@@ -43920,8 +43916,8 @@
    "where": "VeinPrecedentRitual.create",
    "field": "text",
    "kind": "T",
-   "t": "Zeichne dem Magistrat Präzedenzarterien ein, die geheime Autorität tragen.",
-   "status": "done",
+   "t": "Zeichne dem Amtsrichter Präzedenzarterien ein, die geheime Autorität tragen.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -44798,8 +44794,8 @@
    "where": "VoteVein.create",
    "field": "text",
    "kind": "T",
-   "t": "Binde den Geschäftsführer in die Venenpeitsche ein.",
-   "status": "done",
+   "t": "Binde den Fraktionsgeschäftsführer in die Venenpeitsche ein.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45059,8 +45055,8 @@
     "lost"
    ],
    "kind": "T",
-   "t": "Das Leichenlager nimmt {received} Überreste auf; {lost, plural, one{# geht verloren} other{# gehen verloren}}.",
-   "status": "done",
+   "t": "Ins Leichenlager aufgenommen: {received}. {lost, plural, one{# Leiche geht verloren} other{# Leichen gehen verloren}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -48582,8 +48578,8 @@
    "where": "LawfareConst.new",
    "field": "note",
    "kind": "N",
-   "t": "Ein Straßenmädchen bedient drei Stadträte, die wir in der Tasche haben. Sie hat die Arbeit des Archivars im Fleischkeller gesehen. Ihre Zunge flattert wie die Fahne eines Klägers. Beseitige die Zeugin.",
-   "status": "done",
+   "t": "Eine Prostituierte vom Straßenstrich bedient drei Stadträte, die wir in der Tasche haben. Sie hat die Arbeit des Archivars im Fleischkeller gesehen. Ihre Zunge flattert wie die Fahne eines Klägers. Beseitige die Zeugin.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -48593,8 +48589,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"Street solicitor\" puns on solicitor (lawyer). German has no equivalent, so I translated it as „Straßenmädchen“."
+   ]
   },
   "886051ffdc4c6c96": {
    "s": "Alley behind the motel. Her final client list bleeds into our ledger. The precinct buries another Jane Doe.",
@@ -50360,8 +50355,8 @@
     "emotion"
    ],
    "kind": "T",
-   "t": "{ai, select, m{Er} f{Sie} n{Es} other{Er}} ist sichtlich {emotion, select, startled{erschrocken} angry{wütend} distressed{verstört} other{abgestumpft}}.",
-   "status": "done",
+   "t": "{ai, select, m{Er} f{Sie} n{Es} other{Er}} ist sichtlich {emotion, select, startled{erschrocken} angry{wütend} distressed{verzweifelt} other{abgestumpft}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -50552,7 +50547,7 @@
    "where": "MediaConst.new",
    "field": "success",
    "kind": "T",
-   "t": "Sie weint auf Sendung, nennt ihre Haut <q>ein Haus aus Nebel.</q> Du stellst einen Chirurgen und lieferst das Narrativ. Morgen moderiert sie deinen Psalm.",
+   "t": "Sie weint auf Sendung, nennt ihre Haut <q>ein Haus aus Nebel</q>. Du stellst einen Chirurgen und lieferst das Narrativ. Morgen moderiert sie deinen Psalm.",
    "status": "reviewed",
    "passes": [
     {
@@ -51165,8 +51160,8 @@
    "where": "PoliticalConst.new",
    "field": "fail",
    "kind": "T",
-   "t": "Sie ruft den Sicherheitsdienst. <q>Psychotische Kannibalen,</q> steht in ihrer E-Mail.",
-   "status": "done",
+   "t": "Sie ruft den Sicherheitsdienst. <q>Psychotische Kannibalen</q>, steht in ihrer E-Mail.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -51207,8 +51202,8 @@
    "where": "PoliticalConst.new",
    "field": "note",
    "kind": "N",
-   "t": "Der Ratsherr verteilt Pfründe wie Hostien, trocken und bröckelnd. Lade ihn zu einem Sakrament ein, bei dem Macht aus Venen fließt, nicht aus Stimmen. Seine Wähler werden den Hunger in seinen Augen bemerken.",
-   "status": "done",
+   "t": "Der Ratsherr verteilt Pfründen wie Hostien, trocken und bröckelnd. Lade ihn zu einem Sakrament ein, bei dem Macht aus Venen fließt, nicht aus Stimmen. Seine Wähler werden den Hunger in seinen Augen bemerken.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -51249,8 +51244,8 @@
    "where": "PoliticalConst.new",
    "field": "fail",
    "kind": "T",
-   "t": "Er alarmiert den Bürgermeister. <q>Sie wollten mich zwingen, Menschenfleisch zu essen,</q> sagt er aus.",
-   "status": "done",
+   "t": "Er alarmiert den Bürgermeister. <q>Sie wollten mich zwingen, Menschenfleisch zu essen</q>, sagt er aus.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -52707,8 +52702,8 @@
     "dir"
    ],
    "kind": "T",
-   "t": "{ai:Der} {dir}",
-   "status": "done",
+   "t": "{ai:Bare} {dir}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -52718,8 +52713,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "`{ai:Bare}` is not in the German form table. I used the bare nominative form `{ai}` as the table gives it. Please check that the engine accepts `{ai}` here, or that it maps `Bare` to the bare form."
+   ]
   },
   "8aff2c177cee07cf": {
    "s": "\"Destroy {ai, select, m{him} f{her} other{it}}!\"",
@@ -53225,8 +53219,8 @@
    "where": "Player.turn",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "Dein Wirt ist verfallen. Du musst einen neuen finden.",
-   "status": "done",
+   "t": "Dein Wirt ist dem Verfall erlegen. Du musst einen neuen finden.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -53843,8 +53837,8 @@
    "where": "PlayerArea.attachToHostAction",
    "field": "log",
    "kind": "T",
-   "t": "Du heftest dich mühelos an den präservierten Wirt.",
-   "status": "done",
+   "t": "Du heftest dich mühelos an den konservierten Wirt.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -54525,8 +54519,8 @@
    "where": "EvolutionManager.turnDegrade",
    "field": "log",
    "kind": "T",
-   "t": "Dein Wirt degeneriert bis an die Belastungsgrenze und könnte bald verfallen.",
-   "status": "done",
+   "t": "Dein Wirt ist am Ende seiner Kräfte und könnte bald dem Verfall erliegen.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -54567,8 +54561,8 @@
    "where": "EvolutionManager.turnDegrade",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "Dein Wirt ist vollständig degeneriert.",
-   "status": "done",
+   "t": "Dein Wirt ist an den Folgen der vollständigen Degeneration gestorben.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -55588,8 +55582,8 @@
    "where": "Group.row",
    "field": "row",
    "kind": "T",
-   "t": "Teamwartezeit",
-   "status": "done",
+   "t": "Team-Wartezeit",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -55677,8 +55671,8 @@
    "where": "Group.row",
    "field": "row",
    "kind": "T",
-   "t": "Teamentfernung",
-   "status": "done",
+   "t": "Teamdistanz",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -56382,8 +56376,8 @@
    "where": "PlayerRegion.actionPost",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "Dein Wirt ist irgendwo in der Kanalisation verfallen. Du musst einen neuen finden.",
-   "status": "done",
+   "t": "Dein Wirt ist irgendwo in der Kanalisation dem Verfall erlegen. Du musst einen neuen finden.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -57426,8 +57420,8 @@
    "where": "AssaultRifle.new",
    "field": "unknown",
    "kind": "N",
-   "t": "Metallstab",
-   "status": "done",
+   "t": "länglicher Metallgegenstand",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -58028,8 +58022,8 @@
    ],
    "where": "Paper.new",
    "kind": "N",
-   "t": "Zettel",
-   "status": "done",
+   "t": "Blatt Papier",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -58346,8 +58340,8 @@
    "where": "ShipPart.new",
    "field": "unknown",
    "kind": "N",
-   "t": "Apparat",
-   "status": "done",
+   "t": "seltsamer Apparat",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -58904,8 +58898,8 @@
    "where": "Wallet.new",
    "field": "unknown",
    "kind": "N",
-   "t": "Ledergegenstand",
-   "status": "done",
+   "t": "kleiner Ledergegenstand",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -59064,8 +59058,8 @@
    ],
    "where": "AreaObject.getName",
    "kind": "N",
-   "t": "Objekt",
-   "status": "done",
+   "t": "unbekanntes Objekt",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -61242,8 +61236,8 @@
    "where": "AlienMissionCommon.onReceive",
    "field": "job",
    "kind": "N",
-   "t": "Führungskraft",
-   "status": "done",
+   "t": "Konzernführungskraft",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -61253,8 +61247,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "„Führungskraft“ drops \"corporate\". I kept it because it works for male and female hosts alike, which „Konzernmanager“ would not. If the job name is shown with a gendered article elsewhere, check that the feminine noun fits."
+   ]
   },
   "60666a594811b7c8": {
    "s": "{word}! The alert was raised. I cannot leave this location without completing the mission.",
@@ -63312,8 +63305,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "Im Regionsmodus kannst du nur einmal pro Spiel speichern.",
-   "status": "done",
+   "t": "Du kannst nur einmal pro Spiel speichern, und zwar nur im Regionsmodus.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -63393,7 +63386,7 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "Mittlere Anfangszustimmung. Mittlerer Bonus auf Fertigkeitswürfe. Kleiner Bonus auf Zustimmungswachstum. Einen Wirt mit voller Affinität zu verlassen senkt die maximale Energie um 1, sein Tod um 5.",
+   "t": "Mittlere Anfangszustimmung. Mittlerer Bonus auf Fertigkeitswürfe. Kleiner Bonus auf Zustimmungswachstum. Einen Wirt mit voller Affinität zu verlassen, senkt die maximale Energie um 1, sein Tod um 5.",
    "status": "reviewed",
    "passes": [
     {
@@ -63413,7 +63406,7 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "Niedrige Zustimmung zu Beginn. Minimaler Bonus auf Fertigkeitswürfe. Kein Bonus auf Zustimmungswachstum. Einen Wirt mit voller Affinität zu verlassen senkt die maximale Energie um 2, sein Tod um 5.",
+   "t": "Niedrige Zustimmung zu Beginn. Minimaler Bonus auf Fertigkeitswürfe. Kein Bonus auf Zustimmungswachstum. Einen Wirt mit voller Affinität zu verlassen, senkt die maximale Energie um 2, sein Tod um 5.",
    "status": "reviewed",
    "passes": [
     {
@@ -67531,7 +67524,7 @@
     "name"
    ],
    "kind": "T",
-   "t": "Du hast den Beruf von {name} ermittelt und ein Foto gefunden.",
+   "t": "Du hast den Beruf von {name} ermittelt und ein Foto dieser Person gefunden.",
    "status": "reviewed",
    "passes": [
     {
@@ -68151,8 +68144,8 @@
    ],
    "where": "ScenarioAlienCrashLanding.new",
    "kind": "N",
-   "t": "Die Technologie, die %shipCode% hervorgebracht hat, ist der menschlichen Zivilisation weit überlegen.",
-   "status": "done",
+   "t": "Die Technologie, mit der %shipCode% gebaut wurde, ist viel weiter fortgeschritten als die der Menschen.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -69644,8 +69637,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "Menschen rufen langsamer die Polizei. Wenn du sie anspringst, hinderst du sie daran. Kleiner Bonus auf die frühe Befallschance.",
-   "status": "done",
+   "t": "Menschen rufen langsamer die Polizei. Wenn du sie anspringst, hinderst du sie daran. Kleiner Bonus auf die Erfolgschance bei „Vorzeitig befallen“.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -69664,8 +69657,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "Schnelles Anrufen. Anrufe werden durch das Anheften nicht unterbrochen. Malus auf die frühe Befallschance.",
-   "status": "done",
+   "t": "Schnelles Anrufen. Anrufe werden durch das Anheften nicht unterbrochen. Malus auf die Erfolgschance bei „Vorzeitig befallen“.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -69684,8 +69677,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "Gleiche Anrufregeln wie bei Normal. Kein kostenloser Hund beim Verlassen der Kanalisation. Größerer Malus auf die frühe Befallschance.",
-   "status": "done",
+   "t": "Gleiche Anrufregeln wie bei Normal. Kein kostenloser Hund beim Verlassen der Kanalisation. Größerer Malus auf die Erfolgschance bei „Vorzeitig befallen“.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -69785,8 +69778,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "Gibt 2 allgemeine Verbesserungen. Keine Obergrenze für die Verbesserungsstufe. Langsamerer Wirtsverfall. Keine Begrenzung der Gesamtzahl an Habitaten.",
-   "status": "done",
+   "t": "Gibt 2 allgemeine Verbesserungen. Keine Obergrenze für die Verbesserungsstufe. Der Wirt baut langsamer ab. Keine Begrenzung der Gesamtzahl an Habitaten.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -69805,8 +69798,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "Gibt 2 allgemeine Verbesserungen. Maximale Verbesserungsstufe ist 2, außer bei der Hirnsondierung. Normaler Wirtsverfall. Begrenzte Anzahl an Habitaten pro Spiel.",
-   "status": "done",
+   "t": "Gibt 2 allgemeine Verbesserungen. Maximale Verbesserungsstufe ist 2, außer bei der Hirnsondierung. Der Wirt baut mit normaler Geschwindigkeit ab. Begrenzte Anzahl an Habitaten pro Spiel.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -69825,8 +69818,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "Gibt 1 allgemeine Verbesserung. Maximale Verbesserungsstufe ist 1, außer bei der Hirnsondierung. Schneller Wirtsverfall. Verringertes Habitatlimit.",
-   "status": "done",
+   "t": "Gibt 1 allgemeine Verbesserung. Maximale Verbesserungsstufe ist 1, außer bei der Hirnsondierung. Der Wirt baut schnell ab. Verringertes Habitatlimit.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -71946,8 +71939,8 @@
     "blood"
    ],
    "kind": "T",
-   "t": "Körper aussaugen: +{blood} Blut",
-   "status": "done",
+   "t": "Leiche ausbluten lassen: +{blood} Blut",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72198,8 +72191,8 @@
    "where": "LibrarianAI.turn",
    "field": "log",
    "kind": "T",
-   "t": "Das Ältere Zeichen, das der Bibliothekar trägt, versengt deinen Geist.",
-   "status": "done",
+   "t": "Das Ältestenzeichen, das der Bibliothekar trägt, versengt deinen Geist.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72327,8 +72320,8 @@
    ],
    "where": "CultBaseConst.info",
    "kind": "N",
-   "t": "Wächst über einer Rippenwand. Verbündete gehen hindurch, Feinde werden gebissen und bluten. Zählt als Verteidigung.",
-   "status": "done",
+   "t": "Ersetzt eine Rippenwand. Verbündete gehen hindurch, Feinde werden gebissen und bluten. Zählt als Verteidigung.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72338,8 +72331,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "„Wächst über einer Rippenwand“ is kept. If the Porta replaces or covers the wall rather than sitting on top of it, „Überwuchert eine Rippenwand“ would be clearer."
+   ]
   },
   "933d4f277e28d5b9": {
    "s": "Porta",
@@ -72468,8 +72460,8 @@
    ],
    "where": "CultBaseConst.info",
    "kind": "N",
-   "t": "Zermahlt pro Runde einen gelagerten Körper zu +5 Knochen je Stufe.",
-   "status": "done",
+   "t": "Zermahlt pro Runde eine gelagerte Leiche zu +5 Knochen je Stufe.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72488,8 +72480,8 @@
    ],
    "where": "CultBaseConst.info",
    "kind": "N",
-   "t": "Lässt pro Runde einen gelagerten Körper zu +5 Fleisch je Stufe verrotten, ohne Körper +2.",
-   "status": "done",
+   "t": "Lässt pro Runde eine gelagerte Leiche zu +5 Fleisch je Stufe verrotten, ohne Leiche +2.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72508,8 +72500,8 @@
    ],
    "where": "CultBaseConst.info",
    "kind": "N",
-   "t": "Lagert 8 Körper pro Stufe.",
-   "status": "done",
+   "t": "Lagert 8 Leichen pro Stufe.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72882,8 +72874,8 @@
    ],
    "where": "CultBase.validateDrain",
    "kind": "T",
-   "t": "Nur Cadaverum lässt Körper ausbluten.",
-   "status": "done",
+   "t": "Nur Cadaverum lässt Leichen ausbluten.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72902,8 +72894,8 @@
    ],
    "where": "CultBase.validateDrain",
    "kind": "T",
-   "t": "Keine gelagerten Körper.",
-   "status": "done",
+   "t": "Keine gelagerten Leichen.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72946,8 +72938,8 @@
     "blood"
    ],
    "kind": "T",
-   "t": "Du lässt einen Körper ausbluten: +{blood} Blut.",
-   "status": "done",
+   "t": "Du lässt eine Leiche ausbluten: +{blood} Blut.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -74232,8 +74224,8 @@
    "where": "ElderSign.new",
    "field": "unknown",
    "kind": "N",
-   "t": "Amulett",
-   "status": "done",
+   "t": "seltsames Amulett",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -74243,8 +74235,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"strange amulet\" became plain „Amulett“, so \"strange\" is lost. An inflected adjective („seltsames Amulett“) would break when the game adds articles (ein seltsames / das seltsame). Keep the bare noun unless the engine declines adjectives. A compound („Fremdamulett“) sounds artificial."
+   ]
   },
   "032354b73cf59c45": {
    "s": "ancient book",
@@ -75474,8 +75465,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>Leichen werden im <span class=window-cult-ordeals-title>Cadaverum</span> gelagert, das auch sofort eine davon ausbluten lassen kann, um Blut zu gewinnen. Sie stammen aus der Prüfung „Ernte der Arglosen“ und von den Toten, die zurückbleiben, wenn du das Sanctum verteidigst oder einen falschen Altar schleifst.</p>",
-   "status": "done",
+   "t": "<p>Leichen werden im <span class=window-cult-ordeals-title>Cadaverum</span> gelagert, das auch sofort eine davon ausbluten lassen kann, um Blut zu gewinnen. Sie stammen aus der Prüfung „Die Arglosen ernten“ und von den Toten, die zurückbleiben, wenn du das Sanctum verteidigst oder einen Götzenaltar schleifst.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -75494,8 +75485,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>Das Sanctum zieht Ketzer an. Der Druck darauf steigt in jeder Kultrunde, mit einem stärkeren Herzen schneller, und die haereses fügen ihren eigenen hinzu. Kocht er über, beginnt die profane Prüfung <span class=window-cult-ordeals-title>Verteidigung von Cor Nefandum</span>: Eindringlinge betreten das Sanctum und halten auf das Herz zu, töten jeden Verteidiger, den sie sehen, und reißen die Organe auf ihrem Weg nieder. Töte sie alle, bevor die Zeit abläuft, sonst wird das Herz zerstört. Ein Team der Gruppe, das dir sonst einen Hinterhalt legen würde, greift das Sanctum auf dieselbe Weise an, es sei denn, das Sanctum liegt in einem sicheren Habitat.</p>",
-   "status": "done",
+   "t": "<p>Das Sanctum zieht Häretiker an. Der Druck darauf steigt in jeder Kultrunde, mit einem stärkeren Herzen schneller, und die haereses fügen ihren eigenen hinzu. Kocht er über, beginnt die profane Prüfung <span class=window-cult-ordeals-title>Cor Nefandum verteidigen</span>: Eindringlinge betreten das Sanctum und halten auf das Herz zu, töten jeden Verteidiger, den sie sehen, und reißen die Organe auf ihrem Weg nieder. Töte sie alle, bevor die Zeit abläuft, sonst wird das Herz zerstört. Ein Team der Gruppe, das dir sonst einen Hinterhalt legen würde, greift das Sanctum auf dieselbe Weise an, es sei denn, das Sanctum liegt in einem sicheren Habitat.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -75659,8 +75650,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Entlarvung der Ketzer</span> enthüllt mit jedem Erfolg mehr über eine haeresis. Der erste Erfolg erlaubt dir, ihre Mitglieder auszumerzen, der dritte findet ihren falschen Altar. Das Kultfenster zeigt, wie viel du über jede haeresis erfahren hast.</p>",
-   "status": "done",
+   "t": "<p>Die Prüfung <span class=window-cult-ordeals-title>Die Häretiker entlarven</span> enthüllt mit jedem Erfolg mehr über eine haeresis. Nach dem ersten Erfolg kannst du ihre Mitglieder dezimieren, nach dem dritten kennst du den Standort ihres Götzenaltars. Das Kultfenster zeigt, wie viel du über jede haeresis erfahren hast.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -75679,8 +75670,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Ausmerzung der Ketzer</span> markiert Mitglieder einer haeresis in der Stadt. Sie zu töten, entfernt sie endgültig und mindert den Druck auf das Sanctum.</p>",
-   "status": "done",
+   "t": "<p>Die Prüfung <span class=window-cult-ordeals-title>Die Häretiker dezimieren</span> markiert Mitglieder einer haeresis in der Stadt. Sie zu töten, entfernt sie endgültig und mindert den Druck auf das Sanctum.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -75699,8 +75690,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Schleifung des falschen Altars</span> schickt dich in die Kanalisation unter dem Versteck der haeresis. Das Versteck wird bewacht und muss gesäubert werden: Zerstöre den Altar und töte jeden Verteidiger, um die haeresis auszulöschen und ihre Beute ins Sanctum zu bringen. Eine haeresis fällt auch, wenn ihr Anführer stirbt. Einmal gefallen, ist eine haeresis für immer verschwunden.</p>",
-   "status": "done",
+   "t": "<p>Die Prüfung <span class=window-cult-ordeals-title>Den Götzenaltar schleifen</span> schickt dich in die Kanalisation unter dem Versteck der haeresis. Das Versteck wird bewacht und muss gesäubert werden: Zerstöre den Altar und töte jeden Verteidiger, um die haeresis auszulöschen und ihre Beute ins Sanctum zu bringen. Eine haeresis fällt auch, wenn ihr Anführer stirbt. Einmal gefallen, ist eine haeresis für immer verschwunden.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77525,8 +77516,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Die Häretiker entlarven</span>, <span class=window-cult-ordeals-title>Die Häretiker ausmerzen</span> und <span class=window-cult-ordeals-title>Den falschen Altar schleifen</span> sind die Prüfungen gegen die haereses. Das Entlarven erfordert 2 Mitglieder und kostet 2 Macht einer Art oder 40.000 Geld, das Ausmerzen erfordert 2 Mitglieder, und das Schleifen erfordert keine Mitglieder, nur den Überfall selbst. Siehe den Artikel „Haereses“.</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>Die Häretiker entlarven</span>, <span class=window-cult-ordeals-title>Die Häretiker dezimieren</span> und <span class=window-cult-ordeals-title>Den Götzenaltar schleifen</span> sind die Prüfungen gegen die haereses. Das Entlarven erfordert 2 Mitglieder und kostet 2 Macht einer Art oder 40.000 Geld, das Dezimieren erfordert 2 Mitglieder, und das Schleifen erfordert keine Mitglieder, nur den Überfall selbst. Siehe den Artikel „Haereses“.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77717,8 +77708,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>Nachdem du zum ersten Mal durch den Kanaldeckel in die Kanalisation gelangt bist, wechselt das Spiel in den Regionsmodus. Jedes Gebiet, das du besuchen kannst, wird zu einem einzelnen Feld auf einem Raster. In diesem Modus vergeht die Zeit viel schneller, daher kann dein Wirt schnell sterben und dich schutzlos zurücklassen. In der Wildnis ist es noch härter: Ein gewöhnlicher Wirt verbraucht dort für die Fortbewegung doppelt so viel Energie wie in der Kanalisation unter der Stadt. In diesem Fall verlässt du die Kanalisation mit der Aktion „Gebiet betreten“ und suchst dir einen neuen. Die Bewegung funktioniert genauso wie im Gebietsmodus, mit Maus und Tastatur. Beachte, dass manche Gebiete in der Ecke ein farbiges ?-Symbol haben (in manchen Fällen ein rotes !). Es zeigt die Wachsamkeit im Gebiet an. Hohe Wachsamkeit erhöht die Polizeiaktivität und die Zahl bewaffneter Zivilisten. Liegt die Wachsamkeit nahe am Maximum, kannst du das Gebiet nicht betreten, bis sie nachlässt. Mit jeder Runde sinkt die Wachsamkeit, bis das Gebiet völlig ruhig ist.</p>\n\n<p>Manche Gebiete sind in der Mitte mit einem orangefarbenen, zerrissenen Zettel in einem dunklen Kreis markiert. Das bedeutet, dass es dort Hinweise zur Ereigniszeitleiste zu finden gibt. Wenn du alle Hinweise im Gebiet gesammelt hast, wird der Zettel grau und erhält ein Häkchen. Hat das Gebiet oben links ein Symbol mit Kopf und Schultern, halten sich dort ein oder mehrere Ereignis-NPCs auf.</p>",
-   "status": "done",
+   "t": "<p>Wenn du zum ersten Mal durch einen offenen Kanalschacht in die Kanalisation steigst, wechselt das Spiel in den Regionsmodus. Jedes Gebiet, das du besuchen kannst, wird zu einem einzelnen Feld auf einem Raster. In diesem Modus vergeht die Zeit viel schneller, daher kann dein Wirt schnell sterben und dich schutzlos zurücklassen. In der Wildnis ist es noch härter: Ein gewöhnlicher Wirt verbraucht dort für die Fortbewegung doppelt so viel Energie wie in der Kanalisation unter der Stadt. Stirbt dein Wirt, verlässt du die Kanalisation mit der Aktion „Gebiet betreten“ und suchst dir einen neuen Wirt. Die Bewegung funktioniert genauso wie im Gebietsmodus, mit Maus und Tastatur. Beachte, dass manche Gebiete in der Ecke ein farbiges ?-Symbol haben (in manchen Fällen ein rotes !). Es zeigt die Wachsamkeit im Gebiet an. Hohe Wachsamkeit erhöht die Polizeiaktivität und die Zahl bewaffneter Zivilisten. Liegt die Wachsamkeit nahe am Maximum, kannst du das Gebiet nicht betreten, bis sie nachlässt. Mit jeder Runde sinkt die Wachsamkeit, bis das Gebiet völlig ruhig ist.</p>\n\n<p>Manche Gebiete sind in der Mitte mit einem orangefarbenen, zerrissenen Zettel in einem dunklen Kreis markiert. Das bedeutet, dass es dort Hinweise zur Ereigniszeitleiste zu finden gibt. Wenn du alle Hinweise im Gebiet gesammelt hast, wird der Zettel grau und erhält ein Häkchen. Hat das Gebiet oben links ein Symbol mit Kopf und Schultern, halten sich dort ein oder mehrere Ereignis-NPCs auf.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77728,8 +77719,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The quoted action \"Enter Area\" is rendered as „Gebiet betreten“. Check that this matches the German label of the action."
+   ]
   },
   "2bbc17173d8c3bcc": {
    "s": "<p>Having high affinity with the host opens up the conversation action. The main purpose of the conversation is to gain host consent. Maximum consent is marked with a green &#127282; icon in the HUD near the host name and makes significant changes to the gameplay. Firstly, the agreeable host uses way less energy to do some actions (and movement in region mode). Secondly, passive energy loss in area mode is reduced to zero, which essentially means that movement becomes free. Thirdly, the host control grows by itself every turn for agreeable hosts. Fourthly, an agreeable host restores energy in a habitat with free biomineral energy, just like an assimilated one. Lastly, and most importantly, the host consent gives the parasite an ability to converse with humans using the mouth of the host. The second purpose of the consent is to open up secondary actions. Those include questioning for gathering clues, requesting items, consulting for learning skills, area alert de-escalation for police officers and subversion for the group members to raise the team distance (if you're bold enough to talk to them). Note that group members always have knowledge about some timeline event. Moreover, police officers will always have clues about the event if this area is an event location.</p>\n\n<p>The conversation uses four skills: psychology, and three skills from the manipulation group: coaxing, coercion and deception. Each of the manipulative actions requires a successful roll to be used properly. Psychology is used to roll for Analyze action. This action will report a textual description of the interlocutor state giving hints on how to progress. Each NPC has a basic need and a character aspect. The need changes which actions are treated as positive or negative for gaining consent. The aspect makes further changes into the basic conversation routine.</p>\n\n<p>Every conversation turn the list of actions is re-rolled. Each of the actions bound to the coaxing and deception skills usually increase or lower consent depending on the interlocutor need. For coaxing these are Assure, Discuss and Encourage actions. For deception skill the list is Distort, Flatter and Lie. There are four more actions in the coercion skill: Threaten, Scare, Shock and Provoke. The first three do mostly the same thing if successful, they shake the interlocutor out of balance and act as a multiplier for the next manipulative action, whether the result was positive or negative. The remaining coercion action, Provoke, acts to reduce the conversation fatigue.</p>\n\n<p>Some of the actions (especially the coercive ones) risk making the interlocutor emotional. In this case, some manipulative actions can be used to calm them down. If that does not happen, the emotion will become stronger and eventually result in a negative conversation outcome. Emotions behavior almost always depends on character aspects.</p>\n\n<p>You cannot move or save during the conversation and it will be interrupted if something happens nearby putting it on a timeout. Reaching maximum fatigue will do the same thing. Note that during the conversation the AI is alerted using the same rules as before. However, positive and negative manipulative actions will respectively lower or raise the alertness of the interlocutor allowing them not to become alerted in case of successful conversation. The most important bit of knowledge is saved for last: during the conversation the parasite energy is always used instead of the host energy. That means that you can die during the conversation in the worst-case scenario. Have fun!</p>",
@@ -78270,8 +78260,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai:Der} schreckt vor der Einritzung zurück und erhält den Makel „Willensschwach“.",
-   "status": "done",
+   "t": "{ai:Der} schreckt vor der Einritzung zurück und erhält den Makel „willensschwach“.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -78281,8 +78271,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The in-game name of the \"weak-willed\" trait is unknown. I chose the flaw label „Willensschwach“ in quotation marks. Align it with the trait's stored name if that differs."
+   ]
   },
   "b742c933cc1044b2": {
    "s": "{cult} sealed minutes close without carving new recall.",
@@ -78964,8 +78953,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai:Der} spürt, wie sich {trait} in den verborgenen Vorstandsknoten einbrennt.",
-   "status": "done",
+   "t": "{ai:Der} spürt, wie sich die Eigenschaft „{trait}“ in den verborgenen Vorstandsknoten einbrennt.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -79450,8 +79439,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "Das Venenhauptbuch verschlingt {ai:dem} den Verstand und gebiert gefräßige Konten.",
-   "status": "done",
+   "t": "Das Venenbuch verschlingt den Verstand {ai:des} und verleiht die Eigenschaft „unersättliche Buchführung“.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -79461,8 +79450,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"voracious accounts\" might be the name of a trait. I translated it literally as „gefräßige Konten“. If it is a stored trait name, align it with that name."
+   ]
   },
   "c1332ccbc3b8fea4": {
    "s": "The graft overload gives {ai:the} the dumb flaw.",
@@ -79765,8 +79753,8 @@
     "effect"
    ],
    "kind": "T",
-   "t": "Die Vollmachtsabstimmung {cult:des} spaltet den Tisch und blutet aus: {effect}.",
-   "status": "done",
+   "t": "Die Vollmachtsabstimmung {cult:des} spaltet die Runde und führt zu folgendem Effekt: {effect}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -79776,8 +79764,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "„blutet aus: {effect}“ reads as \"bleeds out\" rather than \"bleeding into {effect}\". It is kept because the colon pattern avoids needing an article before a plain effect name; worth checking in game context."
+   ]
   },
   "97d414f069cd5466": {
    "s": "{cult} proxy vote carries, rallying {effect} for {turns, plural, one{# turn} other{# turns}}.",
@@ -79817,8 +79804,8 @@
     "money"
    ],
    "kind": "T",
-   "t": "Die Quartalsprüfung entlarvt die Briefkastentochter: {cult:der} verliert {money}.",
-   "status": "done",
+   "t": "Die Quartalsprüfung entlarvt die Briefkastentochter: {cult:Der} verliert {money}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -80339,8 +80326,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai:Der} inhaliert Lösungsmittelhymnen und erhält den Makel „Drogensucht“.",
-   "status": "done",
+   "t": "{ai:Der} inhaliert Lösungsmittelhymnen und erhält den Makel „drogensüchtig“.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -80350,8 +80337,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "„drug addict flaw“: if the game shows this flaw under its own German name elsewhere (for example „Drogensüchtig“), the quoted name should match it. I kept „Drogensucht“."
+   ]
   },
   "a0a743a9d0e50bc2": {
    "s": "{used} / {total} in use",
@@ -80441,11 +80427,93 @@
     }
    ],
    "doubt": "I assume a time value follows the label („Verteidigung endet in 3 Runden“). If the value comes before it, the label needs rewording."
+  },
+  "329b89b5e7993fe8": {
+   "s": "Cloud range: {range}<br/>Spore release timeout: {timeout}<br/>Paralysis effect time: {time}",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "vars": [
+    "range",
+    "timeout",
+    "time"
+   ],
+   "kind": "T",
+   "t": "Wolkenreichweite: {range}<br/>Abklingzeit der Sporenfreisetzung: {timeout}<br/>Lähmungsdauer: {time}",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Wolkenreichweite: {range}<br/>Abklingzeit der Sporenfreisetzung: {timeout}<br/>Lähmungsdauer: {time}"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "bb1702c571f27d8a": {
+   "s": "{cult} trades {cost} for {gain} {power} resource.",
+   "loc": [
+    "src/cult/Cult.hx"
+   ],
+   "where": "Cult.trade",
+   "field": "log",
+   "vars": [
+    "cult",
+    "cost",
+    "gain",
+    "power"
+   ],
+   "kind": "T",
+   "note": "{power} is a cult power key, one of: combat, media, lawfare, corporate, political. ALWAYS write {power, select, combat{…} media{…} lawfare{…} corporate{…} political{…} other{…}} with your words: the keys are English and must never show as they are",
+   "t": "{cult:Der} tauscht {cost} gegen {gain} Ressource im Bereich {power, select, combat{Kampf} media{Medien} lawfare{Justiz} corporate{Wirtschaft} political{Politik} other{Macht}}.",
+   "status": "reviewed",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Der} tauscht {cost} gegen {gain} {power, select, combat{Kampf} media{Medien} lawfare{Justiz} corporate{Wirtschaft} political{Politik} other{Ressourcen}}."
+    },
+    {
+     "pass": 2,
+     "t": "{cult:Der} tauscht {cost} gegen {gain, plural, one{# Ressource} other{# Ressourcen}} im Bereich {power, select, combat{Kampf} media{Medien} lawfare{Justiz} corporate{Wirtschaft} political{Politik} other{Macht}}."
+    }
+   ]
+  },
+  "d44b796391c6300b": {
+   "s": "{cult} trades {cost} {from} resources for {gain} {power} resource.",
+   "loc": [
+    "src/cult/Cult.hx"
+   ],
+   "where": "Cult.tradeResource",
+   "field": "log",
+   "vars": [
+    "cult",
+    "cost",
+    "from",
+    "gain",
+    "power"
+   ],
+   "kind": "T",
+   "note": "{from} and {power} are cult power keys, one of: combat, media, lawfare, corporate, political. ALWAYS write {power, select, combat{…} media{…} lawfare{…} corporate{…} political{…} other{…}} with your words: the keys are English and must never show as they are",
+   "t": "{cult:Der} tauscht {cost} Ressourcen aus dem Bereich {from, select, combat{Kampf} media{Medien} lawfare{Justiz} corporate{Wirtschaft} political{Politik} other{Macht}} gegen {gain} Ressource im Bereich {power, select, combat{Kampf} media{Medien} lawfare{Justiz} corporate{Wirtschaft} political{Politik} other{Macht}}.",
+   "status": "reviewed",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Der} tauscht {cost} {from, select, combat{Kampf} media{Medien} lawfare{Justiz} corporate{Wirtschaft} political{Politik} other{Ressourcen}} gegen {gain} {power, select, combat{Kampf} media{Medien} lawfare{Justiz} corporate{Wirtschaft} political{Politik} other{Ressourcen}}."
+    },
+    {
+     "pass": 2,
+     "t": "{cult:Der} tauscht {cost, plural, one{# Ressource} other{# Ressourcen}} aus dem Bereich {from, select, combat{Kampf} media{Medien} lawfare{Justiz} corporate{Wirtschaft} political{Politik} other{Macht}} gegen {gain, plural, one{# Ressource} other{# Ressourcen}} im Bereich {power, select, combat{Kampf} media{Medien} lawfare{Justiz} corporate{Wirtschaft} political{Politik} other{Macht}}."
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 171,
-  "input": 2040031,
-  "output": 652369
+  "calls": 174,
+  "input": 2064186,
+  "output": 657723
  }
 }

@@ -1018,7 +1018,7 @@ class Cult extends _SaveObject
       resources.inc(powerType, 1);
 
       // tr: {power} is a cult power key, one of: combat, media, lawfare, corporate, political. ALWAYS write {power, select, combat{…} media{…} lawfare{…} corporate{…} political{…} other{…}} with your words: the keys are English and must never show as they are
-      log(T('{cult} trades {cost} for {gain} {power} power.', {
+      log(T('{cult} trades {cost} for {gain} {power} resource.', {
         cult: this,
         cost: Const.col('cult-power', cost) + Icon.money,
         gain: Const.col('cult-power', 1),
@@ -1051,7 +1051,7 @@ class Cult extends _SaveObject
       resources.inc(to, 1);
 
       // tr: {from} and {power} are cult power keys, one of: combat, media, lawfare, corporate, political. ALWAYS write {power, select, combat{…} media{…} lawfare{…} corporate{…} political{…} other{…}} with your words: the keys are English and must never show as they are
-      log(T('{cult} trades {cost} {from} for {gain} {power} power.', {
+      log(T('{cult} trades {cost} {from} resources for {gain} {power} resource.', {
         cult: this,
         cost: Const.col('cult-power', cost),
         from: Loc.colored('cult-power', from),

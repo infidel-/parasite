@@ -863,8 +863,8 @@
  },
  "community college student": {
   "g": "m",
-  "s": "estudiante de escuela técnica",
-  "fs": "estudiante de escuela técnica"
+  "s": "estudiante de un colegio universitario",
+  "fs": "estudiante de un colegio universitario"
  },
  "community homemaker": {
   "g": "f",
@@ -1301,8 +1301,8 @@
  },
  "dispatch operator": {
   "g": "m",
-  "s": "operador de despacho",
-  "fs": "operadora de despacho"
+  "s": "operador de la central de policía",
+  "fs": "operadora de la central de policía"
  },
  "district attorney": {
   "g": "m",
@@ -1519,7 +1519,7 @@
  },
  "false altar": {
   "g": "m",
-  "s": "altar falso"
+  "s": "falso altar"
  },
  "family caretaker": {
   "g": "m",

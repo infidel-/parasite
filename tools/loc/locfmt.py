@@ -154,12 +154,8 @@ def visible(s: str) -> str:
     return render(parse(s))
 
 
-def markup(s: str) -> Counter:
-    """Multiset of what a translation must keep: placeholder names (+forms are free), html tag
-    names, entities (except a letter's or an apostrophe's) and %tokens%."""
-    c = Counter()
-    for n in names(s):
-        c["{" + n + "}"] += 1
+def _text_markup(s: str, c: Counter) -> None:
+    """html tag names, entities (except a letter's or an apostrophe's) and %tokens% of plain text."""
     for close, tag in RE_TAG.findall(s):
         c["<" + close + tag.lower() + ">"] += 1
     for e in RE_ENTITY.findall(s):
@@ -170,7 +166,45 @@ def markup(s: str) -> Counter:
         c[e] += 1
     for t in RE_TOKEN.findall(s):
         c[t] += 1
+
+
+def _segs_markup(segs) -> Counter:
+    """Markup of parsed segments: a select counts every case, a plural one case (its other), since
+    languages differ in how many plural cases they need."""
+    c = Counter()
+    for seg in segs:
+        if seg[0] == "text":
+            _text_markup(seg[1], c)
+        elif seg[0] == "choice":
+            cases = seg[3]
+            if seg[2] == "plural":
+                cases = [next((x for x in cases if x[0] == "other"), cases[-1])]
+            for _, body in cases:
+                c += _segs_markup(body)
     return c
+
+
+def markup(s: str) -> Counter:
+    """Multiset of what a translation must keep: placeholder names (+forms are free), html tag
+    names, entities and %tokens%."""
+    c = Counter()
+    for n in names(s):
+        c["{" + n + "}"] += 1
+    return c + _segs_markup(parse(s))
+
+
+def plural_mismatch(segs) -> str | None:
+    """The first plural whose cases carry different markup, as its name, or None."""
+    for seg in segs:
+        if seg[0] != "choice":
+            continue
+        if seg[2] == "plural" and len({tuple(sorted(_segs_markup(b).items())) for _, b in seg[3]}) > 1:
+            return seg[1]
+        for _, body in seg[3]:
+            bad = plural_mismatch(body)
+            if bad:
+                return bad
+    return None
 
 
 def check(src: str, tr: str) -> str | None:
@@ -189,6 +223,9 @@ def check(src: str, tr: str) -> str | None:
         if extra:
             bits.append("extra " + " ".join(sorted(extra)))
         return "; ".join(bits)
+    bad = plural_mismatch(parse(tr))
+    if bad:
+        return f"plural {{{bad}}}: cases differ in markup"
     return None
 
 
@@ -210,6 +247,12 @@ def selftest() -> None:
     assert check("The Lobbyist&#39;s Expos&#233;", "Die Kommunion des Lobbyisten") is None
     assert check("R&#38;D", "F und E") is not None
     assert check("<span class=a>x</span>", "<span class=b>y</span>") is None
+    # a plural's markup counts once, whatever the number of cases, and every case must carry it
+    turns = "{n, plural, one{<b>#</b> turn} other{<b>#</b> turns}}"
+    assert check(turns, "{n, plural, one{<b>#</b> ход} few{<b>#</b> хода} many{<b>#</b> ходов} other{<b>#</b> хода}}") is None
+    assert check(turns, "{n, plural, other{<b>#</b> 回合}}") is None
+    assert "differ" in check(turns, "{n, plural, one{# ход} few{<b>#</b> хода} other{<b>#</b> хода}}")
+    assert "missing" in check(turns, "{n, plural, one{# ход} other{# хода}}")
     assert sha("abc") == sha("abc") and len(sha("abc")) == 16
     assert visible("+{v} {p, select, media{médias} other{x}} power") == "+v médias power"
     assert visible("{n, plural, one{# turn} other{# turns}}") == "# turns"

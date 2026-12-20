@@ -238,7 +238,7 @@ are only transport: a new or edited string never re-translates the rest.
   glossary. **Fix translations there, not in the state**: delete the affected records from
   `loc/<lang>.json` and re-run.
 - Every translation must pass `locfmt.check` (same placeholder names, html tags, entities,
-  `%tokens%`; an entity for a letter or an apostrophe, `&#39;` `&#233;`, is text and free to change), use only its language's noun forms (`FORMS` in `translate.py`) and a length guard; rejects are retried with a nudge, then marked `failed`.
+  `%tokens%`; an entity for a letter or an apostrophe, `&#39;` `&#233;`, is text and free to change; a plural counts its markup once, from `other`, and every case of a translated plural must carry the same markup, so Russian's four cases can each keep the English highlight), use only its language's noun forms (`FORMS` in `translate.py`) and a length guard; rejects are retried with a nudge, then marked `failed`.
 - `[TERM]` suggestions from the model go to `loc/.logs/<lang>-terms.txt` for review, and are never fed
   back automatically. In the book pipeline, an auto-glossary in the state overrode the hand-written one.
 - Raw replies are in `loc/.logs/<lang>.jsonl` (gitignored).
@@ -293,3 +293,10 @@ their brief, the repo open read-only for context).
 7. Reviewers find English bugs too (2026: a pedia text contradicting the code, a copy-pasted
    Ballistospores label). An English fix changes the string's id: `make loc` retranslates that
    string in every language, and any other pending string with it.
+
+The round of 2026-12-20 (the same friend, all 7 languages, after our own subagent review): 452
+string fixes, 113 noun fields, 17 store edits; all went in, one German row corrected (`{ai}` for
+`{ai:Bare}`, rejected as lowercase). Merge the `fixes-NN.tsv` of a language into one sheet first.
+Noun fields: `s`, `fs`, `g`, German `gen`/`acc`/`dat`, `forms.<form>`, `ff.<case>`; `forms` beats
+the language rule, articles included. Store edits are by hand: an exact old text per edit, then
+`store_problem` and `typo` on the result.

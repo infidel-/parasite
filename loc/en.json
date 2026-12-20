@@ -4245,7 +4245,7 @@
    "field": "note"
   },
   {
-   "s": "Cloud range: {range}<br/>Gas release timeout: {timeout}<br/>Paralysis effect time: {time}",
+   "s": "Cloud range: {range}<br/>Spore release timeout: {timeout}<br/>Paralysis effect time: {time}",
    "kind": "T",
    "loc": [
     "src/const/EvolutionConst.hx"
@@ -15433,7 +15433,7 @@
    "field": "actionFailed"
   },
   {
-   "s": "{cult} trades {cost} for {gain} {power} power.",
+   "s": "{cult} trades {cost} for {gain} {power} resource.",
    "kind": "T",
    "loc": [
     "src/cult/Cult.hx"
@@ -15462,7 +15462,7 @@
    "note": "{resource} is a cult power key, one of: combat, media, lawfare, corporate, political. ALWAYS write {resource, select, combat{…} media{…} lawfare{…} corporate{…} political{…} other{…}} with your words: the keys are English and must never show as they are"
   },
   {
-   "s": "{cult} trades {cost} {from} for {gain} {power} power.",
+   "s": "{cult} trades {cost} {from} resources for {gain} {power} resource.",
    "kind": "T",
    "loc": [
     "src/cult/Cult.hx"

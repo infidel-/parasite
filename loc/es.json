@@ -3464,8 +3464,8 @@
    "where": "RivalBaseOrgan.init",
    "field": "name",
    "kind": "N",
-   "t": "altar falso",
-   "status": "done",
+   "t": "falso altar",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -4201,8 +4201,8 @@
    ],
    "where": "InfoHud.update",
    "kind": "T",
-   "t": "Afinidad completa: perder este huésped no cuesta energía máxima.",
-   "status": "done",
+   "t": "Afinidad completa: perder a este huésped no cuesta energía máxima.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -4225,8 +4225,8 @@
     "death"
    ],
    "kind": "T",
-   "t": "Afinidad completa: abandonar este huésped cuesta {leave} de energía máxima; su muerte, {death}.",
-   "status": "done",
+   "t": "Afinidad completa: abandonar a este huésped cuesta {leave} de energía máxima; su muerte, {death}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -4551,8 +4551,8 @@
    ],
    "where": "CultBaseConst.info",
    "kind": "N",
-   "t": "Crece sobre un muro de costillas. Los tuyos lo atraviesan; a los enemigos los muerde y sangran. Cuenta como defensa.",
-   "status": "done",
+   "t": "Crece sobre un muro de costillas. Deja pasar a los tuyos y muerde a los enemigos, que empiezan a sangrar. Cuenta como defensa.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -5128,8 +5128,8 @@
     "turns"
    ],
    "kind": "T",
-   "t": "Los cuerpos desaparecen en {turns} turnos",
-   "status": "done",
+   "t": "Los cuerpos desaparecen en {turns, plural, one{# turno} other{# turnos}}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -5482,8 +5482,8 @@
     "turns"
    ],
    "kind": "T",
-   "t": "{turns} turnos para restaurar 1 de salud al huésped y al parásito",
-   "status": "done",
+   "t": "{turns, plural, one{# turno} other{# turnos}} para restaurar 1 de salud al huésped y al parásito",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -8952,8 +8952,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "El análisis {ai:de} te revela que {aspect, select, none{} other{es {aspect} que }}anhela comunicar su verdadero yo y ser {ai, select, f{escuchada} other{escuchado}}.",
-   "status": "done",
+   "t": "El análisis {ai:de} te revela que {aspect, select, none{} other{es {aspect} y que }}anhela comunicar su verdadero yo y ser {ai, select, f{escuchada} other{escuchado}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -9313,8 +9313,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "El análisis {ai:de} te revela que {aspect, select, none{} other{es {aspect} que }}desea encontrar sentido a sus vivencias y conectar con algo más grande que {ai, select, f{ella misma} other{él mismo}}.",
-   "status": "done",
+   "t": "El análisis {ai:de} te revela que {aspect, select, none{} other{es {aspect} y que }}desea encontrar sentido a sus vivencias y conectar con algo más grande que {ai, select, f{ella misma} other{él mismo}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -11685,8 +11685,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "Al analizar {ai:a}, descubres que {aspect, select, none{} other{es {aspect} que }}se percibe {ai, select, f{desconectada y alejada} other{desconectado y alejado}} de quienes {ai, select, f{la} other{lo}} rodean.",
-   "status": "done",
+   "t": "Al analizar {ai:a}, descubres que {aspect, select, none{} other{es {aspect} y que }}se percibe {ai, select, f{desconectada y alejada} other{desconectado y alejado}} de quienes {ai, select, f{la} other{lo}} rodean.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -11709,8 +11709,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "Al analizar {ai:a}, descubres que {aspect, select, none{} other{es {aspect} que }}se siente {ai, select, f{excluida} other{excluido}} socialmente y fuera de lugar en el trato con los demás.",
-   "status": "done",
+   "t": "Al analizar {ai:a}, descubres que {aspect, select, none{} other{es {aspect} y que }}se siente {ai, select, f{excluida} other{excluido}} socialmente y fuera de lugar en el trato con los demás.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -11781,8 +11781,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "Al analizar {ai:a}, descubres que {aspect, select, none{} other{es {aspect} que }}se siente como {ai, select, f{una extraña} other{un extraño}}, sin encajar en las dinámicas sociales.",
-   "status": "done",
+   "t": "Al analizar {ai:a}, descubres que {aspect, select, none{} other{es {aspect} y que }}se siente como {ai, select, f{una extraña} other{un extraño}}, sin encajar en las dinámicas sociales.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -11805,8 +11805,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "Al analizar {ai:a}, descubres que {aspect, select, none{} other{es {aspect} que }}está emocionalmente {ai, select, f{desconectada} other{desconectado}} y le resulta difícil establecer vínculos significativos.",
-   "status": "done",
+   "t": "Al analizar {ai:a}, descubres que {aspect, select, none{} other{es {aspect} y que }}está emocionalmente {ai, select, f{desconectada} other{desconectado}} y le resulta difícil establecer vínculos significativos.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -11829,8 +11829,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "Al analizar {ai:a}, descubres que {aspect, select, none{} other{es {aspect} que }}se siente {ai, select, f{aislada y alejada} other{aislado y alejado}} del tejido social.",
-   "status": "done",
+   "t": "Al analizar {ai:a}, descubres que {aspect, select, none{} other{es {aspect} y que }}se siente {ai, select, f{aislada y alejada} other{aislado y alejado}} del tejido social.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -11853,8 +11853,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "Al analizar {ai:a}, descubres que {aspect, select, none{} other{es {aspect} que }}percibe una brecha entre {ai, select, f{ella misma} other{él mismo}} y los demás, lo que le provoca una sensación de alienación.",
-   "status": "done",
+   "t": "Al analizar {ai:a}, descubres que {aspect, select, none{} other{es {aspect} y que }}percibe una brecha entre {ai, select, f{ella misma} other{él mismo}} y los demás, lo que le provoca una sensación de alienación.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -11877,8 +11877,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "Al analizar {ai:a}, descubres que {aspect, select, none{} other{es {aspect} que }}se siente {ai, select, f{desconectada} other{desconectado}} de sus vínculos sociales y experimenta una sensación de separación.",
-   "status": "done",
+   "t": "Al analizar {ai:a}, descubres que {aspect, select, none{} other{es {aspect} y que }}se siente {ai, select, f{desconectada} other{desconectado}} de sus vínculos sociales y experimenta una sensación de separación.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -14471,8 +14471,8 @@
    "where": "EvolutionConst.epCostImprovement",
    "field": "note",
    "kind": "T",
-   "t": "Excrecencia vigía. Avisa de las emboscadas en el hábitat y reduce la pérdida máxima de energía cuando el hábitat es destruido.",
-   "status": "done",
+   "t": "Excrecencia vigía. Avisa de las emboscadas en el hábitat y reduce la pérdida de energía máxima cuando el hábitat es destruido.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -14532,8 +14532,8 @@
    ],
    "where": "EvolutionConst.epCostImprovement",
    "kind": "T",
-   "t": "El vigía atraerá la emboscada, reducirá la pérdida máxima de energía y te dará aún más distancia",
-   "status": "done",
+   "t": "El vigía atraerá la emboscada, reducirá la pérdida de energía máxima y te dará aún más distancia",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -14955,8 +14955,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Este huésped se ha deteriorado y encontrarán su cuerpo. Problemático.",
-   "status": "done",
+   "t": "Este huésped ha muerto y encontrarán su cuerpo. Problemático.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -14966,8 +14966,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"Troublesome.\" became « Problemático. » to keep the cold, terse tone."
+   ]
   },
   "dc1229118a391a79": {
    "s": "This host has expired in the sewers and its body will not bring problems.",
@@ -14977,8 +14976,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Este huésped se ha deteriorado en las alcantarillas y su cuerpo no traerá problemas.",
-   "status": "done",
+   "t": "Este huésped ha muerto en las alcantarillas y su cuerpo no traerá problemas.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -14998,8 +14997,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Este huésped se deteriorará pronto, es hora de buscar otro.",
-   "status": "done",
+   "t": "Este huésped morirá pronto. Es hora de buscar otro.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -15061,8 +15060,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "La evolución ha degradado casi por completo a este huésped. Se deteriorará pronto si no me detengo.",
-   "status": "done",
+   "t": "La evolución ha degradado casi por completo a este huésped. Morirá pronto si no me detengo.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -15103,8 +15102,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "He alcanzado el nivel de conexión perfecto con este huésped. Sufriré si se deteriora mientras estoy adherido.",
-   "status": "done",
+   "t": "He alcanzado el nivel de conexión perfecto con este huésped. Sufriré si muere mientras estoy adherido.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -18005,8 +18004,8 @@
    ],
    "where": "Jobs.initJobTable",
    "kind": "N",
-   "t": "estudiante de escuela técnica",
-   "status": "done",
+   "t": "estudiante de un colegio universitario",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -23279,8 +23278,8 @@
    ],
    "where": "Jobs.initJobTable",
    "kind": "N",
-   "t": "operador de despacho",
-   "status": "done",
+   "t": "operador de la central de policía",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29751,7 +29750,7 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "Para sobrevivir en el hostil mundo de la humanidad, necesitarás desarrollar nuevos conocimientos y mejoras mediante un proceso de evolución controlada. Durante el tutorial recibes el conjunto inicial de mejoras básicas, pero las demás tendrás que buscarlas. La lista de mejoras disponibles y su coste de investigación aparecen en la ventana Evolución. Puedes empezar y detener la evolución en cualquier momento (incluso hay un atajo de teclado fijo para ello). Además de gastar la energía del huésped, la evolución lo degrada poco a poco. Cuando el huésped está a punto de morir, recibes un mensaje: «Tu huésped llega al límite de su resistencia y podría deteriorarse pronto». Significa que, si no detienes el proceso, el huésped podría morir en el siguiente turno. Detener o no la evolución en ese momento depende por completo de ti.",
+   "t": "Para sobrevivir en el hostil mundo de la humanidad, necesitarás desarrollar nuevos conocimientos y mejoras mediante un proceso de evolución controlada. Durante el tutorial recibes el conjunto inicial de mejoras básicas, pero las demás tendrás que buscarlas. La lista de mejoras disponibles y su coste de investigación aparecen en la ventana Evolución. Puedes empezar y detener la evolución en cualquier momento (incluso hay un atajo de teclado fijo para ello). Además de gastar la energía del huésped, la evolución lo degrada poco a poco. Cuando el huésped está a punto de morir, recibes un mensaje: «Tu huésped llega al límite de su resistencia y podría morir pronto». Significa que, si no detienes el proceso, el huésped podría morir en el siguiente turno. Detener o no la evolución en ese momento depende por completo de ti.",
    "status": "reviewed",
    "passes": [
     {
@@ -32236,8 +32235,8 @@
    "where": "TraitsConst.initTraits",
    "field": "name",
    "kind": "T",
-   "t": "experto en cuchillo",
-   "status": "done",
+   "t": "experto en cuchillos",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -33810,8 +33809,8 @@
    "where": "TraitsConst.initTraits",
    "field": "note",
    "kind": "T",
-   "t": "Impone la obediencia y descuida el entrenamiento de combate.",
-   "status": "done",
+   "t": "Recurre a la coerción para imponer obediencia y descuida el entrenamiento de combate.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -33852,8 +33851,8 @@
    "where": "TraitsConst.initTraits",
    "field": "note",
    "kind": "T",
-   "t": "Se especializa en engatusar a los escépticos y deja que las armas se oxiden.",
-   "status": "done",
+   "t": "Usa su don de persuasión con quienes dudan y deja que las armas se oxiden.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -41574,8 +41573,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai:Def} se quiebra bajo la presión vertebral y hereda el defecto de la torpeza.",
-   "status": "done",
+   "t": "{ai:Def} se quiebra bajo la presión vertebral y hereda el defecto «torpe».",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -43190,8 +43189,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai:Def} pierde agudeza bajo la presión del voto y adopta el defecto de torpeza.",
-   "status": "done",
+   "t": "{ai:Def} pierde agudeza bajo la presión del voto y adopta el defecto «torpe».",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45527,8 +45526,8 @@
     "lost"
    ],
    "kind": "T",
-   "t": "El depósito de cuerpos recibe {received} restos; {lost, plural, one{# se pierde} other{# se pierden}}.",
-   "status": "done",
+   "t": "El almacén recibe {received, plural, one{# cuerpo} other{# cuerpos}}. {lost, plural, one{Se pierde #} other{Se pierden #}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45912,8 +45911,8 @@
    "where": "CombatUndergroundLabPurge.init",
    "field": "note",
    "kind": "N",
-   "t": "Mata a los científicos objetivo y purga todas las cubas de clones.",
-   "status": "done",
+   "t": "Mata a los científicos objetivo y purga el medio de cultivo de todas las cubas de clonación.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -48891,8 +48890,8 @@
    "where": "LabCloning.getInfo",
    "field": "note",
    "kind": "N",
-   "t": "El unaussprechliche kult mantiene bajo la ciudad una cisterna clandestina de recipientes de carne verde. Su tríada científica principal cuida la línea de clones mientras la seguridad mantiene un perímetro estéril. Purga cada tanque y elimina a los cuidadores.",
-   "status": "done",
+   "t": "El unaussprechliche kult mantiene bajo la ciudad una cisterna clandestina de recipientes de carne verde. Su tríada científica principal cuida la línea de clones mientras la seguridad mantiene un perímetro estéril. Purga el medio de cultivo de cada cuba y elimina a los cuidadores.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -50070,8 +50069,8 @@
    "where": "CorpoConst.new",
    "field": "success",
    "kind": "T",
-   "t": "Hallado en el despacho, con la hoja de cálculo abierta. Un infarto, dicen. Informe corrupto. Las cuentas cuadran en sangre.",
-   "status": "done",
+   "t": "Hallado en el despacho, con la hoja de cálculo abierta. Un episodio cardíaco, dicen. Informe corrupto. Las cuentas cuadran en sangre.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -50364,8 +50363,8 @@
    "where": "CorpoConst.new",
    "field": "fail",
    "kind": "T",
-   "t": "Empieza la reunión del consejo. Las pruebas fluyen: granjas de bots, códigos de cicatriz. Se acciona el interruptor. Alcance cero. Eres una sombra.",
-   "status": "done",
+   "t": "Empieza la reunión del consejo. Las pruebas fluyen: granjas de bots, códigos de cicatriz. Se acciona el interruptor. Alcance cero. Ustedes son sombras.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -50375,8 +50374,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"You are shadows\" could address the parasite or the parasite with its flock. « Sois » is not allowed and « ustedes » sounded odd in this terse line, so I used the singular tú: « Eres una sombra »."
+   ]
   },
   "16b6ff771923177f": {
    "s": "lead programmer",
@@ -53737,7 +53735,7 @@
    "where": "EvolutionManager.turnDegrade",
    "field": "log",
    "kind": "T",
-   "t": "Tu huésped llega al límite de su resistencia y podría deteriorarse pronto.",
+   "t": "Tu huésped llega al límite de su resistencia y podría morir pronto.",
    "status": "reviewed",
    "passes": [
     {
@@ -53779,8 +53777,8 @@
    "where": "EvolutionManager.turnDegrade",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "Tu huésped se ha deteriorado por completo.",
-   "status": "done",
+   "t": "Tu huésped ha muerto al deteriorarse por completo.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -55794,8 +55792,8 @@
    "where": "Organs.getActionTargetAI",
    "field": "actionFailed",
    "kind": "T",
-   "t": "Primero selecciona un objetivo (T/Enter) o apunta con el cursor.",
-   "status": "done",
+   "t": "Primero selecciona un blanco (T/Enter) o apunta con el cursor.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -55858,8 +55856,8 @@
    "where": "Player.turn",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "Tu huésped se ha deteriorado. Tienes que encontrar uno nuevo.",
-   "status": "done",
+   "t": "Tu huésped ha muerto. Tienes que encontrar uno nuevo.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -57304,8 +57302,8 @@
    "where": "PlayerRegion.actionPost",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "Tu huésped se ha deteriorado en algún lugar de las alcantarillas. Tienes que encontrar uno nuevo.",
-   "status": "done",
+   "t": "Tu huésped ha muerto en algún lugar de las alcantarillas. Tienes que encontrar uno nuevo.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -60712,8 +60710,8 @@
    ],
    "kind": "T",
    "note": "{stun} is how badly it lands, 0 (mildest) to 3",
-   "t": "{ai:Def} se muestra {stun, select, 0{impasible} 1{{ai, select, f{molesta} other{molesto}}} 2{{ai, select, f{irritada} other{irritado}}} other{fuera de sí}} ante tus intentos de {action, select, assure{tranquilizar} discuss{dialogar} distort{tergiversar} empathize{empatizar} encourage{animar} flatter{halagar} other{mentir}}.",
-   "status": "done",
+   "t": "{ai:Def} se muestra {stun, select, 0{impasible} 1{{ai, select, f{molesta} other{molesto}}} 2{{ai, select, f{irritada} other{irritado}}} other{fuera de sí}} ante tus intentos de {action, select, assure{tranquilizar} discuss{dialogar} distort{distorsionar} empathize{empatizar} encourage{animar} flatter{halagar} other{mentir}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -60762,8 +60760,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "No logras {action, select, provoke{provocar} threaten{amenazar} scare{asustar} other{conmocionar}} {ai:a} debido a su agotamiento.",
-   "status": "done",
+   "t": "No logras {action, select, provoke{provocar} threaten{amenazar} scare{asustar} other{impactar}} {ai:a} debido a su agotamiento.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -60933,8 +60931,8 @@
     "calm"
    ],
    "kind": "T",
-   "t": "Haciendo caso omiso de tus intentos de {action, select, threaten{amenazar} scare{asustar} other{conmocionar}}{ai, select, f{la} other{lo}}, {ai:def} {calm, select, stays{mantiene la calma} other{se calma}}.",
-   "status": "done",
+   "t": "Haciendo caso omiso de tus intentos de {action, select, threaten{amenazar} scare{asustar} other{impactar}}{ai, select, f{la} other{lo}}, {ai:def} {calm, select, stays{mantiene la calma} other{se calma}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -64483,8 +64481,8 @@
    "where": "Vent.updateActionList",
    "field": "name",
    "kind": "T",
-   "t": "Entrar en la ventilación",
-   "status": "done",
+   "t": "Entrar en el conducto",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -64504,8 +64502,8 @@
    "where": "Vent.onAction",
    "field": "actionFailed",
    "kind": "T",
-   "t": "Solo puedes entrar en la ventilación sin huésped.",
-   "status": "done",
+   "t": "Solo puedes entrar en el conducto de ventilación sin huésped.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -64546,8 +64544,8 @@
    "where": "Vent.onAction",
    "field": "log",
    "kind": "T",
-   "t": "Te deslizas en silencio por la ventilación y, al cabo de un rato, sales al exterior.",
-   "status": "done",
+   "t": "Te deslizas en silencio por el conducto de ventilación y, al cabo de un rato, sales al exterior.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -66585,8 +66583,8 @@
    "where": "About.new",
    "field": "tag",
    "kind": "T",
-   "t": "Un organismo biológico que aprende a vestir la ciudad.",
-   "status": "done",
+   "t": "Un organismo biológico que aprende a vestirse con la ciudad.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72418,8 +72416,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "Consentimiento inicial medio. Bonificación media a las tiradas de habilidad. Pequeña bonificación al aumento del consentimiento. Abandonar un huésped con afinidad completa cuesta 1 de energía máxima; su muerte, 5.",
-   "status": "done",
+   "t": "Consentimiento inicial medio. Bonificación media a las tiradas de habilidad. Pequeña bonificación al aumento del consentimiento. Abandonar a un huésped con afinidad completa cuesta 1 de energía máxima; su muerte, 5.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72438,8 +72436,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "Consentimiento inicial bajo. Bonificación mínima a las tiradas de habilidad. Sin bonificación al aumento del consentimiento. Abandonar un huésped con afinidad completa cuesta 2 de energía máxima; su muerte, 5.",
-   "status": "done",
+   "t": "Consentimiento inicial bajo. Bonificación mínima a las tiradas de habilidad. Sin bonificación al aumento del consentimiento. Abandonar a un huésped con afinidad completa cuesta 2 de energía máxima; su muerte, 5.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76127,8 +76125,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>La primera vez que entras en las alcantarillas por una tapa de alcantarilla, el juego pasa al modo región. Cada zona que puedes visitar se convierte en una sola casilla de una cuadrícula. En este modo el tiempo pasa mucho más deprisa, así que tu huésped puede morir rápidamente y dejarte al descubierto. En las zonas salvajes es aún peor: un huésped corriente gasta allí el doble de energía al desplazarse que en las alcantarillas bajo la ciudad. En ese caso, sal de las alcantarillas con la acción «Entrar en la zona» y busca otro huésped. El movimiento funciona igual que en el modo zona, con ratón y teclado. Observa que algunas zonas tienen un símbolo ? de color en una esquina (o un ! rojo en algunos casos). Indica la alerta de la zona. Una alerta alta aumenta la actividad policial y la cantidad de civiles armados. Si la alerta está cerca del máximo, no puedes entrar en esa zona hasta que baje. Cada turno la alerta disminuye hasta que la zona queda completamente en calma.</p>\n\n<p>Algunas zonas pueden estar marcadas con una nota rasgada naranja dentro de un círculo oscuro en el centro. Significa que la zona contiene pistas de la cronología de eventos que puedes encontrar. Cuando reúnes todas las pistas de la zona, la nota se vuelve gris y aparece una marca de verificación. Si la zona tiene un icono de cabeza y hombros en la esquina superior izquierda, significa que hay allí uno o más PNJ de eventos.</p>",
-   "status": "done",
+   "t": "<p>La primera vez que entras en las alcantarillas por una trampilla de alcantarilla, el juego pasa al modo región. Cada zona que puedes visitar se convierte en una sola casilla de una cuadrícula. En este modo el tiempo pasa mucho más deprisa, así que tu huésped puede morir rápidamente y dejarte al descubierto. En las zonas salvajes es aún peor: un huésped corriente gasta allí el doble de energía al desplazarse que en las alcantarillas bajo la ciudad. En ese caso, sal de las alcantarillas con la acción «Entrar en la zona» y busca otro huésped. El movimiento funciona igual que en el modo zona, con ratón y teclado. Observa que algunas zonas tienen un símbolo ? de color en una esquina (o un ! rojo en algunos casos). Indica la alerta de la zona. Una alerta alta aumenta la actividad policial y la cantidad de civiles armados. Si la alerta está cerca del máximo, no puedes entrar en esa zona hasta que baje. Cada turno la alerta disminuye hasta que la zona queda completamente en calma.</p>\n\n<p>Algunas zonas pueden estar marcadas con una nota rasgada naranja dentro de un círculo oscuro en el centro. Significa que la zona contiene pistas de la cronología de eventos que puedes encontrar. Cuando reúnes todas las pistas de la zona, la nota se vuelve gris y aparece una marca de verificación. Si la zona tiene un icono de cabeza y hombros en la esquina superior izquierda, significa que hay allí uno o más PNJ de eventos.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76138,8 +76136,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "« Entrar en la zona » must match the translated label of the \"Enter Area\" action in the region UI."
+   ]
   },
   "2bbc17173d8c3bcc": {
    "s": "<p>Having high affinity with the host opens up the conversation action. The main purpose of the conversation is to gain host consent. Maximum consent is marked with a green &#127282; icon in the HUD near the host name and makes significant changes to the gameplay. Firstly, the agreeable host uses way less energy to do some actions (and movement in region mode). Secondly, passive energy loss in area mode is reduced to zero, which essentially means that movement becomes free. Thirdly, the host control grows by itself every turn for agreeable hosts. Fourthly, an agreeable host restores energy in a habitat with free biomineral energy, just like an assimilated one. Lastly, and most importantly, the host consent gives the parasite an ability to converse with humans using the mouth of the host. The second purpose of the consent is to open up secondary actions. Those include questioning for gathering clues, requesting items, consulting for learning skills, area alert de-escalation for police officers and subversion for the group members to raise the team distance (if you're bold enough to talk to them). Note that group members always have knowledge about some timeline event. Moreover, police officers will always have clues about the event if this area is an event location.</p>\n\n<p>The conversation uses four skills: psychology, and three skills from the manipulation group: coaxing, coercion and deception. Each of the manipulative actions requires a successful roll to be used properly. Psychology is used to roll for Analyze action. This action will report a textual description of the interlocutor state giving hints on how to progress. Each NPC has a basic need and a character aspect. The need changes which actions are treated as positive or negative for gaining consent. The aspect makes further changes into the basic conversation routine.</p>\n\n<p>Every conversation turn the list of actions is re-rolled. Each of the actions bound to the coaxing and deception skills usually increase or lower consent depending on the interlocutor need. For coaxing these are Assure, Discuss and Encourage actions. For deception skill the list is Distort, Flatter and Lie. There are four more actions in the coercion skill: Threaten, Scare, Shock and Provoke. The first three do mostly the same thing if successful, they shake the interlocutor out of balance and act as a multiplier for the next manipulative action, whether the result was positive or negative. The remaining coercion action, Provoke, acts to reduce the conversation fatigue.</p>\n\n<p>Some of the actions (especially the coercive ones) risk making the interlocutor emotional. In this case, some manipulative actions can be used to calm them down. If that does not happen, the emotion will become stronger and eventually result in a negative conversation outcome. Emotions behavior almost always depends on character aspects.</p>\n\n<p>You cannot move or save during the conversation and it will be interrupted if something happens nearby putting it on a timeout. Reaching maximum fatigue will do the same thing. Note that during the conversation the AI is alerted using the same rules as before. However, positive and negative manipulative actions will respectively lower or raise the alertness of the interlocutor allowing them not to become alerted in case of successful conversation. The most important bit of knowledge is saved for last: during the conversation the parasite energy is always used instead of the host energy. That means that you can die during the conversation in the worst-case scenario. Have fun!</p>",
@@ -76443,8 +76440,8 @@
    "where": "CorpoConst.new",
    "field": "success",
    "kind": "T",
-   "t": "Hoja de términos firmada. Nuestra empresa pantalla pasa a la cartera. El presupuesto de R&D financia ahora el sacramento. Ella lo llama <q>disruptivo</q>.",
-   "status": "done",
+   "t": "Hoja de términos firmada. Nuestra empresa pantalla pasa a la cartera. El presupuesto de I+D financia ahora el sacramento. Ella lo llama <q>disruptivo</q>.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76454,8 +76451,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The usual Spanish form of R&D is « I+D », but the entity `&#38;` has to be kept exactly as in the English. « R&#38;D » is left as is. The developer could allow « I+D »."
+   ]
   },
   "3aa22b2e61486727": {
    "s": "The Inspector's Final Report",
@@ -77325,8 +77321,8 @@
    "where": "PoliticalConst.new",
    "field": "success",
    "kind": "T",
-   "t": "Asistente hallado en un callejón detrás del capitolio. El proyecto de ley muere con él, sin firmar, sin mancha.",
-   "status": "done",
+   "t": "Asistente hallado en un callejón detrás del Capitolio. El proyecto de ley muere con él, sin firmar, sin mancha.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77767,8 +77763,8 @@
    "where": "PediaConst.builtinContents",
    "field": "name",
    "kind": "T",
-   "t": "<i>Esta acción requiere tiempo y una concentración intensa</i>",
-   "status": "done",
+   "t": "<i>Esta acción requiere concentración intensa y tiempo</i>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77888,8 +77884,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "La sobrecarga del injerto inflige {ai:a} el defecto de torpeza.",
-   "status": "done",
+   "t": "La sobrecarga del injerto inflige {ai:a} el defecto «torpe».",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77899,8 +77895,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "«defecto de torpeza» for \"dumb flaw\" can also read as clumsiness. It is kept because «torpe» also means slow-witted. Check that the trait name matches the one used in the traits strings, e.g. «torpeza» vs «estupidez»."
+   ]
   },
   "a3e48332f9209f05": {
    "s": "Rain-battered med hangar sits sealed behind blackout screens as the newly sworn squad leader sinks into a Uterus Susurro pod. Chaplain-engineers whisper fetal psalms through scrub masks while biotech interns braid fiber umbilicals along the spine. Only trusted handlers monitor the bio telemetry.",
@@ -77980,8 +77975,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "Las miradas vacías sustituyen a la brillantez {ai:de}, que sucumbe al defecto de torpeza.",
-   "status": "done",
+   "t": "{ai:Def} se queda con la mirada perdida al apagarse su brillantez y adquiere el defecto «torpe».",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77991,8 +77986,7 @@
      "pass": 2,
      "t": "Las miradas vacías sustituyen a la brillantez {ai:de}, que sucumbe al defecto de torpeza."
     }
-   ],
-   "doubt": "\"dumb flaw\" is assumed to be the trait \"dumb\", rendered as « defecto de torpeza ». Adjust it to the trait's glossary name if one exists."
+   ]
   },
   "3ff76b64c1a44025": {
    "s": "Analyzing {ai:the} tells you that {ai, select, m{he} f{she} other{it}} {aspect, select, none{} other{is {aspect}, who }}has low self-esteem and believes {ai, select, m{he} f{she} other{it}} is incompetent.",
@@ -78855,11 +78849,94 @@
     }
    ],
    "doubt": "«La defensa termina en» is kept on the assumption that a turn count follows. If the value sits in a separate cell, a noun label such as «Fin de la defensa en» would follow the label rule better."
+  },
+  "329b89b5e7993fe8": {
+   "s": "Cloud range: {range}<br/>Spore release timeout: {timeout}<br/>Paralysis effect time: {time}",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "vars": [
+    "range",
+    "timeout",
+    "time"
+   ],
+   "kind": "T",
+   "t": "Alcance de la nube: {range}<br/>Retardo de liberación de esporas: {timeout}<br/>Duración de la parálisis: {time}",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Alcance de la nube: {range}<br/>Retardo de liberación de esporas: {timeout}<br/>Duración de la parálisis: {time}"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "It is not clear whether \"Spore release timeout\" means a cooldown or the delay before the spores come out. I used «Retardo de liberación de esporas» because it covers both readings and stays short."
+  },
+  "bb1702c571f27d8a": {
+   "s": "{cult} trades {cost} for {gain} {power} resource.",
+   "loc": [
+    "src/cult/Cult.hx"
+   ],
+   "where": "Cult.trade",
+   "field": "log",
+   "vars": [
+    "cult",
+    "cost",
+    "gain",
+    "power"
+   ],
+   "kind": "T",
+   "note": "{power} is a cult power key, one of: combat, media, lawfare, corporate, political. ALWAYS write {power, select, combat{…} media{…} lawfare{…} corporate{…} political{…} other{…}} with your words: the keys are English and must never show as they are",
+   "t": "{cult:Def} intercambia {cost} por {gain} en recursos de {power, select, combat{combate} media{medios} lawfare{justicia} corporate{empresa} political{política} other{poder}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Def} intercambia {cost} por {gain} en recursos de {power, select, combat{combate} media{medios} lawfare{justicia} corporate{empresa} political{política} other{poder}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d44b796391c6300b": {
+   "s": "{cult} trades {cost} {from} resources for {gain} {power} resource.",
+   "loc": [
+    "src/cult/Cult.hx"
+   ],
+   "where": "Cult.tradeResource",
+   "field": "log",
+   "vars": [
+    "cult",
+    "cost",
+    "from",
+    "gain",
+    "power"
+   ],
+   "kind": "T",
+   "note": "{from} and {power} are cult power keys, one of: combat, media, lawfare, corporate, political. ALWAYS write {power, select, combat{…} media{…} lawfare{…} corporate{…} political{…} other{…}} with your words: the keys are English and must never show as they are",
+   "t": "{cult:Def} intercambia {cost} en recursos de {from, select, combat{combate} media{medios} lawfare{justicia} corporate{empresa} political{política} other{poder}} por {gain} en recursos de {power, select, combat{combate} media{medios} lawfare{justicia} corporate{empresa} political{política} other{poder}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Def} intercambia {cost} en recursos de {from, select, combat{combate} media{medios} lawfare{justicia} corporate{empresa} political{política} other{poder}} por {gain} en recursos de {power, select, combat{combate} media{medios} lawfare{justicia} corporate{empresa} political{política} other{poder}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 146,
-  "input": 1715800,
-  "output": 496121
+  "calls": 148,
+  "input": 1731740,
+  "output": 497690
  }
 }

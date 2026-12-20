@@ -7,12 +7,14 @@
 - ui: [beta] Spanish, Brazilian Portuguese, Russian, Simplified Chinese, Japanese translations
 - ui: Noto Sans, Tektur, Handjet and Tiny5 font options, Rubik Glitch title font option; Russian defaults to Tektur
 - ui: pedia quotes action names as the buttons show them (French, German)
+- ui: translation fixes from an external review, all languages
 
 ### Fixes
 - cult: Carnis Board, Vein Ticker and Stakeholder Flesh have their own outcome text
+- cult: trade logs say resources, not power
 - game: job titles fit the worker's sex
 - ui: clearer targeting hint, Forma defense timer and biomineral energy labels
-- ui: English typos and grammar
+- ui: English typos and grammar; ballistospores note says spore release timeout
 - ui: main menu, event titles and cult names use the chosen title font for Cyrillic and CJK, not a system font
 - ui: translated lines about a female host agree with "your host"
 - ui: translated logs about named people and rival cults agree in gender

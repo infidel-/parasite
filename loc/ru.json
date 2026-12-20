@@ -296,8 +296,8 @@
     "slot"
    ],
    "kind": "T",
-   "t": "Игра загружена из слота {slot}.",
-   "status": "done",
+   "t": "Игра загружена из ячейки {slot}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -307,8 +307,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"slot\" here is a save slot, not a body-feature slot; used « слот » to avoid clashing with the glossary « ячейка »."
+   ]
   },
   "99c8a8f24e946e98": {
    "s": "{n, plural, one{# item} other{# items}}",
@@ -11250,8 +11249,8 @@
    "where": "EvolutionConst.epCostImprovement",
    "field": "note",
    "kind": "T",
-   "t": "Нарост-наблюдатель. Предупреждает о засаде в обиталище и уменьшает максимальную потерю энергии при уничтожении обиталища.",
-   "status": "done",
+   "t": "Нарост-наблюдатель. Предупреждает о засаде в обиталище. При уничтожении обиталища паразит теряет меньше единиц максимальной энергии.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -11261,8 +11260,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"Watcher growth\" is read as a category label parallel to \"Habitat growth\". I wrote « Нарост-наблюдатель ». Use « Нарост обиталища » instead if the English is a slip."
+   ]
   },
   "2c9c1f79142df1b6": {
    "s": "Unavailable",
@@ -11312,8 +11310,8 @@
    ],
    "where": "EvolutionConst.epCostImprovement",
    "kind": "T",
-   "t": "Наблюдатель привлечет засаду, уменьшит максимальную потерю энергии и еще больше увеличит дистанцию",
-   "status": "done",
+   "t": "Наблюдатель отвлечет противников на себя, уменьшит потери максимальной энергии и еще больше увеличит дистанцию",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -13547,8 +13545,8 @@
    ],
    "where": "Jobs.initJobTable",
    "kind": "N",
-   "t": "техник по вентиляции",
-   "status": "done",
+   "t": "техник по климатическим системам",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -13558,8 +13556,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "HVAC covers heating, ventilation and air conditioning. « техник по вентиляции » narrows it, but it is short and natural for a label."
+   ]
   },
   "a4c6e0982e33c154": {
    "s": "welder",
@@ -14930,8 +14927,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Этот носитель истощился, его тело найдут. Хлопотно.",
-   "status": "done",
+   "t": "Этот носитель умер от истощения. Его тело найдут. Хлопотно.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -14951,8 +14948,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Этот носитель истощился в канализации, его тело не создаст проблем.",
-   "status": "done",
+   "t": "Этот носитель умер от истощения в канализации. С телом проблем не будет.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -14972,8 +14969,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Этот носитель скоро истощится, пора искать другого.",
-   "status": "done",
+   "t": "Этот носитель скоро умрет от истощения. Пора искать другого.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -15035,8 +15032,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Эволюция почти полностью разрушила этого носителя. Он скоро истощится, если я не остановлюсь.",
-   "status": "done",
+   "t": "Эволюция почти полностью разрушила этого носителя. Если не остановлюсь, он скоро умрет от истощения.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -15077,8 +15074,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Я достиг идеального уровня связи с этим носителем. Если он истощится, пока я к нему присоединен, я пострадаю.",
-   "status": "done",
+   "t": "Я достиг идеального уровня связи с этим носителем. Если он умрет от истощения, пока я к нему прикреплен, я пострадаю.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -16112,8 +16109,8 @@
    "where": "Goals.map",
    "field": "note",
    "kind": "T",
-   "t": "Ложные воспоминания, внедренные куратору, закроют мое дело. Убийство тоже сработает.",
-   "status": "done",
+   "t": "Если я внедрю ложные воспоминания в мозг куратора, мое дело закроют. Убийство тоже сработает.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -16123,8 +16120,7 @@
      "pass": 2,
      "t": "Ложные воспоминания, внедренные куратору, закроют мое дело. Убийство тоже сработает."
     }
-   ],
-   "doubt": "the regional controller can be a man or a woman; « ему » assumed male, so I rephrased to avoid a gendered pronoun"
+   ]
   },
   "e00f53319e639498": {
    "s": "While investigating humans I've used their maps. If I could reliably store that data in the host brain...",
@@ -29303,7 +29299,7 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "Чтобы выжить во враждебном мире людей, тебе придется развивать новые знания и улучшения в процессе управляемой эволюции. Начальный набор базовых улучшений ты получаешь во время обучения, а остальные придется добывать. Список доступных улучшений и стоимость их изучения показаны в окне эволюции. Начинать и останавливать эволюцию можно в любой момент (для этого есть даже постоянное сочетание клавиш). Эволюция не только тратит энергию носителя, но и медленно его разрушает. Когда носитель близок к смерти, ты получишь сообщение: «Твой носитель деградирует до предела и скоро может истощиться». Это значит, что если не остановить процесс, носитель может умереть уже на следующем ходу. Останавливать эволюцию в этот момент или нет — решать только тебе.",
+   "t": "Чтобы выжить во враждебном мире людей, тебе придется развивать новые знания и улучшения в процессе управляемой эволюции. Начальный набор базовых улучшений ты получаешь во время обучения, а остальные придется добывать. Список доступных улучшений и стоимость их изучения показаны в окне эволюции. Начинать и останавливать эволюцию можно в любой момент (для этого есть даже постоянное сочетание клавиш). Эволюция не только тратит энергию носителя, но и медленно его разрушает. Когда носитель близок к смерти, ты получишь сообщение: «Твой носитель на пределе и может вот-вот умереть от истощения». Это значит, что если не остановить процесс, носитель может умереть уже на следующем ходу. Останавливать эволюцию в этот момент или нет — решать только тебе.",
    "status": "reviewed",
    "passes": [
     {
@@ -36085,8 +36081,8 @@
     "money"
    ],
    "kind": "T",
-   "t": "Флажки финансовой экспертизы замораживают средства {cult:gen}: {money}.",
-   "status": "done",
+   "t": "Из-за подозрительных операций на счетах {cult:gen} заморожено {money}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -37165,8 +37161,8 @@
    "where": "BackchannelLitany.create",
    "field": "text",
    "kind": "T",
-   "t": "Подвальная редакция погружается в красный режим ожидания: только что возвышенный глашатай стоит перед живой вещательной стойкой. На охлаждаемых плотью маршрутизаторах выступает конденсат, редакторы шепчут указания сквозь пену респираторов. Внешний эфир не улавливает пульса, но доверенные тайные каналы ждут новых директив.",
-   "status": "done",
+   "t": "Подвальная редакция погружается в красный режим ожидания: только что возвышенный глашатай стоит перед живой вещательной стойкой. На охлаждаемых плотью маршрутизаторах выступает конденсат, редакторы шепчут указания сквозь поролоновые фильтры респираторов. Внешний эфир не улавливает пульса, но доверенные тайные каналы ждут новых директив.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -38326,8 +38322,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "Протокол {cult:gen} впитан: {n, plural, one{+# ресурс политики} few{+# ресурса политики} many{+# ресурсов политики} other{+# ресурса политики}}.",
-   "status": "done",
+   "t": "Протокол {cult:gen} впитывает {n, plural, one{+# ресурс политики} few{+# ресурса политики} many{+# ресурсов политики} other{+# ресурса политики}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -39597,8 +39593,8 @@
     "effect"
    ],
    "kind": "T",
-   "t": "Отторжение пересадки у {cult:gen}: эффект «{effect}».",
-   "status": "done",
+   "t": "У {cult:gen} отторгается трансплантат. Возникает эффект «{effect}».",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -39734,8 +39730,8 @@
    "where": "HushLedgerConvocation.create",
    "field": "button",
    "kind": "T",
-   "t": "Сеть подставных",
-   "status": "done",
+   "t": "Сеть подставных фирм",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -39864,8 +39860,8 @@
     "money"
    ],
    "kind": "T",
-   "t": "Сеть подставных {cult:gen} расползается, и утекает {money}.",
-   "status": "done",
+   "t": "Сеть подставных фирм {cult:gen} расползается, и утекает {money}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -39889,8 +39885,8 @@
     "money"
    ],
    "kind": "T",
-   "t": "Сеть подставных {cult:gen} перекачивает {money}.",
-   "status": "done",
+   "t": "Сеть подставных фирм {cult:gen} перекачивает {money}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -40442,8 +40438,8 @@
    "where": "InductionHangar.create",
    "field": "text",
    "kind": "T",
-   "t": "Выстави ритуальные трофеи на аукцион у брокеров даркнета и отмой ставки прямо в бюджет на укрепленное снаряжение.",
-   "status": "done",
+   "t": "Продай ритуальные трофеи с аукциона через посредников из даркнета, отмой выручку и направь ее на закупку усиленного снаряжения.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -40652,8 +40648,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai:Nom} подсаживается на стимуляторы за время долгого разбора.",
-   "status": "done",
+   "t": "За время долгого разбора у {ai:gen} развивается зависимость от стимуляторов.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -42435,8 +42431,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "Неудачная резьба {cult:gen} обескровливает: {n, plural, one{-# ресурс боя} few{-# ресурса боя} many{-# ресурсов боя} other{-# ресурса боя}}.",
-   "status": "done",
+   "t": "Неудачная резьба обескровливает {cult:acc}: {n, plural, one{-# ресурс боя} few{-# ресурса боя} many{-# ресурсов боя} other{-# ресурса боя}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -42484,8 +42480,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai:Nom} натыкается на ритуальный спирт и обретает изъян «алкоголизм».",
-   "status": "done",
+   "t": "{ai:Nom} увлекается ритуальным спиртным и обретает изъян «алкоголизм».",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -44024,8 +44020,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai:Nom} шатается от кислого герметика и принимает порок алкоголизма.",
-   "status": "done",
+   "t": "{ai:Nom} шатается от кислого герметика и получает изъян «алкоголизм».",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -44888,8 +44884,8 @@
    "where": "CombatUndergroundLabPurge.init",
    "field": "note",
    "kind": "N",
-   "t": "Убей намеченных ученых и слей все чаны с клонами.",
-   "status": "done",
+   "t": "Убей отмеченных ученых и слей питательную среду из всех чанов с клонами.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -44913,8 +44909,8 @@
     "total"
    ],
    "kind": "T",
-   "t": "Чан {n}/{total} слит. В лаборатории смердит хлоркой и гниющим белком.",
-   "status": "done",
+   "t": "Запущен слив из чана {n}/{total}. В лаборатории смердит хлоркой и гниющим белком.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -49736,7 +49732,7 @@
    "where": "LabCloning.getInfo",
    "field": "note",
    "kind": "N",
-   "t": "Unaussprechliche kult содержит под городом тайный резервуар зеленых мясных сосудов. Его ведущая научная триада выращивает линию клонов, а охрана держит стерильный периметр. Уничтожь каждый чан и устрани смотрителей.",
+   "t": "Unaussprechliche kult содержит под городом тайный резервуар зеленых мясных сосудов. Его ведущая научная триада выращивает линию клонов, а охрана держит стерильный периметр. Слей питательную среду из каждого чана и устрани смотрителей.",
    "status": "reviewed",
    "passes": [
     {
@@ -49925,8 +49921,8 @@
    "where": "LawfareConst.new",
    "field": "fail",
    "kind": "T",
-   "t": "Пресс-конференция в прямом эфире. Карты шрамов на экране. <q>Культ самоистязания</q> в трендах. Ордер выдан.",
-   "status": "done",
+   "t": "Пресс-конференция в прямом эфире. Карты шрамов на экране. <q>Культ самоувечья</q> в трендах. Ордер выдан.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -49936,8 +49932,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"Self mutilation cult\" is rendered as « Культ самоистязания » (\"self-torture\"). « Культ самоувечья » would be more exact. I kept it as an acceptable rendering."
+   ]
   },
   "6c601bd03ffc05a0": {
    "s": "Tissue Sample Gospel",
@@ -54135,8 +54130,8 @@
    "where": "Player.turn",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "Твой носитель истощился. Тебе нужно найти нового.",
-   "status": "done",
+   "t": "Твой носитель умер от истощения. Тебе нужно найти нового.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -55496,8 +55491,8 @@
    "where": "EvolutionManager.turnDegrade",
    "field": "log",
    "kind": "T",
-   "t": "Твой носитель деградирует до предела и скоро может истощиться.",
-   "status": "done",
+   "t": "Твой носитель на пределе и может вот-вот умереть от истощения.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -55538,8 +55533,8 @@
    "where": "EvolutionManager.turnDegrade",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "Твой носитель полностью деградировал.",
-   "status": "done",
+   "t": "Твой носитель погиб из-за полной деградации.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -56808,8 +56803,8 @@
    "where": "Group.onFinalEscape",
    "field": "text",
    "kind": "T",
-   "t": "Я ускользнул от их последней попытки. Группа прекратила охоту на меня.",
-   "status": "done",
+   "t": "Мне удалось ускользнуть и в этот раз. Группа прекратила охоту на меня.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -56960,8 +56955,8 @@
    "where": "GroupDirector.start",
    "field": "text",
    "kind": "T",
-   "t": "Я знаю, кто руководит охотой: региональный куратор, работающий на военной базе. Там будут знать о моем приближении.",
-   "status": "done",
+   "t": "Я знаю, кто руководит охотой. Это региональный куратор с военной базы. Мое приближение не останется для куратора тайной.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -57148,8 +57143,8 @@
    ],
    "kind": "T",
    "note": "{word} is the consent so far, {tired} the fatigue (no: not tired, or not seen)",
-   "t": "Похоже, {ai, select, f{она} n{оно} other{он}} {word, select, reluctant{неохотно} tentative{с опаской} ambivalent{без особого желания} agreeable{охотно} other{с энтузиазмом}} идет на разговор{tired, select, little{, но уже немного устает} weary{, но заметно утомляется} stop{, но вот-вот его прекратит} other{}}.",
-   "status": "done",
+   "t": "Похоже, {ai, select, f{она} n{оно} other{он}} {word, select, reluctant{неохотно} tentative{с опаской} ambivalent{со смешанными чувствами} agreeable{охотно} other{с энтузиазмом}} идет на разговор{tired, select, little{, но уже немного устает} weary{, но заметно утомляется} stop{, но вот-вот его прекратит} other{}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -57159,8 +57154,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "ambivalent = « без особого желания » sits very close to reluctant = « неохотно ». « нерешительно » would show the mixed feelings better, but « с опаской » (tentative) already covers that ground. Left as is."
+   ]
   },
   "6284c008529c6bdc": {
    "s": "{ai:The} is suddenly enraged by your words.",
@@ -58291,8 +58285,8 @@
    "where": "PlayerRegion.actionPost",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "Твой носитель истощился где-то в канализации. Придется найти нового.",
-   "status": "done",
+   "t": "Твой носитель умер от истощения где-то в канализации. Придется найти нового.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -59285,8 +59279,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai:Nom} делает несколько смелых глотков, и бутылка быстро пустеет.",
-   "status": "done",
+   "t": "{ai:Nom} делает несколько больших глотков, и бутылка быстро пустеет.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -59335,8 +59329,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} атакует {target:acc} и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} атакует {target:acc} и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -59360,8 +59354,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} атакует тебя и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} атакует тебя и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -59528,8 +59522,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} стреляет в {target:acc} и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} стреляет в {target:acc} и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -59555,8 +59549,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} стреляет в тебя и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} стреляет в тебя и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -59672,8 +59666,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} бьет {target:acc} и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} бьет {target:acc} и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -59697,8 +59691,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} бьет тебя и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} бьет тебя и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -61246,8 +61240,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} выстреливает шипом в {target:acc}: {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} выстреливает шипом в {target:acc}: {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -61271,8 +61265,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} выстреливает в тебя шипом: {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} выстреливает в тебя шипом: {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -62663,8 +62657,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} оглушает {target:acc} и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} оглушает {target:acc} и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -62689,8 +62683,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} оглушает тебя и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} оглушает тебя и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -63203,8 +63197,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} стреляет шипом в {target:acc} и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} стреляет шипом в {target:acc} и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -63228,8 +63222,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} стреляет в тебя шипом и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} стреляет в тебя шипом и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -64792,8 +64786,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} бьет {target:acc} и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} бьет {target:acc} и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -64803,8 +64797,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"for {damage} damage\" rendered as « наносит {damage} урона » (genitive « урона » reads naturally after any number in game Russian, so no plural select needed); same pattern used in all hit lines"
+   ]
   },
   "88c911535f4b5ebe": {
    "s": "{attacker:The} hits you for {damage} damage.",
@@ -64818,8 +64811,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} бьет тебя и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} бьет тебя и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -65078,8 +65071,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} с размаху бьет {target:acc} и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} с размаху бьет {target:acc} и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -65103,8 +65096,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} с размаху бьет тебя и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} с размаху бьет тебя и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -65659,8 +65652,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} вонзает клинок в {target:acc} и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} вонзает клинок в {target:acc} и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -65685,8 +65678,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} вонзает в тебя клинок и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} вонзает в тебя клинок и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -65916,8 +65909,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} бьет {target:acc} кулаком и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} бьет {target:acc} кулаком и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -65941,8 +65934,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} бьет тебя кулаком и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} бьет тебя кулаком и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -66079,8 +66072,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} рубит {target:acc} и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} рубит {target:acc} и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -66104,8 +66097,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} рубит тебя и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} рубит тебя и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -66347,8 +66340,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} полосует {target:acc} и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} полосует {target:acc} и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -66372,8 +66365,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "{attacker:Nom} полосует тебя и наносит {damage} урона.",
-   "status": "done",
+   "t": "{attacker:Nom} полосует тебя и наносит {damage} ед. урона.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -68264,8 +68257,8 @@
     "name"
    ],
    "kind": "T",
-   "t": "Ты узнаешь профессию и фото {name:gen}.",
-   "status": "done",
+   "t": "Ты узнаешь профессию {name:gen} и получаешь фотографию этого человека.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72266,8 +72259,8 @@
    "where": "NewGame.new",
    "field": "flavor",
    "kind": "T",
-   "t": "Нечто упало из тьмы между звезд. Оно просыпается в кишках города &mdash; голодное, гонимое, учится носить людей, как пальто.",
-   "status": "done",
+   "t": "Нечто упало из межзвездной тьмы. Голодное и гонимое, оно просыпается в кишках города &mdash; и учится носить людей, как пальто.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72750,8 +72743,8 @@
    "where": "Options.new",
    "field": "addOptSlider",
    "kind": "T",
-   "t": "Масштаб миникарты",
-   "status": "done",
+   "t": "Масштаб мини-карты",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -74078,8 +74071,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "Пережито {n}/2",
-   "status": "done",
+   "t": "Отражено атак: {n}/2",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -74724,8 +74717,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "{n, plural, one{# ход} few{<span class=cult-w>#</span> хода} many{<span class=cult-w>#</span> ходов} other{# хода}}",
-   "status": "done",
+   "t": "{n, plural, one{<span class=cult-w>#</span> ход} few{<span class=cult-w>#</span> хода} many{<span class=cult-w>#</span> ходов} other{<span class=cult-w>#</span> хода}}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -74735,8 +74728,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The checker allows only as many `<span>` pairs as the English has (2), but Russian needs four plural cases. I put the spans on `few` and `many`, which cover most values (2–4, 5–20, 22–24…). With `one` (1, 21, 31…) and `other` (fractions only), the number shows without the `cult-w` highlight. To fix this properly, the checker should count tags per plural case, or the span should move outside the plural in the source."
+   ]
   },
   "019c6d18eb881185": {
    "s": "Equip member",
@@ -75029,8 +75021,8 @@
    "where": "CultBazaar.showEquipList",
    "field": "name",
    "kind": "T",
-   "t": "Штурмовая винтовка",
-   "status": "done",
+   "t": "Автомат",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -75767,8 +75759,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "Высокое начальное согласие. Большой бонус к броскам навыков. Бонус к росту согласия. Носители с полным сродством не отнимают макс. энергию.",
-   "status": "done",
+   "t": "Высокое начальное согласие. Большой бонус к броскам навыков. Бонус к росту согласия. Потеря носителя с полным сродством не снижает максимум энергии.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76138,8 +76130,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>Когда ты впервые попадаешь в канализацию через люк, игра переходит в режим региона. Каждая зона, которую можно посетить, становится одной клеткой на сетке. В этом режиме время идет гораздо быстрее, поэтому твой носитель может быстро умереть и оставить тебя без тела. В дикой местности еще тяжелее: обычный носитель тратит там на перемещение вдвое больше энергии, чем в канализации под городом. В таком случае выберись из канализации действием «Войти в зону» и найди нового носителя. Передвижение устроено так же, как в режиме зоны: мышью и клавиатурой. Обрати внимание, что у некоторых зон в углу есть цветной символ ? (а иногда красный !). Он показывает бдительность в зоне. Высокая бдительность усиливает активность полиции и увеличивает число вооруженных гражданских. Если бдительность близка к максимуму, войти в зону нельзя, пока она не спадет. Каждый ход бдительность снижается, пока зона полностью не успокоится.</p>\n\n<p>Некоторые зоны могут быть отмечены оранжевой рваной запиской в темном круге посередине. Это значит, что в зоне можно найти улики к хронологии событий. Когда ты соберешь все улики в зоне, записка становится серой и получает галочку. Если в левом верхнем углу зоны есть значок с головой и плечами, значит, там находятся один или несколько NPC событий.</p>",
-   "status": "done",
+   "t": "<p>Когда ты впервые попадаешь в канализацию через люк, игра переходит в режим региона. Каждая зона, которую можно посетить, становится одной клеткой на сетке. В этом режиме время идет гораздо быстрее, поэтому твой носитель может быстро умереть и оставить тебя без тела. В дикой местности еще тяжелее: обычный носитель тратит там на перемещение вдвое больше энергии, чем в канализации под городом. Если носитель погибнет, выберись из канализации действием «Войти в зону» и найди нового носителя. Передвижение устроено так же, как в режиме зоны: мышью и клавиатурой. Обрати внимание, что у некоторых зон в углу есть цветной символ ? (а иногда красный !). Он показывает бдительность в зоне. Высокая бдительность усиливает активность полиции и увеличивает число вооруженных гражданских. Если бдительность близка к максимуму, войти в зону нельзя, пока она не спадет. Каждый ход бдительность снижается, пока зона полностью не успокоится.</p>\n\n<p>Некоторые зоны могут быть отмечены оранжевой рваной запиской в темном круге посередине. Это значит, что в зоне можно найти улики к хронологии событий. Когда ты соберешь все улики в зоне, записка становится серой и получает галочку. Если в левом верхнем углу зоны есть значок с головой и плечами, значит, там находятся один или несколько NPC событий.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -76149,8 +76141,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The action name «Войти в зона» was not used; I wrote «Войти в зону». It should match the UI label for \"Enter Area\"."
+   ]
   },
   "2bbc17173d8c3bcc": {
    "s": "<p>Having high affinity with the host opens up the conversation action. The main purpose of the conversation is to gain host consent. Maximum consent is marked with a green &#127282; icon in the HUD near the host name and makes significant changes to the gameplay. Firstly, the agreeable host uses way less energy to do some actions (and movement in region mode). Secondly, passive energy loss in area mode is reduced to zero, which essentially means that movement becomes free. Thirdly, the host control grows by itself every turn for agreeable hosts. Fourthly, an agreeable host restores energy in a habitat with free biomineral energy, just like an assimilated one. Lastly, and most importantly, the host consent gives the parasite an ability to converse with humans using the mouth of the host. The second purpose of the consent is to open up secondary actions. Those include questioning for gathering clues, requesting items, consulting for learning skills, area alert de-escalation for police officers and subversion for the group members to raise the team distance (if you're bold enough to talk to them). Note that group members always have knowledge about some timeline event. Moreover, police officers will always have clues about the event if this area is an event location.</p>\n\n<p>The conversation uses four skills: psychology, and three skills from the manipulation group: coaxing, coercion and deception. Each of the manipulative actions requires a successful roll to be used properly. Psychology is used to roll for Analyze action. This action will report a textual description of the interlocutor state giving hints on how to progress. Each NPC has a basic need and a character aspect. The need changes which actions are treated as positive or negative for gaining consent. The aspect makes further changes into the basic conversation routine.</p>\n\n<p>Every conversation turn the list of actions is re-rolled. Each of the actions bound to the coaxing and deception skills usually increase or lower consent depending on the interlocutor need. For coaxing these are Assure, Discuss and Encourage actions. For deception skill the list is Distort, Flatter and Lie. There are four more actions in the coercion skill: Threaten, Scare, Shock and Provoke. The first three do mostly the same thing if successful, they shake the interlocutor out of balance and act as a multiplier for the next manipulative action, whether the result was positive or negative. The remaining coercion action, Provoke, acts to reduce the conversation fatigue.</p>\n\n<p>Some of the actions (especially the coercive ones) risk making the interlocutor emotional. In this case, some manipulative actions can be used to calm them down. If that does not happen, the emotion will become stronger and eventually result in a negative conversation outcome. Emotions behavior almost always depends on character aspects.</p>\n\n<p>You cannot move or save during the conversation and it will be interrupted if something happens nearby putting it on a timeout. Reaching maximum fatigue will do the same thing. Note that during the conversation the AI is alerted using the same rules as before. However, positive and negative manipulative actions will respectively lower or raise the alertness of the interlocutor allowing them not to become alerted in case of successful conversation. The most important bit of knowledge is saved for last: during the conversation the parasite energy is always used instead of the host energy. That means that you can die during the conversation in the worst-case scenario. Have fun!</p>",
@@ -77169,8 +77160,8 @@
    ],
    "where": "ScenarioAlienCrashLanding.new",
    "kind": "N",
-   "t": "Пилот проходит психиатрическое освидетельствование и находится в длительном отпуске.",
-   "status": "done",
+   "t": "Пилот проходит психологическое обследование и находится в длительном отпуске.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -77608,8 +77599,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai:Nom} подписывает обет и впитывает черту «{trait}» вместе с инструктажем.",
-   "status": "done",
+   "t": "{ai:Nom} подписывает обет и включает черту «{trait}» в инструктаж по заданию.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -78212,8 +78203,8 @@
     "turns"
    ],
    "kind": "T",
-   "t": "Голосование {cult:gen} по доверенностям проходит и сплачивает: {effect} на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
-   "status": "done",
+   "t": "По итогам голосования по доверенностям предложение принято. {cult:Nom} получает эффект «{effect}» на {turns, plural, one{# ход} few{# хода} many{# ходов} other{# хода}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -78858,11 +78849,94 @@
     }
    ],
    "doubt": "I assumed a duration follows this label (« через 3 хода »). If a date or turn number follows instead, the wording needs to change."
+  },
+  "329b89b5e7993fe8": {
+   "s": "Cloud range: {range}<br/>Spore release timeout: {timeout}<br/>Paralysis effect time: {time}",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "vars": [
+    "range",
+    "timeout",
+    "time"
+   ],
+   "kind": "T",
+   "t": "Радиус облака: {range}<br/>Задержка выброса спор: {timeout}<br/>Длительность паралича: {time}",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Радиус облака: {range}<br/>Задержка выброса спор: {timeout}<br/>Длительность паралича: {time}"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "bb1702c571f27d8a": {
+   "s": "{cult} trades {cost} for {gain} {power} resource.",
+   "loc": [
+    "src/cult/Cult.hx"
+   ],
+   "where": "Cult.trade",
+   "field": "log",
+   "vars": [
+    "cult",
+    "cost",
+    "gain",
+    "power"
+   ],
+   "kind": "T",
+   "note": "{power} is a cult power key, one of: combat, media, lawfare, corporate, political. ALWAYS write {power, select, combat{…} media{…} lawfare{…} corporate{…} political{…} other{…}} with your words: the keys are English and must never show as they are",
+   "t": "{cult:Nom} обменивает {cost} на {gain} ед. ресурса «{power, select, combat{бой} media{СМИ} lawfare{право} corporate{бизнес} political{политика} other{сила}}».",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Nom} обменивает {cost} на {gain} ед. ресурса «{power, select, combat{бой} media{СМИ} lawfare{право} corporate{бизнес} political{политика} other{сила}}»."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The context does not say what {cost} is: money or a number. It is left uninflected, so either value works. {gain} uses the abbreviation «ед.», which avoids plural agreement."
+  },
+  "d44b796391c6300b": {
+   "s": "{cult} trades {cost} {from} resources for {gain} {power} resource.",
+   "loc": [
+    "src/cult/Cult.hx"
+   ],
+   "where": "Cult.tradeResource",
+   "field": "log",
+   "vars": [
+    "cult",
+    "cost",
+    "from",
+    "gain",
+    "power"
+   ],
+   "kind": "T",
+   "note": "{from} and {power} are cult power keys, one of: combat, media, lawfare, corporate, political. ALWAYS write {power, select, combat{…} media{…} lawfare{…} corporate{…} political{…} other{…}} with your words: the keys are English and must never show as they are",
+   "t": "{cult:Nom} обменивает {cost} ед. ресурса «{from, select, combat{бой} media{СМИ} lawfare{право} corporate{бизнес} political{политика} other{сила}}» на {gain} ед. ресурса «{power, select, combat{бой} media{СМИ} lawfare{право} corporate{бизнес} political{политика} other{сила}}».",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Nom} обменивает {cost} ед. ресурса «{from, select, combat{бой} media{СМИ} lawfare{право} corporate{бизнес} political{политика} other{сила}}» на {gain} ед. ресурса «{power, select, combat{бой} media{СМИ} lawfare{право} corporate{бизнес} political{политика} other{сила}}»."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 143,
-  "input": 1701760,
-  "output": 633894
+  "calls": 145,
+  "input": 1717935,
+  "output": 635451
  }
 }

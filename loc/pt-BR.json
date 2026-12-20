@@ -299,8 +299,8 @@
     "slot"
    ],
    "kind": "T",
-   "t": "Jogo carregado do slot {slot}.",
-   "status": "done",
+   "t": "Jogo carregado do espaço {slot}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -2614,8 +2614,8 @@
     "income"
    ],
    "kind": "T",
-   "t": "Renda do Santuário: {income}.",
-   "status": "done",
+   "t": "Renda do Sanctum: {income}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -2635,8 +2635,8 @@
    "where": "CultBase.addPressure",
    "field": "text",
    "kind": "T",
-   "t": "Hereges cercam Cor Nefandum. Defenda o Santuário antes que o tempo se esgote.",
-   "status": "done",
+   "t": "Hereges se aproximam de Cor Nefandum. Defenda o Sanctum antes que o tempo acabe.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -3010,8 +3010,8 @@
     "timer"
    ],
    "kind": "T",
-   "t": "Cronômetro de defesa do Santuário: {timer}",
-   "status": "done",
+   "t": "Cronômetro de defesa do Sanctum: {timer}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -5130,8 +5130,8 @@
     "turns"
    ],
    "kind": "T",
-   "t": "Os corpos desaparecerão em {turns} turnos",
-   "status": "done",
+   "t": "Turnos até os corpos desaparecerem: {turns}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -5484,8 +5484,8 @@
     "turns"
    ],
    "kind": "T",
-   "t": "{turns} turnos para restaurar 1 de saúde do hospedeiro e do parasita",
-   "status": "done",
+   "t": "Turnos para restaurar 1 de saúde do hospedeiro e do parasita: {turns}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -14475,8 +14475,8 @@
    "where": "EvolutionConst.epCostImprovement",
    "field": "note",
    "kind": "T",
-   "t": "Excrescência de vigia. Avisa sobre emboscadas no habitat e reduz a perda máxima de energia quando o habitat é destruído.",
-   "status": "done",
+   "t": "Excrescência de vigia. Avisa sobre emboscadas no habitat e reduz a perda de energia máxima quando o habitat é destruído.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -14536,8 +14536,8 @@
    ],
    "where": "EvolutionConst.epCostImprovement",
    "kind": "T",
-   "t": "O vigia atrairá a emboscada, reduzirá a perda máxima de energia e dará ainda mais distância",
-   "status": "done",
+   "t": "O vigia atrairá a emboscada, reduzirá a perda de energia máxima e dará ainda mais distância",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -18162,8 +18162,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Este hospedeiro se deteriorou e seu corpo será encontrado. Problemático.",
-   "status": "done",
+   "t": "Este hospedeiro se deteriorou e morreu. Seu corpo será encontrado. Problemático.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -18183,8 +18183,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Este hospedeiro se deteriorou nos esgotos e seu corpo não trará problemas.",
-   "status": "done",
+   "t": "Este hospedeiro se deteriorou e morreu nos esgotos. Seu corpo não trará problemas.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -18204,8 +18204,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Este hospedeiro logo vai se deteriorar, hora de procurar outro.",
-   "status": "done",
+   "t": "Este hospedeiro logo morrerá por deterioração. Hora de procurar outro.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -18267,8 +18267,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "A evolução degradou quase completamente este hospedeiro. Ele vai se deteriorar logo, a menos que eu pare.",
-   "status": "done",
+   "t": "A evolução degradou quase completamente este hospedeiro. Ele morrerá em breve se eu não parar.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -18309,8 +18309,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Alcancei o nível perfeito de conexão com este hospedeiro. Vou sofrer se ele se deteriorar enquanto eu estiver acoplado.",
-   "status": "done",
+   "t": "Alcancei o nível perfeito de conexão com este hospedeiro. Vou sofrer se ele morrer enquanto eu estiver acoplado.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -19343,8 +19343,8 @@
    "where": "Goals.map",
    "field": "note",
    "kind": "T",
-   "t": "Implantar memórias falsas no controlador vai encerrar meu dossiê. Matar também resolve.",
-   "status": "done",
+   "t": "Implantar memórias falsas no controlador vai fazer o Grupo arquivar meu caso. Matá-lo também resolve.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -19354,8 +19354,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "the regional controller's gender is unknown and the string has no placeholder. I wrote « no controlador » and « Matar também resolve » so no gendered pronoun is needed. \"File\" is rendered as « dossiê » to match 55."
+   ]
   },
   "e00f53319e639498": {
    "s": "While investigating humans I've used their maps. If I could reliably store that data in the host brain...",
@@ -29004,7 +29003,7 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "Esta janela do HUD mostra uma lista de ações adequadas ao contexto, com os atalhos de teclado à esquerda. Algumas ações têm atalhos fixos que não mudam. As outras são associadas dinamicamente às teclas de 1 a 9. Toda ação pode ter um custo de energia, que é indicado na lista. Se você mantiver a tecla Shift pressionada, verá que o atalho de algumas ações muda para S-[número]. Isso significa que a ação pode ser repetida: pressionar o número com Shift pressionado vai repeti-la até que uma condição específica dessa ação seja atingida. Por exemplo, repetir a ação Firmar controle para quando o controle chega ao máximo, e assim por diante. Atenção: a sondagem cerebral pode matar o hospedeiro quando repetida.",
+   "t": "Esta janela do HUD mostra uma lista de ações adequadas ao contexto, com os atalhos de teclado à esquerda. Algumas ações têm atalhos fixos que não mudam. As outras são associadas dinamicamente às teclas de 1 a 9. Toda ação pode ter um custo de energia, que é indicado na lista. Se você mantiver a tecla Shift pressionada, verá que o atalho de algumas ações muda para S-[número]. Isso significa que a ação pode ser repetida: pressionar o número com Shift pressionado vai repeti-la até que uma condição específica dessa ação seja atingida. Por exemplo, a repetição da ação “Firmar controle” termina quando o controle chega ao máximo. Atenção: a sondagem cerebral pode matar o hospedeiro quando repetida.",
    "status": "reviewed",
    "passes": [
     {
@@ -29469,7 +29468,7 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "Para sobreviver no mundo hostil da humanidade, você precisará desenvolver novos conhecimentos e melhorias por meio do processo de evolução controlada. Você recebe o conjunto inicial de melhorias básicas durante o tutorial, mas as outras terá de caçar. A lista de melhorias disponíveis e o custo de pesquisa de cada uma aparecem na janela de evolução. Você pode iniciar e interromper a evolução a qualquer momento (existe até um atalho de teclado fixo para isso). Além de consumir a energia do hospedeiro, a evolução o degrada lentamente. Quando o hospedeiro estiver perto de morrer, você receberá a mensagem: “Seu hospedeiro se degrada até o limite e pode se deteriorar em breve.” Isso significa que, se você não interromper o processo, o hospedeiro pode morrer já no próximo turno. Decidir se interrompe ou não a evolução nesse momento depende inteiramente de você.",
+   "t": "Para sobreviver no mundo hostil da humanidade, você precisará desenvolver novos conhecimentos e melhorias por meio do processo de evolução controlada. Você recebe o conjunto inicial de melhorias básicas durante o tutorial, mas as outras terá de caçar. A lista de melhorias disponíveis e o custo de pesquisa de cada uma aparecem na janela de evolução. Você pode iniciar e interromper a evolução a qualquer momento (existe até um atalho de teclado fixo para isso). Além de consumir a energia do hospedeiro, a evolução o degrada lentamente. Quando o hospedeiro estiver perto de morrer, você receberá a mensagem: “A deterioração do seu hospedeiro chegou ao limite. Ele pode morrer em breve.” Isso significa que, se você não interromper o processo, o hospedeiro pode morrer já no próximo turno. Decidir se interrompe ou não a evolução nesse momento depende inteiramente de você.",
    "status": "reviewed",
    "passes": [
     {
@@ -33880,8 +33879,8 @@
     "leader"
    ],
    "kind": "T",
-   "t": "{cult:Def} ganha um líder: {leader:def}.",
-   "status": "done",
+   "t": "{cult:Def} passa a ter {leader:def} na liderança.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -33891,8 +33890,7 @@
      "pass": 2,
      "t": "{cult:Def} ganha um líder: {leader:def}."
     }
-   ],
-   "doubt": "{leader} has no form in the English, but the leader is a person, so it gets {leader:def}: a name stays bare, a role gets its article (“a secretária”)."
+   ]
   },
   "a15544118d1b7696": {
    "s": "Maximum number of members reached.",
@@ -34572,8 +34570,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "A característica corporal pseudocampus permite que o parasita implante memórias falsas no cérebro do hospedeiro e depois se desprenda dele com segurança, deixando-o confuso por um curto período. Um hospedeiro com memórias falsas nunca relata o encontro, então deixá-lo para trás não aumenta a prioridade do Grupo nem aproxima a equipe. Se o hospedeiro for um agente de uma equipe do Grupo, isso também aumenta a distância até a equipe. Um agente de operações secretas da equipe ativa vale muito mais: ele relata um rastro falso, a equipe inteira é desativada e a prioridade do Grupo cai, embora os outros agentes de operações secretas presentes continuem hostis. Observe que, se o resto da equipe já tiver sido eliminado no momento da implantação, o que aumenta é o tempo de trégua até a próxima equipe. Implantadas no controlador regional do Grupo, as memórias falsas arquivam de vez o caso do parasita.",
-   "status": "done",
+   "t": "A característica corporal pseudocampus permite que o parasita implante memórias falsas no cérebro do hospedeiro e depois se desprenda dele com segurança, deixando-o confuso por um curto período. Um hospedeiro com memórias falsas nunca relata o encontro, então deixá-lo para trás não aumenta a prioridade do Grupo nem aproxima a equipe. Se o hospedeiro for um agente de uma equipe do Grupo, isso também aumenta a distância até a equipe. Um agente de operações secretas da equipe ativa vale muito mais: ele relata um rastro falso, a equipe inteira é desativada e a prioridade do Grupo cai, embora os outros agentes de operações secretas presentes continuem hostis. Observe que, se o resto da equipe já tiver sido eliminado no momento da implantação, o que aumenta é o tempo de trégua até a próxima equipe. Implantadas no controlador regional do Grupo, as memórias falsas levam ao arquivamento do caso do parasita.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -37558,8 +37556,8 @@
    "where": "BastionMidnight.create",
    "field": "text",
    "kind": "T",
-   "t": "Desvie as vans de suprimento por baixo dos scanners da polícia para reabastecer os depósitos avançados antes que o toque de recolher do amanhecer aperte.",
-   "status": "done",
+   "t": "Mude a rota das vans de suprimentos para evitar a detecção pela polícia e reabastecer os depósitos avançados antes que o toque de recolher do amanhecer aperte.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -43624,8 +43622,8 @@
    "where": "SudorSigillumMass.create",
    "field": "text",
    "kind": "T",
-   "t": "Desvie as campanhas de doação de sangue da cidade subterrânea para o estoque de combate do esquadrão.",
-   "status": "done",
+   "t": "Desvie o sangue das campanhas de doação da cidade subterrânea para o estoque de combate do esquadrão.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -44885,8 +44883,8 @@
    "where": "CombatUndergroundLabPurge.init",
    "field": "note",
    "kind": "N",
-   "t": "Mate os cientistas-alvo e expurgue todos os tanques de clones.",
-   "status": "done",
+   "t": "Mate os cientistas-alvo e drene todas as cubas de clonagem.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -44910,8 +44908,8 @@
     "total"
    ],
    "kind": "T",
-   "t": "Tanque {n}/{total} expurgado. O laboratório fede a água sanitária e proteína podre.",
-   "status": "done",
+   "t": "Cubas drenadas: {n}/{total}. O laboratório fede a água sanitária e proteína podre.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -44931,8 +44929,8 @@
    "where": "CombatUndergroundLabPurge.onVatFlushed",
    "field": "text",
    "kind": "T",
-   "t": "Todos os tanques estão escoando. O andar dos clones fica em silêncio.",
-   "status": "done",
+   "t": "Todas as cubas estão sendo drenadas. O andar dos clones fica em silêncio.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -44952,8 +44950,8 @@
    "where": "CombatUndergroundLabPurge.onSuccess",
    "field": "text",
    "kind": "T",
-   "t": "Os cientistas estão mortos e os tanques, arruinados. O programa subterrâneo desmorona.",
-   "status": "done",
+   "t": "Os cientistas estão mortos e as cubas, destruídas. O programa subterrâneo desmorona.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -45941,8 +45939,8 @@
    "where": "HereticalOrdeal.infos",
    "field": "note",
    "kind": "N",
-   "t": "Uma haeresis move petições contra suas empresas de fachada, uma ação para cada um de seus nomes.",
-   "status": "done",
+   "t": "Uma haeresis protocola petições contra suas empresas de fachada, uma ação para cada um de seus nomes.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -48587,8 +48585,8 @@
    "where": "BaseDefense.init",
    "field": "name",
    "kind": "N",
-   "t": "Defesa do Santuário",
-   "status": "done",
+   "t": "Defesa do Sanctum",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -48653,8 +48651,8 @@
    "where": "BaseDefense.spawnAttackers",
    "field": "logsg",
    "kind": "T",
-   "t": "Invasores entram no Santuário.",
-   "status": "done",
+   "t": "Invasores entram no Sanctum.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -49190,8 +49188,8 @@
    "where": "CorpoConst.new",
    "field": "fail",
    "kind": "T",
-   "t": "A due diligence técnica reprova. Amostras do laboratório identificadas como de origem humana. O negócio desaba. O compliance abre investigação.",
-   "status": "done",
+   "t": "A empresa não passa na due diligence técnica. Amostras do laboratório identificadas como de origem humana. O negócio desaba. O compliance abre investigação.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -49201,8 +49199,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"Technical due diligence fails\" most likely means the deal fails the check. The intransitive « reprova » has that sense, so I kept it."
+   ]
   },
   "0efdd447678331a5": {
    "s": "vice president",
@@ -49254,8 +49251,8 @@
    "where": "CorpoConst.new",
    "field": "note",
    "kind": "N",
-   "t": "Auditor interno encontrou discrepâncias. Faturas da empresa de fachada levam à nossa instalação de processamento. O relatório dele sobe no fechamento do mercado. Sala de esquina, décimo quarto andar.",
-   "status": "done",
+   "t": "Auditor interno encontrou discrepâncias. Faturas da empresa de fachada levam à nossa instalação de processamento. O relatório dele sobe no fechamento do mercado. Sala no canto do décimo quarto andar.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -49296,8 +49293,8 @@
    "where": "CorpoConst.new",
    "field": "fail",
    "kind": "T",
-   "t": "O relatório sobe. Contadores forenses caem em peso. A trilha de papel leva ao subsolo. Ativos apreendidos.",
-   "status": "done",
+   "t": "O relatório sobe. Contadores forenses chegam em peso. O rastro de documentos leva ao subsolo. Ativos apreendidos.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -49739,8 +49736,8 @@
    "where": "LabCloning.getInfo",
    "field": "note",
    "kind": "N",
-   "t": "O unaussprechliche kult mantém uma cisterna clandestina de receptáculos de carne verde sob a cidade. A tríade científica principal do kult cuida da linhagem de clones enquanto a segurança mantém o perímetro estéril. Expurgue cada tanque e elimine os guardiões.",
-   "status": "done",
+   "t": "O unaussprechliche kult mantém uma cisterna clandestina de receptáculos de carne verde sob a cidade. A tríade científica principal do kult cuida da linhagem de clones enquanto a segurança mantém o perímetro estéril. Drene cada cuba e elimine os guardiões.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -49750,8 +49747,7 @@
      "pass": 2,
      "t": "O unaussprechliche kult mantém uma cisterna clandestina de receptáculos de carne verde sob a cidade. A tríade científica principal do kult cuida da linhagem de clones enquanto a segurança mantém o perímetro estéril. Expurgue cada tanque e elimine os guardiões."
     }
-   ],
-   "doubt": "« Sua tríade » at the start of a sentence could also be read as the player's. I made the owner explicit: « do kult »."
+   ]
   },
   "33f43afb966ce6df": {
    "s": "The clone line collapses in hissing drains. Dead scientists lie among empty glass, and the underground lab goes sterile.",
@@ -49782,8 +49778,8 @@
    "where": "LabCloning.getInfo",
    "field": "fail",
    "kind": "T",
-   "t": "Você é expulso antes que o expurgo termine. O unaussprechliche kult lacra suas anotações, e o programa de receptáculos continua respirando.",
-   "status": "done",
+   "t": "Você é expulso antes que a drenagem termine. O unaussprechliche kult lacra suas anotações, e o programa de receptáculos continua respirando.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -50606,8 +50602,8 @@
    "where": "MediaConst.new",
    "field": "note",
    "kind": "N",
-   "t": "O motor de recomendação é um deus faminto. Exige carne, tempo de tela. Alimente-o: rituais ao vivo, atualizações de cicatrizes, sutura em ASMR. Ensine-o a evangelizar.",
-   "status": "done",
+   "t": "O motor de recomendação é um deus faminto. Exige carne, tempo de visualização. Alimente-o: rituais ao vivo, atualizações de cicatrizes, sutura em ASMR. Ensine-o a evangelizar.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -50711,8 +50707,8 @@
    "where": "MediaConst.new",
    "field": "note",
    "kind": "N",
-   "t": "Mapas de cicatrizes na pasta de rascunhos. Transcrições de testemunhas salvando automaticamente. Seis horas até a publicação. A rota da carne que ela traçou leva até sua porta.",
-   "status": "done",
+   "t": "Mapas de cicatrizes na pasta de rascunhos. Transcrições de depoimentos sendo salvas automaticamente. Seis horas até a publicação. A rota da carne que ela traçou leva até sua porta.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -51804,8 +51800,8 @@
    "where": "PoliticalConst.new",
    "field": "fail",
    "kind": "T",
-   "t": "O relatório sobe. Agentes federais descem. O porão é esvaziado, catalogado, interditado.",
-   "status": "done",
+   "t": "O relatório sobe. Agentes federais chegam em peso. O porão é esvaziado, catalogado, interditado.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -52287,8 +52283,8 @@
    "where": "ThugCult.getInfo",
    "field": "fail",
    "kind": "T",
-   "t": "Você é imobilizado pelo fogo cruzado e atropelado por aço uivante. O kult mantém o quarteirão e recruta por mais uma noite, seu território marcado em cicatriz fresca.",
-   "status": "done",
+   "t": "O fogo cruzado prende você enquanto o aço uivante avança em sua direção. O kult mantém o quarteirão e recruta por mais uma noite, seu território marcado em cicatriz fresca.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -52298,8 +52294,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "« atropelado por aço uivante » for \"rushed by howling steel\": « atropelado » can mean overrun, but it suggests being hit by a vehicle. I kept it. « investido por » would be closer to \"charged at\" if the reviewer prefers."
+   ]
   },
   "392146f0a084f4e8": {
    "s": "thug lieutenant",
@@ -53799,8 +53794,8 @@
     "item"
    ],
    "kind": "T",
-   "t": "Você sonda o cérebro do hospedeiro e descobre que este item é {item:indef}.",
-   "status": "done",
+   "t": "Você sonda o cérebro do hospedeiro e identifica o item: {item:indef}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -54139,8 +54134,8 @@
    "where": "Player.turn",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "Seu hospedeiro se deteriorou. Você precisa encontrar outro.",
-   "status": "done",
+   "t": "Seu hospedeiro se deteriorou e morreu. Você precisa encontrar outro.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -55586,8 +55581,8 @@
    "where": "PlayerRegion.actionPost",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "Seu hospedeiro se deteriorou em algum lugar dos esgotos. Você precisa encontrar outro.",
-   "status": "done",
+   "t": "Seu hospedeiro se deteriorou e morreu em algum lugar dos esgotos. Você precisa encontrar outro.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -57017,8 +57012,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "\"Destruam{ai, select, m{-no} f{-na} other{-no}}!\"",
-   "status": "done",
+   "t": "“Destruam{ai, select, m{-no} f{-na} other{-no}}!”",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -57184,8 +57179,8 @@
    "where": "EvolutionManager.turnDegrade",
    "field": "log",
    "kind": "T",
-   "t": "Seu hospedeiro se degrada até o limite e pode se deteriorar em breve.",
-   "status": "done",
+   "t": "A deterioração do seu hospedeiro chegou ao limite. Ele pode morrer em breve.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -57226,8 +57221,8 @@
    "where": "EvolutionManager.turnDegrade",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "Seu hospedeiro se degradou por completo.",
-   "status": "done",
+   "t": "Seu hospedeiro morreu após se degradar por completo.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -58225,8 +58220,8 @@
    ],
    "where": "Group.row",
    "kind": "T",
-   "t": "dossiê encerrado",
-   "status": "done",
+   "t": "caso arquivado",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -58246,8 +58241,8 @@
    "where": "Group.row",
    "field": "row",
    "kind": "T",
-   "t": "Intervalo da equipe",
-   "status": "done",
+   "t": "Trégua entre equipes",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -58257,8 +58252,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "For « Team timeout », « Intervalo da equipe » assumes this means the wait before the next team. If it is a countdown to the team's withdrawal, « Tempo da equipe » or « Espera da equipe » may be clearer."
+   ]
   },
   "59255313e85f9caf": {
    "s": "{n}t",
@@ -58518,8 +58512,8 @@
    "where": "Group.onDirectorMemories",
    "field": "text",
    "kind": "T",
-   "t": "O controlador vai se lembrar de ter encerrado meu dossiê por conta própria. O Grupo parou de me caçar.",
-   "status": "done",
+   "t": "O controlador vai se lembrar de ter arquivado meu caso por conta própria. O Grupo parou de me caçar.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -58539,8 +58533,8 @@
    "where": "Group.onDirectorDeath",
    "field": "text",
    "kind": "T",
-   "t": "O controlador está morto. Os subordinados vão lançar contra mim tudo o que resta antes de o dossiê ser encerrado.",
-   "status": "done",
+   "t": "O controlador está morto. Os subordinados vão lançar contra mim tudo o que resta antes de o caso ser arquivado.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -60145,8 +60139,8 @@
    "where": "KevlarArmor.new",
    "field": "name",
    "kind": "N",
-   "t": "colete de kevlar",
-   "status": "done",
+   "t": "colete de Kevlar",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -62145,8 +62139,8 @@
    "where": "RawSmash.new",
    "field": "name",
    "kind": "N",
-   "t": "raw smash",
-   "status": "done",
+   "t": "smash bruto",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -62211,8 +62205,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai:Def} crava o cristal denteado na carne para inundar o sangue de raw smash.",
-   "status": "done",
+   "t": "{ai:Def} crava o cristal denteado na carne para inundar o sangue de smash bruto.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -65081,8 +65075,8 @@
    "where": "CloneVat.updateActionList",
    "field": "name",
    "kind": "T",
-   "t": "Expurgar meio de cultura",
-   "status": "done",
+   "t": "Drenar meio de cultura",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -65123,8 +65117,8 @@
    "where": "CloneVat.onAction",
    "field": "log",
    "kind": "T",
-   "t": "Você aciona um ciclo de expurgo. Uma lama verde escorre chiando pelos ralos.",
-   "status": "done",
+   "t": "Você aciona um ciclo de drenagem. Uma lama verde escorre chiando pelos ralos.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -67254,8 +67248,8 @@
    "where": "Body.updateInventory",
    "field": "smallgray",
    "kind": "T",
-   "t": "[vestido]",
-   "status": "done",
+   "t": "[em uso]",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -67274,8 +67268,8 @@
    ],
    "where": "Body.updateInventory",
    "kind": "T",
-   "t": "[ativo]",
-   "status": "done",
+   "t": "[arma ativa]",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -67777,8 +67771,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "[revelado: {n}/3, destruído]",
-   "status": "done",
+   "t": "[revelada: {n}/3, destruída]",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -67800,8 +67794,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "[revelado: {n}/3]",
-   "status": "done",
+   "t": "[revelada: {n}/3]",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72001,8 +71995,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "Os humanos demoram mais para chamar a polícia. Você os impede de fazer isso quando salta sobre eles. Pequeno bônus à chance de invasão no início.",
-   "status": "done",
+   "t": "Os humanos demoram mais para chamar a polícia. Você os impede de fazer isso quando salta sobre eles. Pequeno bônus à chance de sucesso em “Invasão precoce”.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72021,8 +72015,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "Chamadas rápidas. Prender-se a um humano não interrompe as chamadas. Penalidade à chance de invasão no início.",
-   "status": "done",
+   "t": "Chamadas rápidas. Prender-se a um humano não interrompe as chamadas. Penalidade à chance de sucesso em “Invasão precoce”.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72032,8 +72026,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"attaching\" means the parasite latching onto a human. I translated it as « Prender-se a um humano »."
+   ]
   },
   "071736236744b3ce": {
    "s": "Same calling rules as normal. No free dog on exiting the sewers. Larger penalty for early invasion chance.",
@@ -72042,8 +72035,8 @@
    ],
    "where": "Difficulty.choices",
    "kind": "T",
-   "t": "Mesmas regras de chamada do modo normal. Sem cão grátis ao sair dos esgotos. Penalidade maior à chance de invasão no início.",
-   "status": "done",
+   "t": "Mesmas regras de chamada do modo normal. Sem cão grátis ao sair dos esgotos. Penalidade maior à chance de sucesso em “Invasão precoce”.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -74732,8 +74725,8 @@
    ],
    "where": "Timeline.update",
    "kind": "T",
-   "t": "AO VIVO",
-   "status": "done",
+   "t": "ATIVO",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -74743,8 +74736,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "Unclear whether \"LIVE\" is a broadcast/real-time marker or means the event is still open or active. « AO VIVO » fits the first reading. For the second, « ATIVO » or « EM ABERTO » would be better."
+   ]
   },
   "838ca3f2f4704727": {
    "s": "Timeline events revealed",
@@ -75601,8 +75593,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "Sobreviveu {n}/2",
-   "status": "done",
+   "t": "Ataques repelidos {n}/2",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -75612,8 +75604,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"Survived {n}/2\" → « Sobreviveu {n}/2 » has no subject and it is unclear what is survived. Kept, but a noun phrase would read better as a checklist item once the object is known."
+   ]
   },
   "3865a9d039ce179e": {
    "s": "A Caldarium",
@@ -78760,8 +78751,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai:Def} inala hinos de solvente e adquire o defeito “viciado em drogas”.",
-   "status": "done",
+   "t": "{ai:Def} inala hinos de solvente e adquire o defeito “dependente químico”.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -78771,8 +78762,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "“viciado em drogas” must match the drug addict flaw's displayed name elsewhere in the game. That name stays masculine even for a female host; I kept it as it is."
+   ]
   },
   "a0a743a9d0e50bc2": {
    "s": "{used} / {total} in use",
@@ -78861,11 +78851,94 @@
     }
    ],
    "doubt": "Assumed a time value follows (« A defesa termina em 3 turnos »)."
+  },
+  "329b89b5e7993fe8": {
+   "s": "Cloud range: {range}<br/>Spore release timeout: {timeout}<br/>Paralysis effect time: {time}",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "vars": [
+    "range",
+    "timeout",
+    "time"
+   ],
+   "kind": "T",
+   "t": "Alcance da nuvem: {range}<br/>Tempo até a liberação dos esporos: {timeout}<br/>Duração do efeito de paralisia: {time}",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Alcance da nuvem: {range}<br/>Tempo até a liberação dos esporos: {timeout}<br/>Duração do efeito de paralisia: {time}"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"Spore release timeout\" may be a delay before release or a cooldown between releases. I chose « Tempo até a liberação dos esporos » (delay before release)."
+  },
+  "bb1702c571f27d8a": {
+   "s": "{cult} trades {cost} for {gain} {power} resource.",
+   "loc": [
+    "src/cult/Cult.hx"
+   ],
+   "where": "Cult.trade",
+   "field": "log",
+   "vars": [
+    "cult",
+    "cost",
+    "gain",
+    "power"
+   ],
+   "kind": "T",
+   "note": "{power} is a cult power key, one of: combat, media, lawfare, corporate, political. ALWAYS write {power, select, combat{…} media{…} lawfare{…} corporate{…} political{…} other{…}} with your words: the keys are English and must never show as they are",
+   "t": "{cult:Def} troca {cost} por {gain} em {power, select, combat{recursos de combate} media{recursos de mídia} lawfare{recursos de justiça} corporate{recursos empresariais} political{recursos políticos} other{recursos}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Def} troca {cost} por {gain} em {power, select, combat{recursos de combate} media{recursos de mídia} lawfare{recursos de justiça} corporate{recursos empresariais} political{recursos políticos} other{recursos}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "d44b796391c6300b": {
+   "s": "{cult} trades {cost} {from} resources for {gain} {power} resource.",
+   "loc": [
+    "src/cult/Cult.hx"
+   ],
+   "where": "Cult.tradeResource",
+   "field": "log",
+   "vars": [
+    "cult",
+    "cost",
+    "from",
+    "gain",
+    "power"
+   ],
+   "kind": "T",
+   "note": "{from} and {power} are cult power keys, one of: combat, media, lawfare, corporate, political. ALWAYS write {power, select, combat{…} media{…} lawfare{…} corporate{…} political{…} other{…}} with your words: the keys are English and must never show as they are",
+   "t": "{cult:Def} troca {cost} em {from, select, combat{recursos de combate} media{recursos de mídia} lawfare{recursos de justiça} corporate{recursos empresariais} political{recursos políticos} other{recursos}} por {gain} em {power, select, combat{recursos de combate} media{recursos de mídia} lawfare{recursos de justiça} corporate{recursos empresariais} political{recursos políticos} other{recursos}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Def} troca {cost} em {from, select, combat{recursos de combate} media{recursos de mídia} lawfare{recursos de justiça} corporate{recursos empresariais} political{recursos políticos} other{recursos}} por {gain} em {power, select, combat{recursos de combate} media{recursos de mídia} lawfare{recursos de justiça} corporate{recursos empresariais} political{recursos políticos} other{recursos}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 145,
-  "input": 1710115,
-  "output": 488111
+  "calls": 147,
+  "input": 1726110,
+  "output": 490014
  }
 }

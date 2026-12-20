@@ -1128,7 +1128,13 @@
  },
  "crying": {
   "g": "m",
-  "s": "pleurs"
+  "s": "pleurs",
+  "forms": {
+   "a": "aux pleurs",
+   "de": "des pleurs",
+   "def": "les pleurs",
+   "indef": "des pleurs"
+  }
  },
  "crystal matrix": {
   "g": "f",
@@ -2629,7 +2635,13 @@
  },
  "nutrients": {
   "g": "m",
-  "s": "nutriments"
+  "s": "nutriments",
+  "forms": {
+   "a": "aux nutriments",
+   "de": "des nutriments",
+   "def": "les nutriments",
+   "indef": "des nutriments"
+  }
  },
  "object with many markings": {
   "g": "m",

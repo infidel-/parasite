@@ -1854,8 +1854,8 @@
    ],
    "where": "PediaConst.hostAttrNoteIntellect",
    "kind": "T",
-   "t": "<li>Renforce l’entraînement des compétences lorsque vous consultez des hôtes conciliants</li>",
-   "status": "done",
+   "t": "<li>Renforce l’entraînement des compétences lorsque vous consultez des hôtes consentants</li>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -1865,8 +1865,7 @@
      "pass": 2,
      "t": "<li>Renforce l’entraînement des compétences lorsque vous consultez des hôtes conciliants</li>"
     }
-   ],
-   "doubt": "« agreeable hosts » probably means hosts who have given consent. « conciliants » is kept, but this could be checked against the game mechanic."
+   ]
   },
   "b847c832143d2034": {
    "s": "<li>Measures host mental will</li>",
@@ -4036,8 +4035,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {ai, select, f{qu’elle} other{qu’il}} {aspect, select, none{} other{est {aspect}, qui }}est {ai, select, f{submergée} other{submergé}} par ses tâches et éprouve un sentiment d’incompétence.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} est {ai, select, f{submergée} other{submergé}} par ses tâches et éprouve un sentiment d’incompétence.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -4060,8 +4059,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {ai, select, f{qu’elle} other{qu’il}} {aspect, select, none{} other{est {aspect}, qui }}se juge sans talent et se sent souvent {ai, select, f{incompétente} other{incompétent}}.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} se juge sans talent et se sent souvent {ai, select, f{incompétente} other{incompétent}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -4181,8 +4180,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {ai, select, f{qu’elle} other{qu’il}} {aspect, select, none{} other{est {aspect}, qui }}est {ai, select, f{portée} other{porté}} par un profond émerveillement et une soif de connaissance.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} est {ai, select, f{portée} other{porté}} par un profond émerveillement et une soif de connaissance.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -4253,8 +4252,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {ai, select, f{qu’elle} other{qu’il}} {aspect, select, none{} other{est {aspect}, qui }}est {ai, select, f{captivée} other{captivé}} par l’attrait de la découverte et de l’élargissement de sa compréhension.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} est {ai, select, f{captivée} other{captivé}} par l’attrait de la découverte et de l’élargissement de sa compréhension.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -4301,8 +4300,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {ai, select, f{qu’elle} other{qu’il}} {aspect, select, none{} other{est {aspect}, qui }}est {ai, select, f{animée} other{animé}} par une curiosité insatiable qui alimente sa quête de savoir.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} est {ai, select, f{animée} other{animé}} par une curiosité insatiable qui alimente sa quête de savoir.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -4422,8 +4421,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {ai, select, f{qu’elle} other{qu’il}} {aspect, select, none{} other{est {aspect}, qui }}se sent {ai, select, f{inquiète} other{inquiet}} et sur les nerfs dans son environnement.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} se sent {ai, select, f{inquiète} other{inquiet}} et sur les nerfs dans son environnement.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -4494,8 +4493,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {ai, select, f{qu’elle} other{qu’il}} {aspect, select, none{} other{est {aspect}, qui }}est {ai, select, f{troublée et méfiante} other{troublé et méfiant}} dans son milieu.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} est {ai, select, f{troublée et méfiante} other{troublé et méfiant}} dans son milieu.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -4566,8 +4565,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {ai, select, f{qu’elle} other{qu’il}} {aspect, select, none{} other{est {aspect}, qui }}perçoit un manque de stabilité et un danger potentiel autour {ai, select, f{d’elle} other{de lui}}.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} perçoit un manque de stabilité et un danger potentiel autour {ai, select, f{d’elle} other{de lui}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -4615,8 +4614,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {ai, select, f{qu’elle} other{qu’il}} {aspect, select, none{} other{est {aspect}, qui }}a le sentiment profond de ne pas atteindre les buts {ai, select, f{qu’elle} other{qu’il}} s’est fixés.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} a le sentiment profond de ne pas atteindre les buts {ai, select, f{qu’elle} other{qu’il}} s’est fixés.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -4735,8 +4734,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend qu’{ai, select, f{elle} other{il}} {aspect, select, none{} other{est {aspect} qui }}est {ai, select, f{insatisfaite} other{insatisfait}} de ses accomplissements actuels et a le sentiment de ne pas s’être {ai, select, f{réalisée} other{réalisé}}.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} est {ai, select, f{insatisfaite} other{insatisfait}} de ses accomplissements actuels et a le sentiment de ne pas s’être {ai, select, f{réalisée} other{réalisé}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -4807,8 +4806,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend qu’{ai, select, f{elle} other{il}} {aspect, select, none{} other{est {aspect} qui }}perçoit un écart entre là où {ai, select, f{elle} other{il}} en est et là où {ai, select, f{elle} other{il}} voudrait être en matière de réussite.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} perçoit un écart entre là où {ai, select, f{elle} other{il}} en est et là où {ai, select, f{elle} other{il}} voudrait être en matière de réussite.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -4856,8 +4855,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend qu’{ai, select, f{elle} other{il}} {aspect, select, none{} other{est {aspect} qui }}rêve d’être {ai, select, f{supérieure} other{supérieur}} et de se démarquer du lot.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} rêve d’être {ai, select, f{supérieure} other{supérieur}} et de se démarquer du lot.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -4880,8 +4879,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend qu’{ai, select, f{elle} other{il}} {aspect, select, none{} other{est {aspect} qui }}aspire à éclipser ses pairs et à être {ai, select, f{la meilleure} other{le meilleur}}.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} aspire à éclipser ses pairs et à être {ai, select, f{la meilleure} other{le meilleur}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -4976,8 +4975,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend qu’{ai, select, f{elle} other{il}} {aspect, select, none{} other{est {aspect} qui }}est {ai, select, f{motivée} other{motivé}} par la volonté de surpasser ses semblables et d’atteindre la grandeur.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} est {ai, select, f{motivée} other{motivé}} par la volonté de surpasser ses semblables et d’atteindre la grandeur.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -5024,8 +5023,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend qu’{ai, select, f{elle} other{il}} {aspect, select, none{} other{est {aspect} qui }}est {ai, select, f{animée} other{animé}} par une ambition implacable d’éclipser et de surpasser ceux qui l’entourent.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} est {ai, select, f{animée} other{animé}} par une ambition implacable d’éclipser et de surpasser ceux qui l’entourent.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -5145,8 +5144,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend qu’{ai, select, f{elle} other{il}} {aspect, select, none{} other{est {aspect} qui }}cherche à ne compter que sur {ai, select, f{elle-même} other{lui-même}} et à tracer sa propre voie.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} cherche à ne compter que sur {ai, select, f{elle-même} other{lui-même}} et à tracer sa propre voie.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -5217,8 +5216,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend qu’{ai, select, f{elle} other{il}} {aspect, select, none{} other{est {aspect} qui }}rêve de vivre selon ses propres règles et de se suffire à {ai, select, f{elle-même} other{lui-même}}.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} rêve de vivre selon ses propres règles et de se suffire à {ai, select, f{elle-même} other{lui-même}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -5289,8 +5288,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend qu’{ai, select, f{elle} other{il}} {aspect, select, none{} other{est {aspect} qui }}désire ardemment une autonomie dans laquelle {ai, select, f{elle} other{il}} assumerait pleinement la responsabilité de ses actes et de ses décisions.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} désire ardemment une autonomie dans laquelle {ai, select, f{elle} other{il}} assumerait pleinement la responsabilité de ses actes et de ses décisions.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -5338,8 +5337,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend qu’{ai, select, f{elle} other{il}} {aspect, select, none{} other{est {aspect} qui }}rêve d’exprimer sa vraie nature et d’être {ai, select, f{entendue} other{entendu}}.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} rêve d’exprimer sa vraie nature et d’être {ai, select, f{entendue} other{entendu}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -6432,8 +6431,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{qu’{ai, select, f{elle} other{il}} } other{que c’est {aspect} qui }}se perçoit comme {ai, select, f{déconnectée et distante} other{déconnecté et distant}} de son entourage.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} se perçoit comme {ai, select, f{déconnectée et distante} other{déconnecté et distant}} de son entourage.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -6456,8 +6455,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{qu’{ai, select, f{elle} other{il}} } other{que c’est {aspect} qui }}se sent socialement {ai, select, f{exclue} other{exclu}} et pas à sa place dans les interactions sociales.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} se sent socialement {ai, select, f{exclue} other{exclu}} et pas à sa place dans les interactions sociales.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -6528,8 +6527,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{qu’{ai, select, f{elle} other{il}} } other{que c’est {aspect} qui }}se sent {ai, select, f{étrangère} other{étranger}} aux dynamiques sociales, sans parvenir à s’y intégrer.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} se sent {ai, select, f{étrangère} other{étranger}} aux dynamiques sociales, sans parvenir à s’y intégrer.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -6552,8 +6551,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{qu’{ai, select, f{elle} other{il}} } other{que c’est {aspect} qui }}est émotionnellement {ai, select, f{détachée} other{détaché}} et peine à nouer des liens profonds.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} est émotionnellement {ai, select, f{détachée} other{détaché}} et peine à nouer des liens profonds.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -6576,8 +6575,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{qu’{ai, select, f{elle} other{il}} } other{que c’est {aspect} qui }}se sent {ai, select, f{isolée et éloignée} other{isolé et éloigné}} du tissu social.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} se sent {ai, select, f{isolée et éloignée} other{isolé et éloigné}} du tissu social.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -6600,8 +6599,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{qu’{ai, select, f{elle} other{il}} } other{que c’est {aspect} qui }}perçoit un fossé entre {ai, select, f{elle} other{lui}} et les autres, ce qui {ai, select, f{la} other{le}} plonge dans un sentiment d’aliénation.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} perçoit un fossé entre {ai, select, f{elle} other{lui}} et les autres, ce qui {ai, select, f{la} other{le}} plonge dans un sentiment d’aliénation.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -6624,8 +6623,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{qu’{ai, select, f{elle} other{il}} } other{que c’est {aspect} qui }}se sent {ai, select, f{coupée} other{coupé}} de tout lien social et éprouve un sentiment de séparation.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} se sent {ai, select, f{coupée} other{coupé}} de tout lien social et éprouve un sentiment de séparation.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -6649,8 +6648,8 @@
    ],
    "kind": "T",
    "note": "first sentence of a psychological analysis. {aspect} is a phrase like 'a jumpy individual' (aspectDesc), or none",
-   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{qu’{ai, select, f{elle} other{il}} } other{que c’est {aspect} qui }}manque de confiance en ses capacités et se sent {ai, select, f{incompétente} other{incompétent}}.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} manque de confiance en ses capacités et se sent {ai, select, f{incompétente} other{incompétent}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -6721,8 +6720,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{qu’{ai, select, f{elle} other{il}} } other{que c’est {aspect} qui }}se perçoit comme inefficace et {ai, select, f{dépourvue} other{dépourvu}} des compétences nécessaires.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} se perçoit comme inefficace et {ai, select, f{dépourvue} other{dépourvu}} des compétences nécessaires.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -6745,8 +6744,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{qu’{ai, select, f{elle} other{il}} } other{que c’est {aspect} qui }}se sent incapable et {ai, select, f{peu sûre} other{peu sûr}} de ses propres capacités.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} se sent incapable et {ai, select, f{peu sûre} other{peu sûr}} de ses propres capacités.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -7149,8 +7148,8 @@
     "turns"
    ],
    "kind": "T",
-   "t": "Les corps disparaîtront en {turns} tours",
-   "status": "done",
+   "t": "Les corps disparaîtront en {turns, plural, one{# tour} other{# tours}}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -7160,8 +7159,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "« en {turns} tours » has no plural select because the English has none. If {turns} can be 1, it would read « en 1 tours ». A `{turns, plural, one{# tour} other{# tours}}` would fix it, but only if the code passes a number there."
+   ]
   },
   "900cba6aed4ce8b0": {
    "s": "Decay accelerant cysts",
@@ -7506,8 +7504,8 @@
     "turns"
    ],
    "kind": "T",
-   "t": "{turns} tours pour rendre 1 point de santé à l’hôte et au parasite",
-   "status": "done",
+   "t": "{turns, plural, one{# tour} other{# tours}} pour rendre 1 point de santé à l’hôte et au parasite",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -7517,8 +7515,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "Same problem with « {turns} tours » if the value can reach 1."
+   ]
   },
   "2f2d86a1ee43132c": {
    "s": "Microreservoirs of adult stem cells that increase wound recovery speed",
@@ -10358,8 +10355,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend qu’{ai, select, f{elle} other{il}} {aspect, select, none{} other{est {aspect} qui }}désire trouver un sens à ses expériences et se relier à quelque chose de plus grand {ai, select, f{qu’elle} other{que lui}}.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} désire trouver un sens à ses expériences et se relier à quelque chose de plus grand {ai, select, f{qu’elle} other{que lui}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -12444,8 +12441,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Cet hôte a dépéri et son corps sera retrouvé. Fâcheux.",
-   "status": "done",
+   "t": "Cet hôte a succombé au dépérissement et son corps sera retrouvé. Fâcheux.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -12465,8 +12462,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Cet hôte a dépéri dans les égouts et son corps ne posera pas de problème.",
-   "status": "done",
+   "t": "Cet hôte a succombé au dépérissement dans les égouts et son corps ne posera pas de problème.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -12486,8 +12483,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "Cet hôte va bientôt dépérir, il est temps d’en chercher un autre.",
-   "status": "done",
+   "t": "Cet hôte dépérit et va bientôt mourir. Il est temps d’en chercher un autre.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -12549,8 +12546,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "L’évolution a presque entièrement dégradé cet hôte. Il va bientôt dépérir si je ne m’arrête pas.",
-   "status": "done",
+   "t": "L’évolution a presque entièrement dégradé cet hôte. Il va bientôt mourir si je ne m’arrête pas.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -12591,8 +12588,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "J’ai atteint le niveau de connexion parfait avec cet hôte. Je souffrirai s’il dépérit pendant que j’y suis attaché.",
-   "status": "done",
+   "t": "J’ai atteint le niveau de connexion parfait avec cet hôte. Je souffrirai s’il succombe au dépérissement pendant que j’y suis attaché.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -25589,8 +25586,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "Pour survivre dans le monde hostile de l’humanité, vous devrez acquérir de nouvelles connaissances et améliorations par le processus d’évolution contrôlée. Vous recevez l’ensemble initial d’améliorations de base pendant le tutoriel, mais il vous faudra partir en quête des autres. La liste des améliorations disponibles et leur coût de recherche s’affichent dans la fenêtre Évolution. Vous pouvez lancer et arrêter l’évolution à tout moment (il existe même un raccourci clavier fixe pour cela). En plus de consommer l’énergie de l’hôte, l’évolution dégrade lentement l’hôte. Lorsque l’hôte est près de mourir, vous recevez un message : « Votre hôte se dégrade jusqu’au point de rupture et risque de dépérir bientôt. » Cela signifie que si vous n’arrêtez pas le processus, l’hôte risque de mourir dès le tour suivant. Arrêter ou non l’évolution à ce stade ne dépend que de vous.",
-   "status": "done",
+   "t": "Pour survivre dans le monde hostile de l’humanité, vous devrez acquérir de nouvelles connaissances et améliorations par le processus d’évolution contrôlée. Vous recevez l’ensemble initial d’améliorations de base pendant le tutoriel, mais il vous faudra partir en quête des autres. La liste des améliorations disponibles et leur coût de recherche s’affichent dans la fenêtre Évolution. Vous pouvez lancer et arrêter l’évolution à tout moment (il existe même un raccourci clavier fixe pour cela). En plus de consommer l’énergie de l’hôte, l’évolution dégrade lentement l’hôte. Lorsque l’hôte est près de mourir, vous recevez un message : « Votre hôte dépérit. Il est à bout et risque de mourir bientôt. » Cela signifie que si vous n’arrêtez pas le processus, l’hôte risque de mourir dès le tour suivant. Arrêter ou non l’évolution à ce stade ne dépend que de vous.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -25600,8 +25597,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The quoted log message « Votre hôte se dégrade jusqu’au point de rupture et risque de dépérir bientôt. » should match the translated log string word for word. I could not check it from this batch."
+   ]
   },
   "eebe662bd8405e55": {
    "s": "Habitat",
@@ -25632,8 +25628,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "Dès que vous développez votre première caractéristique corporelle, le parasite comprend que ce processus dangereux se déroule mieux à l’intérieur d’un habitat. Cela débloque l’amélioration de connaissance microhabitat. Le nombre d’habitats que le parasite peut avoir actifs en même temps est limité. Le nombre total d’habitats pouvant être créés au cours d’une partie est également limité. Les habitats se créent en mode région, grâce à une action spéciale, dans n’importe quelle zone habitée : le parasite s’installe alors dans les égouts en dessous. En zone sauvage, seules les montagnes conviennent : l’habitat y est une grotte naturelle, tandis que les plaines et les forêts ne peuvent pas en accueillir. Une grotte située à au moins trois cases de la ville ou de la zone d’entreprise la plus proche est un habitat sûr : les équipes du Groupe ne la trouvent jamais, et le mode région propose « Créer un habitat sûr » sur une telle case. Le prix à payer est le voyage jusque-là, car traverser la zone sauvage épuise un hôte ordinaire deux fois plus vite que les égouts sous la ville. La création ne demande aucune ressource, et un habitat vide vous permet déjà de lire des journaux et d’utiliser des ordinateurs pour enquêter sur les PNJ liés aux événements. Pour tirer davantage d’un habitat, vous devez évoluer et produire diverses excroissances d’habitat. Chaque moule d’excroissance est une caractéristique corporelle qui, une fois activée, transforme l’hôte en excroissance d’habitat, laissant le parasite sans hôte.",
-   "status": "done",
+   "t": "Dès que vous développez votre première caractéristique corporelle, le parasite comprend que ce processus dangereux se déroule mieux à l’intérieur d’un habitat. Cela débloque l’amélioration de connaissance microhabitat. Le nombre d’habitats que le parasite peut avoir actifs en même temps est limité. Le nombre total d’habitats pouvant être créés au cours d’une partie est également limité. Les habitats se créent en mode région, grâce à une action spéciale, dans n’importe quelle zone habitée : le parasite s’installe alors dans les égouts en dessous. En zone sauvage, seules les montagnes conviennent : l’habitat y est une grotte naturelle, tandis que les plaines et les forêts ne peuvent pas en accueillir. Une grotte située à au moins trois cases de la ville ou de la zone d’entreprise la plus proche est un habitat sûr : les équipes du Groupe ne la trouvent jamais, et le mode région propose « Créer un habitat sûr » sur une telle case. Le prix à payer est le voyage jusque-là, car traverser la zone sauvage épuise un hôte ordinaire deux fois plus vite que les égouts sous la ville. La création ne demande aucune ressource, et un habitat vide vous permet déjà de lire des cahiers et d’utiliser des ordinateurs pour enquêter sur les PNJ liés aux événements. Pour tirer davantage d’un habitat, vous devez évoluer et produire diverses excroissances d’habitat. Chaque moule d’excroissance est une caractéristique corporelle qui, une fois activée, transforme l’hôte en excroissance d’habitat, laissant le parasite sans hôte.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -25643,8 +25639,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"read journals\": I read this as readable journal items, not the message log, and used « journaux ». If these items have their own name elsewhere, use that name instead."
+   ]
   },
   "acd92b0891324f5e": {
    "s": "Habitat: Assim. Cavity",
@@ -27796,8 +27791,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "Ce message apparaît dans le journal si vous tentez de faire quelque chose qui doit se faire dans un habitat, comme utiliser un appareil informatique ou lire un long texte (un carnet ou un livre quelconque).",
-   "status": "done",
+   "t": "Ce message apparaît dans le journal si vous tentez de faire quelque chose qui doit se faire dans un habitat, comme utiliser un appareil informatique ou lire un long texte (un cahier ou un livre quelconque).",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -39468,7 +39463,7 @@
    ],
    "kind": "T",
    "note": "{resource} is a cult power key, one of: combat, media, lawfare, corporate, political (English shows the key itself). Write {resource, select, combat{…} media{…} lawfare{…} corporate{…} political{…} other{…}} where your language needs a different word or agreement",
-   "t": "Pas assez de ressources {resource, select, combat{de combat} media{de médias} lawfare{de guérilla judiciaire} corporate{d’entreprise} other{politiques}} pour l’échange.",
+   "t": "Pas assez de ressources {resource, select, combat{de combat} media{de médias} lawfare{de guérilla judiciaire} corporate{d’entreprise} political{politiques} other{de ce type}} pour l’échange.",
    "status": "reviewed",
    "passes": [
     {
@@ -45281,7 +45276,7 @@
    ],
    "kind": "T",
    "note": "{power} is a cult power key, one of: combat, media, lawfare, corporate, political (English shows the key itself). Write {power, select, combat{…} media{…} lawfare{…} corporate{…} political{…} other{…}} where your language needs a different word or agreement",
-   "t": "Trouvez ceux qui ont de l’influence {power, select, combat{dans le combat} media{dans les médias} lawfare{dans la guérilla judiciaire} corporate{dans le monde de l’entreprise} other{en politique}}.",
+   "t": "Trouvez ceux qui ont de l’influence {power, select, combat{dans le combat} media{dans les médias} lawfare{dans la guérilla judiciaire} corporate{dans le monde de l’entreprise} political{en politique} other{dans ce domaine}}.",
    "status": "reviewed",
    "passes": [
     {
@@ -47233,8 +47228,8 @@
    "where": "CorpoConst.new",
    "field": "job",
    "kind": "N",
-   "t": "vice-président",
-   "status": "done",
+   "t": "vice-présidente",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -47244,8 +47239,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "job is a bare stored noun, kept masculine « vice-président » although the ordeal text describes a woman"
+   ]
   },
   "833661273a00805c": {
    "s": "Audit Trail in Marrow",
@@ -47699,8 +47693,8 @@
    "where": "CorpoCult.getInfo",
    "field": "fail",
    "kind": "T",
-   "t": "Vous êtes repoussés à travers les portes vitrées. La tête s’échappe en criant à l’OPA hostile. Le kult absorbe une filiale de plus.",
-   "status": "done",
+   "t": "Vous êtes repoussé à travers les portes vitrées. La tête s’échappe en criant à l’OPA hostile. Le kult absorbe une filiale de plus.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -48372,8 +48366,8 @@
    "where": "PoliticalConst.new",
    "field": "job",
    "kind": "N",
-   "t": "auditeur de l’État",
-   "status": "done",
+   "t": "auditrice de l’État",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -48383,8 +48377,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The job \"government auditor\" belongs to the whistleblower ordeal (29–32), whose target is a woman (« lanceuse d'alerte », « Retrouvée »). If this job string names that target, it should read « auditrice de l'État ». I left it masculine because the job may be a generic host job that applies to either gender."
+   ]
   },
   "dd8d51e5420b9862": {
    "s": "Veto in Viscera",
@@ -52849,8 +52842,8 @@
     "damage"
    ],
    "kind": "T",
-   "t": "Votre hôte crache un caillot de substance corrosive sur {ai:def} et inflige {damage} points de dégâts. {ai:Def} hurle de douleur.",
-   "status": "done",
+   "t": "Votre hôte crache un caillot de substance corrosive sur {ai:def} et lui inflige {damage, plural, one{# point} other{# points}} de dégâts. {ai:Def} hurle de douleur.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -53002,8 +52995,8 @@
    "where": "Player.turn",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "Votre hôte a dépéri. Vous devez en trouver un nouveau.",
-   "status": "done",
+   "t": "Votre hôte a succombé au dépérissement. Vous devez en trouver un nouveau.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -54129,8 +54122,8 @@
    ],
    "where": "PlayerArea.plantMemoriesAction",
    "kind": "T",
-   "t": "Des faux souvenirs implantés au sujet de la rencontre favoriseront votre survie.",
-   "status": "done",
+   "t": "Un ensemble de faux souvenirs implantés au sujet de la rencontre favorisera votre survie.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -54430,8 +54423,8 @@
    "where": "PlayerRegion.actionPost",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "Votre hôte a dépéri quelque part dans les égouts. Vous devez en trouver un nouveau.",
-   "status": "done",
+   "t": "Votre hôte a succombé au dépérissement quelque part dans les égouts. Vous devez en trouver un nouveau.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -56119,8 +56112,8 @@
    "where": "EvolutionManager.turnDegrade",
    "field": "log",
    "kind": "T",
-   "t": "Votre hôte se dégrade jusqu’au point de rupture et risque de dépérir bientôt.",
-   "status": "done",
+   "t": "Votre hôte dépérit. Il est à bout et risque de mourir bientôt.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -56161,8 +56154,8 @@
    "where": "EvolutionManager.turnDegrade",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "Votre hôte s’est entièrement dégradé.",
-   "status": "done",
+   "t": "Votre hôte est mort à la suite de sa dégradation complète.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -61547,7 +61540,7 @@
    ],
    "where": "GunCabinet.getTooltipRows",
    "kind": "T",
-   "t": "fermé",
+   "t": "fermée",
    "status": "reviewed",
    "passes": [
     {
@@ -61567,7 +61560,7 @@
    ],
    "where": "GunCabinet.getTooltipRows",
    "kind": "T",
-   "t": "ouvert",
+   "t": "ouverte",
    "status": "reviewed",
    "passes": [
     {
@@ -61607,7 +61600,7 @@
    ],
    "where": "GunCabinet.getTooltipRows",
    "kind": "T",
-   "t": "fouillé",
+   "t": "fouillée",
    "status": "reviewed",
    "passes": [
     {
@@ -71713,8 +71706,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>Une fois le tutoriel terminé, vous entrez dans le vif du sujet : rassembler des indices pour reconstituer la chronologie des événements qui ont mené à la situation actuelle. La liste des événements connus figure dans la fenêtre Chronologie. Chaque événement est associé à un lieu, à un texte et à des PNJ participants. Étudier les événements les plus récents grâce aux indices vous permet de découvrir des événements antérieurs, jusqu’à l’événement clé qui vous permettra de passer à la dernière partie du jeu. Notez que les événements sont numérotés par rapport au premier événement connu. Le lieu de chaque événement est marqué d’une icône au centre de sa case sur la carte régionale. Une note déchirée orange signale qu’il reste des indices à recueillir dans cette zone. Une note grise cochée signale que vous avez déjà recueilli tout ce qui pouvait l’être. Lorsqu’un lieu où il reste des indices est hors de l’écran, sa note déchirée attend au bord de l’écran, dans sa direction.</p>\n\n<p>Il existe deux types d’indices à lire : les courts, comme les documents et les notes, et les longs, comme les journaux intimes et les livres. Les premiers peuvent se lire n’importe où, tandis que les seconds exigent de se trouver dans un habitat, mais fournissent davantage d’indices.</p>\n\n<p>L’autre source d’indices sur les événements, ce sont les PNJ. Il faut d’abord les identifier eux-mêmes (leur nom, leur photo et leur emplacement doivent être connus) grâce à d’autres indices ou à des recherches sur ordinateur. Les zones qui contiennent des PNJ d’événements connus sont marquées d’une icône de smiley. Et une fois un PNJ identifié, son icône en mode zone portera elle aussi un smiley. Vous pouvez découvrir ce que sait le PNJ grâce à la sonde cérébrale, une fois que vous l’avez localisé dans la zone et envahi.</p>\n\n<p>Les recherches sur ordinateur (plutôt des recherches sur Internet) sont une source d’indices sur les PNJ. Comme cette action exige une grande concentration, elle ne peut être faite que dans un habitat. Vous pouvez y laisser l’appareil informatique et, au passage, les ordinateurs portables sont plus efficaces pour les recherches.</p>",
-   "status": "done",
+   "t": "<p>Une fois le tutoriel terminé, vous entrez dans le vif du sujet : rassembler des indices pour reconstituer la chronologie des événements qui ont mené à la situation actuelle. La liste des événements connus figure dans la fenêtre Chronologie. Chaque événement est associé à un lieu, à un texte et à des PNJ participants. Étudier les événements les plus récents grâce aux indices vous permet de découvrir des événements antérieurs, jusqu’à l’événement clé qui vous permettra de passer à la dernière partie du jeu. Notez que les événements sont numérotés par rapport au premier événement connu. Le lieu de chaque événement est marqué d’une icône au centre de sa case sur la carte régionale. Une note déchirée orange signale qu’il reste des indices à recueillir dans cette zone. Une note grise cochée signale que vous avez déjà recueilli tout ce qui pouvait l’être. Lorsqu’un lieu où il reste des indices est hors de l’écran, sa note déchirée attend au bord de l’écran, dans sa direction.</p>\n\n<p>Il existe deux types d’indices à lire : les courts, comme les documents et les notes, et les longs, comme les cahiers et les livres. Les premiers peuvent se lire n’importe où, tandis que les seconds exigent de se trouver dans un habitat, mais fournissent davantage d’indices.</p>\n\n<p>L’autre source d’indices sur les événements, ce sont les PNJ. Il faut d’abord les identifier eux-mêmes (leur nom, leur photo et leur emplacement doivent être connus) grâce à d’autres indices ou à des recherches sur ordinateur. Les zones qui contiennent des PNJ d’événements connus sont marquées d’une icône de smiley. Et une fois un PNJ identifié, son icône en mode zone portera elle aussi un smiley. Vous pouvez découvrir ce que sait le PNJ grâce à la sonde cérébrale, une fois que vous l’avez localisé dans la zone et envahi.</p>\n\n<p>Les recherches sur ordinateur (plutôt des recherches sur Internet) sont une source d’indices sur les PNJ. Comme cette action exige une grande concentration, elle ne peut être faite que dans un habitat. Vous pouvez y laisser l’appareil informatique et, au passage, les ordinateurs portables sont plus efficaces pour les recherches.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -71724,8 +71717,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "The source has an unclosed `<p>` after « envahi. ». It is kept as is. It is probably a typo for `</p>` in the English."
+   ]
   },
   "4b9ccbbef808b3e3": {
    "s": "{cult} stake dark flares without gifting new insight.",
@@ -73403,8 +73395,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "Survécu {n}/2",
-   "status": "done",
+   "t": "Assauts repoussés {n}/2",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -73414,8 +73406,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"Survived {n}/2\": kept « Survécu », but a bare participle reads oddly as a label. If it counts survived assaults, « Assauts survécus {n}/2 » would be clearer. Context needed."
+   ]
   },
   "3865a9d039ce179e": {
    "s": "A Caldarium",
@@ -77275,8 +77266,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p><span class=window-cult-ordeals-title>Éliminer les hérétiques</span> désigne des membres d’une haeresis dans la ville. Les tuer les retire définitivement et réduit la pression sur le Sanctum.</p>",
-   "status": "done",
+   "t": "<p><span class=window-cult-ordeals-title>Décimer les hérétiques</span> désigne des membres d’une haeresis dans la ville. Les tuer les retire définitivement et réduit la pression sur le Sanctum.</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -79586,8 +79577,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "La clause greffée affaiblit la volonté {ai:de} et fait naître le défaut faible volonté.",
-   "status": "done",
+   "t": "La clause greffée affaiblit la volonté {ai:de} et fait naître le défaut « volonté faible ».",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -79610,8 +79601,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "D’un claquement, le fouet enfonce le défaut faible volonté dans la colonne vertébrale {ai:de}.",
-   "status": "done",
+   "t": "D’un claquement, le fouet enfonce le défaut « volonté faible » dans la colonne vertébrale {ai:de}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -79634,8 +79625,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "Le lien sangle le défaut faible volonté dans la chair {ai:de}.",
-   "status": "done",
+   "t": "Le lien sangle le défaut « volonté faible » dans la chair {ai:de}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -79683,8 +79674,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "La surcharge de greffes inflige {ai:a} le défaut stupide.",
-   "status": "done",
+   "t": "La surcharge de greffes inflige {ai:a} le défaut « bête ».",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -79694,8 +79685,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "Check « défaut stupide » for \"dumb flaw\" against the trait's label elsewhere in the game (it could be « Stupidité »)."
+   ]
   },
   "a3e48332f9209f05": {
    "s": "Rain-battered med hangar sits sealed behind blackout screens as the newly sworn squad leader sinks into a Uterus Susurro pod. Chaplain-engineers whisper fetal psalms through scrub masks while biotech interns braid fiber umbilicals along the spine. Only trusted handlers monitor the bio telemetry.",
@@ -79751,8 +79741,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "La pression du décompte inflige {ai:a} le défaut faible volonté.",
-   "status": "done",
+   "t": "La pression du décompte inflige {ai:a} le défaut « volonté faible ».",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -79799,8 +79789,8 @@
     "aspect"
    ],
    "kind": "T",
-   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{qu’{ai, select, f{elle} other{il}} } other{que c’est {aspect} qui }}a une faible estime de soi et se croit {ai, select, f{incompétente} other{incompétent}}.",
-   "status": "done",
+   "t": "L’analyse {ai:de} vous apprend {aspect, select, none{} other{que c’est {aspect} et }}qu’{ai, select, f{elle} other{il}} a une faible estime de soi et se croit {ai, select, f{incompétente} other{incompétent}}.",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -80075,8 +80065,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai:Def} ploie sous la participation silencieuse et hérite du défaut de faiblesse de volonté.",
-   "status": "done",
+   "t": "{ai:Def} ploie sous la participation silencieuse et hérite du défaut « volonté faible ».",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -80248,8 +80238,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "{ai:Def} ploie dans le nœud scellé du téléscripteur et hérite du défaut de faiblesse de volonté.",
-   "status": "done",
+   "t": "{ai:Def} ploie dans le nœud scellé du téléscripteur et hérite du défaut « volonté faible ».",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -80649,11 +80639,94 @@
     }
    ],
    "doubt": "I assume a duration is appended right after (for example « Fin de la défense dans 3 tours »)."
+  },
+  "329b89b5e7993fe8": {
+   "s": "Cloud range: {range}<br/>Spore release timeout: {timeout}<br/>Paralysis effect time: {time}",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "vars": [
+    "range",
+    "timeout",
+    "time"
+   ],
+   "kind": "T",
+   "t": "Portée du nuage : {range}<br/>Délai de libération des spores : {timeout}<br/>Durée de la paralysie : {time}",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Portée du nuage : {range}<br/>Délai de libération des spores : {timeout}<br/>Durée de la paralysie : {time}"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "bb1702c571f27d8a": {
+   "s": "{cult} trades {cost} for {gain} {power} resource.",
+   "loc": [
+    "src/cult/Cult.hx"
+   ],
+   "where": "Cult.trade",
+   "field": "log",
+   "vars": [
+    "cult",
+    "cost",
+    "gain",
+    "power"
+   ],
+   "kind": "T",
+   "note": "{power} is a cult power key, one of: combat, media, lawfare, corporate, political. ALWAYS write {power, select, combat{…} media{…} lawfare{…} corporate{…} political{…} other{…}} with your words: the keys are English and must never show as they are",
+   "t": "{cult:Def} échange {cost} contre {gain} en ressources {power, select, combat{de combat} media{médiatiques} lawfare{de guérilla judiciaire} corporate{d’entreprise} political{politiques} other{de pouvoir}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Def} échange {cost} contre {gain} en ressources {power, select, combat{de combat} media{médiatiques} lawfare{de guérilla judiciaire} corporate{d’entreprise} political{politiques} other{de pouvoir}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "The context doesn't say what {cost} holds: a bare number, or an amount with its unit (money). « échange {cost} contre {gain} en ressources… » reads correctly either way, so the string is kept as is."
+  },
+  "d44b796391c6300b": {
+   "s": "{cult} trades {cost} {from} resources for {gain} {power} resource.",
+   "loc": [
+    "src/cult/Cult.hx"
+   ],
+   "where": "Cult.tradeResource",
+   "field": "log",
+   "vars": [
+    "cult",
+    "cost",
+    "from",
+    "gain",
+    "power"
+   ],
+   "kind": "T",
+   "note": "{from} and {power} are cult power keys, one of: combat, media, lawfare, corporate, political. ALWAYS write {power, select, combat{…} media{…} lawfare{…} corporate{…} political{…} other{…}} with your words: the keys are English and must never show as they are",
+   "t": "{cult:Def} échange {cost} en ressources {from, select, combat{de combat} media{médiatiques} lawfare{de guérilla judiciaire} corporate{d’entreprise} political{politiques} other{de pouvoir}} contre {gain} en ressources {power, select, combat{de combat} media{médiatiques} lawfare{de guérilla judiciaire} corporate{d’entreprise} political{politiques} other{de pouvoir}}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult:Def} échange {cost} en ressources {from, select, combat{de combat} media{médiatiques} lawfare{de guérilla judiciaire} corporate{d’entreprise} political{politiques} other{de pouvoir}} contre {gain} en ressources {power, select, combat{de combat} media{médiatiques} lawfare{de guérilla judiciaire} corporate{d’entreprise} political{politiques} other{de pouvoir}}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 186,
-  "input": 1980415,
-  "output": 610911
+  "calls": 188,
+  "input": 1995158,
+  "output": 613182
  }
 }

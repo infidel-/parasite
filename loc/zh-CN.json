@@ -3746,7 +3746,7 @@
     "blood"
    ],
    "kind": "T",
-   "t": "抽干一具尸体：+{blood}血液",
+   "t": "抽干一具尸体：鲜血+{blood}",
    "status": "reviewed",
    "passes": [
     {
@@ -9813,8 +9813,8 @@
     "stun"
    ],
    "kind": "T",
-   "t": "你巧妙地向{ai}扭曲叙事，察觉到对方的认同{stun, select, 0{明显} 1{显著} 2{大幅} other{惊人地}}提升了。",
-   "status": "done",
+   "t": "你向{ai}讲述时巧妙地曲解了事实，察觉到对方的认同{stun, select, 0{明显} 1{显著} 2{大幅} other{惊人地}}提升了。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -10074,8 +10074,8 @@
     "ai"
    ],
    "kind": "T",
-   "t": "你试图向{ai}扭曲叙事，却一败涂地。",
-   "status": "done",
+   "t": "你向{ai}讲述时试图曲解事实，却一败涂地。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -13717,8 +13717,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "这个宿主很快就会衰竭，该找下一个了。",
-   "status": "done",
+   "t": "这个宿主很快就会衰竭而死，该找下一个了。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -13780,8 +13780,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "进化几乎彻底损坏了这个宿主。如果我不停下，它很快就会衰竭。",
-   "status": "done",
+   "t": "进化几乎彻底损坏了这个宿主。如果我不停下，它很快就会衰竭而死。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -13791,8 +13791,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"degrades\" is 损坏 here but 损耗 in id 19. It is not a glossary term, so I left it. If one wording is wanted, 损耗 fits both."
+   ]
   },
   "a8a2833ea7adc6d2": {
    "s": "My connection with this host allows for meaningful discourse now.",
@@ -13823,8 +13822,8 @@
    "where": "Goals.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "我与这个宿主的联结已达到完美程度。如果它在我附着时衰竭，我会受创。",
-   "status": "done",
+   "t": "我与这个宿主的联结已达到完美程度。如果它在我附着时衰竭而死，我会受创。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -15925,8 +15924,8 @@
    "where": "EvolutionConst.improvements",
    "field": "note",
    "kind": "T",
-   "t": "栖息地增生。让寄生体能够为微型栖息地供应能量。未使用的生物矿物能量会加快器官生长和进化的速度，缓慢恢复寄生体的生命值和能量，以及被同化和认同的宿主的能量。",
-   "status": "done",
+   "t": "栖息地增生。让寄生体能够为微型栖息地供应能量。未使用的生物矿物能量会加快器官生长和进化的速度，缓慢恢复寄生体的生命值和能量，并为已同化或已认同寄生体的宿主恢复能量。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -15952,8 +15951,8 @@
     "parasiteHealth"
    ],
    "kind": "T",
-   "t": "每个结构的能量单位：{energy}<br/>每回合额外器官和进化点数：+{bonus}<br/>每回合恢复被同化或认同的宿主能量：+{hostEnergy}<br/>每回合恢复寄生体能量：+{parasiteEnergy}<br/>每回合恢复寄生体生命值：+{parasiteHealth}",
-   "status": "done",
+   "t": "每个结构的能量单位：{energy}<br/>每回合额外器官和进化点数：+{bonus}<br/>已同化或已认同寄生体的宿主每回合恢复的能量：+{hostEnergy}<br/>每回合恢复寄生体能量：+{parasiteEnergy}<br/>每回合恢复寄生体生命值：+{parasiteHealth}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -16098,8 +16097,8 @@
    ],
    "where": "EvolutionConst.epCostImprovement",
    "kind": "T",
-   "t": "被同化的宿主可多拥有2个身体特征<br/>被同化的宿主可多携带2件物品<br/>入侵被同化的宿主时，初始控制力更高",
-   "status": "done",
+   "t": "被同化的宿主可多拥有2个身体特征<br/>被同化的宿主可多携带2件物品<br/>入侵被同化的宿主时，初始控制值更高",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -16203,8 +16202,8 @@
    "where": "EvolutionConst.epCostImprovement",
    "field": "note",
    "kind": "T",
-   "t": "守望者生长。会预警栖息地中的伏击，并减少栖息地被摧毁时的最大能量损失。",
-   "status": "done",
+   "t": "守望者生长。会预警栖息地中的伏击，并减少栖息地被摧毁时的能量上限损失。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -16264,7 +16263,7 @@
    ],
    "where": "EvolutionConst.epCostImprovement",
    "kind": "T",
-   "t": "守望者会把伏击引到自己所在的栖息地，减少最大能量损失，并拉开更远的距离",
+   "t": "守望者会将伏兵引向自己在栖息地内的位置，减少能量上限损失，并进一步拉开与小队的距离",
    "status": "reviewed",
    "passes": [
     {
@@ -22834,8 +22833,8 @@
    ],
    "where": "Jobs.initJobTable",
    "kind": "N",
-   "t": "首席业务分析师",
-   "status": "done",
+   "t": "业务分析主管",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -22845,8 +22844,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "“business analyst lead” → 首席业务分析师. “Lead” is closer to a team lead (业务分析主管), but 首席 is a common rendering and the rank in the table fits. Kept."
+   ]
   },
   "3c25b2728b81df2a": {
    "s": "corporate strategist",
@@ -28788,8 +28786,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "同化腔可将普通宿主转化为已同化宿主。同化是让宿主更契合寄生体需求的过程。已同化宿主最重要的特点是不会被动流失能量，只在行动时消耗。若已同化宿主身处有空余能量的栖息地，其能量会逐渐恢复。此外，已同化宿主拥有更多可用的身体特征槽位和物品栏槽位，入侵后你对其的控制力也更强。",
-   "status": "done",
+   "t": "同化腔可将普通宿主转化为已同化宿主。同化是让宿主更契合寄生体需求的过程。已同化宿主最重要的特点是不会被动流失能量，只在行动时消耗。若已同化宿主身处有空余能量的栖息地，其能量会逐渐恢复。此外，已同化宿主拥有更多可用的身体特征槽位和物品栏槽位，入侵后的控制值也更高。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -28956,8 +28954,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "保存者增生用于在栖息地中保存宿主。可保存的宿主数量取决于增生的等级。要保存宿主，移动到增生任意一个空闲的侧边（不能是角落），然后使用行动列表中出现的“保存宿主”行动。注意，重新附着到被保存的宿主比附着到自由宿主顺利得多。此外，若宿主已被同化，初始控制力会高得多。",
-   "status": "done",
+   "t": "保存者增生用于在栖息地中保存宿主。可保存的宿主数量取决于增生的等级。要保存宿主，移动到增生任意一个空闲的侧边（不能是角落），然后使用行动列表中出现的“保存宿主”行动。注意，重新附着到被保存的宿主比附着到自由宿主顺利得多。此外，若宿主已被同化，初始控制值会高得多。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -28967,8 +28965,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"Preserve Host\" is quoted as an action label; translated as “保存宿主”. It should match the action string."
+   ]
   },
   "e490c740f39e728e": {
    "s": "Host: Body Features",
@@ -29357,7 +29354,7 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "要在充满敌意的人类世界中生存，你需要通过受控进化，获得新的知识和改良。你会在教程中获得一套基础改良作为起点，其余的则要自己去寻找。可用改良的列表及其研究消耗显示在进化窗口中。你可以随时开始或停止进化（甚至有一个固定的快捷键）。除了消耗宿主的能量，进化还会让宿主逐渐衰败。当宿主濒临死亡时，你会收到一条消息：“你的宿主退化到了崩溃边缘，可能很快就会衰竭。”这意味着如果你不停止这一过程，宿主可能下一回合就会死亡。此时是否停止进化，完全由你决定。",
+   "t": "要在充满敌意的人类世界中生存，你需要通过受控进化，获得新的知识和改良。你会在教程中获得一套基础改良作为起点，其余的则要自己去寻找。可用改良的列表及其研究消耗显示在进化窗口中。你可以随时开始或停止进化（甚至有一个固定的快捷键）。除了消耗宿主的能量，进化还会让宿主逐渐衰败。当宿主濒临死亡时，你会收到一条消息：“你的宿主已退化到崩溃边缘，可能很快就会衰竭而死。”这意味着如果你不停止这一过程，宿主可能下一回合就会死亡。此时是否停止进化，完全由你决定。",
    "status": "reviewed",
    "passes": [
     {
@@ -29442,8 +29439,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "寄生体控制宿主时，信息窗口会变大，并在另一条分隔线之后添加以下信息：宿主类型（若已知则显示姓名）、宿主属性（需用最高等级的脑部探查探查过）、宿主的当前和最大生命值、当前和最大控制度，以及能量数值。能量行显示宿主的能量增长或消耗，方括号内是按当前消耗还能存活的回合数。如果你正在进化，接下来会显示进化方向和剩余回合数。如果你正在生长某个身体特征，接下来会显示该特征及其完成所需的剩余回合数。宿主名称后的图标分别表示亲和度已满、认同已满、宿主是信徒或宿主正在崩溃。将鼠标悬停在图标上即可查看其含义。",
-   "status": "done",
+   "t": "寄生体控制宿主时，信息窗口会变大，并在另一条分隔线之后添加以下信息：宿主类型（若已知则显示姓名）、宿主属性（需先使用最高等级的脑部探查）、宿主的当前和最大生命值、当前控制值和控制上限，以及能量数值。能量行显示宿主的能量增长或消耗，方括号内是按当前消耗还能存活的回合数。如果你正在进化，接下来会显示进化方向和剩余回合数。如果你正在生长某个身体特征，接下来会显示该特征及其完成所需的剩余回合数。宿主名称后的图标分别表示亲和度已满、认同已满、宿主是信徒或宿主正在崩溃。将鼠标悬停在图标上即可查看其含义。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29632,8 +29629,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>当小队距离降到足够低时，如果你有栖息地，小队会发现其中一个。安全栖息地，即远离城市的山洞，永远不会被发现。此时小队会埋伏起来，等待一段时间后，就像牛仔一样一把火烧光一切。栖息地被摧毁对寄生体来说是极其痛苦的创伤，会永久降低其最大能量，并带来更多暂时的负面效果。如果你走进了埋伏，战斗就会开始。你必须撑过三个回合才能离开遭到伏击的栖息地。离开栖息地也会导致它被立即摧毁。这一事件唯一的好处是会拉大小队距离，给你一些喘息的空间。</p>\n\n<p>消灭伏击者虽然可行，但非常困难。这种情况下栖息地不会被摧毁，而是组织优先级上升，小队计时重新开始。注意，如果你没有任何栖息地，或者只有安全栖息地，逻辑不变，只是伏击会直接发生在城市街道上。躲过伏击同样会拉大小队距离，幅度与逃离栖息地伏击时相同。</p>",
-   "status": "done",
+   "t": "<p>当小队距离降到足够低时，如果你有栖息地，小队会发现其中一个。安全栖息地，即远离城市的山洞，永远不会被发现。此时小队会埋伏起来，等待一段时间后，就像牛仔一样一把火烧光一切。栖息地被摧毁对寄生体来说是极其痛苦的创伤，会永久降低其最大能量，并带来更多暂时的负面效果。如果你走进了埋伏，战斗就会开始。你必须撑过三个回合才能离开遭到伏击的栖息地。离开栖息地也会导致它被立即摧毁。这一事件唯一的好处是会拉大小队距离，给你一些喘息的空间。</p>\n\n<p>消灭伏击者虽然可行，但非常困难。这种情况下栖息地不会被摧毁，而是组织优先级上升，小队的空窗期重新开始。注意，如果你没有任何栖息地，或者只有安全栖息地，逻辑不变，只是伏击会直接发生在城市街道上。躲过伏击同样会拉大小队距离，幅度与逃离栖息地伏击时相同。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -29643,8 +29640,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"team timeout\" is rendered as 小队计时 (the countdown before the next team action). The exact mechanic is unclear from this text."
+   ]
   },
   "6d98e014754549c2": {
    "s": "Team: Basics",
@@ -29888,8 +29884,8 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>城市老大学图书馆的上层阅览楼层要从一楼走楼梯上去，下楼也只能走这道楼梯。借还书柜台在楼梯平台旁，一条走廊通往阅览厅和书库。</p>\n\n<p>阅览厅里坐满了学生，他们伏在书架墙之间的长桌上。学生们很安静，也很容易受惊，一通打给校园保安的电话就会把警卫招上楼来。阅览厅里摆满了桌椅，没人能站上去，所以桌椅之间的过道是唯一的通路。</p>\n\n<p>书库是由高大的独立书架组成的迷宫，会阻挡视线，很容易甩掉追兵。书库深处是限制访问的档案室，只能从书库进入。</p>",
-   "status": "done",
+   "t": "<p>在城里那座古老的大学图书馆，要从一楼走楼梯才能到达楼上的阅览区，下来也只能走这道楼梯。借还书柜台在楼梯平台旁，一条走廊通往阅览厅和书库。</p>\n\n<p>阅览厅里坐满了学生，他们伏在书架墙之间的长桌上。学生们很安静，也很容易受惊，一通打给校园保安的电话就会把警卫招上楼来。阅览厅里摆满了桌椅，没人能站上去，所以桌椅之间的过道是唯一的通路。</p>\n\n<p>书库是由高大的独立书架组成的迷宫，会阻挡视线，很容易甩掉追兵。书库深处是限制访问的档案室，只能从书库进入。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -32520,7 +32516,7 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>Forma账簿记录Sanctum距离成为<span class=cult>Corpus Basilica</span>还有多远：更强的心脏、更多更高级的器官、防御、躯体储藏、Caldarium，以及挺过的进攻。</p>",
+   "t": "<p>Forma账簿记录Sanctum距离成为<span class=cult>Corpus Basilica</span>还有多远：更强的心脏、更多更高级的器官、防御设施、尸体储存、Caldarium，以及挺过的进攻。</p>",
    "status": "reviewed",
    "passes": [
     {
@@ -34870,8 +34866,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>部分clavis属于战斗任务。在这类任务中，试炼会把你引向争夺激烈的目标：你必须消灭敌对目标，或在危险行动升级之前将其瓦解。这类任务不靠潜行，而是要在严阵以待的战场上全力发起决定性一击。</p>",
-   "status": "done",
+   "t": "<p>部分claves属于战斗任务。在这类任务中，试炼会把你引向争夺激烈的目标：你必须消灭敌对目标，或在危险行动升级之前将其瓦解。这类任务不靠潜行，而是要在严阵以待的战场上全力发起决定性一击。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -35260,8 +35256,8 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>Sanctum以血肉、血液和骨骼为食，这是独立于教团力量之外的专属储备。每个教团回合，其生长器官都会为储备添量：<span class=window-cult-ordeals-title>Quadrum</span>生成血肉；<span class=window-cult-ordeals-title>Nidus Murium</span>的鼠群各样都带回一些，设定为重点的那一样则带回更多；<span class=window-cult-ordeals-title>Fractor</span>将储存的尸体碾成骨骼；<span class=window-cult-ordeals-title>Cumulus</span>则让尸体腐化为血肉。等级越高产出越多，超出储备上限的部分会被浪费。</p>",
-   "status": "done",
+   "t": "<p>Sanctum以血肉、鲜血和骨骼为食，这是独立于教团力量之外的专属储备。每个教团回合，增生器官都会补充这些储备：<span class=window-cult-ordeals-title>Quadrum</span>生成血肉；<span class=window-cult-ordeals-title>Nidus Murium</span>的鼠群各样都带回一些，设定为重点的那一样则带回更多；<span class=window-cult-ordeals-title>Fractor</span>将储存的尸体碾成骨骼；<span class=window-cult-ordeals-title>Cumulus</span>则让尸体腐化为血肉。等级越高产出越多，超出储备上限的部分会被浪费。</p>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -35280,7 +35276,7 @@
    ],
    "where": "PediaConst.builtinContents",
    "kind": "T",
-   "t": "<p>尸体存放在<span class=window-cult-ordeals-title>Cadaverum</span>中，它也能立即抽干一具尸体以获取血液。尸体来自“收割无备之人”试炼，以及你守卫Sanctum或捣毁伪祭坛后留下的死者。</p>",
+   "t": "<p>尸体存放在<span class=window-cult-ordeals-title>Cadaverum</span>中，它也能立即抽干一具尸体以获取鲜血。尸体来自“收割无备之人”试炼，以及你守卫Sanctum或夷平伪祭坛后留下的死者。</p>",
    "status": "reviewed",
    "passes": [
     {
@@ -36983,8 +36979,8 @@
    "where": "EffigyArbitrament.create",
    "field": "text",
    "kind": "T",
-   "t": "无窗的仲裁室嗡嗡作响，新晋升的辩护人在一群仍在呼吸的人偶陪审团面前排练。纤维血管盘绕在桌下，将答辩稿与加密档案同步。楼上电梯的提示音吞没每一句低语的判例，不让它逃入日光。",
-   "status": "done",
+   "t": "无窗的仲裁室嗡嗡作响，新晋升的辩护人在由一群仍在呼吸的人偶组成的陪审团面前排练。纤维血管盘绕在桌下，将答辩稿与加密档案同步。楼上电梯的提示音吞没每一句低语的判例，不让它逃入日光。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -38417,8 +38413,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai}立下{trait}之誓，与动脉缚为一体。",
-   "status": "done",
+   "t": "{ai}以{trait}特质立誓，与动脉缚为一体。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -39466,8 +39462,8 @@
    "where": "LinguaMareTelecast.create",
    "field": "button",
    "kind": "T",
-   "t": "爆论",
-   "status": "done",
+   "t": "争议言论",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -40505,8 +40501,8 @@
    "where": "FundGraft.create",
    "field": "text",
    "kind": "T",
-   "t": "清点黑钱流向。",
-   "status": "done",
+   "t": "清点流经血管的黑钱。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -41165,8 +41161,8 @@
    "where": "InaudiblePremiere.create",
    "field": "text",
    "kind": "T",
-   "t": "将证词存入密封的储藏，向忠诚的支部脉送士气。",
-   "status": "done",
+   "t": "将证词存入密封的储藏库中，向忠诚的支部脉送士气。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -42334,8 +42330,8 @@
     "trait"
    ],
    "kind": "T",
-   "t": "{ai}立下{trait}之誓，与讲坛相缚。",
-   "status": "done",
+   "t": "{ai}以{trait}特质立誓，与讲坛相缚。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -42735,8 +42731,8 @@
    "where": "SealedDocketVigil.create",
    "field": "button",
    "kind": "T",
-   "t": "书记同步",
-   "status": "done",
+   "t": "书记员同步",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -42873,8 +42869,8 @@
     "effect"
    ],
    "kind": "T",
-   "t": "{cult}的书记同步出错，演变为{effect}。",
-   "status": "done",
+   "t": "{cult}的书记员同步出错，演变为{effect}。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -43357,8 +43353,8 @@
    "where": "StakeholderFlesh.create",
    "field": "text",
    "kind": "T",
-   "t": "会议室的皮革渗出血来，新晋的总监跪在一张活肉制成的股东桌前。桌面下埋藏的毛细血管不住搏动。肉板四周，其他股东将掌心按在膜上，感受分红沿动脉通道低语流淌。外部投资者永远听不到真正的回报，唯有可信的血肉承载着股东之流。",
-   "status": "done",
+   "t": "会议室的皮革渗出血来，新晋董事跪在一张活肉制成的股东桌前。桌面下埋藏的毛细血管不住搏动。肉板四周，其他股东将掌心按在膜上，感受分红沿动脉通道低语流淌。外部投资者永远听不到真正的回报，唯有可信的血肉承载着股东之流。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -46160,8 +46156,8 @@
    "where": "SudorSigillumMass.create",
    "field": "text",
    "kind": "T",
-   "t": "将地下城区的献血活动转入小队的战斗储备。",
-   "status": "done",
+   "t": "将地下城区献血活动中募集的血液转入小队的战斗储备。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -46270,8 +46266,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "{cult}的祭坛泵堵塞，储备被抽空：{n, plural, other{-#战斗资源}}。",
-   "status": "done",
+   "t": "{cult}的祭坛泵堵塞，储备流失：{n, plural, other{-#战斗资源}}。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -47231,8 +47227,8 @@
    "where": "CombatSummoningRitual.resolveBrokenRitual",
    "field": "text",
    "kind": "T",
-   "t": "帷膜撕裂。一支不谐的唱诗班从中涌出。",
-   "status": "done",
+   "t": "帷膜撕裂。不谐合唱团从中涌出。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -47420,8 +47416,8 @@
    "where": "CombatUndergroundLabPurge.init",
    "field": "note",
    "kind": "N",
-   "t": "杀死目标科学家，清除所有克隆培养槽。",
-   "status": "done",
+   "t": "杀死目标科学家，排空所有克隆培养槽。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -47445,8 +47441,8 @@
     "total"
    ],
    "kind": "T",
-   "t": "已清除培养槽{n}/{total}。实验室里弥漫着漂白剂和腐败蛋白的恶臭。",
-   "status": "done",
+   "t": "已排空克隆培养槽{n}/{total}。实验室里弥漫着漂白剂和腐败蛋白的恶臭。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -48476,8 +48472,8 @@
    "where": "HereticalOrdeal.infos",
    "field": "note",
    "kind": "N",
-   "t": "一个haeresis向你的幌子公司提起诉状，你的每一个名字各对应一份。",
-   "status": "done",
+   "t": "一个haeresis对你的幌子公司提起诉讼，你用过的每个名字都对应一份诉状。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -48645,8 +48641,8 @@
    "where": "HereticalOrdeal.infos",
    "field": "note",
    "kind": "N",
-   "t": "一个haeresis收购了你供应商的债务，并在同一个早晨全部催收。",
-   "status": "done",
+   "t": "一个haeresis买下了对你那些供应商的债权，当天上午就要求他们全额还款。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -48666,8 +48662,8 @@
    "where": "HereticalOrdeal.infos",
    "field": "success",
    "kind": "N",
-   "t": "债务被赎回，你的供应商如今欠你的比以前更多。",
-   "status": "done",
+   "t": "债权被买回，你的供应商如今欠你的比以前更多。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -49803,8 +49799,8 @@
    "where": "LabCloning.getInfo",
    "field": "note",
    "kind": "N",
-   "t": "unaussprechliche kult在城市地下维持着一座秘密蓄池，里面养着绿色的肉质躯壳。其首席科研三人组照料克隆生产线，安保人员守住无菌外围。清除每一口培养缸，消灭看守者。",
-   "status": "done",
+   "t": "unaussprechliche kult在城市地下维持着一座秘密蓄池，里面养着绿色的肉质躯壳。其首席科研三人组照料克隆生产线，安保人员守住无菌外围。排空所有克隆培养槽，消灭看守者。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -49845,8 +49841,8 @@
    "where": "LabCloning.getInfo",
    "field": "fail",
    "kind": "T",
-   "t": "清洗尚未完成，你就被逼了出来。unaussprechliche kult封存了笔记，躯壳计划仍在呼吸。",
-   "status": "done",
+   "t": "培养槽还没全部排空，你就被逼了出来。unaussprechliche kult封存了笔记，躯壳计划仍在呼吸。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -49950,8 +49946,8 @@
    "where": "LawfareConst.new",
    "field": "note",
    "kind": "N",
-   "t": "伤疤照片摊在她的看片灯箱上。按时间顺序排列，拼出的正是她自己的姓氏。起诉动议三小时后到期。",
-   "status": "done",
+   "t": "伤疤照片摊在她的看片灯箱上。按时间顺序排列，拼出的正是她自己的姓氏。起诉动议须在三小时内提交。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -50141,8 +50137,8 @@
    "where": "LawfareConst.new",
    "field": "success",
    "kind": "T",
-   "t": "裁定：伤疤构成<q>深切持有的信仰</q>。法律之盾已经举起。信众倍增。",
-   "status": "done",
+   "t": "裁定：伤疤构成<q>根深蒂固的信仰</q>。法律之盾已经举起。信众倍增。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -50152,8 +50148,7 @@
      "pass": 2,
      "t": "裁定：伤疤构成<q>深切持有的信仰</q>。法律之盾已经举起。信众倍增。"
     }
-   ],
-   "doubt": "真诚持有 means \"sincerely held\", the US legal formula. The English says \"deeply held\", so I changed it to 深切持有."
+   ]
   },
   "53e3d5dc94da3d3f": {
    "s": "Opinion: <q>Clear public harm</q> outweighs. Scar rituals criminalized. You are outlawed.",
@@ -50628,7 +50623,7 @@
    "where": "ProstituteCult.getInfo",
    "field": "fail",
    "kind": "T",
-   "t": "你被一拥而上，按在湿冷的砖墙上，鸨母的亲吻仪式让你天旋地转。那个教团守住了这片街区。",
+   "t": "敌人一拥而上，将你按在湿冷的砖墙上，鸨母的亲吻仪式让你天旋地转。那个教团守住了这片街区。",
    "status": "reviewed",
    "passes": [
     {
@@ -52376,8 +52371,8 @@
    "where": "EvolutionManager.turnDegrade",
    "field": "log",
    "kind": "T",
-   "t": "你的宿主退化到了崩溃边缘，可能很快就会衰竭。",
-   "status": "done",
+   "t": "你的宿主已退化到崩溃边缘，可能很快就会衰竭而死。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -52418,8 +52413,8 @@
    "where": "EvolutionManager.turnDegrade",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "你的宿主已完全退化。",
-   "status": "done",
+   "t": "你的宿主已彻底退化并死亡。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -53437,8 +53432,8 @@
    "where": "Group.row",
    "field": "row",
    "kind": "T",
-   "t": "小队冷却",
-   "status": "done",
+   "t": "小队空窗期",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -53448,8 +53443,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"Team timeout\" is read as the wait (in turns) before the next team is sent, so it is \"小队冷却\". If it means the time left on the current team's deployment, \"小队剩余时间\" would fit better."
+   ]
   },
   "59255313e85f9caf": {
    "s": "{n}t",
@@ -53908,8 +53902,8 @@
     "y"
    ],
    "kind": "T",
-   "t": "目标位置：({x},{y})",
-   "status": "done",
+   "t": "目标位置：（{x}，{y}）",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -53950,8 +53944,8 @@
    "where": "MediaConst.new",
    "field": "note",
    "kind": "N",
-   "t": "十七帧画面：一双手把血肉折成折纸。与θ脑波同步。投放到宝妈群和吃播直播间。让他们把强迫误认作圣餐。",
-   "status": "done",
+   "t": "十七帧画面：一双手把血肉折成折纸。与θ脑波同步。投放到母亲们的聊天群和吃播直播间。让他们把无法遏制的冲动误认作圣餐。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -54266,8 +54260,8 @@
    "where": "MediaConst.new",
    "field": "fail",
    "kind": "T",
-   "t": "文章上线。<q>血肉网络</q>登上热搜。你的掩护机构被人肉，伤疤地图疯传。法医找到了你的纤维。信众四散。",
-   "status": "done",
+   "t": "文章上线。<q>血肉网络</q>登上热搜。你的掩护机构信息遭到公开，伤疤地图迅速传开。法医找到了你的纤维。信众四散。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -54434,7 +54428,7 @@
    "where": "MediaConst.new",
    "field": "note",
    "kind": "N",
-   "t": "他解剖了你的入教者。在骨髓里发现了符印。报告三小时后上传。他的发现将使信众获罪。",
+   "t": "他解剖了你的入教者。在骨髓里发现了符印。报告三小时后上传。信众将因他的发现而受到指控。",
    "status": "reviewed",
    "passes": [
     {
@@ -54728,8 +54722,8 @@
    "where": "PoliticalConst.new",
    "field": "note",
    "kind": "N",
-   "t": "那位市参议员像分发圣饼一样分发恩惠，又干又碎。邀他参加一场圣礼，在那里，权力从血管中流出，而非来自选票。他的选民会注意到他眼中的饥渴。",
-   "status": "done",
+   "t": "那位市议员像分发圣饼一样分发恩惠，又干又碎。邀他参加一场圣礼，在那里，权力从血管中流出，而非来自选票。他的选民会注意到他眼中的饥渴。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -54791,8 +54785,8 @@
    "where": "PoliticalConst.new",
    "field": "job",
    "kind": "N",
-   "t": "市参议员",
-   "status": "done",
+   "t": "市议员",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -55615,8 +55609,8 @@
    "where": "PlayerRegion.actionPost",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "你的宿主在下水道某处衰竭了。你得另找一个。",
-   "status": "done",
+   "t": "你的宿主在下水道某处衰竭而死。你得另找一个。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -56324,8 +56318,8 @@
     "y"
    ],
    "kind": "T",
-   "t": "你感觉到位于{x},{y}的栖息地被摧毁了。",
-   "status": "done",
+   "t": "你感觉到位于（{x}，{y}）的栖息地被摧毁了。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -56348,8 +56342,8 @@
     "y"
    ],
    "kind": "T",
-   "t": "位于{x},{y}的栖息地被摧毁，你感到一阵隐痛。",
-   "status": "done",
+   "t": "位于（{x}，{y}）的栖息地被摧毁，你感到一阵隐痛。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -56372,8 +56366,8 @@
     "y"
    ],
    "kind": "T",
-   "t": "位于{x},{y}的栖息地被摧毁，你感到剧痛。",
-   "status": "done",
+   "t": "位于（{x}，{y}）的栖息地被摧毁，你感到剧痛。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -57317,8 +57311,8 @@
    ],
    "kind": "T",
    "note": "{degree} is the emotion level, 1 to 3",
-   "t": "你试图沟通的举动让{ai}{degree, select, 1{明显变得} 2{变得更加} other{变得彻底}}{emotion, select, startled{惊慌} angry{愤怒} distressed{苦恼} other{麻木}}。",
-   "status": "done",
+   "t": "你试图沟通的举动让{ai}{degree, select, 1{明显变得} 2{变得更加} other{陷入极度的}}{emotion, select, startled{惊慌} angry{愤怒} distressed{苦恼} other{麻木}}。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -58591,8 +58585,8 @@
    "where": "Player.turn",
    "field": "onHostDeath",
    "kind": "T",
-   "t": "你的宿主已衰竭。你必须找到新的宿主。",
-   "status": "done",
+   "t": "你的宿主已衰竭而死。你必须找到新的宿主。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -59054,8 +59048,8 @@
    "where": "PlayerArea.hostHeld",
    "field": "actionFailed",
    "kind": "T",
-   "t": "你的宿主瘫痪了。",
-   "status": "done",
+   "t": "你的宿主陷入了麻痹状态。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -59336,8 +59330,8 @@
    "where": "PlayerArea.invadeEarlyAction",
    "field": "log",
    "kind": "T",
-   "t": "你的口器痛苦地刺入温热的血肉。现在你控制了宿主。",
-   "status": "done",
+   "t": "你的口器刺入温热的血肉，随之而来的是一阵疼痛。现在你控制了宿主。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -60580,8 +60574,8 @@
    "where": "Contraceptives.new",
    "field": "name",
    "kind": "N",
-   "t": "避孕药",
-   "status": "done",
+   "t": "一包避孕用品",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -62923,8 +62917,8 @@
    "where": "Watcher.init",
    "field": "spawnMessage",
    "kind": "N",
-   "t": "守望者眨了眨眼睛，加入了你。",
-   "status": "done",
+   "t": "守望者眨了眨眼睛，加入了你的行列。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -63411,8 +63405,8 @@
     "name"
    ],
    "kind": "T",
-   "t": "你查明了{name}的职业和照片。",
-   "status": "done",
+   "t": "你查明了{name}的职业，还找到了照片。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -63504,8 +63498,8 @@
    "where": "ScenarioAlienCrashLanding.new",
    "field": "name",
    "kind": "N",
-   "t": "外星飞船坠毁",
-   "status": "done",
+   "t": "外星飞船迫降",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -63515,8 +63509,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "\"Alien Crash Landing\" is translated as 外星飞船坠毁. It could also be 外星飞船迫降, since \"crash landing\" covers both. I kept the current translation because it fits the shoot-down branch."
+   ]
   },
   "06420d6e44f4360d": {
    "s": "You have received your mission details at the HQ. The mission type was {alienMissionType, select, abduction{abduction} liquidation{liquidation} other{intelligence collection}}.",
@@ -67480,8 +67473,8 @@
    "where": "GoalsAlienCrashLanding.map",
    "field": "messageComplete",
    "kind": "T",
-   "t": "目标已入侵。我需要返回飞船。",
-   "status": "done",
+   "t": "我已成功入侵目标。我需要返回飞船。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -68418,8 +68411,8 @@
    ],
    "where": "Body.new",
    "kind": "T",
-   "t": "物品",
-   "status": "done",
+   "t": "物品栏",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -70021,8 +70014,8 @@
    ],
    "where": "Ovum.update",
    "kind": "T",
-   "t": "距下一卵体等级的培育点数",
-   "status": "done",
+   "t": "为卵体升至下一级已积累的培育点数",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -72207,8 +72200,8 @@
    ],
    "where": "FormaHud.renderLedger",
    "kind": "T",
-   "t": "血液",
-   "status": "done",
+   "t": "鲜血",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -73091,8 +73084,8 @@
     "n"
    ],
    "kind": "T",
-   "t": "{n, plural, =1{<span class=cult-w>#</span>回合} other{<span class=cult-w>#</span>回合}}",
-   "status": "done",
+   "t": "{n, plural, other{<span class=cult-w>#</span>回合}}",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -73102,8 +73095,7 @@
      "pass": 2,
      "t": null
     }
-   ],
-   "doubt": "Chinese needs only the `other` category, but the English has two `<span class=cult-w>` elements, one in each case. Dropping the singular case removed one span, and the string was rejected. I kept a `=1` exact case so the markup count matches the English. Both bodies read the same, so `{n, plural, other{<span class=cult-w>#</span>回合}}` is enough if the checker accepts fewer spans."
+   ]
   },
   "019c6d18eb881185": {
    "s": "Equip member",
@@ -77028,7 +77020,7 @@
    "where": "PediaConst.builtinContents",
    "field": "text",
    "kind": "T",
-   "t": "<p>与宿主的亲和度足够高时，会解锁对话行动。对话的主要目的是获得宿主的认同。认同达到最大值时，界面上宿主名字旁会显示绿色的&#127282;图标，游戏玩法也会随之发生重大变化。首先，已认同的宿主执行某些行动（以及在地区模式中移动）所消耗的能量大大减少。其次，区域模式中的被动能量流失降为零，这实际上意味着移动不再消耗能量。第三，已认同的宿主的控制力每回合会自行增长。第四，已认同的宿主在有空闲生物矿物能量的栖息地中会恢复能量，与已同化的宿主一样。最后也是最重要的一点，宿主的认同让寄生体能够借宿主之口与人类交谈。认同的第二个用途是解锁次要行动，包括：盘问以收集线索、索要物品、请教以学习技能、让警察降低区域警戒，以及策反组织成员以拉大小队距离（如果你胆子够大，敢和他们交谈的话）。注意，组织成员总是知道事件时间线中的某个事件。此外，如果当前区域是某个事件的发生地点，警察总会掌握有关该事件的线索。</p>\n\n<p>对话会用到四项技能：心理学，以及操纵类的三项技能：哄骗、胁迫和欺骗。每个操纵行动都需要掷骰成功才能生效。心理学用于“分析”行动的掷骰。该行动会以文字描述对话者的状态，提示你该如何推进。每个NPC都有一项基本需求和一个性格侧面。需求决定了哪些行动对获得认同有利或不利。性格侧面则会进一步改变基本的对话流程。</p>\n\n<p>对话每回合都会重新随机生成行动列表。哄骗和欺骗技能下的行动通常会根据对话者的需求提升或降低认同。哄骗对应“安抚”“讨论”和“鼓励”，欺骗对应“曲解”“奉承”和“撒谎”。胁迫技能另有四个行动，其中“威胁”“恐吓”和“震慑”成功时的效果大致相同：让对话者失去平衡，并对下一个操纵行动产生倍增效果，无论其结果是正面还是负面。剩下的一个胁迫行动“挑衅”用于降低对话疲劳。</p>\n\n<p>某些行动（尤其是胁迫类行动）可能会让对话者情绪激动。此时可以用某些操纵行动让对方平静下来。如果做不到，情绪会愈发强烈，最终导致对话以失败告终。情绪的表现几乎总是取决于性格侧面。</p>\n\n<p>对话期间无法移动或存档；如果附近发生了什么事，对话会被打断并进入冷却。疲劳达到最大值也会如此。注意，对话期间AI仍按原有规则进入警觉状态。不过，正面和负面的操纵行动会分别降低或提高对话者的警觉度，因此对话顺利时对方可以不进入警觉状态。最重要的一点留到最后：对话期间消耗的始终是寄生体的能量，而不是宿主的能量。这意味着在最坏的情况下，你可能会在对话中死去。祝你玩得开心！</p>",
+   "t": "<p>与宿主的亲和度足够高时，会解锁对话行动。对话的主要目的是获得宿主的认同。认同达到最大值时，界面上宿主名字旁会显示绿色的&#127282;图标，游戏玩法也会随之发生重大变化。首先，已认同的宿主执行某些行动（以及在地区模式中移动）所消耗的能量大大减少。其次，区域模式中的被动能量流失降为零，这实际上意味着移动不再消耗能量。第三，若宿主已认同你，你对它的控制值每回合会自行增长。第四，已认同的宿主在有空闲生物矿物能量的栖息地中会恢复能量，与已同化的宿主一样。最后也是最重要的一点，宿主的认同让寄生体能够借宿主之口与人类交谈。认同的第二个用途是解锁次要行动，包括：通过“询问”收集线索、通过“请求”索要物品、通过“请教”学习技能、对警察使用“缓和”来降低区域警戒，以及对组织成员使用“策反”来拉大小队距离（如果你胆子够大，敢和他们交谈的话）。注意，组织成员总是知道事件时间线中的某个事件。此外，如果当前区域是某个事件的发生地点，警察总会掌握有关该事件的线索。</p>\n\n<p>对话会用到四项技能：人类心理学，以及操纵类的三项技能：哄骗、胁迫和欺骗。每个操纵行动都需要掷骰成功才能生效。人类心理学用于“分析”行动的掷骰。该行动会以文字描述对话者的状态，提示你该如何推进。每个NPC都有一项基本需求和一个性格侧面。需求决定了哪些行动对获得认同有利或不利。性格侧面则会进一步改变基本的对话流程。</p>\n\n<p>对话每回合都会重新随机生成行动列表。哄骗和欺骗技能下的行动通常会根据对话者的需求提升或降低认同。哄骗对应“安抚”“讨论”和“鼓励”，欺骗对应“曲解”“奉承”和“撒谎”。胁迫技能另有四个行动，其中“威胁”“恐吓”和“震慑”成功时的效果大致相同：让对话者失去平衡，并对下一个操纵行动产生倍增效果，无论其结果是正面还是负面。剩下的一个胁迫行动“挑衅”用于降低对话疲劳。</p>\n\n<p>某些行动（尤其是胁迫类行动）可能会让对话者情绪激动。此时可以用某些操纵行动让对方平静下来。如果做不到，情绪会愈发强烈，最终导致对话以失败告终。情绪的表现几乎总是取决于性格侧面。</p>\n\n<p>对话期间无法移动或存档；如果附近发生了什么事，对话会被打断并进入冷却。疲劳达到最大值也会如此。注意，对话期间AI仍按原有规则进入警觉状态。不过，正面和负面的操纵行动会分别降低或提高对话者的警觉度，因此对话顺利时对方可以不进入警觉状态。最重要的一点留到最后：对话期间消耗的始终是寄生体的能量，而不是宿主的能量。这意味着在最坏的情况下，你可能会在对话中死去。祝你玩得开心！</p>",
    "status": "reviewed",
    "passes": [
     {
@@ -77734,8 +77726,8 @@
    "where": "PediaConst.builtinContents",
    "field": "name",
    "kind": "T",
-   "t": "<i>此行动需要高度专注和时间</i>",
-   "status": "done",
+   "t": "<i>这个行动需要高度专注和时间</i>",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -78121,8 +78113,8 @@
    "where": "StakeholderFlesh.create",
    "field": "text",
    "kind": "T",
-   "t": "将新晋董事与股东操控者隔绝一处，把一份无声的控股权嫁接进其心智。",
-   "status": "done",
+   "t": "让新晋董事与股东操控者一同避开旁人，把一份无声的控股权嫁接进其心智。",
+   "status": "reviewed",
    "passes": [
     {
      "pass": 1,
@@ -78821,11 +78813,96 @@
     }
    ],
    "doubt": "Label « 防御剩余 » is fine if a duration follows (« 防御剩余3回合 »). If the value is shown on its own line or without a unit, it could read as \"defense amount left\"; « 距防御结束 » would then be clearer."
+  },
+  "329b89b5e7993fe8": {
+   "s": "Cloud range: {range}<br/>Spore release timeout: {timeout}<br/>Paralysis effect time: {time}",
+   "loc": [
+    "src/const/EvolutionConst.hx"
+   ],
+   "where": "EvolutionConst.improvements",
+   "vars": [
+    "range",
+    "timeout",
+    "time"
+   ],
+   "kind": "T",
+   "t": "云团范围：{range}<br/>孢子释放延迟：{timeout}<br/>麻痹效果时长：{time}",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "云团范围：{range}<br/>孢子释放延迟：{timeout}<br/>麻痹效果时长：{time}"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"Spore release timeout\": I read this as the delay before the spores are released, so I chose « 孢子释放延迟 ». If it means the cooldown between releases, « 孢子释放间隔 » fits better."
+  },
+  "bb1702c571f27d8a": {
+   "s": "{cult} trades {cost} for {gain} {power} resource.",
+   "loc": [
+    "src/cult/Cult.hx"
+   ],
+   "where": "Cult.trade",
+   "field": "log",
+   "vars": [
+    "cult",
+    "cost",
+    "gain",
+    "power"
+   ],
+   "kind": "T",
+   "note": "{power} is a cult power key, one of: combat, media, lawfare, corporate, political. ALWAYS write {power, select, combat{…} media{…} lawfare{…} corporate{…} political{…} other{…}} with your words: the keys are English and must never show as they are",
+   "t": "{cult}教团以{cost}换取了{gain}点{power, select, combat{战斗} media{媒体} lawfare{法律} corporate{企业} political{政治} other{未知}}资源。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult}教团以{cost}换取了{gain}点{power, select, combat{战斗} media{媒体} lawfare{法律} corporate{企业} political{政治} other{未知}}资源。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "{cost} is left bare, with no measure word. If it is a plain number, « 以{cost}换取了 » reads oddly and should become « 以{cost}点资金/资源 ». Check what the code passes in."
+  },
+  "d44b796391c6300b": {
+   "s": "{cult} trades {cost} {from} resources for {gain} {power} resource.",
+   "loc": [
+    "src/cult/Cult.hx"
+   ],
+   "where": "Cult.tradeResource",
+   "field": "log",
+   "vars": [
+    "cult",
+    "cost",
+    "from",
+    "gain",
+    "power"
+   ],
+   "kind": "T",
+   "note": "{from} and {power} are cult power keys, one of: combat, media, lawfare, corporate, political. ALWAYS write {power, select, combat{…} media{…} lawfare{…} corporate{…} political{…} other{…}} with your words: the keys are English and must never show as they are",
+   "t": "{cult}教团以{cost}点{from, select, combat{战斗} media{媒体} lawfare{法律} corporate{企业} political{政治} other{未知}}资源换取了{gain}点{power, select, combat{战斗} media{媒体} lawfare{法律} corporate{企业} political{政治} other{未知}}资源。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "{cult}教团以{cost}点{from, select, combat{战斗} media{媒体} lawfare{法律} corporate{企业} political{政治} other{未知}}资源换取了{gain}点{power, select, combat{战斗} media{媒体} lawfare{法律} corporate{企业} political{政治} other{未知}}资源。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "{from} is also a power key. The note only requires a select on {power}, but I wrapped {from} in the same select so English keys never show."
   }
  },
  "totals": {
-  "calls": 139,
-  "input": 1575470,
-  "output": 331588
+  "calls": 141,
+  "input": 1590616,
+  "output": 332796
  }
 }

@@ -1125,7 +1125,7 @@
  },
  "corporate executive": {
   "g": "f",
-  "s": "Führungskraft"
+  "s": "Konzernführungskraft"
  },
  "corporate liaison": {
   "g": "m",
@@ -1560,7 +1560,20 @@
  },
  "elongated metallic object": {
   "g": "m",
-  "s": "Metallstab"
+  "s": "länglicher Metallgegenstand",
+  "forms": {
+   "beim": "beim länglichen Metallgegenstand",
+   "dem": "dem länglichen Metallgegenstand",
+   "den": "den länglichen Metallgegenstand",
+   "der": "der längliche Metallgegenstand",
+   "des": "des länglichen Metallgegenstands",
+   "ein": "ein länglicher Metallgegenstand",
+   "einem": "einem länglichen Metallgegenstand",
+   "einen": "einen länglichen Metallgegenstand",
+   "eines": "eines länglichen Metallgegenstands",
+   "vom": "vom länglichen Metallgegenstand",
+   "zum": "zum länglichen Metallgegenstand"
+  }
  },
  "elongated object": {
   "g": "m",
@@ -2138,8 +2151,8 @@
  },
  "harbor skipper": {
   "g": "m",
-  "s": "Hafenschiffer",
-  "fs": "Hafenschifferin"
+  "s": "Hafenschiffsführer",
+  "fs": "Hafenschiffsführerin"
  },
  "head cook": {
   "g": "m",
@@ -3893,8 +3906,9 @@
   "gen": "Schattenagenten"
  },
  "sheet of paper": {
-  "g": "m",
-  "s": "Zettel"
+  "g": "n",
+  "s": "Blatt Papier",
+  "gen": "Blattes Papier"
  },
  "shift captain": {
   "g": "m",
@@ -4023,7 +4037,20 @@
  },
  "small leather object": {
   "g": "m",
-  "s": "Ledergegenstand"
+  "s": "kleiner Ledergegenstand",
+  "forms": {
+   "beim": "beim kleinen Ledergegenstand",
+   "dem": "dem kleinen Ledergegenstand",
+   "den": "den kleinen Ledergegenstand",
+   "der": "der kleine Ledergegenstand",
+   "des": "des kleinen Ledergegenstands",
+   "ein": "ein kleiner Ledergegenstand",
+   "einem": "einem kleinen Ledergegenstand",
+   "einen": "einen kleinen Ledergegenstand",
+   "eines": "eines kleinen Ledergegenstands",
+   "vom": "vom kleinen Ledergegenstand",
+   "zum": "zum kleinen Ledergegenstand"
+  }
  },
  "small plastic bag": {
   "g": "m",
@@ -4189,11 +4216,37 @@
  },
  "strange amulet": {
   "g": "n",
-  "s": "Amulett"
+  "s": "seltsames Amulett",
+  "forms": {
+   "beim": "beim seltsamen Amulett",
+   "dem": "dem seltsamen Amulett",
+   "den": "das seltsame Amulett",
+   "der": "das seltsame Amulett",
+   "des": "des seltsamen Amuletts",
+   "ein": "ein seltsames Amulett",
+   "einem": "einem seltsamen Amulett",
+   "einen": "ein seltsames Amulett",
+   "eines": "eines seltsamen Amuletts",
+   "vom": "vom seltsamen Amulett",
+   "zum": "zum seltsamen Amulett"
+  }
  },
  "strange device": {
   "g": "m",
-  "s": "Apparat"
+  "s": "seltsamer Apparat",
+  "forms": {
+   "beim": "beim seltsamen Apparat",
+   "dem": "dem seltsamen Apparat",
+   "den": "den seltsamen Apparat",
+   "der": "der seltsame Apparat",
+   "des": "des seltsamen Apparats",
+   "ein": "ein seltsamer Apparat",
+   "einem": "einem seltsamen Apparat",
+   "einen": "einen seltsamen Apparat",
+   "eines": "eines seltsamen Apparats",
+   "vom": "vom seltsamen Apparat",
+   "zum": "zum seltsamen Apparat"
+  }
  },
  "strategic mastermind": {
   "g": "m",
@@ -4634,7 +4687,20 @@
  },
  "unknown object": {
   "g": "n",
-  "s": "Objekt"
+  "s": "unbekanntes Objekt",
+  "forms": {
+   "beim": "beim unbekannten Objekt",
+   "dem": "dem unbekannten Objekt",
+   "den": "das unbekannte Objekt",
+   "der": "das unbekannte Objekt",
+   "des": "des unbekannten Objekts",
+   "ein": "ein unbekanntes Objekt",
+   "einem": "einem unbekannten Objekt",
+   "einen": "ein unbekanntes Objekt",
+   "eines": "eines unbekannten Objekts",
+   "vom": "vom unbekannten Objekt",
+   "zum": "zum unbekannten Objekt"
+  }
  },
  "usher": {
   "g": "m",
