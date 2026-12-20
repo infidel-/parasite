@@ -175,6 +175,9 @@ translation of the key.
   them only when the game default can't draw the language: the first allowed of Tektur, NotoSans
   (bundled, Latin + Cyrillic + Greek), Xolonium. Russian gets Tektur for text and titles (picked from
   in-game trials; Xolonium is too wide for body text).
+- zh-CN/ja offer only NotoSans, Tektur, Xolonium (`CJK_OFFER`, defaults NotoSans text, Tektur
+  titles). No game font draws CJK, so every font passed the filter and the full list showed, yet a
+  choice changed only digits and Latin words: the Chinese/Japanese always comes from the Noto cut.
 - `--text-font`/`--text-font-title` always end in `, Orkney-Regular` (every European Latin letter), so
   a missing glyph falls back to a font in the game's style instead of a system font. After it come
   `FbText-cyr/-cjk/-kr` (`FbTitle-*` for titles), `sans-serif`: system sans faces for Cyrillic and Greek,

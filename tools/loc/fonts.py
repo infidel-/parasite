@@ -43,6 +43,8 @@ CJK_START = 0x2E80
 RARE = 3  # characters used fewer times than this do not disqualify a font
 GAME_FONT, GAME_TITLE = "Virtucorp", "Cruiser2015"  # the game defaults (Loc.shownFont)
 PREFER = ["Tektur", "NotoSans", "Xolonium"]  # the language default when the game's cannot draw it, text and title
+CJK_OFFER = ["NotoSans", "Tektur", "Xolonium"]  # the only fonts zh/ja offer, in default order: no game font draws CJK, so a choice
+# changes only digits and Latin words, and these sit best beside Noto CJK
 CJK = {"zh-CN": "SC", "ja": "JP"}  # languages that get a bundled Noto CJK cut (Config.fallbackFaces loads it)
 CJK_SRC = Path(ENV["ASSETS_SRC"]) / "Fonts" / "noto"  # NotoSans{SC,JP}-Regular.otf + OFL-cjk.txt
 CJK_PROBE = "宿"  # Config.FALLBACKS cjk probe: the size match measures it
@@ -158,10 +160,13 @@ def apply(code: str, report: bool = False) -> dict:
         return cache[name]
 
     text, title = offered()
+    prefer = PREFER
+    if code in CJK:
+        text, title, prefer = [f for f in text if f in CJK_OFFER], [f for f in title if f in CJK_OFFER], CJK_OFFER
     data["fonts"], miss_t = allowed(text, need, cover)
     data["fontsTitle"], miss_h = allowed(title, need, cover)
     for key, ok, game in (("font", data["fonts"], GAME_FONT), ("fontTitle", data["fontsTitle"], GAME_TITLE)):
-        pick = None if game in ok else next((f for f in PREFER if f in ok), None)
+        pick = None if game in ok else next((f for f in prefer if f in ok), None)
         if pick:
             data[key] = pick
         else:

@@ -3679,37 +3679,14 @@
   "{word}! The alert was raised. I cannot leave this location without my ship now or they will move it somewhere else.": "{word}！警报已拉响。现在我不能丢下飞船离开这里，否则他们会把它转移到别处。"
  },
  "fonts": [
-  "Brainstorm",
-  "Eurocorp",
-  "Handjet",
   "NotoSans",
-  "Orkney-Regular",
-  "Probert",
-  "Schnaubelt",
   "Tektur",
-  "Tiny5",
-  "Twobit",
-  "Virtucorp",
-  "Xball",
   "Xolonium"
  ],
  "fontsTitle": [
-  "Alternity",
-  "Cruiser2015",
-  "Handjet",
-  "Horizon",
-  "Montalban",
-  "Orkney-Regular",
-  "Probert",
-  "Rapier-Zero",
-  "Rebellion",
-  "RubikGlitch",
-  "Sigma-Five-Sans",
-  "Sternbach",
   "Tektur",
-  "Tiny5",
-  "Twobit",
-  "Xolonium",
-  "Zebulon"
- ]
+  "Xolonium"
+ ],
+ "font": "NotoSans",
+ "fontTitle": "Tektur"
 }
