@@ -3,21 +3,17 @@
 ## 1.2.1
 
 ### Changes
-- cult: Turris Spinarum is rotated, not turned
 - ui: [beta] Spanish, Brazilian Portuguese, Russian, Simplified Chinese, Japanese translations
-- ui: Noto Sans, Tektur, Handjet and Tiny5 font options, Rubik Glitch title font option; Russian defaults to Tektur
-- ui: pedia quotes action names as the buttons show them (French, German)
-- ui: translation fixes from an external review, all languages
+- ui: font options Noto Sans, Tektur, Handjet, Tiny5, Rubik Glitch
+- ui: translation fixes from an external review
 
 ### Fixes
 - cult: Carnis Board, Vein Ticker and Stakeholder Flesh have their own outcome text
 - cult: trade logs say resources, not power
 - game: job titles fit the worker's sex
-- ui: clearer targeting hint, Forma defense timer and biomineral energy labels
-- ui: English typos and grammar; ballistospores note says spore release timeout
-- ui: main menu, event titles and cult names use the chosen title font for Cyrillic and CJK, not a system font
-- ui: translated lines about a female host agree with "your host"
-- ui: translated logs about named people and rival cults agree in gender
+- ui: English typos and clearer wording (turret Rotate, hints, labels)
+- ui: title fonts draw Cyrillic and CJK
+- ui: translations agree in gender
 
 ## 1.2
 
