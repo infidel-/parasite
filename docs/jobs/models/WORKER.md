@@ -149,7 +149,7 @@ A plastic crate stacked on another like it. The user: "crates we can probably do
 - The stack stays inside 1.655 x 1.646 x 1.65, no corner further than 0.858 from the middle (it stands in a corner of two walls).
 - Slate-blue plastic, scuffed edges, mud from the foot up and in the lid's corners. No rust: the brown in the ref is dried mud.
 
-### `w-cable`: kit `sewer`, piece `cable`, 1,200 tris (shipped 4,891), 5 rounds
+### `w-cable`: kit `sewer`, piece `cable`, 1,400 tris (shipped 4,891), 6 rounds
 A coil of heavy cable flat on the sewer floor. The ref shows it whole, its side, its top.
 - Box 1.296 x 1.277 x 0.24, ties included; nothing further than 0.664 from the middle.
 - Two layers of three turns, each tube about 0.115 thick, laid close but not evenly; one outer end cut square with four copper

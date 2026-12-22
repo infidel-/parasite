@@ -191,37 +191,31 @@
       "last_sig": "n1/-1/512/0.01/-/-/bc0.4,0.4,0.4,1"
     },
     "sewer/drum": {
-      "src": "sewer/drum.glb",
-      "tris": 1200,
-      "tex": 512,
-      "error": 0.005,
-      "seed": 2068147569,
-      "note": "tunnel clutter: 200L steel drum, upright (render.sewer.SewerProps). the ONE prop of this batch meshopt could decimate offline: 63,617 verts over 48,593 unique positions = 1.31x, so drum.glb is both the 100k master and the game source. tris 1200 is 'as low as it will go' — the seam network floors it at 4,826, and tex 512 is sized for THAT count (54 texels/tri), not for the target",
-      "last_converted": "2026-08-14T10:01:38Z",
-      "last_sig": "n1/1200/512/0.005/-/-"
+      "src": "sewer/drum-hand.glb",
+      "tris": -1,
+      "tex": 1024,
+      "roughness": 1,
+      "note": "Tunnel clutter: a 200-litre steel drum (render.sewer.SewerProps), modelled by hand in Blender: 24-sided body with rolled rims and two hoops, a sunk lid with two bungs, one dent in the middle band. 784 tris, 1.228 across, 1.8 high, so SewerStyle's r 0.34 stands. models-src/sewer/kit/drum.py off sewer/ref/drum-src.png; sheet painted by drum_sheet.py (rust from the rims, hoops and bungs and the silt line all by position, no seam behind). Replaces the TRELLIS drum (4,826 tris).",
+      "last_converted": "2026-12-22T17:41:25Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/rf1"
     },
     "sewer/crates": {
-      "src": "sewer/crates.glb",
+      "src": "sewer/crates-hand.glb",
       "tris": -1,
-      "tex": 512,
-      "error": 0.005,
-      "seed": 129903507,
-      "seed100k": 1197534341,
-      "note": "tunnel clutter: two solid-walled plastic stacking crates (render.sewer.SewerProps). solid-walled is deliberate: a lattice crate is all holes and holes shatter the atlas. even so, at decimationTarget 100000 it was 90,764 verts over 46,236 positions = 1.96x and meshopt stalled at 23,926 tris against a 1200 target, so that master was deleted (reproduce from crates-src.png at decimation_target 100000 with seed100k). generated AT the budget instead (decimationTarget 5000 -> 4,818 tris), tris -1, tex 512 for 54 texels/tri PASS 7: baked AO. `ao` is FITTED so the bake costs 20% of the prop's LEVEL and no more (mean COLOR_0 = 0.80, one step from `ao * 0.20 / (1 - mean)`), because every prop here was value-fitted and a flat 0.55 drops some of them 37%. Shipped ao 0.38.",
-      "last_converted": "2026-08-14T10:28:46Z",
-      "last_sig": "n1/-1/512/0.005/-/-/ao0.38,-,-,-",
-      "ao": 0.38
+      "tex": 1024,
+      "roughness": 1,
+      "note": "Tunnel clutter: two plastic stacking crates (render.sewer.SewerProps), modelled by hand in Blender: ONE crate (588 tris: tapered walls, ribs, stepped rim, sunk lid, hand slots, latches with a pocket) placed twice, the upper turned 53 + 180 degrees, so both wear one sheet at 306 px a unit. 1,176 tris, 1.612 x 1.645 x 1.65, furthest corner 0.825 from the middle (SewerStyle's r 0.52 allows 0.858). models-src/sewer/kit/crates.py off sewer/ref/crates-src.png; sheet painted by crates_sheet.py. Replaces the TRELLIS stack (4,818 tris).",
+      "last_converted": "2026-12-22T17:51:04Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/rf1"
     },
     "sewer/cable": {
-      "src": "sewer/cable.glb",
+      "src": "sewer/cable-hand.glb",
       "tris": -1,
-      "tex": 512,
-      "error": 0.005,
-      "seed": 1418641152,
-      "seed100k": 374771293,
-      "note": "tunnel clutter: heavy industrial cable coiled flat (render.sewer.SewerProps). the helical turns chart badly — at decimationTarget 100000 it was 95,403 verts over 45,324 positions = 2.10x and meshopt stalled at 30,431 tris against a 1200 target, so that master was deleted (reproduce from cable-src.png at decimation_target 100000 with seed100k). generated AT the budget instead (decimationTarget 5000 -> 4,891 tris), tris -1, tex 512 for 54 texels/tri",
-      "last_converted": "2026-08-14T10:26:23Z",
-      "last_sig": "n1/-1/512/0.005/-/-"
+      "tex": 1024,
+      "roughness": 1,
+      "note": "Tunnel clutter: a coil of heavy cable flat on the floor (render.sewer.SewerProps), modelled by hand in Blender: two layers of three turns, one end cut square with four copper cores, two cable ties that follow the turns. 1,392 tris, 1.295 x 1.277 x 0.24, furthest point 0.661 from the middle, so SewerStyle's r 2.77 stands. models-src/sewer/kit/cable.py off sewer/ref/cable-src.png; sheet painted by cable_sheet.py (the stripe goes by distance along and angle round the tube). Replaces the TRELLIS coil (4,891 tris).",
+      "last_converted": "2026-12-22T17:45:57Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/rf1"
     },
     "sewer/bags": {
       "src": "sewer/bags.glb",

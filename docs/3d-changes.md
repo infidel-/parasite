@@ -860,3 +860,23 @@ sheets, `models-src/facility/kit/`: 500 and 1,456 tris, 1024 px. Same labels and
 Live, one compound (23 posts, 5 stacks), no console errors.
 
 **Verdict: landed.**
+
+## The sewers' drum, crates and cable coil are modelled by hand (2026-12-22)
+
+**Changed:** three TRELLIS props of the tunnel clutter are now hand models with script-painted 1024 px sheets,
+`models-src/sewer/kit/`: `drum` 4,826 → 784 tris, `crates` 4,818 → 1,176, `cable` 4,891 → 1,392. `SewerStyle.PROP_MODELS`'
+heights and radii stand (furthest points 0.614, 0.825, 0.661 from the middle).
+
+- **One crate, placed twice, beat two crates drawn separately** (the user's idea). The ref draws two slightly different ones,
+  so the first build modelled and painted both at 199 px a unit and stood at 10 faults after three rounds. One crate gets the
+  whole sheet, 306 px a unit, and ended at 2. The upper one is turned 53 + 180 degrees, so another side faces out.
+- A hoop or bead reads round from its profile, not from chamfers: slanted shelves and one crest, smooth, cost nothing extra.
+- A strap over a coil has to dip between the turns and hug both layers; laid straight from crown to crown it reads as a plank.
+  The coil needs 32 steps round before its outline reads as a circle, the drum and the tyres passed with 24 and 28.
+- $12.23, $13.27 and about $13 at list price, 5 to 7 review rounds each.
+- To see tunnel props in a shot at all: the player next to them is not enough, `set player.los 0` lifts the vision mask. A
+  sewer for tests: `region.createArea('AREA_SEWERS')`, then `setLocation('LOCATION_AREA', area)`; `teleport` can't reach it.
+
+Live, one 60 x 60 sewer (7 drums, 7 stacks, 11 coils), no console errors.
+
+**Verdict: landed.**

@@ -5,6 +5,7 @@
 ### Changes
 - art: new street lamps
 - art: new lamp posts and tyre stacks in the research compound
+- art: new sewer drums, crates and cable coils
 - ui: [beta] Spanish, Brazilian Portuguese, Russian, Simplified Chinese, Japanese translations
 - ui: font options Noto Sans, Tektur, Handjet, Tiny5, Rubik Glitch
 - ui: translation fixes from an external review
