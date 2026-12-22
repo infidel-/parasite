@@ -1,8 +1,8 @@
 # Generated models redone by hand in Blender (worker brief)
 
-**Status: phase 2 is done and with the controller for review. Do phase 3 (`street-lamp`) now, then hold.** In phase 3 you
-touch no tracked file but `docs/jobs/models/LOG.md`: the controller wires `art/models.json`, runs `make models` and
-commits. No `make` either.
+**Status: phase 3, second build. The user looked at the first `street-lamp` in the game and sent it back. Do phase 3 below,
+in the review loop, to its end.** You touch no tracked file but `docs/jobs/models/LOG.md`, and
+run no `make`: the controller wires `art/models.json`.
 (The controller updates this line at each phase boundary.)
 
 **Controller:** session `models` (`ListAgents`, `SendMessage`). You are the worker: read `docs/worker-loop.md` § Worker
@@ -38,8 +38,22 @@ Run it headless, from `/mnt/c`, never through the `blender` MCP (~7 s a run):
 - FORWARD is Blender -y, which is the game's +z. World units, half a metre each.
 
 ## Rules for every model
-- **Build loop:** read the ref, write the module, render `turn` and `compare`, look at them beside the ref, fix,
-  repeat. 4 to 8 rounds is normal. Judge from the game camera first.
+- **THE REVIEW LOOP, for every model.** The first lamp came back from the user with four faults its worker and its
+  controller had both passed: you can't judge your own model. So the judging is a command, and it isn't yours:
+  1. Once per piece, solve the ref's camera and write `models-src/<area>/kit/<name>_views.json` (format in the header of
+     `tools/loop/review.py`): one entry per view the ref draws, a zoomed one per detail in it, and a close-up of every
+     joint, every worn part and every side the ref hides. `street-lamp_views.json` is the example.
+  2. `tools/loop/review.py <kit> <name>[@art] --look`: the renders beside the ref, for your own eye. Free, as often as
+     you like. Read the sheets and fix what you see before you pay for a round.
+  3. `tools/loop/review.py <kit> <name>[@art]`: a round. A fresh critic that knows nothing of your work lists the faults,
+     `fix` or `nit`. Takes a minute or two: run it with a 10 minute timeout.
+  4. Write the round to `LOG.md` (its number, a line a fault, what you did), fix EVERY `fix` and each `nit` that is cheap,
+     go to 2. "Can't be seen from the game camera" is no reason to skip one: the user zooms in and inspects single faces.
+     A `fix` you think is wrong: say why in the log and, if the ref proves you right, add it to `agreed` in the views.
+  **It ends at two rounds in a row with no `fix`, or at round 10.** Until then a hook sends you back to work when you try
+  to stop. Zero on the gates below is where the loop starts, not where it ends.
+- **The judgment is made on Blender renders.** No game shots.
+- **The ponytail plugin's rules (laziest solution, shortest diff) don't apply here.** This is art: do the full version.
 - **Gates, all of them:** `holes 0 coplanar 0 islands 1 texel_off 0 inside_out 0`. A nonzero one is not finished.
 - **Same height, footprint, front and centre as the shipped glb**, so no placement number moves. The game scales by
   height and centres on the bounding box, so a stray part that widens the box shifts the whole model. If a number has
@@ -49,6 +63,19 @@ Run it headless, from `/mnt/c`, never through the `blender` MCP (~7 s a run):
   go unless you fitted them on the new model. Rewrite the `note`: what it is, tris, size, script, sheet, what it
   replaces. Then `make models` and `python3 tools/propstat.py` on the built glb (luma 46-52 outdoors, ~78 indoors).
 - **The old source glb, its ref and its maps** move to that folder's `Unused/` after the controller accepts the model.
+- **A lit rectangle bleeds.** The game samples both maps wrapped and mipped, so a cell on the sheet's left edge picks up
+  glow from the right edge, and a neighbour picks it up across the border. The emissive map is lit only 32 px or more
+  inside its rectangle, and the lit faces' UVs sit inside that. (`street-lamp`: orange hairlines on the hood.)
+- **`<label>.png` beside a source is worn silently.** `tools/models.mjs` takes `models-src/<label>.png` as the base map
+  when `texSrc` is absent. `street-lamp2.png` is the one left; move it to `Unused/` with the old source. If propstat's
+  atlas means equal the old model's, this is why.
+- **Textures are painted by script, and WEAR IS PAINTED IN 3D.** Lay the piece out first: every face that shows rust,
+  chips or streaks gets its OWN place on the sheet (no two faces share one), at one density for faces that meet. Then
+  bake a position map and a normal map off the built mesh (rasterise the UV triangles in numpy: texel -> model x, y, z),
+  and drive all wear from those: 3D noise at the texel's own position, times distance to the thing that causes it (a
+  bolt's foot, a plate's edge, a rivet, a joint where water sits), and streaks that run down -z from it. Then rust
+  crosses an edge without a break, because both faces read the same field. Never paint wear per rectangle. Pad every
+  island 8 px outward. Drawn details (a door, hinges) go by position too.
 - **Its own texture per model.** Never borrow another model's or another area's sheet.
 - **Ceilings (tris):** lamps 500; small props 700; crates, bricks, bags, tyres 1,200; car, humvee 3,500; tank, heli,
   plane 6,000; spaceship 8,000; bramble, corp plant 1,500.
@@ -81,46 +108,33 @@ Files: `art/models.json`, `src/render/RenderConfig.hx`, `src/render/facility/{Fa
 6. Check: no reference to a removed key, label or flag left in `src/`, `tests/`, `examples/`, `tools/`,
    `parasite-mod-sdk/`. Then `cd src && make`.
 
-### Phase 3: `street-lamp`, and the texture test
-Kit: city. Module `city/kit/street-lamp.py`. The ref, picked by the user: `models-src/city/ref/street-lamp-src.png` (a sheet:
-whole lamp, head from above, head from below, base).
+### Phase 3: `street-lamp`, second build
+Kit: city. Module `city/kit/street-lamp.py` and its painter `street-lamp_sheet.py`: keep what works, rewrite the rest. Ref:
+`models-src/city/ref/street-lamp-src.png` (whole lamp, head from above, head from below, base).
+One art now, `street-lamp@painted`; the generated sheet is out, and with it the shared sheet plan
+(`street-lamp_layout.py`): lay the sheet out as the rules above need.
 
-One mesh, two arts on the same sheet plan, so that only the texture differs. The plan is
-`city/kit/street-lamp_layout.py` (1024 px, x y w h, y down); inset every face 3 px or more from its rectangle's edges:
+**The user's four faults, in their words where it matters:**
+1. **The arm rides over the hood.** The arm's top faces are above the hood's top (6.4 against 6.37): "it should go into the
+   middle". The arm runs into the hood's BACK, at the middle of its height, and the hood's top is the highest point of
+   the lamp (6.4), as on the shipped lamp.
+2. **The glass goes back to the OLD form** ("i dig the old lighted part form better - it's thinner and texture has no
+   lines"). This is the one agreed difference from the ref. Measured on `old/street-lamp.glb` at 6.4: a shallow bowl
+   0.52 wide and 0.55 deep at the hood, its flat bottom 0.32 x 0.33, corners cut so it reads as an octagon from below;
+   bottom at 5.77, going up into the hood at 6.05; middle 0.65 in front of the box's centre. No bars, no frame, no
+   streaks: one even cream. Emissive (251, 193, 122), flat, strength 3. The hood goes back to the ref's proportions.
+3. **The bolts are "too high and too light-gray with no rust for some reason".** In the ref they are low, dark steel, with
+   rust at the foot and a rust pool on the plate round each. Half the height or less.
+4. **"rust alignment is broken".** Each face wore its own patch of the sheet, so rust stopped at every edge. In the ref it
+   sits where water would: a pool round each bolt, the plate's edges with short runs down its sides, the collar's
+   bottom edge spilling onto the post below, a run under each rivet. None on the cabinet's faces.
 
-| rect | x y w h | what |
-|---|---|---|
-| post | 0 0 512 512 | post and arm paint, grain down the post |
-| door | 512 0 256 384 | base front: door outline 560-719 x 56-343, hinges on its left, lock at 696,196 |
-| base | 768 0 256 384 | the base's other three faces |
-| plate | 512 384 384 128 | rusty base plate |
-| bolt | 896 384 128 128 | hex bolt head from above, centre 960,448, radius 44 |
-| hoodtop | 0 512 256 256 | hood's top panel, worn edges |
-| under | 256 512 256 256 | hood's dark underside |
-| hoodside | 0 768 512 128 | hood's sloping sides, chipped along the bottom |
-| collar | 0 896 512 128 | clamp collar, four rivets at x 64 192 320 448, y 960; rust below |
-| glass | 512 512 512 384 | amber glass, the ONLY lit rectangle |
-| frame | 512 896 512 128 | dark bars round the glass |
+What must hold: box 0.77 x 2.18 x 6.4, built at 6.4; post 0.82 BEHIND the box's centre (Blender +y). The light hangs 0.6
+in front of the centre, 5.6 up, just under the glass, as on the shipped lamp. 500 tris at most; the bars' are free now.
+Emissive map: the glass only, by the bleed rule.
 
-- `street-lamp@gen`: done, `textures-src/city/Unused/street-lamp-gen.png`. Build and fit the mesh against this one first.
-- `street-lamp@painted`: you paint `textures-src/city/Unused/street-lamp-painted.png` on the same plan with a Python script
-  kept beside the module (`street-lamp_sheet.py`, numpy and PIL, seeded). Your own painting, off the ref: no pixels
-  taken from the gen sheet or the ref. Match the ref's flat hand-painted look: brush grain, chips to pale metal, edge
-  wear, rust at the plate, the base's foot and the collar. Give it a real try, several rounds: it decides the texture
-  route for eighteen models.
-- Rivets and bolts are geometry where the ref shows them standing out; texture alone where the game camera can't tell.
-
-What must hold (measured on the shipped lamp at its drawn height, 6.4):
-- Box 0.77 wide, 2.18 deep, 6.4 tall. The post stands 0.82 BEHIND the box's centre (Blender +y 0.82).
-- The bulb is 0.6 in front of the box's centre (Blender -y 0.6), 5.6 up. The light and its cone are hung there, so
-  the glass must sit on that point. Print it off the built mesh, as `military/basekit_build.py`'s `head_offset` does.
-- An emissive map per art, at the sheet's size: the glass rectangle bright, everything else black
-  (`models-src/city/city-street-lamp-<art>-emissive.png`, `emissiveSrc`, `emissiveStrength` 3). A broken lamp in the
-  slums uses that map as the mask it darkens the lens by.
-- Build at 6.4 so the game scales it by 1.
-
-Report with: both exports' `PIECE` lines, the bulb offset, the `compare` renders' paths, and a `.blend` with the old
-lamp and both arts at `models-src/city/street-lamp-review.blend`.
+Report with the `PIECE` line, the round count, each round's list, what is left and why, the last round's side-by-side
+images, and `models-src/city/street-lamp-review.blend` (old and new). Then hold.
 
 ### Phases 4 to 9
 Briefed here when their turn comes: `street-lamp2`; facility `lamp-post`, `lot-tyres`, `car`; the seven sewer props;

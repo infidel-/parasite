@@ -37,6 +37,20 @@ Enter key reaching a button that `act()` had just focused, and self-lit quads re
   game over CDP only when its brief says so, and parks the window after; otherwise the controller is the only driver.
 - **Paid generators** (image, 3D, sound): never a worker's call; the controller asks the user.
 
+## Work judged by eye: the review gate
+Worked out on the hand-modelled props (2026-12-22, `docs/jobs/models/`). A worker asked to "iterate until it looks right"
+wrote "very close to ref" at its second render and stopped after 8 minutes; the brief's only pass/fail checks were the
+mesh gates, so those became its finish line, and "report, then hold" rewarded handing over. A prompt can't fix that alone:
+- **The judge is a command, not the worker:** `tools/loop/review.py` renders the piece beside its ref and starts a headless
+  critic that sees the images and nothing else. The verdict file is the script's.
+- **The worker can't stop on its own word:** `tools/loop/stop-gate.py`, a Stop hook, sends it back until two rounds in a
+  row are clean or the cap is reached. The controller names the pieces: `review.py --gate <kit>/<name> ... --cap 10`.
+- **The job's own settings:** a `settings.json` beside the brief is passed to the worker by `start-worker.sh`: the hook
+  above, and `ponytail` off (its "first lazy solution that works" is the opposite of the job). A worker already running
+  under an older `start-worker.sh` needs its pane restarted once to get them.
+- **What it costs:** `review.py --cost` prints each round's bill, worker and critic, at list price.
+- **In the brief:** no "N rounds is normal" (it is read as a target), no excuse built in ("judge from the game camera").
+
 ## Fresh workers
 - **A worker's context only grows** (reaper-control's reached ~255k and ~561k by a fifth phase), and every call
   resends it. At a phase boundary (committed, the worker holding): `tools/loop/worker-ctx [name]`; past about 100k,

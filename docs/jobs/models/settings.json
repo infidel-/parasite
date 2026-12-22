@@ -1,0 +1,18 @@
+{
+  "enabledPlugins": {
+    "ponytail@ponytail": false
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/loop/stop-gate.py\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}
