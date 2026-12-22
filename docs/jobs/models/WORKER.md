@@ -1,7 +1,7 @@
 # Generated models redone by hand in Blender (worker brief)
 
-**Status: one piece, `humvee`, worker `w-humvee`: build it, in its section below, in the review loop, to its end. Report, then
-hold.**
+**Status: four pieces at once, one worker each (`humvee`, `tank`, `heli`, `plane`). Your session's name is `w-<piece>`: build THAT
+piece, in its section below, in the review loop, to its end. Report, then hold.**
 (The controller updates this line.)
 
 **Controller:** session `models` (`ListAgents`, `SendMessage`). You are the worker: read `docs/worker-loop.md` § Worker
@@ -116,8 +116,8 @@ each round's list, what is left and why, the shipped model beside yours, one vie
 A parked military light utility 4x4: wide and low, four doors, a cargo bed under a canvas cover. The ref has six views: two from
 above the corners, and side, front, rear and top drawn straight on. Trace those four, check on the other two. It draws one
 vehicle, but its views may differ by a few pixels: the side view leads for lengths and heights, the front for widths.
-- Box 4.958 (x, mirrors included) x 9.233 (y, tow hooks included) x 3.8 (lifting eyes on the roof included), forward -y, wheels
-  on the ground. The shipped glb: body half width 2.10, tyres' outer face 2.23, bonnet's top 2.4 at the nose to 2.75 at the
+- Box 4.958 (x, mirrors included) x 9.233 (y, tow hooks included) x 4.2 (lifting eyes on the roof included), forward -y, wheels
+  on the ground. The height is the ref's own (the shipped one is 3.8; the controller moves the number in the game). The shipped glb at 3.8: body half width 2.10, tyres' outer face 2.23, bonnet's top 2.4 at the nose to 2.75 at the
   screen, roof about 3.62, wheels touch at y about -3.3 and +2.9, belly 0.9 up. Where the ref differs inside the box, the ref wins.
 - **It is a flat-sided thing, not a car:** true flat panels, crisp folds with a small worn bevel, straight lines. No smooth skin.
 - **Wheels:** one, built and painted once, placed four times. Big and chunky: the tread blocks break the OUTLINE, as the ref draws
@@ -132,5 +132,52 @@ vehicle, but its views may differ by a few pixels: the side view leads for lengt
 - Colour as the ref: clearly olive green, bonnet and roof the same green as the doors, canvas browner. Dust along sills, arches, tyres.
 - The game camera looks from above and in front: bonnet, screen, roof and canvas are what the player sees. A net hangs over it at 6.4.
 
+### For the three big ones (`tank`, `heli`, `plane`)
+- The ref has six views: two from above the corners; side, top (nose left), front and rear drawn straight on. Trace those four, check on
+  the other two. I measured them: they fit the box to 2% (the plane's top view draws its span 4% short: the box wins).
+- 2048 px, symmetrical mesh, both sides may share their place on the sheet if no wear crosses the middle; what is seen from above gets
+  its own. Like parts (wheels, blades, links, engines) are one, built and painted once, placed many times.
+- They are large, so a sheet gives fewer px a unit than a prop's: about 60 to 120. Frame close-ups in the views file at 3 units or more
+  (`plane`: 5), and put the sheet's density in `agreed`. Give the density to what the player sees: from above and in front.
+- Parked, switched off: nothing glows, no emissive map. No text, star or number. Muted olive drab as the ref draws it, never lime.
+- Clean, large, true surfaces: the user's complaint about the old ones is melted, lumpy plates. Panel lines are thin, even and
+  straight; wear is sparse, fine and soft-edged. Smooth normals across round parts, hard ones at real edges, no shading patches.
+- Thin things (aerials, rails, blades, flap fairings) are closed solids with real thickness, seen from below as well.
+
+### `w-tank`: kit `military`, piece `tank`, 7,000 tris (shipped 29,975), 8 rounds
+A parked main battle tank with a wedge-fronted turret.
+- Box 5.434 (x) x 15.039 (y, gun included) x 4.9 (aerials included), gun straight forward to -y, tracks on the ground. Shipped glb: hull
+  from y -3.8 to 7.5, turret from -0.6 to 6.4, turret's top 3.4 to 3.8, sight 4.2, gun's axis 2.89 up, hull half width 2.70.
+- **Flat armour plates with crisp worn edges**; round only the gun, hatches, wheels, aerials.
+- **Tracks:** the links break the outline at front, rear and foot (modelled pads or notches), the run sags as the ref draws it, and is closed
+  all round. Seven road wheels a side with dark gaps between them, drive wheel with teeth, idler; the skirt hangs in front of their tops.
+- Modelled: mantlet, gun with its sleeves and a hollow muzzle, hatches, sight with its glass, rail rack (bars you see through), tow hooks,
+  lamp boxes, mudguards, engine grilles' frames. Painted by position: slats, panel lines, bolts.
+
+### `w-heli`: kit `military`, piece `heli`, 5,500 tris (shipped 9,436), 8 rounds
+A parked utility helicopter on skids.
+- Box 20.451 (x, rotor) x 24.124 (y) x 9.0 (tip of the tail rotor), nose to -y, skids on the ground. Shipped glb: main rotor a level cross at z
+  about 7.6, its middle at y -2.3, reach 10.23, one pair of blades along y; cabin from y -10.2 to 0, half width 1.70 (skids 2.26), roof
+  5.1 to 5.6; boom z 1.8 to 3.95 at y 1.8, 2.4 to 3.95 at 6.3; stabiliser half width 2.6 at y 7 to 9; tail rotor on the pilot's LEFT.
+- **The body is one smooth rounded skin** (the car's way: a function traced off side, front and top), the boom growing out of it without a step,
+  the engine housing set on it with a crisp foot. Windows lie in it, framed, not on it.
+- One main blade, placed four times: a flat plank with thickness, a cuff, a yellow tip band. A hub with depth, not a disc: the ref's stack
+  of plates, four arms, bolts. Tail rotor with two blades standing as drawn.
+- Skids are round tubes, bent up in front, on two arched cross tubes that run into the belly. Exhaust hollow and dark inside, soot behind it.
+- The rotor covers the cabin from above, but the camera sees the body between the blades: don't save on the roof.
+
+### `w-plane`: kit `military`, piece `plane`, 6,500 tris (shipped 189,544), 8 rounds
+A parked twin-jet transport with a high wing and a T-tail.
+- Box 28.002 (x, span) x 26.975 (y) x 9.0, nose to -y, wheels on the ground. **Its outline from above and what stands near the floor are used by
+  the game** (walkable cells, contact shadow), so keep to the shipped glb: fuselage half width 1.79, wheel fairings 3.2 at y -4.6 to 1.4; wing from
+  y -3 to 1.2 at the root, tips at -0.9 to 1.0; engines at |x| 5.4 to 7.5, y -5.97 forward, z 2.2 to 4.5; tail from y 8, tailplane half width
+  4.93 at y 10 to 13.4, z 8.0 to 9.0; the belly 0.95 up. Below 1.75 nothing stands outside |x| 2.35 (wheels) or behind y 5.8.
+- **One smooth round fuselage** (the car's way: a function traced off side, front and top), upswept tail, nose cone of the same skin in dark; the wing
+  runs INTO its top with a clean root. Wings are true aerofoils, thin at the tip, straight edges, slightly drooping as the front view draws them.
+- Engines round (28 sides or more), hollow: ring, fan with its blades painted and a modelled cone, dark hollow exhaust; pylons run into the wing.
+- Modelled: flap fairings (four a wing), wheels one by one, nose leg, fairings, small caps on wing and tail tips. Painted: windows, doors, flap,
+  aileron, rudder and elevator lines, ramp's outline, hatches.
+- It stands in a hangar and the camera looks down on it: wing tops, spine and tailplane are what the player sees.
+
 ## Later
-`tank`, `heli`, `plane`; `spaceship`; trials of `bush-bramble` and the corp `plant`. Briefed here when their turn comes.
+`spaceship`; trials of `bush-bramble` and the corp `plant`. Briefed here when their turn comes.
