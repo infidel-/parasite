@@ -1,6 +1,7 @@
 # Generated models redone by hand in Blender (worker brief)
 
-**Status: city, compound and sewer models are done and accepted. No worker is running; the military vehicles are next.**
+**Status: one piece, `humvee`, worker `w-humvee`: build it, in its section below, in the review loop, to its end. Report, then
+hold.**
 (The controller updates this line.)
 
 **Controller:** session `models` (`ListAgents`, `SendMessage`). You are the worker: read `docs/worker-loop.md` § Worker
@@ -89,84 +90,47 @@ workers share this laptop: that script lets three Blenders run at once and the r
 - Comments in modules: what the piece is, where each cell of its sheet goes, the measured numbers. No job history.
 
 ## The pieces
-Refs are `models-src/<area>/ref/<piece>-src.png` (the `-1`, `-2` files are the two takes; use the one without a number). Every
-number is measured on the shipped glb at its height in the game: `models-src/old/<area>/<piece>.glb`. Paint with
-`models-src/facility/paintlib.py` (its header explains it; `city/kit/street-lamp2.py` and `_sheet.py` are the worked example).
-1024 px sheets. Report: the `PIECE` line, each round's list, what is left and why, the shipped model beside yours, one view
-from straight below, and `models-src/<area>/<piece>-review.blend` with old and new side by side.
+Refs are `models-src/<area>/ref/<piece>-src.png` (the `-1`, `-2` files are the takes; use the one without a number). Every
+number is measured on the shipped glb at its height in the game: `models-src/old/<area>/<piece>.glb`. Report: the `PIECE` line,
+each round's list, what is left and why, the shipped model beside yours, one view from straight below, and
+`models-src/<area>/<piece>-review.blend` with old and new side by side.
 
-### `w-car`: kit `facility`, piece `car`, 4,200 tris (shipped 9,773), 8 rounds
-A parked compact hatchback. The ref has six views: two from above the corners, and side, front, rear and top drawn straight on,
-so trace those four and check on the other two.
-- Box 3.412 x 7.488 x 2.8, mirrors included, forward -y, wheels on the ground. It fits a parking bay, so the box is exact.
-- Body half width 1.55 at the waist, 1.24 at 2.4 up, 1.08 at 2.7; roof highest about y +1; bonnet's top 1.60 at y -3, 2.11 at -1.5;
-  tail 1.97 high at y 3.4. Wheels touch at y -2.19 and +2.46, outer face at x 1.52, radius about 0.55.
-- **No aerial:** it would stand over 2.8 and shrink the whole car. Put that in `agreed`.
-- Parked, switched off: headlamps unlit grey glass, tail lamps dark red. No emissive map. No text on the plates, no badge.
-- The body is one smooth skin: no facets on bonnet, roof or doors, a crisp crease only where the ref has one. Shut lines, seals,
-  grille slats, handles, lamp glass by position; mirrors, wheels, spoiler lip, wheel arches, bumper steps modelled. Wheels sit
-  in dark arches with a gap. The underside is one plain dark pan, closed.
-- Perfectly symmetrical mesh. Both sides may share their place on the sheet (the one exception to "own place"), if no wear
-  crosses the middle; bonnet, roof, front and rear get their own. If 1024 px is too coarse for the shut lines, say so
-  early with `--ask`: a 2048 sheet is possible.
-
-### What the first five props taught (their logs are in `log/`)
+### What the finished pieces taught (their logs are in `log/`)
+- **The worked example for a vehicle is `facility/kit/car.py`, `car_shape.py`, `car_sheet.py`, `car_views.json`**, and `log/car.md`, whose
+  rounds list what a critic finds on one. Read them before you lay out yours.
 - **Two like things are ONE thing built and painted once, placed twice.** The whole sheet goes to one, so it is twice as sharp,
-  and turned it reads as another (`sewer/kit/crates.py`: 21, 8, 10 faults as two crates, then 7, 4, 2, 2 as one). Parts that
-  share their place on the sheet share their wear, so keep mud and damp that depend on the FLOOR off a part that is also
-  used higher up, or give the floor ones their own copy. Say in `agreed` where the ref draws them different.
+  and turned it reads as another. Parts that share their place on the sheet share their wear, so keep mud and damp that depend on
+  the FLOOR off a part that is also used higher up. Say in `agreed` where the ref draws them different.
 - Outlines give a cheap model away first: 24 sides pass on a drum, a ring wants 28 to 32.
-- Close-ups in the views file frame at least 1 unit, or the critic calls a good sheet soft. 250 to 300 px a unit is good.
-- `paintlib` has new ones: `q.grit` (fine grain without strokes), `q.dots` (sparse round specks), `spark`; a failing `paint`
-  now stops with its error. `q.noise` squares up on level and upright faces: turn its frame (`TURN` in `drum_sheet.py`).
+- Close-ups in the views file frame at least 1 unit, or the critic calls a good sheet soft.
+- A shut line that passes a round corner or a lip is painted in ONE view over whatever lies under it, or it kinks at every
+  chart's edge. A line along a chart's edge comes out in beads: fold the neighbour out, don't cut there.
+- Mesh columns and rows stand AT the edges of drawn things (a lamp, a plate, a window), never through their middle.
+- Dirt is fine and soft-edged. Large blobs read as camouflage, and an even speckle as noise.
+- `paintlib` has `Packed` (packs charts by true outline, a quarter denser than boxes; its search is kept in a json), `q.grit`
+  (fine grain without strokes), `q.dots` (sparse round specks), `spark`. `q.noise` squares up on level and upright faces: turn its
+  frame (`TURN` in `sewer/kit/drum_sheet.py`). A `draft` switch on the painter makes a look four times as fast.
+- `buildlib.check` rounds normals to 0.01, so a gap a few thousandths wide on a turned part reads as closed: look.
 
-### `w-bags`: kit `sewer`, piece `bags`, 1,800 tris (shipped 4,481), 5 rounds
-Five full refuse sacks, tied: four on the floor in a square, one on top. The ref shows the heap whole, its front, its top.
-- Box 1.227 x 1.21 x 1.0, tuft of the top sack included; nothing further than 0.732 from the middle.
-- One sack, or two shapes at most, built and painted once and placed turned; about 350 tris each. The four on the floor may share
-  one that has the mud, the top one needs none low down. Sacks press on each other: sink them in, flatten where they touch,
-  no air between, no belly poking through a neighbour.
-- Soft: smooth shading, a plump body wide at the floor with two pinched corners, a drawn neck, a knot, a small ruffled tuft with
-  real thickness or two-sided faces. The big folds from the neck over the shoulders are MODELLED (ridges in the rings) and
-  painted along the same lines; the small ones are paint. An outline of straight bits is the thing to avoid.
-- Dark charcoal with a cool tint, not black, not violet. Dried brown-grey mud on the lowest fifth.
-- The city has bags of its own (`city/kit/`): look how they are built, share no texture.
-
-### `w-block`: kit `sewer`, piece `block`, 900 tris (shipped 3,197), 7 rounds
-The broken half of a hollow concrete block. The ref shows it whole from the broken side, its long side, its broken end, its top.
-- Box 1.029 (x, steel bar included) x 0.491 x 0.7; the bar and the broken end point to -x, as in the shipped glb; nothing further
-  than 0.557 from the middle of the box.
-- True flat cast faces with a small worn bevel, one hollow core with rounded corners right through (its walls are modelled and
-  painted, open below too), chips cut out of the edges as the ref has them.
-- The broken end is the piece's face: a real broken surface of large angular planes, flat shaded, bulging as the side view
-  draws it, stones painted in by position; crisp where it meets the cast faces. No noise-displaced mush.
-- The bar: ribbed steel, 8 sides, closed end, sunk into the break, rust stain under it.
-- Warm mid-dark grey. Damp stains, mud round the foot, a little slime low on one side.
-
-### `w-bricks`: kit `sewer`, piece `bricks`, 1,300 tris (shipped 4,659), 5 rounds
-A low heap of broken bricks and concrete lumps. The ref shows it whole, its front, its top: place the pieces by the top view.
-- Box 1.626 x 1.495 x 0.45, loose chips included; nothing further than 0.926 from the middle.
-- A few parts placed many times, turned and tipped: one whole brick, one or two broken ones, the one with three square holes
-  (modelled, dark inside), three or four concrete lumps, two chips. Each part has its own place on the sheet; show other faces
-  of it each time so no two look stamped. Mud in the gaps goes by place in the heap, so either give the lowest pieces their
-  own copies or let the low mound under the heap carry it.
-- The heap must stand: every piece rests on the floor, the mound or another piece, sunk in a little. None floats, none
-  stands on a corner. A low dark mound of dirt and grit under it closes the gaps, its edge ragged and thin on the floor.
-- Flat faces, hard edges with a tiny worn bevel on the big pieces, rough snapped ends.
-- Bricks dull dark red, clearly red; concrete warm mid-dark grey; old mortar on some faces.
-- `islands` counts loose pieces: sink the chips into the mound's edge or into the floor line as `buildlib`'s header allows, and if
-  the gate still reads more than 1, report the number and why.
-
-### `w-pipe`: kit `sewer`, piece `pipe`, 1,000 tris (shipped 5,890), 6 rounds
-A short broken length of concrete sewer pipe on its side. The ref shows it whole, its side, its broken end from behind.
-- Box 0.787 x 1.457 x 0.8, collar towards -y (forward), broken end towards +y; nothing further than 0.815 from the middle.
-- Round: 28 sides or more, smooth, wall of even thickness, open right through, the inside modelled and painted. The collar is a
-  wider ring with a square step and a crisp edge, chips cut out of it.
-- The broken end: a few large jagged teeth, cut through the wall's whole thickness, flat shaded, stones in the break by position.
-- It lies on the floor: collar and the pipe's far end both touch it (tip the axis by the little that takes).
-- Cracks from the break along the pipe, faint casting rings, damp streaks straight down from the top (down in the WORLD, round
-  the pipe), mud and slime along the side on the floor, a dark sludge line along the bottom inside. No seam along it.
-- Grey-brown mid-dark concrete.
+### `w-humvee`: kit `military`, piece `humvee`, 5,000 tris (shipped 9,971), 2048 px, 8 rounds
+A parked military light utility 4x4: wide and low, four doors, a cargo bed under a canvas cover. The ref has six views: two from
+above the corners, and side, front, rear and top drawn straight on. Trace those four, check on the other two. It draws one
+vehicle, but its views may differ by a few pixels: the side view leads for lengths and heights, the front for widths.
+- Box 4.958 (x, mirrors included) x 9.233 (y, tow hooks included) x 3.8 (lifting eyes on the roof included), forward -y, wheels
+  on the ground. The shipped glb: body half width 2.10, tyres' outer face 2.23, bonnet's top 2.4 at the nose to 2.75 at the
+  screen, roof about 3.62, wheels touch at y about -3.3 and +2.9, belly 0.9 up. Where the ref differs inside the box, the ref wins.
+- **It is a flat-sided thing, not a car:** true flat panels, crisp folds with a small worn bevel, straight lines. No smooth skin.
+- **Wheels:** one, built and painted once, placed four times. Big and chunky: the tread blocks break the OUTLINE, as the ref draws
+  them from the side and the front (modelled notches at the tyre's shoulder; the grooves between them may be paint). Deep dish,
+  ring of bolts, dark open arches with a gap all round, and what shows through under the body (axle or a plain dark pan) closed.
+- **Canvas:** its broad soft folds are modelled a little, enough that the outline isn't a box, and painted along the same lines; it hangs
+  over the bed's edge with a hem, held by the straps and buckles where the ref has them. Smooth shaded, cloth and not plate.
+- Modelled: mirrors on arms, tow hooks (rings you can see through), bumpers, lifting eyes, bonnet catches, hinges, wipers, the window
+  recesses, the slots of the nose. Painted by position: shut lines, bonnet grille's slats, handles' recess, panel lines, seams.
+- Parked, switched off: headlamps unlit grey glass, markers dull amber, tail lamps dark red. No emissive map. No text, no star.
+- Symmetrical mesh. Both sides may share their place on the sheet if no wear crosses the middle; everything seen from above gets its own.
+- Colour as the ref: clearly olive green, bonnet and roof the same green as the doors, canvas browner. Dust along sills, arches, tyres.
+- The game camera looks from above and in front: bonnet, screen, roof and canvas are what the player sees. A net hangs over it at 6.4.
 
 ## Later
-`humvee`, `tank`, `heli`, `plane`; `spaceship`; trials of `bush-bramble` and the corp `plant`. Briefed here when their turn comes.
+`tank`, `heli`, `plane`; `spaceship`; trials of `bush-bramble` and the corp `plant`. Briefed here when their turn comes.
