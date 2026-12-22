@@ -4,6 +4,7 @@ neither clean twice in a row nor at the round cap. The verdicts are tools/loop/r
 Exit 0 lets it stop; exit 2 sends it back to work with stderr as the reason. `review.py --ask` allows one stop,
 and so does the sixth stop in a row with no new round between."""
 import json
+import pathlib
 import sys
 
 import review
@@ -13,6 +14,9 @@ if not review.GATE.exists():
 ask = review.ROOT / "ask"
 if ask.exists():
     ask.unlink()
+    sys.exit(0)
+# a round is running in the background: its end wakes the worker
+if review.BUSY.exists() and pathlib.Path("/proc/" + review.BUSY.read_text()).exists():
     sys.exit(0)
 gate = json.loads(review.GATE.read_text())
 left = [line for done, line in (review.state(k, gate["cap"]) for k in gate["keys"]) if not done]

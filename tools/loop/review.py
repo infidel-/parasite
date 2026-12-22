@@ -26,6 +26,7 @@ Rounds: /tmp/parasite-review/<kit>-<name>/<NN>/ (renders, sheets, verdict.json).
 import datetime
 import json
 import math
+import os
 import pathlib
 import subprocess
 import sys
@@ -39,6 +40,7 @@ import env  # noqa: E402
 SRC = pathlib.Path(env.ENV["MODELS_SRC"])
 ROOT = pathlib.Path("/tmp/parasite-review")
 GATE = ROOT / "gate.json"
+BUSY = ROOT / "busy"
 BLENDER = "/mnt/c/Program Files/Blender Foundation/Blender 5.1/blender.exe"
 CAP = 10
 # claude-opus-5-6, $ a token: input, 5 min cache write, 1 h cache write, cache read, output
@@ -276,8 +278,13 @@ def main():
         out = ROOT / key / f"{n:02}"
         out.mkdir(parents=True, exist_ok=True)
         start = now()
-        piece, agreed, sheets = render(kit, name, out)
-        faults, usd = critic(out, agreed, sheets)
+        # the stop gate lets the worker wait for a round that runs in the background
+        BUSY.write_text(str(os.getpid()))
+        try:
+            piece, agreed, sheets = render(kit, name, out)
+            faults, usd = critic(out, agreed, sheets)
+        finally:
+            BUSY.unlink(missing_ok=True)
         (out / "verdict.json").write_text(json.dumps({"start": start, "end": now(), "piece": piece, "faults": faults,
             "cost": usd}, indent=1))
         for f in sorted(faults, key=lambda f: f["rate"]):
