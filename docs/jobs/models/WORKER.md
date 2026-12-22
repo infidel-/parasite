@@ -1,7 +1,8 @@
 # Generated models redone by hand in Blender (worker brief)
 
-**Status: phases 2, 3 and 3b are done and accepted. Nothing to build until the controller briefs phase 4: read this file,
-say you are ready, and hold.**
+**Status: phase 4, `street-lamp2`. Phases 2, 3 and 3b are done and accepted: skip them, but read 3b and the last entry of
+`LOG.md`, the user's taste is in there.** You touch no tracked file but `docs/jobs/models/LOG.md`, and run no `make`: the
+controller wires `art/models.json` and the game's code.
 (The controller updates this line at each phase boundary.)
 
 **Controller:** session `models` (`ListAgents`, `SendMessage`). You are the worker: read `docs/worker-loop.md` § Worker
@@ -160,6 +161,43 @@ ref and are wanted), and add a close-up straight from below and one of a front c
 The gate is at 12, so this change has two rounds. Report as in phase 3, with a straight-from-below image of the shipped
 lamp beside ours, and save `street-lamp-review.blend` again. Then hold.
 
-### Phases 4 to 9
-Briefed here when their turn comes: `street-lamp2`; facility `lamp-post`, `lot-tyres`, `car`; the seven sewer props;
-`humvee`, `tank`, `heli`, `plane`; `spaceship`; trials of `bush-bramble` and the corp `plant`.
+### Phase 4: `street-lamp2`, the downtown lamp
+Kit: city. Module `city/kit/street-lamp2.py`, painter `street-lamp2_sheet.py`, art `street-lamp2@painted`, sheet
+`textures-src/city/Unused/street-lamp2-painted.png`. Ref: `models-src/city/ref/street-lamp2-src.png` (whole lamp, head from
+above, head from below, base). The gate is set on it at 5 rounds, so look hard with `--look` before you pay for one.
+
+**First, the shared code.** `street-lamp.py`'s `Charts`, `loft`, `solid`, `facing` and the painter's general parts (raster of
+the UV triangles to position and normal maps, noise, distance, edge wear, padding) are what every next model needs. Lift
+them into `models-src/facility/paintlib.py` beside `buildlib.py`, with a short header on how to use it, and build this lamp
+on it. Leave the accepted `street-lamp` files as they are.
+
+**What must hold**, measured on `old/street-lamp2.glb` turned to face forward (it is authored sideways, its arm along +x;
+the game turns it with `Models.yawFix`, which the controller removes, so BUILD IT FACING -y like every other piece):
+- Box 0.749 x 2.288 x 6.4, built at 6.4. The base is the box's width: 0.749 square, from y 0.399 to 1.144. Post, cabinet
+  and base are centred on y 0.772.
+- Post half width 0.1. Cabinet 0.49 wide, its shoulder ends at 1.2 up, base steps at 0.13 and 0.23. Collars where the ref has
+  them (the shipped upper one is at 4.8, 0.41 wide).
+- Head 0.70 wide, front at y -1.144, back about -0.12, between 5.9 and 6.4. The shipped head leans, its front higher by about
+  12 degrees; take the lean the ref draws, inside those heights. The head's top is the highest point of the lamp.
+- The light hangs at y -0.8, 5.6 up. The lit panel lies over it.
+
+**What the user is known to want** (from the first lamp, so don't wait to be told):
+- The lit panel is one flat, even field in the middle of the head's underside, large (shipped: 0.52 x 0.75), with an even dark
+  border; no frame lines or facets across it. Colour of the glow: the shipped map's, a pale warm yellow (255, 250, 191).
+- The head's upright corners softly rounded, small, as on the shipped lamp (about 0.04).
+- The arm runs into the middle of the head's back. Joints have no gap, no step and no part riding over another.
+- They look from straight below, from above and at single faces.
+- The cooling ribs on the head's top are modelled, not painted: the game's camera looks down on them.
+
+**Paint:** the ref's cool grey steel. Downtown is kept up: light rubbed edges, a little grime where water sits, no rust, as
+the ref has none. Hinges, lock, door seam and the seam round the head go by position.
+
+500 tris at most (shipped: 3,000). Emissive map: the panel only, by the bleed rule.
+
+Report as in phase 3: the `PIECE` line, each round's list, what is left and why, a straight-from-below image, the shipped
+lamp beside ours, and `models-src/city/street-lamp2-review.blend` with old and new side by side (the old one turned to
+face the same way). Then hold.
+
+### Phases 5 to 9
+Briefed here when their turn comes: facility `lamp-post`, `lot-tyres`, `car`; the seven sewer props; `humvee`, `tank`,
+`heli`, `plane`; `spaceship`; trials of `bush-bramble` and the corp `plant`.
