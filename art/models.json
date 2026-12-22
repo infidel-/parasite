@@ -223,17 +223,19 @@
       "last_sig": "n1/-1/1024/0.01/-/-/rf1"
     },
     "wild/bush-bramble": {
-      "src": "wild/bush-bramble.glb",
+      "src": "wild/bush-bramble-hand.glb",
       "tris": -1,
-      "tex": 512,
-      "error": 0.005,
-      "seed": 1450662847,
-      "dropMR": true,
-      "lift": 0.78,
-      "note": "wilderness: a low sprawling thorny bramble, the second TILE_BUSH model beside wild/bush-low (render.wild.WildProps splits the cells by hash). generated AT the budget (decimationTarget 5000 -> 4,894 tris), tris -1, tex 512 = 54 texels/tri. THIS PROP EXISTS AS AN EXPERIMENT and its numbers are the point: it is the hardest geometry attempted here, a lace of interlocking arcing canes with real see-through holes, run to find out how much the corrected generator settings (mesh_cluster {1,0,1,PI/2} + remesh_project 0.9) can absorb. VERDICT, topology: they hold. 16 components with the largest at 94.2%, so the 15 others share 5.8% and are detached cane TIPS, not structure - the same speck pattern wild/tree-broadleaf-full ships with at 17/93.9%. The plan view is a correct radial bramble and the holes are real. But split is 2.59x, the WORST of any prop in this repo, so this one can never be decimated offline and has to keep arriving at the budget. Read that against the gappy probe in Unused/, which was dark GAPS with no thin structure and came back 1 component at 100%/1.68x: the settings absorb dark-gap art completely, thin interlocking structure only mostly. VERDICT, albedo: A NEW FAILURE MODE, and the reason `lift` was added to tools/models.mjs. A prop dense enough to occlude itself bakes that occlusion into its base colour - from the same reference value a conifer bakes at 0.79x and this at 0.44x, landing on 30/29/29 against the prop family's 46-52. baseColorFactor cannot fix it: it is a factor in [0,1] and only multiplies DOWN. Repainting the reference cannot either - Unused/bush-bramble-dark.glb is that experiment, the SAME image at subject p50 53 (bake 24/23/21) against this one lifted to p50 68 (bake 30/29/29), so a 28% brighter reference moved the bake 29%, proportional, and reaching 46-52 that way needs a reference brighter than the flat #5a5d63 backdrop TRELLIS segments it against. So the correction moved to the bake: lift 0.78 is a gamma on the MAP, out = (v/255)**0.78. dropMR because the MR map came back mean 0/206/128 with metalness peaking at 198 - cyan, metallic across canes and leaves alike - where wild/bush-low from the same generator peaks at 18. Re-read the MR map on every regeneration; the verdict does not carry forward. bbox widest/height 2.86, the widest prop here, so h stays low. PASS 7: baked AO. `ao` is FITTED so the bake costs 20% of the prop's LEVEL and no more (mean COLOR_0 = 0.80, one step from `ao * 0.20 / (1 - mean)`), because every prop here was value-fitted and a flat 0.55 drops some of them 37%. Shipped ao 0.55.",
-      "last_converted": "2026-08-23T19:08:55Z",
-      "last_sig": "n1/-1/512/0.005/-/-/noMR/lf0.78/ao0.55,-,-,-",
-      "ao": 0.55
+      "tex": 1024,
+      "roughness": 1,
+      "baseColor": [
+        0.75,
+        0.75,
+        0.75,
+        1
+      ],
+      "note": "Wilderness: a low sprawling thorny bramble, the second TILE_BUSH model (render.wild.WildProps splits the cells by hash), drawn at h 1.0, 2.86 across. Modelled by hand in Blender (models-src/wild/kit/bush-bramble.py): sixteen canes traced off the top view of models-src/wild/ref/bush-bramble-src.png, leaves in threes with a face for either side. The sheet is painted by bush-bramble_sheet.py. The TRELLIS one it replaces (4,894 tris, bare lumpy canes) is models-src/old/wild/bush-bramble.glb.",
+      "last_converted": "2026-12-22T23:21:35Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.75,0.75,0.75,1/rf1"
     },
     "habitat/biomineral": {
       "src": "habitat/biomineral.glb",
@@ -313,7 +315,7 @@
       "tex": 2048,
       "roughness": 1,
       "note": "The compound car park's compact hatchback (render.facility.FacilityCars), modelled by hand in Blender: one smooth skin over a profile traced off the ref's side, front and top views, wheels in dark arches, mirrors, a roof lip, bumper steps, a plain closed pan below; parked, so the lamps are dead glass and there is no emissive map. 4,216 tris, 3.412 x 7.488 x 2.8, front wheels at y -2.35. No aerial: it would stand over 2.8 and shrink the car. models-src/facility/kit/car.py (shape in car_shape.py) off facility/ref/car-src.png; 2048 sheet painted by car_sheet.py, shut lines and mud by position. Replaces the TRELLIS car (9,773 tris) and its lamps-off atlas.",
-      "last_converted": "2026-12-22T19:51:40Z",
+      "last_converted": "2026-12-22T22:45:56Z",
       "last_sig": "n1/-1/2048/0.01/-/-/rf1"
     },
     "facility/lot-tyres": {
@@ -1026,19 +1028,19 @@
       "last_sig": "n1/-1/512/0.005/-/scenario-a/console-emissive.png@0.35/rf1"
     },
     "corp/plant": {
-      "src": "corp/corp-plant.glb",
-      "tris": 1200,
-      "tex": 512,
-      "note": "the tower's potted ficus, TRELLIS off a lifted reference (p50 76). ORGANIC IS THE ONE SHAPE A LATHE DOES NOT STATE, which is why this one prop of the corp set is generated where the chair, the monitor and the pan are hand-modelled: a head of forty leaves has no parametric description and its silhouette IS the prop. propstat calls it a REJECT at 5 components / 84.4% largest and that is the gate misreading a plant -- the four extra components are leaf clusters off the trunk, which is what a tree is. NO baseColor: the bake sampled 67/91/16, luma 75, already inside the INDOOR ~78 band (the 46-52 the tool quotes is the outdoor family), and chroma 75 is the highest in the corp set -- a green that survives a blue lamp is exactly what the accent rule asks for. LIFT 0.83, fitted on the BUILT glb: the bake's own self-occlusion between forty leaves took it to 58.7 srgb, which against a 84-101 carpet is a dark blob rather than a plant. A gamma and not a baseColor, which only multiplies down. DARKER AGAIN, and this time it IS a baseColor: measured on the built glb the sampled albedo is 82/111/26, luma 99 srgb -- above the cooler's 92 and well above the indoor ~78 band, i.e. a houseplant lit like a lamp. The lift STAYS (it is what keeps the forty-leaf self-occlusion off the floor) and a flat linear 0.64 takes the whole thing down with it: 99 -> ~80 srgb by the sRGB transfer, hue untouched because the scalar is flat. propstat's own suggestion of 0.42 is fitted to the OUTDOOR 46-52 family and is a different room.",
-      "last_converted": "2026-09-20T12:16:18Z",
-      "last_sig": "n1/1200/512/0.01/-/-/bc0.64,0.64,0.64,1/lf0.83",
-      "lift": 0.83,
+      "src": "corp/plant-hand.glb",
+      "tris": -1,
+      "tex": 1024,
+      "roughness": 1,
       "baseColor": [
-        0.64,
-        0.64,
-        0.64,
+        0.52,
+        0.52,
+        0.52,
         1
-      ]
+      ],
+      "note": "The tower's potted fiddle-leaf fig (render.corp.CorpProps), drawn at CorpStyle.PLANT_H 2.8, 1.33 across. Modelled by hand in Blender (models-src/corp/kit/plant.py): some 55 leaves of a few shapes, each turned, tilted and folded its own way, every one with a face for its top and one for its underside, since the game draws no back faces; a round pot. The sheet is painted by plant_sheet.py off models-src/corp/ref/plant-src.png. baseColor 0.52, picked live beside a reception desk: at the old one's 0.64 the leaves stood out of the room. The TRELLIS one it replaces (4,206 tris) is models-src/old/corp/plant.glb.",
+      "last_converted": "2026-12-22T23:21:14Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.52,0.52,0.52,1/rf1"
     },
     "corp/cooler": {
       "src": "corp/corp-cooler.glb",
@@ -1402,68 +1404,64 @@
       "last_sig": "n1/-1/512/0.01/-/-"
     },
     "military/tank": {
-      "src": "military/tank-meshy.glb",
-      "tris": 30000,
-      "tex": 1024,
+      "src": "military/tank-hand.glb",
+      "tris": -1,
+      "tex": 2048,
+      "roughness": 1,
       "baseColor": [
-        0.27,
-        0.27,
-        0.27,
+        0.6,
+        0.57,
+        0.62,
         1
       ],
-      "note": "modern main battle tank parked in a military base's motor pool, on its Const.MIL_TANK_SIZE footprint, every other vehicle under a camo net (render.military.MilitaryVehicles), drawn at h 4.9: 15.0 long with its gun, 5.4 wide, under the net's 6.4. MESHY 6, the first run through the runware-trellis-2 MCP's meshy_image_to_3d ($0.80, task c6e20fae-0e04-487c-9614-37cb1f15c38d, seed 1575967160), off the TRELLIS tank's reference re-laid on black (tank-meshy-src.png, subject 24.2% of frame against 10.9% on the old grey). ASKED FOR polyCount 100000 AND CAME BACK 707,032 tris (the plane, same setting, came back 189,544): Meshy's count is a target it can overshoot several times. 1 component at 100%, split 1.15x, already square, so it decimates offline to 29,996 (tris 30000; the plane's undecimated 189k was the user's call there). bbox 1.898 x 0.618 x 0.686, LIES ALONG LOCAL X where the TRELLIS tank lay along z, so MilitaryVehicles turns it. Bake 83/105/64 chroma 40.9: sat 0.8 and baseColor 0.37 put it level with the TRELLIS tank it replaces (atlas 53/64/43, chroma 20), and the user asked for it darker and greyer, the plane's step: sat 0.55 and a flat baseColor 0.27 land it at atlas 47/53/42, chroma 11.5, and in the motor pool frame the hull went 11/23/9 -> 8/16/8. roughness 1: Meshy ships 0.8, which keeps PBR. tank.glb (TRELLIS) is kept.",
-      "last_converted": "2026-10-12T17:25:54Z",
-      "last_sig": "n1/30000/1024/0.01/-/-/bc0.27,0.27,0.27,1/st0.55/rf1",
-      "error": 0.01,
-      "roughness": 1,
-      "sat": 0.55
+      "note": "The main battle tank of a military base's motor pool, on its Const.MIL_TANK_SIZE footprint, every other vehicle under a camo net (render.military.MilitaryVehicles), drawn at h 4.9, modelled by hand in Blender (models-src/military/kit/tank.py, tank_shape.py): 5.434 x 15.039 with its gun, under the net's 6.4, forward +z. Flat plates, a track of separate shoes, one road wheel placed 14 times; the sheet is painted by tank_sheet.py off models-src/military/ref/tank-src.png. The Meshy one it replaces (29,975 tris, melted plates) is models-src/old/military/tank.glb. baseColor 0.6/0.57/0.62, picked live in the motor pool: at 1 the sheet's olive (83/98/56) shines beside everything else at night.",
+      "last_converted": "2026-12-22T22:17:04Z",
+      "last_sig": "n1/-1/2048/0.01/-/-/bc0.6,0.57,0.62,1/rf1"
     },
     "military/humvee": {
-      "src": "military/humvee.glb",
+      "src": "military/humvee-hand.glb",
       "tris": -1,
-      "tex": 1024,
-      "seed": 518272562,
+      "tex": 2048,
+      "roughness": 1,
       "baseColor": [
-        0.55,
-        0.55,
-        0.55,
+        0.6,
+        0.57,
+        0.62,
         1
       ],
-      "note": "military light utility 4x4 in the motor pool on its Const.MIL_HUMVEE_SIZE footprint under a camo net (render.military.MilitaryVehicles). 9,972 tris, split 2.07x, 53 components largest 61.7%, bbox 1.000 x 0.411 x 0.537 - LIES ALONG LOCAL X, so it takes a quarter turn onto the footprint's z. Atlas 70/70/59, chroma only 11 (the reference needed --lift 84 to reach p50 66 and lost green doing it) -> baseColor 0.55. Generated AT the budget (decimation_target 10000, the facility/car route) and ships tris -1. Reference: gpt-image-2.5-sunburst high, style_prop, isometric on #5a5d63, then propstat --lift to subject p50 ~72 (archived as -src.png). COMPONENTS READS REJECT and is not one, the facility/car reason: wheels, tracks, rotor and skids are separate pieces of a hard object; the largest is the hull at 60%+ against the shipped car's 32.6%.",
-      "last_converted": "2026-10-10T14:43:11Z",
-      "last_sig": "n1/-1/1024/0.01/-/-/bc0.55,0.55,0.55,1"
+      "note": "Military light utility 4x4 in the motor pool on its Const.MIL_HUMVEE_SIZE footprint under a camo net (render.military.MilitaryVehicles), drawn at h 4.2: 4.96 x 9.23, forward +z. Modelled by hand in Blender (models-src/military/kit/humvee.py): flat panels, one wheel with a cut tread placed four times, a canvas cover with soft folds; the sheet painted by humvee_sheet.py off models-src/military/ref/humvee-src.png, whose proportions stand a tenth higher than the TRELLIS one it replaces (h 3.8, 9,971 tris, models-src/old/military/humvee.glb).",
+      "last_converted": "2026-12-22T22:43:43Z",
+      "last_sig": "n1/-1/2048/0.01/-/-/bc0.6,0.57,0.62,1/rf1"
     },
     "military/heli": {
-      "src": "military/heli.glb",
+      "src": "military/heli-hand.glb",
       "tris": -1,
-      "tex": 1024,
-      "seed": 1570046824,
+      "tex": 2048,
+      "roughness": 1,
       "baseColor": [
-        0.18,
-        0.13,
-        0.14,
+        0.6,
+        0.57,
+        0.62,
         1
       ],
-      "note": "military utility helicopter standing on the base's helipad, its Const.MIL_HELI_SIZE footprint (render.military.MilitaryVehicles). 9,436 tris, split 1.50x, 4 components (body, rotor, skids) largest 65.2%, bbox 0.844 x 0.371 x 0.996 along local z, the rotor overhanging the footprint above everything. Atlas 107/132/92, chroma 40 - baked BRIGHT, so baseColor 0.16 to the outdoor 46-52 - and PER-CHANNEL, G at 0.11: the flat 0.16 shipped 42/54/35 and read LIME on the pad beside the tank's olive 53/56/37, a cast of the whole body (the whole heli is one green), which is the case a per-channel factor is right for. 0.16/0.11/0.16 overshot to grey (chroma 8.8); 0.18/0.13/0.14 lands at the tank's olive. Generated AT the budget (decimation_target 10000, the facility/car route) and ships tris -1. Reference: gpt-image-2.5-sunburst high, style_prop, isometric on #5a5d63, then propstat --lift to subject p50 ~72 (archived as -src.png). COMPONENTS READS REJECT and is not one, the facility/car reason: wheels, tracks, rotor and skids are separate pieces of a hard object; the largest is the hull at 60%+ against the shipped car's 32.6%.",
-      "last_converted": "2026-10-10T14:43:28Z",
-      "last_sig": "n1/-1/1024/0.01/-/-/bc0.18,0.13,0.14,1"
+      "note": "Military utility helicopter standing on the base's helipad, its Const.MIL_HELI_SIZE footprint (render.military.MilitaryVehicles), drawn at h 9.0: 20.45 x 24.12 with its rotor, which overhangs the footprint above everything; forward +z. Modelled by hand in Blender (models-src/military/kit/heli.py, heli_shape.py), the sheet painted by heli_sheet.py off models-src/military/ref/heli-src.png. The TRELLIS one it replaces (9,436 tris) is models-src/old/military/heli.glb.",
+      "last_converted": "2026-12-22T22:39:52Z",
+      "last_sig": "n1/-1/2048/0.01/-/-/bc0.6,0.57,0.62,1/rf1"
     },
     "military/plane": {
-      "src": "military/jet-meshy.glb",
+      "src": "military/plane-hand.glb",
       "tris": -1,
-      "tex": 1024,
+      "tex": 2048,
+      "roughness": 1,
       "baseColor": [
-        0.4,
-        0.4,
-        0.4,
+        0.42,
+        0.38,
+        0.45,
         1
       ],
-      "note": "high-wing TWIN-JET transport parked INSIDE a military base's hangar on its Const.MIL_PLANE_SIZE footprint (render.military.MilitaryVehicles), drawn at h 9.0: 28.0 span and 27.0 long, the length fitted to the footprint's 7 rows less half a unit at each end, the T-tail under the two-storey hangar's 12 (MilitaryStyle.HANGAR_H). MESHY, NOT TRELLIS: generated by the user off models-src/military/edit-...-plane-jet-black-src.png (the TRELLIS reference re-laid on black) and dropped in as plane_jet_meshy.glb, 189,544 tris in 3 components (hull, two nacelles), split 1.16x. SHIPS UNDECIMATED (tris -1, the user's call): the offline decimate to 15,000 worked (built split 1.93x, 3 components largest 89.4%; the COMPONENTS reject is the facility/car reason, a nacelle is a separate solid), but the whole 189k is kept. plane_jet_align.py squares it (mirror error 0.0023, yaw -180, i.e. Meshy already had it on its axes) and puts the nose on +x, giving jet-meshy.glb: bbox 1.829 x 0.610 x 1.899, THE WINGSPAN ALONG LOCAL Z. Replaces the TRELLIS jet (jet.glb, kept), whose Const.MIL_PLANE_MASK gains the nose row (22 cells, measured top-down at h 9.0 at a fifth of a cell). The Meshy bake is a LIME olive (atlas 87/116/57, chroma 58.9) and read at chroma 72 against a 30-luma floor in the hangar, the loudest thing in the base: sat 0.7 and baseColor 0.77 brought it level with the TRELLIS jet it replaces (sampled 71/83/61), still read loud in the hangar (frame 68/108/62), and the user asked for less again: sat 0.5 and baseColor 0.55 took it to luma 65-71, chroma 22-24 in the hangar frame, and asked darker once more, a flat baseColor 0.4 lands it at atlas 62/72/55, sampled 53/60/49, and in the frame at luma 51-56, chroma 19-20 against a 30-luma floor. roughness 1: Meshy ships 0.8, which would have kept it on the PBR path.",
-      "last_converted": "2026-10-12T15:55:31Z",
-      "last_sig": "n1/-1/1024/0.01/-/-/bc0.4,0.4,0.4,1/st0.5/rf1",
-      "error": 0.01,
-      "roughness": 1,
-      "sat": 0.5
+      "note": "High-wing TWIN-JET transport parked INSIDE a military base's hangar on its Const.MIL_PLANE_SIZE footprint (render.military.MilitaryVehicles), drawn at h 9.0: 28.0 span and 26.98 long, forward +z, under the two-storey hangar's 12 (MilitaryStyle.HANGAR_H). Modelled by hand in Blender (models-src/military/kit/plane.py, plane_shape.py), the sheet painted by plane_sheet.py off models-src/military/ref/plane-src.png. Its cover of the footprint from above is the old one's cell for cell (Const.MIL_PLANE_MASK, a fifth of a cell or more). The Meshy one it replaces (189,544 tris) is models-src/old/military/plane.glb.",
+      "last_converted": "2026-12-22T22:39:48Z",
+      "last_sig": "n1/-1/2048/0.01/-/-/bc0.42,0.38,0.45,1/rf1"
     },
     "military/sandbag-hand": {
       "src": "military/sandbag-hand.glb",

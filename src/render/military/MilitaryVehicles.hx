@@ -12,10 +12,10 @@ import render.facility.FacilityModel.Facility;
 import render.world.VisionMask;
 
 // a military base's hardware: the tank and the humvees in the motor pool, the helicopter on its pad
-// and the plane in the hangar. each is a generated glb (art/models.json military/*) — a vehicle is
-// carried by its outline, the facility car's reason — standing on the ORIGIN tile gen.military.
-// MilitaryGen.vehicle stamped, centred on the footprint that origin names. the footprint is solid on
-// the grid already, so this pass derives nothing but the pose
+// and the plane in the hangar. each is a glb modelled by hand (art/models.json military/*), forward
+// +z, standing on the ORIGIN tile gen.military.MilitaryGen.vehicle stamped, centred on the footprint
+// that origin names. the footprint is solid on the grid already, so this pass derives nothing but the
+// pose
 // one model the base parks
 typedef VehicleKind = {
   // the origin tile that stands it
@@ -26,8 +26,6 @@ typedef VehicleKind = {
   path:String,
   // the height it is drawn at
   h:Float,
-  // its glb lies along local x, so it takes a quarter turn onto the footprint's long z
-  turn:Bool,
 }
 
 class MilitaryVehicles
@@ -37,28 +35,24 @@ class MilitaryVehicles
   // one row per model. the heights are fitted to the footprints off each glb's bbox (widest/height),
   // see their notes
   static var KINDS:Array<VehicleKind> = [
-    // the Meshy tank lies along local x (the TRELLIS one lay along z), 15.0 long with its gun and 5.4
-    // wide at this height, inside the 2x4 and under the camo net's 6.4
+    // 15.0 long with its gun and 5.4 wide at this height, inside the 2x4 and under the camo net's 6.4
     {
       tile: Const.TILE_MIL_TANK,
       size: Const.MIL_TANK_SIZE,
       path: RenderConfig.MODELS.militaryTank,
       h: 4.9,
-      turn: true,
     },
     {
       tile: Const.TILE_MIL_HUMVEE,
       size: Const.MIL_HUMVEE_SIZE,
       path: RenderConfig.MODELS.militaryHumvee,
-      h: 3.8,
-      turn: true,
+      h: 4.2,
     },
     {
       tile: Const.TILE_MIL_HELI,
       size: Const.MIL_HELI_SIZE,
       path: RenderConfig.MODELS.militaryHeli,
       h: 9.0,
-      turn: false,
     },
     // the jet at the turboprop's old size, a 28.0 span and 27.0 long ("plane scale looks a little
     // wrong" at a 12 m light twin): the length is what sets it, the footprint's 7 rows less half a
@@ -69,7 +63,6 @@ class MilitaryVehicles
       size: Const.MIL_PLANE_SIZE,
       path: RenderConfig.MODELS.militaryPlane,
       h: 9.0,
-      turn: true,
     },
   ];
 
@@ -78,7 +71,7 @@ class MilitaryVehicles
   // from the nose gear back past its main gear blisters. Its contact shadow is this and not the
   // footprint, which laid a black block 8x7 cells under the wings
   static var PLANE_LOW = [
-    [ -2.35, 2.35, -12.6, 5.77 ],
+    [ -2.35, 2.35, -12.2, 6.3 ],
   ];
 
 // every vehicle in the base, one instanced batch per model. runs before ContactMask.repaint, like
@@ -145,7 +138,7 @@ class MilitaryVehicles
           return {
             x: cx,
             z: cz,
-            yaw: Math.PI / 2 + (s > 0 ? 0.0 : Math.PI),
+            yaw: (s > 0 ? Math.PI : 0.0),
             y: FacilityGround.surfY(m.surf[row][col]),
           };
         }
@@ -167,7 +160,7 @@ class MilitaryVehicles
       return {
         x: (x0 + x1) / 2,
         z: (z0 + z1) / 2,
-        yaw: (k.turn ? Math.PI / 2 : 0.0) + (h % 2) * Math.PI,
+        yaw: (h % 2) * Math.PI,
         y: FacilityGround.surfY(m.surf[row][col]),
       };
     }

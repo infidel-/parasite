@@ -3,7 +3,9 @@
 ## 1.2.1
 
 ### Changes
+- art: new brambles in the wilderness and potted plants in corporate towers
 - art: new cars, lamp posts and tyre stacks in the research compound
+- art: new military vehicles
 - art: new sewer clutter
 - art: new street lamps
 - ui: [beta] Spanish, Brazilian Portuguese, Russian, Simplified Chinese, Japanese translations

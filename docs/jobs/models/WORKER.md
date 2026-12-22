@@ -19,7 +19,7 @@ ceilings are ceilings, not targets.
 Out of scope, don't touch: the sewer portal, habitat growths, the underground lab, cult organs, haeresis lairs.
 
 ## What the user is known to want
-Sixteen models are accepted; this is what it took. Don't wait to be told again.
+Eighteen models are accepted; this is what it took. Don't wait to be told again.
 - **Close to the ref in every view**, proportions first. They overlay it in their head and zoom in on single faces.
 - They turn the piece over: from straight below, from above, from behind. No hole, no unpainted side, no lazy back.
 - Joints: one part runs INTO the other, at the place the ref draws. No gap, no step, no part riding over another.
@@ -186,7 +186,8 @@ A parked twin-jet transport with a high wing and a T-tail.
 ### `w-spaceship`: kit `scenario-a`, piece `spaceship`, 8,000 tris (shipped 99,983), 2048 px, 10 rounds
 The landed alien saucer, on a podium in a hangar and later in the wild. The ref has six views: from above the front, from above the
 rear, straight from above (front down), front, side, and from below the front.
-- Box 12.762 x 12.762 x 5.5, front to -y, feet on the ground. **The disc is a true circle 12.762 across, its axis the middle of the box**: the
+- Box 12.762 x 12.762 x 6.26 (the ref's own height; the shipped one stands 5.5, the controller moves the number), front to -y, feet on the
+  ground. **The disc is a true circle 12.762 across, its axis the middle of the box**: the
   shipped one was out of round. The ramp's tip stands at y -6.15, just inside the rim, as the side view draws it, because the podium's
   deck is 6.2 in radius; the ref's top view shows it 0.6 further out: that goes into `agreed`. All feet inside radius 5.6.
 - Turned surfaces, smooth: the rim is a crisp edge of 64 sides or so, dome and ring 32 or more. No facet and no shading patch on the disc.
@@ -207,7 +208,7 @@ gates what `buildlib`'s header says about it). Leaves are a few shapes built onc
 its own way, folded along the midrib; no leaf floats, each has its foot on a stalk. Three or four leaf paintings on the sheet, not one.
 No alpha: the outline is the mesh.
 
-### `w-plant`: kit `corp`, piece `plant`, 2,000 tris (shipped 4,206), 1024 px, 5 rounds
+### `w-plant`: kit `corp`, piece `plant`, 2,500 tris (shipped 4,206), 1024 px, 5 rounds
 A potted fiddle-leaf fig in an office. The ref: from above the front corner, front, side, top.
 - Box about 1.40 x 1.44 x 3.0, pot on the ground, trunk in the middle; the height is exact, the width within 5%.
 - Pot: a true round cylinder (24 sides or more, smooth), rim with thickness, groove, saucer, soil below the rim. Trunk forks into branches.

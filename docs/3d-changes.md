@@ -903,3 +903,27 @@ tris, `pipe` 5,890 → 932, `bricks` 4,659 → 1,282, `block` 3,198 → 864, 102
 Live, one 60 x 60 sewer and one compound (5 cars), no console errors.
 
 **Verdict: landed.**
+
+## The military vehicles, the tower's fig and the bramble are modelled by hand (2026-12-23)
+
+**Changed:** `models-src/military/kit/`: `humvee` 9,971 → 5,788 tris, `tank` 29,975 → 6,994, `heli` 9,436 → 5,468, `plane` 189,544 →
+6,498, 2048 px each. `corp/kit/plant.py` 4,206 → 2,474, `wild/kit/bush-bramble.py` 4,894 → 1,988, 1024 px. All forward +z, so
+`VehicleKind.turn` is gone. Heights stand but the humvee's, 3.8 → 4.2: its ref is a tenth taller and was followed.
+
+- **The game draws no back faces, and no gate looked for one face wound inward in a sound shell.** The car had shipped with the
+  plates behind its spokes facing in: open wheels in the game, whole ones in Blender. `inside_out` counts edges whose two faces run
+  the same way now; 81 hand glbs scanned, only the car had it. Leaves need a face for each side for the same reason.
+- **A sheet's daylight olive (83/98/56) shines at night.** `baseColor` 0.6/0.57/0.62 for what stands outdoors, 0.42/0.38/0.45 for the
+  plane under the hangar's lamps, 0.52 for the fig, 0.75 for the bramble, each picked live in one pose.
+- The plane's cover of its 8x7 cells was measured against `MIL_PLANE_MASK`, old glb and new: the same cells, each within 0.03.
+  `PLANE_LOW`'s rear end moved from 5.77 to 6.3.
+- A round was lost to a sheet painted for an older layout. The painter writes down which layout it painted, and `review.py` stops
+  when the mesh has another.
+- Four 2048 painters at once take over 4 GB: `paintlib` queues them, two at a time.
+- Leaves: 36 triangles each with stalk and both sides. A bramble at 2,000 triangles has corners in its canes when seen close.
+- Faults to fix, first round → last: 16 → 8, 17 → 1, 36 → 5, 20 → 4 (8 rounds), 18 → 12, 12 → 13 (5 rounds). $24 to $34 a vehicle
+  at list price, $11 and $12 for the plants.
+
+Live: one base, one tower (83 figs), one forest (111 brambles), no console errors.
+
+**Verdict: landed.**

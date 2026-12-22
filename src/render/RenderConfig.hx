@@ -844,10 +844,10 @@ class RenderConfig {
     facilityCar: 'models/facility/car.glb',               // modern compact hatchback, four wheels, dark glass
     // a military base's hardware, parked on the footprints gen.military.MilitaryGen stamps
     // (render.military.MilitaryVehicles)
-    militaryTank: 'models/military/tank.glb',             // main battle tank, along local x
-    militaryHumvee: 'models/military/humvee.glb',         // light utility 4x4, along local x
+    militaryTank: 'models/military/tank.glb',             // main battle tank
+    militaryHumvee: 'models/military/humvee.glb',         // light utility 4x4
     militaryHeli: 'models/military/heli.glb',             // utility helicopter, four-blade rotor
-    militaryPlane: 'models/military/plane.glb',           // high-wing twin-jet transport, span along local z
+    militaryPlane: 'models/military/plane.glb',           // high-wing twin-jet transport
     // and its hand-modelled kit (models-src/military/basekit_build.py)
     militarySandbag: 'models/military/sandbag-hand.glb',  // one bag, long axis local x, one course high
     militaryMast: 'models/military/mast-hand.glb',        // floodlight mast on the facility lamp's head contract
