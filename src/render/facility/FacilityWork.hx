@@ -46,9 +46,8 @@ class FacilityWork
   // the plane a ribbon lying on a desk is bowed in
   static var UP = [0.0, 1.0, 0.0];
 
-  // the chair the flag picks, resolved once so the batch and its warm row cannot disagree
-  public static final CHAIR_PATH = FacilityStyle.CHAIR_BLENDER ?
-    RenderConfig.MODELS.facilityChairHand : RenderConfig.MODELS.facilityChair;
+  // the chair's glb, named once so the batch and its warm row cannot disagree
+  public static final CHAIR_PATH = RenderConfig.MODELS.facilityChairHand;
 
 // where the workstation on this office desk cell stands, or null for a cell that carries none.
 //

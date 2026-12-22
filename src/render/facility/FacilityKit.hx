@@ -20,8 +20,7 @@ typedef KitProp = {
   // and its width ALONG that wall — the other half of the footprint the contact field darkens
   w:Float,
   // the turn that puts THIS glb's back at local -z, radians. it is per model and not a constant
-  // because TRELLIS does not hold orientation across runs — the amber rack came back with its frame
-  // at +z where the grey bake it replaced had it at -z, off the same reference composition
+  // because a generated glb does not hold orientation across runs
   yaw0:Float,
   // a free turn either side of square, radians. 0 for a thing that is bolted down
   jit:Float,
@@ -65,14 +64,13 @@ class FacilityKit
 
   public static final PROPS:Array<KitProp> = [
     // the hand-modelled rack's back is at +y by construction, which glTF's y-up export turns into
-    // +z, so it needs no turn at all where the generated bake needed half a circle
+    // +z, so it needs no turn
     {
-      path: (FacilityStyle.DECO_DRUM_BLENDER ?
-        RenderConfig.MODELS.facilityGasHand : RenderConfig.MODELS.facilityKitGas),
+      path: RenderConfig.MODELS.facilityGasHand,
       h: FacilityStyle.KIT_GAS_H,
       d: FacilityStyle.KIT_GAS_D,
       w: FacilityStyle.KIT_GAS_W,
-      yaw0: (FacilityStyle.DECO_DRUM_BLENDER ? 0.0 : Math.PI),
+      yaw0: 0.0,
       jit: 0.0,
     },
     {

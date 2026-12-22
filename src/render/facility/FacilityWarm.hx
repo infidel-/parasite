@@ -311,8 +311,7 @@ class FacilityWarm
           // does ask for to compile on the frame it appears
           var roofProps = [
             {
-              // through FacilityRoof's own accessors, so the flag cannot warm one mesh and draw the
-              // other — which warms nothing and costs a compile on the frame the prop appears
+              // through FacilityRoof's own accessors, so the warm and the batch name one glb
               path: FacilityRoof.acPath(),
               h: FacilityStyle.ROOF_AC_H,
             },
@@ -320,9 +319,7 @@ class FacilityWarm
               path: FacilityRoof.dishPath(),
               h: FacilityStyle.ROOF_DISH_H,
             },
-            // and the two service boxes, which are NOT behind an accessor: ROOF_BLENDER switches
-            // between two glbs of ONE object and these two replace merged geometry, so there is a
-            // single path each and nothing for a flag to choose between
+            // and the two service boxes
             {
               path: RenderConfig.MODELS.facilityRoofHatchHand,
               h: FacilityStyle.ROOF_HATCH_H,
@@ -331,7 +328,7 @@ class FacilityWarm
               path: RenderConfig.MODELS.facilityRoofJboxHand,
               h: FacilityStyle.ROOF_JBOX_H,
             },
-            // and the service kit's three, which have no flag either
+            // and the service kit's three
             {
               path: RenderConfig.MODELS.facilityRoofVentHand,
               h: FacilityStyle.ROOF_VENT_H,

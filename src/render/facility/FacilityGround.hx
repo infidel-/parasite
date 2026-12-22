@@ -64,19 +64,14 @@ class FacilityGround
   static var DC = [0, 0, -1, 1];
   static var DR = [-1, 1, 0, 0];
 
-  // which litter bin the compound draws (FacilityStyle.BIN_BLENDER). Resolved ONCE and read from
-  // here by all four places that need the same answer — this file's own batch and its VisionMask
-  // patch, FacilityWarm's row and FacilityArea's EXTRA list — because a batch is keyed by PATH, and
-  // a site left on the other branch would quietly cost a second draw call for the same bins
-  public static final BIN_PATH = FacilityStyle.BIN_BLENDER ?
-    RenderConfig.MODELS.facilityBinHand : RenderConfig.MODELS.facilityBin;
-  // and the park railing, resolved here for the same reason (FacilityStyle.FENCE_BLENDER)
-  public static final FENCE_PATH = FacilityStyle.FENCE_BLENDER ?
-    RenderConfig.MODELS.facilityFenceHand : RenderConfig.MODELS.facilityFence;
-  // and the park bench (FacilityStyle.BENCH_BLENDER). Read by the GREEN table below, which is what
-  // `green` batches and what FacilityArea's EXTRA list is index-aligned with
-  public static final BENCH_PATH = FacilityStyle.BENCH_BLENDER ?
-    RenderConfig.MODELS.facilityBenchParkHand : RenderConfig.MODELS.facilityBenchPark;
+  // the litter bin's glb. Named ONCE and read from here by all four places that need the same
+  // answer — this file's own batch and its VisionMask patch, FacilityWarm's row and FacilityArea's
+  // EXTRA list — because a batch is keyed by PATH
+  public static final BIN_PATH = RenderConfig.MODELS.facilityBinHand;
+  // and the park railing's, for the same reason
+  public static final FENCE_PATH = RenderConfig.MODELS.facilityFenceHand;
+  // and the park bench's, read by the GREEN table below
+  public static final BENCH_PATH = RenderConfig.MODELS.facilityBenchParkHand;
 
   // THE SHRUBS, which are TWO hand-modelled rows sharing one tile, dealt by a hash of the cell. Each
   // row carries its OWN height rather than a shared one, because render.Models.instanced scales by

@@ -26,7 +26,7 @@ enum abstract _FittingKind(Int) from Int to Int
   // THE THREE DRUMS ARE THREE KINDS AND NOT ONE, because the low list draws three different barrels
   // and each livery is its own glb: render.Models.instanced is keyed by PATH and carries no
   // per-instance UV offset, so a livery is a batch and a batch is a draw call. All three are the
-  // same mesh repainted — see art/models.json's facility/drum-steel
+  // same mesh repainted — see art/models.json's facility/drum-steel-hand
   var FIT_DRUM_STEEL = 7; // grey drum, yellow hazard triangle (entities64 12/1)
   var FIT_DRUM_BIO = 8;   // yellow drum, biohazard trefoil (12/2)
   var FIT_DRUM_RAD = 9;   // red drum, radiation trefoil (12/5)

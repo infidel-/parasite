@@ -783,3 +783,18 @@ rebuilt at once; `createCustos` popped its sprite the same way.
   back-to-back capture at speed 1 showed them; 20 a spray reads as a spray on the dark base floor.
 
 Verdict: landed. Live: turret and Caldarium rise with blood flying, a Firmus fades in inside its spray.
+
+## The compound's replaced TRELLIS props leave the build (2026-12-22)
+
+**Changed:** fourteen facility props had shipped twice since their hand-modelled twins landed, picked by eight
+`FacilityStyle` flags that were all `true` (`DECO_DRUM_`, `BIN_`, `LOT_`, `FENCE_`, `BENCH_`, `TOILET_`, `CHAIR_` and
+`ROOF_BLENDER`). The generated fourteen, their manifest entries, their `MODELS` rows and the flags are gone, about 8 MB
+of glb. `ENTRY_BLENDER` and the `DECO_*_GLB` flags stay: those choose between a glb and geometry built in code.
+Six orphan glbs that no manifest or source named (`cave/rubble`, `city/bag-pile`, `city/sack-pile`, `city/tyres`,
+`library/books`, `military/rifle-rack-hand`) left the build too. Sources moved to each folder's `Unused/`.
+
+- `FacilityArea.EXTRA` still named the generated toilet and chair, so it warmed two glbs nobody drew. It names
+  `FacilityDeco.TOILET_PATH` and `FacilityWork.CHAIR_PATH` now, in the same slots: `green` is index-aligned with it.
+- Live, one compound: every replaced prop in `__facility().batches` draws its `-hand` glb, no `[models] load failed`.
+
+**Verdict: landed.** Earlier entries that say "both sets ship" for these eight flags are history.

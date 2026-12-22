@@ -459,9 +459,10 @@ async function main()
       // what needs it: a prop whose colour is a FACT about it (a hazard drum, an amber gas bottle) is
       // generated against style_prop, which deliberately keeps it saturated — and a roomful of those
       // reads as toys beside surfaces painted against `style`. baseColor cannot do this job: it is a
-      // per-channel FACTOR, so the only way it can flatten a 135/90/26 atlas is to invent blue, which
-      // is the neutraliser facility/gas-cylinders' own note rejects. LUMINANCE IS PRESERVED BY
-      // CONSTRUCTION, so this commutes with `lift` and with baseColor and leaves a fitted value alone.
+      // per-channel FACTOR, so the only way it can flatten a 135/90/26 atlas is to invent blue, and
+      // that drives every channel onto one number: the amber comes out grey. LUMINANCE IS PRESERVED
+      // BY CONSTRUCTION, so this commutes with `lift` and with baseColor and leaves a fitted value
+      // alone.
       //
       // runs on the FULL-RES map, before the resize, for `lift`'s reason
       if (e.sat != null)

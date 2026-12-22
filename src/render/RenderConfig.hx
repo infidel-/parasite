@@ -823,28 +823,21 @@ class RenderConfig {
     // the compound's park bench, one per unwalkable grass cell beside the park path. the second prop
     // in the game with an AUTHORED FRONT after the guard rail: its yaw is turned at the path, never
     // random (render.facility.FacilityGround.facing)
-    facilityBenchPark: 'models/facility/bench-park.glb',  // slatted seat and back on cast-steel ends
-    // and the same bench hand-modelled (models-src/facility/bench_build.py), 1,660 tris against
-    // 3,650 — five seat slats and four back slats, the count the generated one's reference asked
-    // for, with the gaps as real gaps rather than as something a bake had to resolve, and all nine
-    // placed by ARC LENGTH on one lumbar curve rather than square to a flat seat
-    facilityBenchParkHand: 'models/facility/bench-park-hand.glb', // same slats, stated not segmented
+    // hand-modelled (models-src/facility/bench_build.py), 1,660 tris: five seat slats and four back
+    // slats with real gaps, all nine placed by ARC LENGTH on one lumbar curve
+    facilityBenchParkHand: 'models/facility/bench-park-hand.glb', // slatted seat and back on cast-steel ends
     // the railing round the OUTSIDE of the park — never along the path through it. the second prop in
     // the game sized to TILE after the guard rail: FacilityStyle.FENCE_H is derived from its own
     // aspect so one segment draws exactly a cell wide and a run meets end to end
-    facilityFence: 'models/facility/fence-park.glb',      // flat-topped steel railing, one cell long
-    // and the same railing hand-modelled (models-src/facility/fence_build.py), 564 tris against
-    // 5,056 — two end posts, two rails and eleven balusters, built at LEN 4.0 by LEN / FENCE_ASPECT
-    // so the segment is exactly a cell wide and a run still meets end to end
-    facilityFenceHand: 'models/facility/fence-park-hand.glb', // boxes, because a railing is a RHYTHM
+    // hand-modelled (models-src/facility/fence_build.py), 564 tris: two end posts, two rails and
+    // eleven balusters, built at LEN 4.0 by LEN / FENCE_ASPECT
+    facilityFenceHand: 'models/facility/fence-park-hand.glb', // flat-topped steel railing, one cell long
     // the park litter bin, one beside every bench. it is placed off the BENCH and not off a tile of
     // its own, so it needs no generator change and is retroactive to every saved compound
     // (render.facility.FacilityGround.bins)
-    facilityBin: 'models/facility/trash-bin.glb',         // solid-walled steel bin, domed lid, side mouth
-    // and the same bin hand-modelled (models-src/facility/bin_build.py), 504 tris against 4,765 — a
-    // sixteen-sided lathe with a rolled foot and a rolled rim, wearing a FLAT UNROLLED WRAP whose
-    // painted aperture the seam lands on local +Z. FacilityStyle.BIN_BLENDER picks between the pair
-    facilityBinHand: 'models/facility/trash-bin-hand.glb', // same can, cell of a sheet not a bake
+    // hand-modelled (models-src/facility/bin_build.py), 668 tris: a lathe with a rolled foot and a
+    // rolled rim, its mouth on local +Z
+    facilityBinHand: 'models/facility/trash-bin-hand.glb', // solid-walled steel bin, domed lid, side mouth
     // the cars parked in the lot, in the bays nearest the gate (render.facility.FacilityCars). the
     // one prop in the compound the silhouette-vs-surface test says yes to outright — a car is nothing
     // but its outline, where the booth and the barrier beside it are boxes and a stripe pattern
@@ -910,15 +903,12 @@ class RenderConfig {
     // carved PAD_SZ cells square and the machine banks are placed off its edge. It is the one prop
     // in the compound the cable service runs TO rather than from
     facilityHangarPodium: 'models/facility/hangar-podium.glb',
-    facilityRoofAc: 'models/facility/roof-ac.glb',        // rooftop condenser, fan guard on the lid, coil louvres
-    facilityRoofDish: 'models/facility/roof-dish.glb',    // comms dish on a solid pedestal, feed horn on one arm
-    // and the hand-modelled pair that replaces those two behind FacilityStyle.ROOF_BLENDER, at 660
-    // and 948 tris against 5,619 and 5,800. Both are built AT the world size the batch draws them
-    // at: the condenser's fan well is a real cowl with the guard set down inside it, and the dish is
-    // a paraboloid at a stated focal ratio with its horn standing at the focus
+    // the condenser and the comms dish, hand-modelled AT the world size the batch draws them at, 660
+    // and 888 tris: the condenser's fan well is a real cowl with the guard set down inside it, and
+    // the dish is a paraboloid at a stated focal ratio with its horn standing at the focus
     facilityRoofAcHand: 'models/facility/roof-ac-hand.glb',
     facilityRoofDishHand: 'models/facility/roof-dish-hand.glb',
-    // and the two SERVICE boxes, which used to be merged quads and are behind the same flag. They
+    // and the two SERVICE boxes, which used to be merged quads. They
     // are a box each and they went to Blender anyway, because the thing they were reported for was
     // the ART: merged geometry takes a TILING texture on a world-aligned UV, and a tread-plate lid
     // and a louvred door are both a picture that has to map 0..1 onto one face
@@ -935,37 +925,24 @@ class RenderConfig {
     // flat litter decals over the same asphalt. all three are DROPPED objects and take a free turn,
     // unlike the parked cars and the roof condensers above; all three are carried by their outline
     // and none of them is a box, which is what the emit-it test in FacilityEntry's header asks
-    facilityLotCone: 'models/facility/lot-cone.glb',      // traffic cone, weighted square base, one collar
     facilityLotTyres: 'models/facility/lot-tyres.glb',    // three worn car tyres stacked flat, no rims
-    facilityLotReel: 'models/facility/lot-reel.glb',      // empty steel cable reel standing on its flanges
-    // and the two of those three that are hand-modelled (models-src/facility/lot_build.py), 360 and
-    // 676 tris against 4,798 and 4,960. FacilityStyle.LOT_BLENDER picks between the pairs. The TYRE
-    // STACK has no hand row and never will — it is the one prop in the compound that passes its own
-    // propstat gate, and a stack of holed toroids is not a shape a lathe states
-    facilityLotConeHand: 'models/facility/lot-cone-hand.glb', // shell as a wrap, slab as a base
-    facilityLotReelHand: 'models/facility/lot-reel-hand.glb', // ONE lathe: flanges, barrel, rib, hub
+    // the cone and the reel are hand-modelled (models-src/facility/lot_build.py), 392 and 676 tris
+    facilityLotConeHand: 'models/facility/lot-cone-hand.glb', // traffic cone, weighted square base, one collar
+    facilityLotReelHand: 'models/facility/lot-reel-hand.glb', // empty steel cable reel standing on its flanges
     // the lab kit standing INDOORS, against the room walls (render.facility.FacilityKit) — the first
     // two glb props in the compound that are not outdoors. both earn a glb on the same test the
     // corridor's casework fails: a rack of domed bottles and an open wheeled frame are silhouette,
     // where a cabinet run is a box and is merged geometry
-    facilityKitGas: 'models/facility/gas-cylinders.glb',  // four-bottle cylinder rack, strap rail, foot rail
+    facilityGasHand: 'models/facility/gas-rack-hand.glb', // four-bottle cylinder rack, strap rail, foot rail
     facilityKitTrolley: 'models/facility/lab-trolley-hand.glb', // two trays, tube frame, castors
     // the three hazard barrels standing on a LOW decoration cell (render.facility.FacilityDeco).
-    // ONE MESH, THREE PAINTS — all three are art/models.json labels over the tunnels' own
-    // sewer/drum.glb source, recoloured by tools/livery.py, so they cost three batches and no new
-    // geometry. They are separate paths because a batch is keyed by path and carries no
-    // per-instance UV offset, which is the whole reason a livery costs a draw call
-    facilityDrumSteel: 'models/facility/drum-steel.glb', // grey drum, clean steel, hoop ribs
-    facilityDrumBio: 'models/facility/drum-bio.glb',     // yellow drum, biohazard livery
-    facilityDrumRad: 'models/facility/drum-rad.glb',     // red drum, radioactive livery
-    // and the same four ROUND props hand-modelled instead of generated — a twelve-sided can and four
-    // eight-sided bottles in an angle-iron frame, wearing a pack4 of flat UNROLLED cylinder wraps
-    // rather than a bake (models-src/facility/drum_build.py). FacilityStyle.DECO_DRUM_BLENDER picks
-    // between the pairs; no draw call is at stake here, only triangles and control of the palette
-    facilityDrumSteelHand: 'models/facility/drum-steel-hand.glb', // 44 tris against 1,200
-    facilityDrumBioHand: 'models/facility/drum-bio-hand.glb',     // same can, yellow cell
-    facilityDrumRadHand: 'models/facility/drum-rad-hand.glb',     // same can, orange-red cell
-    facilityGasHand: 'models/facility/gas-rack-hand.glb',         // 284 tris against 5,710
+    // ONE CAN, THREE PAINTS, hand-modelled with the gas rack above (models-src/facility/drum_build.py)
+    // and wearing one pack4 of flat UNROLLED cylinder wraps, 636 tris each. They are separate paths
+    // because a batch is keyed by path and carries no per-instance UV offset, which is the whole
+    // reason a livery costs a draw call
+    facilityDrumSteelHand: 'models/facility/drum-steel-hand.glb', // grey drum, clean steel, hoop ribs
+    facilityDrumBioHand: 'models/facility/drum-bio-hand.glb',     // yellow drum, biohazard livery
+    facilityDrumRadHand: 'models/facility/drum-rad-hand.glb',     // red drum, radioactive livery
     // the four things that stand ON the researcher's desk, all off one pack4 and all NEW — nothing
     // was there before but the three machines (models-src/facility/desk_build.py). Placed by
     // render.facility.FacilityWork.trinket, two per desk
@@ -989,17 +966,10 @@ class RenderConfig {
     facilityBroom: 'models/facility/janitor-broom.glb',        // leaning, 52 tris
     facilityBucket: 'models/facility/janitor-bucket.glb',      // a vessel with a bail, 300
     // the ROOM TEMPLATE props. A WC pan is a curved shell with a cistern behind it and a chair is a
-    // shaped back over a five-star base on castors: both are silhouettes no axis-aligned quad states,
-    // which is what earns a mesh generator
-    facilityToilet: 'models/facility/toilet.glb',        // WC pan, closed cistern, lid down
-    facilityChair: 'models/facility/chair.glb',          // office swivel chair, arms, star base
-    // and the same two hand-modelled (models-src/facility/toilet_build.py, chair_build.py), 692 and
-    // 1,072 tris against 4,068 and 2,930. THE PAN IS BUILT TO TOILET_D AND THE BAKE WAS NOT: 1.4 is
-    // what FacilityDeco.toilets stands it off the cubicle wall by, and the generated mesh is 0.954
-    // deep at TOILET_H, so the shipped pan floats 0.22 off the masonry. The chair is the closest
-    // call of the eleven — CHAIR_H's own note argues it is the case FOR a generator — but five arms
-    // at 72 degrees is a loop index, and the bake was a REJECT at 9 components / 61.8% anyway
-    facilityToiletHand: 'models/facility/toilet-hand.glb',  // open bowl, seat ring, 692 tris
+    // shaped back over a five-star base on castors: both are silhouettes no axis-aligned quad states.
+    // Both are hand-modelled (models-src/facility/toilet_build.py, chair_build.py). THE PAN IS BUILT
+    // TO TOILET_D, which is what FacilityDeco.toilets stands it off the cubicle wall by
+    facilityToiletHand: 'models/facility/toilet-hand.glb',  // open bowl, seat ring, 652 tris
     // THE CORP TOWER'S SEVEN (render.corp.CorpProps). Five of them are hand-modelled, which is the
     // opposite balance to the compound's and is not a change of policy: every brief on this floor
     // plate is a NUMBER off CorpStyle — a chair that has to sit at DESK_H, a monitor that has to
@@ -1086,7 +1056,7 @@ class RenderConfig {
     corpKitchenCoffee: 'models/corp/kitchen-coffee.glb',     // bean-to-cup, 256
     corpKitchenKettle: 'models/corp/kitchen-kettle.glb',     // 344
     corpKitchenToaster: 'models/corp/kitchen-toaster.glb',   // 220
-    facilityChairHand: 'models/facility/chair-hand.glb',    // split back, star base, 1,072
+    facilityChairHand: 'models/facility/chair-hand.glb',    // split back, star base, 1,344
     // and the workstation on the desk in front of that chair, which is the one family here to have
     // been a glb, then emitted quads, and now a glb again — for a different reason each time. The
     // GENERATED facility/computer.glb died correctly: 1,200 triangles rounding the corners off three

@@ -316,16 +316,12 @@ class FacilityRoof
     maxAspect: 3.0,
   };
 
-// which glb each batch draws, behind FacilityStyle.ROOF_BLENDER. PUBLIC because the warm pass has to
-// ask the same question — a warm that compiles the bake's material and then meets the authored mesh
-// on first entry has warmed nothing
+// which glb each batch draws. PUBLIC because the warm pass has to name the same one
   public static inline function acPath():String
-    return (FacilityStyle.ROOF_BLENDER
-      ? RenderConfig.MODELS.facilityRoofAcHand : RenderConfig.MODELS.facilityRoofAc);
+    return RenderConfig.MODELS.facilityRoofAcHand;
 
   public static inline function dishPath():String
-    return (FacilityStyle.ROOF_BLENDER
-      ? RenderConfig.MODELS.facilityRoofDishHand : RenderConfig.MODELS.facilityRoofDish);
+    return RenderConfig.MODELS.facilityRoofDishHand;
 
 // one building's roof: the deck is cut into bays, gen.Quota deals each bay what it carries, and the
 // ring band's cells are then handed out inside whichever bay they fell in.

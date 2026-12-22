@@ -43,8 +43,7 @@ class FacilityDebris
   // none of them takes the quarter-turn the parked cars and the roof condensers do — see `place`
   public static final PROPS:Array<LotProp> = [
     {
-      path: (FacilityStyle.LOT_BLENDER ?
-        RenderConfig.MODELS.facilityLotConeHand : RenderConfig.MODELS.facilityLotCone),
+      path: RenderConfig.MODELS.facilityLotConeHand,
       h: FacilityStyle.LOT_CONE_H,
     },
     // the TYRE STACK IS THE ONE PROP IN THIS FAMILY THAT STAYS GENERATED, and it is not an
@@ -56,8 +55,7 @@ class FacilityDebris
       h: FacilityStyle.LOT_TYRES_H,
     },
     {
-      path: (FacilityStyle.LOT_BLENDER ?
-        RenderConfig.MODELS.facilityLotReelHand : RenderConfig.MODELS.facilityLotReel),
+      path: RenderConfig.MODELS.facilityLotReelHand,
       h: FacilityStyle.LOT_REEL_H,
     },
   ];

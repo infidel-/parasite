@@ -966,9 +966,8 @@ class FacilityStyle
   // reason: the cap itself is at zero and a coplanar ribbon z-fights the whole length of its run
   public static inline var WORK_CABLE_Y = 0.018;
 
-  // the office chair, the one glb of the researcher's set — a real irregular silhouette (a shaped
-  // back, arms, a five-star base on castors) and so the case FOR a mesh generator, where the
-  // workstation above is the case against one.
+  // the office chair (models-src/facility/chair_build.py): a shaped back, arms and a five-star base
+  // on castors.
   //
   // 1.365 m to the top of the back, up 30% from 1.05 on the report that it was too small. The glb's
   // own box is 1.231 x 2.099 x 1.294 and render.Models.instanced scales by HEIGHT alone, so this
@@ -1352,47 +1351,9 @@ class FacilityStyle
   // scales a mesh to the height it is given, so passing BASIN_H would squash the counter by the
   // tap's share. BASIN_H stays the counter's height and this is only ever the scale
   public static inline var BASIN_MESH_H = BASIN_H + 1.1;
-  // and the ROUND props — three drums and the gas rack — hand-modelled instead of generated. NO DRAW
-  // CALL IS AT STAKE, unlike every flag above it: both routes are one instanced batch per livery.
-  // What is on trial is 1,200 and 5,710 generated triangles against 44 and 284 authored ones, and a
-  // palette that is a CELL OF A SHEET rather than whatever a bake came back as — the generated rack
-  // took a baseColor fit, a sat fit and two rounds of reported-from-the-game correction to settle
-  public static inline var DECO_DRUM_BLENDER = true;
-  // and the LITTER BIN, the same argument one prop over and the widest-reaching of the set: this one
-  // batch serves the park, the corridor dead ends and every FIT_BIN fitting, so it is three
-  // populations off one mesh. 504 authored triangles against 4,765 generated ones, and the generated
-  // bin is the prop docs/3d-render.md's colour-deletion row names by number — a 20.1-chroma
-  // bottle-green body shipped at 0.1 — so the palette is the point here as much as the count
-  public static inline var BIN_BLENDER = true;
-  // and the LOT's standing junk — the cone and the cable reel, 360 and 676 authored triangles
-  // against 4,798 and 4,960 generated ones. The TYRE STACK is not switched by this and has no hand
-  // model: it is the only glb in the compound that passes its own propstat gate (1 component at
-  // 100%), and three touching toroids with real holes is a silhouette a lathe would have to fake
-  public static inline var LOT_BLENDER = true;
-  // and the PARK RAILING, 564 authored triangles against 5,056 generated ones. The mesh is built at
-  // CELL by CELL / FENCE_ASPECT, so FENCE_H below and the CLIMB_ARC fitted against it do not move —
-  // which is the whole risk on this one: the height IS the width here, and a segment that is not
-  // exactly a cell long gaps or overlaps at every cell boundary in the park
-  public static inline var FENCE_BLENDER = true;
-  // and the PARK BENCH, 1,660 authored triangles against 3,650 generated ones. Its aspect 1.52 and
-  // its 3.557 x 1.70 footprint are both held: PARK_BENCH_H is fitted to the first and BIN_SIDE /
-  // BIN_BACK to the second, so the litter bin beside it does not move. The nine slats sit on ONE
-  // lumbar curve — the first cut stood the back dead vertical and lost to the bake it replaced
-  public static inline var BENCH_BLENDER = true;
-  // the WC PAN, 692 authored triangles against 4,068 generated ones — and the one prop in the set
-  // whose rebuild fixes a PLACEMENT bug rather than a triangle count. TOILET_D 1.4 is what
-  // FacilityDeco.toilets stands the pan off the cubicle wall by; the generated mesh is 0.954 deep at
-  // TOILET_H, and Models.instanced scales by HEIGHT alone, so the shipped pan floats 0.22 off the
-  // masonry it is bolted to. The hand model is 1.400 deep and lands on the wall
-  public static inline var TOILET_BLENDER = true;
-  // and the OFFICE CHAIR, 1,072 against 2,930 — the closest call of the eleven, and CHAIR_H's own
-  // comment below argues the other side of it. That comment is right about the shaped back and wrong
-  // about the five-star base it names first: five arms at 72 degrees is a loop index, not a
-  // silhouette a generator has to find, and the bake was a REJECT at 9 components / 61.8% regardless
-  public static inline var CHAIR_BLENDER = true;
   // the two ROUND low fittings — the hazard drum and the waste bin — which are instanced glbs and
   // not geometry (render.facility.FacilityDeco.placeRound). ONE height and ONE footprint for both:
-  // 1.8 is already what the tunnels give the same drum glb (render.sewer.SewerStyle) and what BIN_H
+  // 1.8 is already what the tunnels give their own drum (render.sewer.SewerStyle) and what BIN_H
   // gives the compound's own bin, so the two really are one size, and their diameters are within a
   // few centimetres of each other against a contact field blurred over 0.7. The footprint sizes that
   // pool and nothing else — render.Models.instanced scales a batch by HEIGHT alone
@@ -2690,11 +2651,10 @@ class FacilityStyle
   ];
 
   // a rooftop condenser unit's world HEIGHT, and through render.Models.instanced its footprint too.
-  // the hand-modelled glb ROOF_BLENDER draws is built AT this height (bbox 2.778 x 2.200 x 1.770),
+  // the hand-modelled glb is built AT this height (bbox 2.778 x 2.200 x 1.770),
   // so it draws 2.78 long, 1.77 wide and 1.1 m tall at the half-metre unit WALL_H 6.0 fixes. it has
   // to fit INSIDE one cell with room to spare — a candidate is a whole cell and the prop stands at
-  // its centre — and 2.78 in a 4.0 cell does. the TRELLIS bake behind the flag is 0.586 x 0.691 x
-  // 0.994 and was scaled to 3.16 long by the same rule
+  // its centre — and 2.78 in a 4.0 cell does
   public static inline var ROOF_AC_H = 2.2;
   // and a comms dish's, drawing it 2.66 across on a 1.8 m pedestal. it is the tallest thing on the
   // roof deliberately: one per building, so it is the silhouette that says which building this is
@@ -2852,18 +2812,6 @@ class FacilityStyle
   public static inline var ROOF_AC_PLAN_D = 1.77;
   public static inline var ROOF_DISH_PLAN = 1.5;
 
-  // which roof props the compound draws: the hand-modelled pair (models-src/facility/roofac_build.py
-  // and roofdish_build.py) or the TRELLIS bakes they replace. Same switch as FENCE_BLENDER,
-  // BENCH_BLENDER and ENTRY_BLENDER above and for the same reason — both paths ship, and one boolean
-  // puts the bakes back if the authored meshes turn out to buy nothing on screen.
-  //
-  // THE TRADE HERE IS NOT THE ONE THE CHECKPOINT MADE. There the argument was silhouette against
-  // merged quads and the hand-modelled pair cost 1,380 triangles to win it; here both objects are
-  // already props and the authored versions are simply CHEAPER — 660 and 948 against 5,619 and 5,800
-  // — because every number in them is stated (the condenser is built at ROOF_AC_H, the dish's horn
-  // stands at a focus derived from a stated f/D) where a bake approximates all of them
-  public static inline var ROOF_BLENDER = true;
-
   // the roof deck's own pack64 (art/textures.json facility/roof-clutter), consumed by the same
   // emit/UV arithmetic as HANGAR_CLUTTER one storey down. IT IS THE ONE FAMILY THE BARE MIDDLE CAN
   // TAKE: every cell of that sheet is genuinely flat — tar patches, ponded water, chalk, anchor
@@ -2890,8 +2838,7 @@ class FacilityStyle
   // ---- the parking entry's checkpoint ------------------------------------------------------------
 
   // which checkpoint the compound draws: the hand-modelled pair (models-src/facility/entry_build.py)
-  // or the merged quads that replaced the generated props. Same switch as FENCE_BLENDER and
-  // BENCH_BLENDER above and for the same reason — both paths ship, and one boolean puts the
+  // or the merged quads that replaced the generated props. Both paths ship, and one boolean puts the
   // 56-triangle version back if 1,380 turns out to buy nothing on screen.
   //
   // READ THE HEADER OF render.facility.FacilityEntry BEFORE MOVING THIS. That file argues at length
@@ -3405,8 +3352,8 @@ class FacilityStyle
     // CORRECTION, measured since: on THIS prop there is no frame-vs-shelf separation for the albedo
     // factor to scale. The trolley's baked 2048 atlas puts 88.2% of its texels in a single 16-count
     // luma band (96-111), so the reference's bright-tubes-against-dark-slabs is not in the bake at
-    // all and baseColor moves the LEVEL and nothing else. gas-cylinders IS bimodal (52% at 128-143
-    // amber against 29% at 32-47 steel) and that is why it reads and the trolley does not
+    // all and baseColor moves the LEVEL and nothing else. the generated gas rack WAS bimodal (52% at 128-143
+    // amber against 29% at 32-47 steel) and that is why it read and the trolley did not
     intensity: 0.06,
     // the lobe's tightness, fitted live over the trolley's own 54k pixels from a cam pinned at the
     // rig's OWN 65.6-degree pitch — which is not optional, and a shallower pose says the opposite.

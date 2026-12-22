@@ -51,8 +51,8 @@ class FacilityArea implements Area3D
     // is three batches and not one because the tower stands on a hand rolled per desk — see the
     // header of render.facility.FacilityWork
     .concat([
-      RenderConfig.MODELS.facilityToilet,
-      RenderConfig.MODELS.facilityChair,
+      FacilityDeco.TOILET_PATH,
+      FacilityWork.CHAIR_PATH,
       RenderConfig.MODELS.facilityMonitor,
       RenderConfig.MODELS.facilityTower,
       RenderConfig.MODELS.facilityKeyboard,

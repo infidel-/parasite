@@ -231,8 +231,8 @@ def stat_glb(path):
         px = np.clip((c * [im.shape[1], im.shape[0]]).astype(int), 0,
                      [im.shape[1] - 1, im.shape[0] - 1])
         s = im[px[:, 1], px[:, 0]].mean(axis=0)
-        # the family band is a LUMA band and says nothing about chroma -- lot-cone ships at luma 47
-        # with a channel spread of 45, so a prop can be dead on the family and vividly coloured. the
+        # the family band is a LUMA band and says nothing about chroma -- a traffic cone shipped at luma
+        # 47 with a channel spread of 45, so a prop can be dead on the family and vividly coloured. the
         # spread is printed beside it because that is the number nobody was looking at: 9 of 38 props
         # shipped with a per-channel factor and every one of them came out neutral
         rgb = im.reshape(-1, 3).mean(axis=0)
@@ -282,8 +282,8 @@ def stat_glb(path):
         # level and holds the hue and the channel ratios, where the per-channel solve below is by
         # construction a NEUTRALISER -- it drives every channel onto one number. That form shipped 9
         # of 38 props grey, wild/tree-broadleaf-full losing a 41.5-chroma green canopy to 3.8 and
-        # facility/trash-bin a bottle-green body to 0.1, and on a strongly coloured bake it does not
-        # even return a legal factor (facility/gas-cylinders' amber asks for a BLUE factor of 2.7).
+        # a bottle-green bin its body colour to 0.1, and on a strongly coloured bake it does not
+        # even return a legal factor (an amber gas bottle asks for a BLUE factor of 2.7).
         # So it is offered only where there is almost no chroma to lose.
         #
         # `want` is the OUTDOOR family. An indoor prop stands against a floor of albedo ~95 and a

@@ -104,9 +104,8 @@ class FacilityDeco
   static var DC = [0, 0, -1, 1];
   static var DR = [-1, 1, 0, 0];
 
-  // the WC pan the flag picks, resolved once so the batch and its warm row cannot disagree
-  public static final TOILET_PATH = FacilityStyle.TOILET_BLENDER ?
-    RenderConfig.MODELS.facilityToiletHand : RenderConfig.MODELS.facilityToilet;
+  // the WC pan's glb, named once so the batch and its warm row cannot disagree
+  public static final TOILET_PATH = RenderConfig.MODELS.facilityToiletHand;
 
   // the blink clock every rack's lights reference BY IDENTITY, in BASE_MS units — so writing .value
   // reaches every light at once. the shared-uniform idiom render.wild.WildGrass' wind runs on
@@ -1263,37 +1262,29 @@ class FacilityDeco
           }
     }
 
-// the hazard barrels: ONE BATCH PER LIVERY, all three off the same source mesh.
+// the hazard barrels: ONE BATCH PER LIVERY, all three the same hand-modelled can.
 //
 // the atlas draws three different drums and the low list deals all three, so each is its own
-// art/models.json label over the TUNNELS' own sewer/drum.glb — repainted, not regenerated (see
-// art/models.json's facility/drum-steel for why an edit_image pass was rejected for a per-pixel
-// transform). They are three PATHS and not one because render.Models.instanced is keyed by path and
+// art/models.json label wearing its own cell of one sheet (models-src/facility/drum_build.py).
+// They are three PATHS and not one because render.Models.instanced is keyed by path and
 // carries no per-instance UV offset: a livery is a batch and a batch is a draw call. That is the
 // price of the marking, paid knowingly.
 //
 // the BIN is the round fitting with no entry here, and it is the one that costs nothing: the
 // compound's outdoor bin batch already exists, so those placements go into it — see `placeRound`
 // and render.facility.FacilityGround.bins
-//
-// AND THE PATHS ARE A SWITCH, FacilityStyle.DECO_DRUM_BLENDER: the hand-modelled barrels are the
-// same three liveries off the same three batches, so nothing above changes — what changes is 1,200
-// generated triangles against 44 authored ones, and a WRAP instead of a bake
   public static final PROPS:Array<DrumProp> = [
     {
       kind: _FittingKind.FIT_DRUM_STEEL,
-      path: (FacilityStyle.DECO_DRUM_BLENDER ?
-        RenderConfig.MODELS.facilityDrumSteelHand : RenderConfig.MODELS.facilityDrumSteel),
+      path: RenderConfig.MODELS.facilityDrumSteelHand,
     },
     {
       kind: _FittingKind.FIT_DRUM_BIO,
-      path: (FacilityStyle.DECO_DRUM_BLENDER ?
-        RenderConfig.MODELS.facilityDrumBioHand : RenderConfig.MODELS.facilityDrumBio),
+      path: RenderConfig.MODELS.facilityDrumBioHand,
     },
     {
       kind: _FittingKind.FIT_DRUM_RAD,
-      path: (FacilityStyle.DECO_DRUM_BLENDER ?
-        RenderConfig.MODELS.facilityDrumRadHand : RenderConfig.MODELS.facilityDrumRad),
+      path: RenderConfig.MODELS.facilityDrumRadHand,
     },
   ];
 
