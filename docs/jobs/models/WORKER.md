@@ -179,5 +179,42 @@ A parked twin-jet transport with a high wing and a T-tail.
   aileron, rudder and elevator lines, ramp's outline, hatches.
 - It stands in a hangar and the camera looks down on it: wing tops, spine and tailplane are what the player sees.
 
-## Later
-`spaceship`; trials of `bush-bramble` and the corp `plant`. Briefed here when their turn comes.
+### `w-spaceship`: kit `scenario-a`, piece `spaceship`, 8,000 tris (shipped 99,983), 2048 px, 10 rounds
+The landed alien saucer, on a podium in a hangar and later in the wild. The ref has six views: from above the front, from above the
+rear, straight from above (front down), front, side, and from below the front.
+- Box 12.762 x 12.762 x 5.5, front to -y, feet on the ground. **The disc is a true circle 12.762 across, its axis the middle of the box**: the
+  shipped one was out of round. The ramp's tip stands at y -6.15, just inside the rim, as the side view draws it, because the podium's
+  deck is 6.2 in radius; the ref's top view shows it 0.6 further out: that goes into `agreed`. All feet inside radius 5.6.
+- Turned surfaces, smooth: the rim is a crisp edge of 64 sides or so, dome and ring 32 or more. No facet and no shading patch on the disc.
+- Modelled: the ring of recessed panels round the dome and the vents near the rim (real recesses with walls and a raised frame), the dark
+  band under the rim, the doorway with its inside walls, the ramp with rails and treads, five legs (hinge, two struts, knee, round
+  foot), the round plate below with its ribs, lamp frames. Painted: panel lines, scuffs. Like parts are built once and turned.
+- **The lit parts are matched by hue in the game** (`src/render/world/ObjModels.hx`, `lamps`), so this piece has an emissive map, `glow` in `paintlib`, of
+  two flat colours and nothing else: AMBER e0c23c on the doorway's inside walls, the two round lamps and all the slits; CYAN 56c8e0 on the twelve
+  hull lamps. No third colour, no gradient, no soft edge that mixes the two; black everywhere else. The brief's rule on
+  lit cells holds (32 px inside their rectangle), and no amber place lies next to a cyan one. On the base sheet they are painted as the ref has them.
+- Lamps on the shipped ship, (x, z up, front distance): cyan (3.1, 2.4, 4.0) (4.9, 2.8, 3.3) (5.9, 2.6, 0.1) (4.9, 2.4, -2.5) (4.0, 2.7, -4.3) (1.0, 2.7, -5.7)
+  and their mirrors; amber lamps (1.25, 3.04, 5.34), slits (2.67, 2.98, 5.06), the front slot (0, 3.69, 4.69). Where the ref differs, the ref wins.
+- Hull violet-blue, as light as drawn; no white glint anywhere. The game camera looks from above and in front.
+
+### Trials: `plant` and `bush-bramble`. One attempt each: if it isn't better than the shipped one, that stays
+**The game draws every material SINGLE-SIDED**, so a leaf needs a face for its top and one for its underside (back to back is fine; tell the
+gates what `buildlib`'s header says about it). Leaves are a few shapes built once and placed many times, each turned, tilted and sized
+its own way, folded along the midrib; no leaf floats, each has its foot on a stalk. Three or four leaf paintings on the sheet, not one.
+No alpha: the outline is the mesh.
+
+### `w-plant`: kit `corp`, piece `plant`, 2,000 tris (shipped 4,206), 1024 px, 5 rounds
+A potted fiddle-leaf fig in an office. The ref: from above the front corner, front, side, top.
+- Box about 1.40 x 1.44 x 3.0, pot on the ground, trunk in the middle; the height is exact, the width within 5%.
+- Pot: a true round cylinder (24 sides or more, smooth), rim with thickness, groove, saucer, soil below the rim. Trunk forks into branches.
+- Some forty leaves: large broad paddles, big ones low and outside, small ones on top, overlapping into one full egg-shaped head,
+  as full from the back as from the front. The outline is what sells it: no straight-edged diamonds.
+- Leaves fresh mid green in three tones, undersides paler, midribs pale; pot warm ochre.
+
+### `w-bush-bramble`: kit `wild`, piece `bush-bramble`, 2,000 tris (shipped 4,894), 1024 px, 5 rounds
+A low sprawling bramble in the woods; hundreds stand in one area, so the ceiling is hard. The ref: above, top, front, side.
+- Box about 2.86 x 2.84 x 1.0 (exact height), crown in the middle on the ground; nothing further than 1.6 from the middle.
+- Some sixteen canes from one tight crown, arching over and down all round, with clear gaps. Smooth even tubes, three or four sides
+  are enough this thin, tapering to a point; thorns sparse, two or three faces each. Tips that come down end ON the ground.
+- Clusters of three leaves on the outer two thirds of each cane, enough that it reads as leafy from the game's camera, which looks down.
+- Canes reddish brown, greener outside; leaves mid green, clearly lighter than the canes.
