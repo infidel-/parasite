@@ -798,3 +798,27 @@ Six orphan glbs that no manifest or source named (`cave/rubble`, `city/bag-pile`
 - Live, one compound: every replaced prop in `__facility().batches` draws its `-hand` glb, no `[models] load failed`.
 
 **Verdict: landed.** Earlier entries that say "both sets ship" for these eight flags are history.
+
+## The residential street lamp is modelled by hand (2026-12-22)
+
+**Changed:** `street-lamp` was a TRELLIS glb (1,251 tris, 256 px). It is now `models-src/city/kit/street-lamp.py`, built off a
+cleaned-up picture of the same lamp, with a sheet painted by `street-lamp_sheet.py`: 560 tris, 1024 px, 903 KB against 143.
+Same label, same box (0.77 x 2.18 x 6.4), same post and bulb place, so no placement number moved.
+
+- The first build passed every mesh gate, its maker's look and the controller's, and the user sent it back: arm over the
+  hood, tall clean bolts, rust stopping at every edge. The second went through `tools/loop/review.py`, a fresh critic a
+  round, 12 rounds in all, about $26 of worker and critic at list price ($3.65 more for the first build).
+- Rust broke because each face wore its own patch of a cell. Every worn face has its own place now, and wear is a field
+  in model space (`docs/3d-models.md`, wear by 3D position).
+- Orange hairlines on the hood: the glow map is wrapped and mipped, so a lit rectangle at the sheet's left edge bled in
+  from the right edge. 87 px with wrap, 0 with clamp. The map is lit 34 px or more inside its rectangle now.
+- `tools/models.mjs` wears `models-src/<label>.png` when `texSrc` is absent: the new mesh first came out in the old paint.
+- The glass has one normal, straight down, so it shades as one panel. On a broken lamp it is a little darker than the old
+  one's. The map is also that lamp's darkening mask (`Models.deadMap`), so it must light the glass alone.
+- `baseColor` 0.59: the cabinet in one pose reads 13.7 against the old lamp's 13.1. `propstat` gave 0.64 and 0.58 on two
+  runs; the pose decided.
+
+Live, one slums area (146 lit posts): cone and light start at the glass, lit, flickering and broken lamps right, no console
+errors.
+
+**Verdict: landed.**

@@ -6,16 +6,21 @@
   "_doc": "src: glb filename under models-src/. texSrc: optional hand-edited PNG (Krita) replacing the glb's embedded base-color texture; defaults to <label>.png if present. emissiveSrc: optional hand-painted emissive PNG (black except glowing parts, same UVs as base) — added as the emissive map, scaled by emissiveStrength (HDR>1 so bloom catches it); emissiveStrength 0 means GLOW OFF and skips the map entirely, so the glb carries no dead texture — re-enabling a prop's glow is one number. roughness: optional roughnessFactor, which glTF MULTIPLIES by the MR map's green channel, so the map's own variation survives and only its level moves — the specular dial, since a TRELLIS bake lands uniformly matte (green p05..p95 ~0.71-0.94) and catches no highlight. Do not take it far below 0.3 or to 0: GGX specular is a2/(PI*d^2) with a2 = roughness^4, and against the tunnel's 45-candela spotlights a near-mirror surface peaks past the half-float post buffer's 65504 = Infinity, which UnrealBloom smears into a black frame (docs/3d-changes.md). tris: meshopt-simplify target tri count (<= source); -1 keeps full geometry (no decimate). error: meshopt distortion cap (smaller=more detail). tex: baked-texture max edge px. dropMR: true strips the metallic-roughness map (matte 0/1) — temp kill of metal/gloss. baseColor: [r,g,b,a] LINEAR baseColorFactor multiplied onto the base map — darkens a prop whose authored albedo is far brighter than the game art. lift: gamma on the base-colour MAP itself, out = (v/255)**lift, so <1 BRIGHTENS — the inverse of baseColor, which is a factor in [0,1] and can only go down. For a prop the generator bakes too dark: a subject dense enough to occlude itself has that occlusion baked into its albedo (wild/bush-bramble, 0.44x where a conifer is 0.79x), and repainting the reference cannot fix it without out-brightening the flat backdrop TRELLIS segments against. Same knob name and meaning as textures.json's lift. tex is not free to lower: divide it by the tri count to get TEXELS PER TRIANGLE and keep it near what the source was authored at (a TRELLIS 2048 export is ~43), or the map is not shrunk but deleted. seed/seed100k: the TRELLIS seeds this glb and its -100k master were generated with, so either can be reproduced from the archived <label>-src.png with image_to_3d at the same decimation_target — but STATE THE SETTINGS EXPLICITLY for anything generated before 2026-08-23: the MCP default moved remesh_project 0.8 -> 0.9 and now also sends meshCluster {1,0,1,PI/2}, so those props do NOT reproduce on today's defaults. TRELLIS is not bit-deterministic anyway, so a seed reproduces the look, not the file. provenance only — make models never reads them. last_converted/last_sig: mtime+param cache written by make models — editing any input or param rebuilds automatically.",
   "models": {
     "street-lamp": {
-      "src": "street-lamp.glb",
-      "texSrc": "street-lamp.png",
-      "emissiveSrc": "street-lamp-emissive.png",
+      "src": "city/city-street-lamp-painted.glb",
+      "emissiveSrc": "city/city-street-lamp-painted-emissive.png",
       "emissiveStrength": 3,
-      "dropMR": false,
-      "tris": 500,
-      "tex": 256,
-      "error": 0.005,
-      "last_converted": "2026-07-14T18:34:13Z",
-      "last_sig": "n1/500/256/0.005/street-lamp.png/street-lamp-emissive.png@3"
+      "tris": -1,
+      "tex": 1024,
+      "baseColor": [
+        0.59,
+        0.59,
+        0.59,
+        1
+      ],
+      "roughness": 1,
+      "note": "Residential street lamp, modelled by hand in Blender: bolted plate, cabinet with a door, post with cut corners bent into the hood's back, riveted collar, hood with rounded corners, a shallow glass centred under it. 560 tris, 0.77 x 2.18 x 6.4, forward -y. models-src/city/kit/street-lamp.py off city/ref/street-lamp-src.png; sheet painted by street-lamp_sheet.py (wear by model position, so rust crosses edges). The emissive map lights the glass only and is also the broken lamp's darkening mask. Replaces the TRELLIS lamp (1,251 tris).",
+      "last_converted": "2026-12-22T15:15:18Z",
+      "last_sig": "n1/-1/1024/0.01/-/city/city-street-lamp-painted-emissive.png@3/bc0.59,0.59,0.59,1/rf1"
     },
     "street-lamp2": {
       "src": "street-lamp2.glb",

@@ -44,11 +44,16 @@ mesh gates, so those became its finish line, and "report, then hold" rewarded ha
 - **The judge is a command, not the worker:** `tools/loop/review.py` renders the piece beside its ref and starts a headless
   critic that sees the images and nothing else. The verdict file is the script's.
 - **The worker can't stop on its own word:** `tools/loop/stop-gate.py`, a Stop hook, sends it back until two rounds in a
-  row are clean or the cap is reached. The controller names the pieces: `review.py --gate <kit>/<name> ... --cap 10`.
+  row are clean or the cap is reached. The controller names the pieces: `review.py --gate <kit>/<name> ... --cap N`.
+  The user's caps: 5 for lamps and small props, 10 for vehicles and the ship.
 - **The job's own settings:** a `settings.json` beside the brief is passed to the worker by `start-worker.sh`: the hook
   above, and `ponytail` off (its "first lazy solution that works" is the opposite of the job). A worker already running
   under an older `start-worker.sh` needs its pane restarted once to get them.
-- **What it costs:** `review.py --cost` prints each round's bill, worker and critic, at list price.
+- **What it costs:** `review.py --cost` prints each round's bill, worker and critic, at list price. The first street lamp: $6.95 to the end of round 1,
+  $13.67 to round 5, $21.53 to round 10. Rounds 6 to 10 were touches, and two clean rounds in a row never came: each
+  fresh critic notices other things.
+- **A long context is most of the bill.** At 355k tokens a two-round fix starts fresh (`worker-restart`) on a brief with
+  the numbers in it, not in the old session.
 - **In the brief:** no "N rounds is normal" (it is read as a target), no excuse built in ("judge from the game camera").
 
 ## Fresh workers

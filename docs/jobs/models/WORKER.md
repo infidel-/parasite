@@ -1,8 +1,7 @@
 # Generated models redone by hand in Blender (worker brief)
 
-**Status: phase 3, second build. The user looked at the first `street-lamp` in the game and sent it back. Do phase 3 below,
-in the review loop, to its end.** You touch no tracked file but `docs/jobs/models/LOG.md`, and
-run no `make`: the controller wires `art/models.json`.
+**Status: phases 2, 3 and 3b are done and accepted. Nothing to build until the controller briefs phase 4: read this file,
+say you are ready, and hold.**
 (The controller updates this line at each phase boundary.)
 
 **Controller:** session `models` (`ListAgents`, `SendMessage`). You are the worker: read `docs/worker-loop.md` § Worker
@@ -50,7 +49,8 @@ Run it headless, from `/mnt/c`, never through the `blender` MCP (~7 s a run):
   4. Write the round to `LOG.md` (its number, a line a fault, what you did), fix EVERY `fix` and each `nit` that is cheap,
      go to 2. "Can't be seen from the game camera" is no reason to skip one: the user zooms in and inspects single faces.
      A `fix` you think is wrong: say why in the log and, if the ref proves you right, add it to `agreed` in the views.
-  **It ends at two rounds in a row with no `fix`, or at round 10.** Until then a hook sends you back to work when you try
+  **It ends at two rounds in a row with no `fix`, or at the cap: 5 rounds for lamps and small props, 10 for vehicles and
+  the ship (the user's numbers; the gate holds the one in force).** Until then a hook sends you back to work when you try
   to stop. Zero on the gates below is where the loop starts, not where it ends.
 - **The judgment is made on Blender renders.** No game shots.
 - **The ponytail plugin's rules (laziest solution, shortest diff) don't apply here.** This is art: do the full version.
@@ -135,6 +135,30 @@ Emissive map: the glass only, by the bleed rule.
 
 Report with the `PIECE` line, the round count, each round's list, what is left and why, the last round's side-by-side
 images, and `models-src/city/street-lamp-review.blend` (old and new). Then hold.
+
+### Phase 3b: `street-lamp`, the head from below
+The user, on a shot from below with the shipped lamp beside ours: "almost good. one more thing: i want rounded corners and
+large lamp part in the center". "base ok": base, post, arm, collar, bolts and all their wear stay as they are.
+
+Measured from below (new against shipped): our hood is a plain rectangle, the shipped one has cut corners about 0.09 x 0.13.
+Our glass sits 0.055 in front of the hood's middle, and its flat bottom is 0.32 wide under a 0.52 rim, with eight flat-shaded
+facets round it, so it reads small. The shipped rim is the same size, but shaded smooth it reads as one big panel.
+
+1. **Hood: rounded corners**, all four, through its whole height: underside, lip, slope and top. Radius about 0.1 at the lip,
+   smaller at the top, two segments a corner or more, shaded so it turns softly. Width 0.771, front -1.09, back -0.11,
+   heights and slopes don't move: the box and the arm's joint hang on them.
+2. **Glass: larger, in the exact middle of the hood's underside** (x 0, y -0.6). Rim about 0.57 x 0.72, so an even dark
+   border of about 0.1 to 0.13 is left all round; flat bottom at least 0.8 of the rim; corners rounded like the hood's.
+   Still thin: bottom at 5.80 or higher. Shaded so that from below it is ONE soft even cream panel: no facet that reads
+   as a line or a dark wedge.
+3. **The paint follows the new shape:** the hood's lip chips and corner wear run round the corners without a break, the
+   shade round the glass on the underside fits its new outline, and the lit patch keeps the bleed rule at its new size.
+
+Ceiling 560 for this lamp (the corners are the user's ask); don't take triangles from other parts to pay for them.
+In `street-lamp_views.json`: rewrite `agreed`'s glass line, add one for the hood's rounded corners (both differ from the
+ref and are wanted), and add a close-up straight from below and one of a front corner of the hood.
+The gate is at 12, so this change has two rounds. Report as in phase 3, with a straight-from-below image of the shipped
+lamp beside ours, and save `street-lamp-review.blend` again. Then hold.
 
 ### Phases 4 to 9
 Briefed here when their turn comes: `street-lamp2`; facility `lamp-post`, `lot-tyres`, `car`; the seven sewer props;
