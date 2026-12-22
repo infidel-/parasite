@@ -1,7 +1,7 @@
 # Generated models redone by hand in Blender (worker brief)
 
-**Status: six pieces at once, one worker each. Your session's name is `w-<piece>`: build THAT piece, in its section below, in
-the review loop, to its end. Report, then hold.**
+**Status: five pieces at once, one worker each (`car`, `bags`, `block`, `bricks`, `pipe`). Your session's name is `w-<piece>`:
+build THAT piece, in its section below, in the review loop, to its end. Report, then hold.**
 (The controller updates this line.)
 
 **Controller:** session `models` (`ListAgents`, `SendMessage`). You are the worker: read `docs/worker-loop.md` § Worker
@@ -19,7 +19,7 @@ ceilings are ceilings, not targets.
 Out of scope, don't touch: the sewer portal, habitat growths, the underground lab, cult organs, haeresis lairs.
 
 ## What the user is known to want
-Two lamps are accepted; this is what it took. Don't wait to be told again.
+Seven models are accepted; this is what it took. Don't wait to be told again.
 - **Close to the ref in every view**, proportions first. They overlay it in their head and zoom in on single faces.
 - They turn the piece over: from straight below, from above, from behind. No hole, no unpainted side, no lazy back.
 - Joints: one part runs INTO the other, at the place the ref draws. No gap, no step, no part riding over another.
@@ -96,29 +96,7 @@ number is measured on the shipped glb at its height in the game: `models-src/old
 1024 px sheets. Report: the `PIECE` line, each round's list, what is left and why, the shipped model beside yours, one view
 from straight below, and `models-src/<area>/<piece>-review.blend` with old and new side by side.
 
-### `w-lamp-post`: kit `facility`, piece `lamp-post`, 500 tris (shipped 2,434), 5 rounds
-The research compound's own mast, along its kerbs and through its park. The ref shows it whole, its head from above and from
-below, and its foot.
-- Box 0.601 x 1.334 x 5.9. The game hangs things on it: the mast stands at y +0.374, the head reaches forward (-y) to -0.667.
-- Mast: square, 0.31 wide at 1 up, 0.25 at 3, 0.20 at 5.3, on up to 5.9; base plate 0.60 square at the bottom, its back at +0.667
-  (so 0.586 deep, or centre it a hair forward; the box rules). A cable hangs off the mast higher up: keep its faces plain.
-- Head: 0.375 wide, level, from y -0.667 to about 0, its underside at 5.60 and its top at 5.83; short arm and bolted bracket to
-  the mast. The light hangs at y -0.354, 5.6 up: the panel lies over it.
-- One flat light panel in the middle of the head's underside, large, even dark border. Emissive map
-  `facility/lamp-post-hand-emissive.png`: the panel only, flat (157, 180, 212), by the bleed rule.
-- Charcoal steel, clean, a little dirt at the foot, no rust. Ribs on the head are modelled. In the whole view the ref shows a
-  sliver of light at the head's side: a slip, the panel is underneath only.
-
-### `w-lot-tyres`: kit `facility`, piece `lot-tyres`, 1,460 tris (shipped 4,865), 5 rounds
-Three worn tyres stacked in the compound's car park. The ref shows the stack, its side, its top.
-- Box 1.352 x 1.352 x 1.2, each tyre 0.4 high, outer radius 0.676, waist between two about 0.62, hole radius 0.39 at the lips
-  and wider inside. The middle one sits a touch off centre, inside the box.
-- Real lathes: tread band, shoulder, bulging sidewall, bead lip, and the inside of the tyre as far as one can see down the
-  hole. At least 28 sides, smooth. The shoulder's tread blocks: paint them by angle and radius on both sides of the shoulder
-  edge, and notch the silhouette only if the triangles allow.
-- `city/kit/tyres.py` is another tyre of ours: look at its lathe if it helps, share nothing with it, sheet included.
-
-### `w-car`: kit `facility`, piece `car`, 3,500 tris (shipped 9,773), 10 rounds
+### `w-car`: kit `facility`, piece `car`, 4,200 tris (shipped 9,773), 10 rounds, check in after 6
 A parked compact hatchback. The ref has six views: two from above the corners, and side, front, rear and top drawn straight on,
 so trace those four and check on the other two.
 - Box 3.412 x 7.488 x 2.8, mirrors included, forward -y, wheels on the ground. It fits a parking bay, so the box is exact.
@@ -133,32 +111,63 @@ so trace those four and check on the other two.
   crosses the middle; bonnet, roof, front and rear get their own. If 1024 px is too coarse for the shut lines, say so
   early with `--ask`: a 2048 sheet is possible.
 
-### `w-drum`: kit `sewer`, piece `drum`, 800 tris (shipped 4,826), 5 rounds
-An old 200-litre steel drum in a sewer corner. The ref shows it whole, its side, its top.
-- Box 1.228 x 1.228 x 1.8, round; rims at top and bottom and two hoops, as drawn. Lid sunk under the top rim, two bungs on it.
-- At least 24 sides, smooth round, hoops and rims with real thickness. The dent in the middle band is modelled, shallow.
-- Dull blue-green paint, rust from under the rims, at the hoops and round the bungs, runs straight down, a tide line of silt
-  round the foot. All of it by position round the drum: no seam where the sheet's ends meet.
-- The facility has drums of its own (`drum-*-hand`): share nothing with them.
+### What the first five props taught (their logs are in `log/`)
+- **Two like things are ONE thing built and painted once, placed twice.** The whole sheet goes to one, so it is twice as sharp,
+  and turned it reads as another (`sewer/kit/crates.py`: 21, 8, 10 faults as two crates, then 7, 4, 2, 2 as one). Parts that
+  share their place on the sheet share their wear, so keep mud and damp that depend on the FLOOR off a part that is also
+  used higher up, or give the floor ones their own copy. Say in `agreed` where the ref draws them different.
+- Outlines give a cheap model away first: 24 sides pass on a drum, a ring wants 28 to 32.
+- Close-ups in the views file frame at least 1 unit, or the critic calls a good sheet soft. 250 to 300 px a unit is good.
+- `paintlib` has new ones: `q.grit` (fine grain without strokes), `q.dots` (sparse round specks), `spark`; a failing `paint`
+  now stops with its error. `q.noise` squares up on level and upright faces: turn its frame (`TURN` in `drum_sheet.py`).
 
-### `w-crates`: kit `sewer`, piece `crates`, 1,200 tris (shipped 4,818), 7 rounds
-A plastic crate stacked on another like it. The user: "crates we can probably do one and then stack".
-- ONE crate, 600 tris, built and painted once with the whole sheet, placed twice: the lower square to the front, the upper
-  turned about 54 degrees (or that + 180, to show another side). Design: the ref's upper crate, slots at the short ends,
-  latches on the long sides, two ribs a side. The ref draws two slightly different ones; that goes into `agreed`.
-- The stack stays inside 1.655 x 1.646 x 1.65, no corner further than 0.858 from the middle (it stands in a corner of two walls).
-- Slate-blue plastic, scuffed edges, mud from the foot up and in the lid's corners. No rust: the brown in the ref is dried mud.
+### `w-bags`: kit `sewer`, piece `bags`, 1,500 tris (shipped 4,481), 5 rounds
+Five full refuse sacks, tied: four on the floor in a square, one on top. The ref shows the heap whole, its front, its top.
+- Box 1.227 x 1.21 x 1.0, tuft of the top sack included; nothing further than 0.732 from the middle.
+- One sack, or two shapes at most, built and painted once and placed turned; about 300 tris each. The four on the floor may share
+  one that has the mud, the top one needs none low down. Sacks press on each other: sink them in, flatten where they touch,
+  no air between, no belly poking through a neighbour.
+- Soft: smooth shading, a plump body wide at the floor with two pinched corners, a drawn neck, a knot, a small ruffled tuft with
+  real thickness or two-sided faces. The big folds from the neck over the shoulders are MODELLED (ridges in the rings) and
+  painted along the same lines; the small ones are paint. An outline of straight bits is the thing to avoid.
+- Dark charcoal with a cool tint, not black, not violet. Dried brown-grey mud on the lowest fifth.
+- The city has bags of its own (`city/kit/`): look how they are built, share no texture.
 
-### `w-cable`: kit `sewer`, piece `cable`, 1,400 tris (shipped 4,891), 6 rounds
-A coil of heavy cable flat on the sewer floor. The ref shows it whole, its side, its top.
-- Box 1.296 x 1.277 x 0.24, ties included; nothing further than 0.664 from the middle.
-- Two layers of three turns, each tube about 0.115 thick, laid close but not evenly; one outer end cut square with four copper
-  cores; two cable ties. Tubes with 6 to 8 sides, smooth, and enough steps round that the ring reads as a circle (28 or more).
-  Leave out faces nobody can see: a tube's side against its neighbour, the underside of the lower layer (`buildlib.check`
-  counts holes, so close what you cut, or sink one part into another).
-- Dark charcoal rubber, not black, with the thin faded yellow stripe running ALONG the cable unbroken; scuffs on top, silt in the
-  gaps. The stripe goes by distance along and angle round the tube, so give the tubes charts that run along them.
+### `w-block`: kit `sewer`, piece `block`, 700 tris (shipped 3,197), 5 rounds
+The broken half of a hollow concrete block. The ref shows it whole from the broken side, its long side, its broken end, its top.
+- Box 1.029 (x, steel bar included) x 0.491 x 0.7; the bar and the broken end point to -x, as in the shipped glb; nothing further
+  than 0.557 from the middle of the box.
+- True flat cast faces with a small worn bevel, one hollow core with rounded corners right through (its walls are modelled and
+  painted, open below too), chips cut out of the edges as the ref has them.
+- The broken end is the piece's face: a real broken surface of large angular planes, flat shaded, bulging as the side view
+  draws it, stones painted in by position; crisp where it meets the cast faces. No noise-displaced mush.
+- The bar: ribbed steel, 8 sides, closed end, sunk into the break, rust stain under it.
+- Warm mid-dark grey. Damp stains, mud round the foot, a little slime low on one side.
+
+### `w-bricks`: kit `sewer`, piece `bricks`, 1,300 tris (shipped 4,659), 5 rounds
+A low heap of broken bricks and concrete lumps. The ref shows it whole, its front, its top: place the pieces by the top view.
+- Box 1.626 x 1.495 x 0.45, loose chips included; nothing further than 0.926 from the middle.
+- A few parts placed many times, turned and tipped: one whole brick, one or two broken ones, the one with three square holes
+  (modelled, dark inside), three or four concrete lumps, two chips. Each part has its own place on the sheet; show other faces
+  of it each time so no two look stamped. Mud in the gaps goes by place in the heap, so either give the lowest pieces their
+  own copies or let the low mound under the heap carry it.
+- The heap must stand: every piece rests on the floor, the mound or another piece, sunk in a little. None floats, none
+  stands on a corner. A low dark mound of dirt and grit under it closes the gaps, its edge ragged and thin on the floor.
+- Flat faces, hard edges with a tiny worn bevel on the big pieces, rough snapped ends.
+- Bricks dull dark red, clearly red; concrete warm mid-dark grey; old mortar on some faces.
+- `islands` counts loose pieces: sink the chips into the mound's edge or into the floor line as `buildlib`'s header allows, and if
+  the gate still reads more than 1, report the number and why.
+
+### `w-pipe`: kit `sewer`, piece `pipe`, 800 tris (shipped 5,890), 5 rounds
+A short broken length of concrete sewer pipe on its side. The ref shows it whole, its side, its broken end from behind.
+- Box 0.787 x 1.457 x 0.8, collar towards -y (forward), broken end towards +y; nothing further than 0.815 from the middle.
+- Round: 28 sides or more, smooth, wall of even thickness, open right through, the inside modelled and painted. The collar is a
+  wider ring with a square step and a crisp edge, chips cut out of it.
+- The broken end: a few large jagged teeth, cut through the wall's whole thickness, flat shaded, stones in the break by position.
+- It lies on the floor: collar and the pipe's far end both touch it (tip the axis by the little that takes).
+- Cracks from the break along the pipe, faint casting rings, damp streaks straight down from the top (down in the WORLD, round
+  the pipe), mud and slime along the side on the floor, a dark sludge line along the bottom inside. No seam along it.
+- Grey-brown mid-dark concrete.
 
 ## Later
-Sewer `bags`, `block`, `bricks`, `pipe`; `humvee`, `tank`, `heli`, `plane`; `spaceship`; trials of `bush-bramble` and the corp
-`plant`. Briefed here when their turn comes.
+`humvee`, `tank`, `heli`, `plane`; `spaceship`; trials of `bush-bramble` and the corp `plant`. Briefed here when their turn comes.
