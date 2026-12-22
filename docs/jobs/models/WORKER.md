@@ -1,7 +1,6 @@
 # Generated models redone by hand in Blender (worker brief)
 
-**Status: five pieces at once, one worker each (`car`, `bags`, `block`, `bricks`, `pipe`). Your session's name is `w-<piece>`:
-build THAT piece, in its section below, in the review loop, to its end. Report, then hold.**
+**Status: city, compound and sewer models are done and accepted. No worker is running; the military vehicles are next.**
 (The controller updates this line.)
 
 **Controller:** session `models` (`ListAgents`, `SendMessage`). You are the worker: read `docs/worker-loop.md` § Worker
@@ -19,7 +18,7 @@ ceilings are ceilings, not targets.
 Out of scope, don't touch: the sewer portal, habitat growths, the underground lab, cult organs, haeresis lairs.
 
 ## What the user is known to want
-Seven models are accepted; this is what it took. Don't wait to be told again.
+Twelve models are accepted; this is what it took. Don't wait to be told again.
 - **Close to the ref in every view**, proportions first. They overlay it in their head and zoom in on single faces.
 - They turn the piece over: from straight below, from above, from behind. No hole, no unpainted side, no lazy back.
 - Joints: one part runs INTO the other, at the place the ref draws. No gap, no step, no part riding over another.
@@ -96,7 +95,7 @@ number is measured on the shipped glb at its height in the game: `models-src/old
 1024 px sheets. Report: the `PIECE` line, each round's list, what is left and why, the shipped model beside yours, one view
 from straight below, and `models-src/<area>/<piece>-review.blend` with old and new side by side.
 
-### `w-car`: kit `facility`, piece `car`, 4,200 tris (shipped 9,773), 10 rounds, check in after 6
+### `w-car`: kit `facility`, piece `car`, 4,200 tris (shipped 9,773), 8 rounds
 A parked compact hatchback. The ref has six views: two from above the corners, and side, front, rear and top drawn straight on,
 so trace those four and check on the other two.
 - Box 3.412 x 7.488 x 2.8, mirrors included, forward -y, wheels on the ground. It fits a parking bay, so the box is exact.
@@ -121,10 +120,10 @@ so trace those four and check on the other two.
 - `paintlib` has new ones: `q.grit` (fine grain without strokes), `q.dots` (sparse round specks), `spark`; a failing `paint`
   now stops with its error. `q.noise` squares up on level and upright faces: turn its frame (`TURN` in `drum_sheet.py`).
 
-### `w-bags`: kit `sewer`, piece `bags`, 1,500 tris (shipped 4,481), 5 rounds
+### `w-bags`: kit `sewer`, piece `bags`, 1,800 tris (shipped 4,481), 5 rounds
 Five full refuse sacks, tied: four on the floor in a square, one on top. The ref shows the heap whole, its front, its top.
 - Box 1.227 x 1.21 x 1.0, tuft of the top sack included; nothing further than 0.732 from the middle.
-- One sack, or two shapes at most, built and painted once and placed turned; about 300 tris each. The four on the floor may share
+- One sack, or two shapes at most, built and painted once and placed turned; about 350 tris each. The four on the floor may share
   one that has the mud, the top one needs none low down. Sacks press on each other: sink them in, flatten where they touch,
   no air between, no belly poking through a neighbour.
 - Soft: smooth shading, a plump body wide at the floor with two pinched corners, a drawn neck, a knot, a small ruffled tuft with
@@ -133,7 +132,7 @@ Five full refuse sacks, tied: four on the floor in a square, one on top. The ref
 - Dark charcoal with a cool tint, not black, not violet. Dried brown-grey mud on the lowest fifth.
 - The city has bags of its own (`city/kit/`): look how they are built, share no texture.
 
-### `w-block`: kit `sewer`, piece `block`, 700 tris (shipped 3,197), 5 rounds
+### `w-block`: kit `sewer`, piece `block`, 900 tris (shipped 3,197), 7 rounds
 The broken half of a hollow concrete block. The ref shows it whole from the broken side, its long side, its broken end, its top.
 - Box 1.029 (x, steel bar included) x 0.491 x 0.7; the bar and the broken end point to -x, as in the shipped glb; nothing further
   than 0.557 from the middle of the box.
@@ -158,7 +157,7 @@ A low heap of broken bricks and concrete lumps. The ref shows it whole, its fron
 - `islands` counts loose pieces: sink the chips into the mound's edge or into the floor line as `buildlib`'s header allows, and if
   the gate still reads more than 1, report the number and why.
 
-### `w-pipe`: kit `sewer`, piece `pipe`, 800 tris (shipped 5,890), 5 rounds
+### `w-pipe`: kit `sewer`, piece `pipe`, 1,000 tris (shipped 5,890), 6 rounds
 A short broken length of concrete sewer pipe on its side. The ref shows it whole, its side, its broken end from behind.
 - Box 0.787 x 1.457 x 0.8, collar towards -y (forward), broken end towards +y; nothing further than 0.815 from the middle.
 - Round: 28 sides or more, smooth, wall of even thickness, open right through, the inside modelled and painted. The collar is a

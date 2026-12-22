@@ -880,3 +880,26 @@ heights and radii stand (furthest points 0.614, 0.825, 0.661 from the middle).
 Live, one 60 x 60 sewer (7 drums, 7 stacks, 11 coils), no console errors.
 
 **Verdict: landed.**
+
+## The sewers' sacks, pipe, bricks and block and the compound's car are modelled by hand (2026-12-23)
+
+**Changed:** the last four TRELLIS props of the tunnel clutter and the parked car. `models-src/sewer/kit/`: `bags` 4,496 → 1,790
+tris, `pipe` 5,890 → 932, `bricks` 4,659 → 1,282, `block` 3,198 → 864, 1024 px. `models-src/facility/kit/car.py`: 9,773 → 4,216,
+2048 px. Same labels and boxes, no placement number moved.
+
+- **Broken concrete: the mesh gives the planes, the paint gives the stones.** Told to paint each stone's edge on a mesh edge,
+  the block's end came out as cut crystal. The lumps are cells of a 3D field that ignores the mesh, outlines nibbled by
+  noise, four close greys; the planes only shade, at a third of the contrast first tried. Steep facets need unfolded charts, or
+  the field smears along them.
+- **Pale concrete looks lit in a tunnel.** At an sRGB of about 80 the pipe glowed at `baseColor` 1 and vanished at 0.55; pipe and
+  block sit at 0.75. Sacks, bricks and car need none.
+- Repeating one part is for like things (crates). The ref's bricks all differ, so each got its own shape and its own place on the
+  sheet, still 304 px a unit; packing by true outline instead of boxes bought a quarter of that.
+- A car's body: one skin dropped onto the profile traced off the side view, width from front and top. Shut lines crossing round
+  corners must be drawn in one view over whatever lies under them, or they kink at every chart edge.
+- None of the five had a clean round; last counts to fix 10, 9, 7, 12, 5 after 5 to 8 rounds. The last list was always worked
+  in and seen by no critic. About $12, $13, $16, $22 and $28 at list price.
+
+Live, one 60 x 60 sewer and one compound (5 cars), no console errors.
+
+**Verdict: landed.**

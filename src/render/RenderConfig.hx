@@ -767,7 +767,7 @@ class RenderConfig {
     sewerDrum: 'models/sewer/drum.glb',     // 200L steel drum, upright
     sewerCrates: 'models/sewer/crates.glb', // two solid-walled plastic stacking crates
     sewerCable: 'models/sewer/cable.glb',   // heavy industrial cable coiled flat
-    sewerBags: 'models/sewer/bags.glb',     // three tied refuse sacks heaped together
+    sewerBags: 'models/sewer/bags.glb',     // five tied refuse sacks heaped together
     sewerBlock: 'models/sewer/block.glb',   // broken half of a hollow concrete block, rebar stub
     sewerBricks: 'models/sewer/bricks.glb', // low heap of broken bricks and concrete fragments
     sewerPipe: 'models/sewer/pipe.glb',     // short broken section of concrete sewer pipe, on its side

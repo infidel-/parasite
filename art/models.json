@@ -44,47 +44,43 @@
       "last_sig": "n1/-1/512/0.005/-/-/rf1"
     },
     "sewer/block": {
-      "src": "sewer/block.glb",
-      "tris": 1200,
-      "tex": 512,
-      "error": 0.01,
-      "seed": 1008451542,
+      "src": "sewer/block-hand.glb",
+      "tris": -1,
+      "tex": 1024,
+      "roughness": 1,
       "baseColor": [
-        0.22,
-        0.22,
-        0.22,
+        0.75,
+        0.75,
+        0.75,
         1
       ],
-      "note": "tunnel clutter: the broken half of a modern hollow concrete block, rebar stub through the fracture (render.sewer.SewerProps). a hard surface unwraps clean — 57,212 verts over 46,514 unique positions = 1.23x, the lowest ratio of any prop here — so block.glb is both the 100k master and the game source. error 0.01 rather than the usual 0.005 because the sweep is steep on this one: 0.005 -> 5,356, 0.01 -> 3,198, 0.02 -> 2,496, asymptote 2,314. 3,198 tris at tex 512 is 82 texels/tri, comfortably over the ~43 a TRELLIS 2048 export is authored at. baseColor is the brightest correction of any prop here: pale cast concrete baked at mean sRGB 110/110/108, 2.4x the 46-49 the drum/crates/cable family sits at and well over the floor's own 65, so it read as a lit lump. 0.22 LINEAR lands it at ~55 — still the lightest thing in the tunnel, which a freshly broken block should be",
-      "last_converted": "2026-08-14T17:42:14Z",
-      "last_sig": "n1/1200/512/0.01/-/-/bc0.22,0.22,0.22,1"
+      "note": "Tunnel clutter: the broken half of a hollow concrete block, a ribbed steel bar in the break (render.sewer.SewerProps), modelled by hand in Blender: true cast faces with chips cut out, the hollow right through, the broken end a net of flat planes that only shade while its lumps and stones are painted by a 3D field of their own. 864 tris, 1.029 x 0.491 x 0.7, so SewerStyle's r 0.80 stands. baseColor 0.75 as sewer/pipe's, the same concrete. models-src/sewer/kit/block.py off sewer/ref/block-src.png; sheet painted by block_sheet.py. Replaces the TRELLIS block (3,198 tris).",
+      "last_converted": "2026-12-22T19:57:06Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.75,0.75,0.75,1/rf1"
     },
     "sewer/bricks": {
-      "src": "sewer/bricks.glb",
+      "src": "sewer/bricks-hand.glb",
       "tris": -1,
-      "tex": 512,
-      "error": 0.005,
-      "seed": 906887906,
-      "note": "tunnel clutter: a low heap of broken bricks and concrete fragments — the rubble half of the old sewer-pile-1 (render.sewer.SewerProps). rubble shatters its atlas, so this is generated AT the budget (decimationTarget 5000 -> 4,659 tris) and ships tris -1: 5,125 verts over 2,430 positions = 2.11x, past the ~2x line where the 100k-master-plus-offline-decimate route stops working. tex 512 = 56 texels/tri PASS 7: baked AO. `ao` is FITTED so the bake costs 20% of the prop's LEVEL and no more (mean COLOR_0 = 0.80, one step from `ao * 0.20 / (1 - mean)`), because every prop here was value-fitted and a flat 0.55 drops some of them 37%. Shipped ao 0.31.",
-      "last_converted": "2026-08-14T17:42:45Z",
-      "last_sig": "n1/-1/512/0.005/-/-/ao0.31,-,-,-",
-      "ao": 0.31
+      "tex": 1024,
+      "roughness": 1,
+      "note": "Tunnel clutter: a low heap of broken bricks and concrete lumps on a mound of grit (render.sewer.SewerProps), modelled by hand in Blender, every piece placed by the ref's top view with its own shape and its own place on the sheet, 304 px a unit; one brick has its three holes modelled. 1,282 tris, 1.626 x 1.495 x 0.45, furthest point 0.917 from the middle, so SewerStyle's r 2.06 stands. models-src/sewer/kit/bricks.py (shapes in bricks_shape.py) off sewer/ref/bricks-src.png; sheet painted by bricks_sheet.py. Replaces the TRELLIS heap (4,659 tris).",
+      "last_converted": "2026-12-22T19:45:26Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/rf1"
     },
     "sewer/pipe": {
-      "src": "sewer/pipe.glb",
-      "tris": 1200,
-      "tex": 512,
-      "error": 0.01,
-      "seed": 284540772,
+      "src": "sewer/pipe-hand.glb",
+      "tris": -1,
+      "tex": 1024,
+      "roughness": 1,
       "baseColor": [
-        0.35,
-        0.35,
-        0.35,
+        0.75,
+        0.75,
+        0.75,
         1
       ],
-      "note": "tunnel clutter: a short broken section of large-bore concrete sewer pipe, lying on its side (render.sewer.SewerProps). baked at mean sRGB 86/87/79, 1.8x the prop family, so baseColor 0.35 LINEAR brings it to ~52 beside the drum's 47. 65,405 verts over 49,577 positions = 1.32x, the drum's class, so pipe.glb is both the 100k master and the game source. error 0.01: 0.005 -> 7,224, 0.01 -> 5,890, 0.02 -> 5,670, asymptote 5,602 — and 5,890 tris at tex 512 is 45 texels/tri, right on the source's own ratio, where 0.005 would have been 36 and under it",
-      "last_converted": "2026-08-14T17:41:56Z",
-      "last_sig": "n1/1200/512/0.01/-/-/bc0.35,0.35,0.35,1"
+      "note": "Tunnel clutter: a short broken length of concrete sewer pipe on its side (render.sewer.SewerProps), modelled by hand in Blender: a round tube open right through, a chipped collar at one end, jagged teeth through the wall's thickness at the other. 932 tris, 0.787 x 1.457 x 0.8, furthest point 0.815 from the middle, so SewerStyle's r 1.02 stands. models-src/sewer/kit/pipe.py off sewer/ref/pipe-src.png; sheet painted by pipe_sheet.py (mud, slime and streaks by height in the world, the stones in the breaks by position). baseColor 0.75, judged live in one pose: at 1 its concrete (sRGB 80) stood out of the dark floor as if lit, at 0.55 (the drum's level) it vanished. Replaces the TRELLIS pipe (5,890 tris).",
+      "last_converted": "2026-12-22T19:20:24Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.75,0.75,0.75,1/rf1"
     },
     "sewer/portal-pillar-l": {
       "src": "sewer/portal-pillar.glb",
@@ -218,21 +214,13 @@
       "last_sig": "n1/-1/1024/0.01/-/-/rf1"
     },
     "sewer/bags": {
-      "src": "sewer/bags.glb",
+      "src": "sewer/bags-hand.glb",
       "tris": -1,
-      "tex": 512,
-      "error": 0.005,
-      "seed": 1416542188,
-      "baseColor": [
-        0.47,
-        0.47,
-        0.47,
-        1
-      ],
-      "note": "tunnel clutter: three tied refuse sacks heaped in a pyramid (render.sewer.SewerProps). soft goods, so the game source is generated AT the budget (decimationTarget 5000 -> 4,496 tris), tris -1, tex 512 for 58 texels/tri. THE REFERENCE IS THE WHOLE STORY HERE: painted near-black, this subject came back with a hallucinated VIOLET albedo (mean sRGB 77/62/99 from a 68/72/77 reference) — not our bake (source 2048 and baked 512 agree to 1/255) and not the seed (a second seed came back brighter and bimodal pink-on-black, worse). Repainted at mid charcoal, subject luma p05 30 -> 48, and the same generator returned 67/70/78, cool and neutral, tracking the reference. baseColor is now only a uniform darken (one factor on all three channels, hue untouched) that lands it at the drum's brightness instead of 1.5x over it PASS 7: baked AO. `ao` is FITTED so the bake costs 20% of the prop's LEVEL and no more (mean COLOR_0 = 0.80, one step from `ao * 0.20 / (1 - mean)`), because every prop here was value-fitted and a flat 0.55 drops some of them 37%. Shipped ao 0.36.",
-      "last_converted": "2026-08-14T15:17:27Z",
-      "last_sig": "n1/-1/512/0.005/-/-/bc0.47,0.47,0.47,1/ao0.36,-,-,-",
-      "ao": 0.36
+      "tex": 1024,
+      "roughness": 1,
+      "note": "Tunnel clutter: five tied refuse sacks, four on the floor and one on top (render.sewer.SewerProps), modelled by hand in Blender: one floor sack and one top sack placed turned, each with its own place on the sheet at 318 px a unit (folds, mud, dark lines where they press on each other). 1,790 tris, 1.227 x 1.21 x 1.0, furthest point 0.725 from the middle, so SewerStyle's r 0.73 stands. models-src/sewer/kit/bags.py off sewer/ref/bags-src.png; sheet painted by bags_sheet.py. Replaces the TRELLIS heap (4,496 tris).",
+      "last_converted": "2026-12-22T19:12:12Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/rf1"
     },
     "wild/bush-bramble": {
       "src": "wild/bush-bramble.glb",
@@ -320,23 +308,13 @@
       "last_sig": "n1/-1/1024/0.01/-/facility/lamp-post-hand-emissive.png@3/rf1"
     },
     "facility/car": {
-      "src": "facility/car.glb",
+      "src": "facility/car-hand.glb",
       "tris": -1,
-      "tex": 1024,
-      "texSrc": "facility/car-lamps-off.png",
-      "error": 0.005,
-      "seed": 982199388,
-      "dropMR": true,
-      "baseColor": [
-        0.53,
-        0.53,
-        0.53,
-        1
-      ],
-      "note": "LAMPS OUT, ON THE BAKED ATLAS. Reported from the game as the front white and rear red lights wanting to be dark and switched off, and it is a `texSrc` override rather than a new reference: a TRELLIS base map is a fragmented UV atlas, so re-prompting the car with dead lamps costs a fresh image_to_3d, a fresh unwrap and a re-fit of baseColor/ao/tex for four patches of paint - the call tools/livery.py already made on the drums. models-src/facility/carlights.py is a per-pixel pass that cannot move a texel by construction. THE TWO KEYS ARE MEASURED off the dumped 2048 atlas and the body cannot be caught by either: the lamps are the top two per cent of the value range (v 240-255 is 0.58% at rgb 251/112/113 sat 0.56, v 192-207 is 1.01% at 195/191/191 sat 0.03) while the body tops out at 120 and stays between 0.12 and 0.20 saturation, so `over 200 and saturation over 0.30` is a red lens and `over 185 and saturation under 0.12` is a white one, and neither can reach the paint. NEITHER TARGET IS BLACK, which is the other half: an unlit tail lens is dark red glass and an unlit headlamp a grey reflector, both still lighter than the paint, and a hard black reads as a HOLE in the car at this camera - the failure textures.json's `lift` exists for. Measured: red 18,635 texels 245/23/23 -> 54/28/28 (45% of its chroma kept, mixed in linear light), white 58,837 texels 204/206/206 -> 88/88/88. a parked car, a few of them standing in the parking bays nearest the compound's gate (render.facility.FacilityCars). it is the FIRST facility prop that is neither a plant nor a piece of street furniture, and the one thing this repo's silhouette-vs-surface test says yes to without argument: a car is carried entirely by its OUTLINE - the roof line, the glasshouse taper, the wheel arches - and there is no pattern on it a tiling texture could hold and no way to state its shape as boxes. that is the opposite of the guard booth and the boom barrier standing ten units away, both of which were generated props and are merged geometry now (see the header of render.facility.FacilityEntry). GENERATED AT THE BUDGET (decimationTarget 10000 -> 9,773 tris) and ships tris -1, and it is the SECOND prop here where the split ratio lied about which route to take - the compound's old litter bin was the first and this one is the same story with the numbers one step worse. the 100k master measured 1.47x, comfortably inside the 'offline decimate works' band, and meshopt floored at 7,583 tris whose atlas measured 2.68x: reported straight back from the game as the texture having 'become quite shit'. THE RATIO DESCRIBES THE MASTER'S ATLAS AND SAYS NOTHING ABOUT WHAT THE DECIMATION DOES TO IT. generated at budget instead, the same reference comes back at 1.65x, and Runware unwraps and bakes AFTER its own decimation so the atlas is authored FOR 9,773 tris (429 texels/tri at 2048) rather than being a 95k atlas dragged down with the mesh. COMPONENTS READ 11 AT 32.6% AND THE GATE CALLS THAT A REJECT - it is not one, for the reason facility/lamp-post records, and here the piece list says it outright: 1,593 unique positions spanning the whole bbox (the outer shell), 1,335 and 1,322 spanning it inside (the body is HOLLOW - a cabin floor at y -0.132..0.059 and a greenhouse interior at y -0.108..0.181), 118 a bulkhead at z 0.148..0.206, and then 114 / 109 / 106 / 92 sitting at x +-0.156..0.201, y -0.185..-0.039, at the four corners in z - THE FOUR WHEELS. eight pieces hold 98.0% between them and the three specks share 2.0%, which is the shipped conifer's 2-at-51/49 shape and not the 96-at-24% blob cloud the gate exists to catch. reference took propstat's --lift 73 (subject p50 47 against the 69-77 that bakes correctly), and it is what the whole prop turned on: gpt returned a car asked for in MID slate blue-grey at p50 47, which is the band that makes TRELLIS read darkness as SHADOW and invent an albedo. shot ISOMETRIC from above one front corner so the roof, bonnet and boot lid are in frame with the flank and the front end - a near-side elevation is what gave the retired facility/barrier a junk atlas. IT LIES ALONG LOCAL Z (bbox 0.456 x 0.374 x 1.000), so at yaw 0 a car parks nose-to-tail along world z, and FacilityStyle.CAR_H is read through render.Models.instanced's height scale: 2.8 draws it 7.48 long and 3.41 wide, a 3.7 m car in an 8-unit bay at the half-metre unit WALL_H 6.0 fixes. MR came back metal max 255 - dropMR, or it renders BLACK under debug key 1 rather than chrome (the 100k run's own MR came back metal max 230 off the SAME reference, so this is a per-run property of the bake and has to be read per glb, never carried forward). TEX IS SIZED ON TEXELS PER WORLD UNIT AND NOT ON TEXELS PER TRIANGLE, which is the trap wild/tree-broadleaf-full records and this prop hits harder than that tree did, for a reason worth keeping: the atlas is spread over the outer shell AND the three inner surfaces nobody ever sees, so a car carries about twice the skin its silhouette suggests. measured area-weighted at the h the game draws it, tex 1024 lands on 58.7 texels per world unit against the ground/walkway/lot tiling's own 512/GROUND_TILE 9.0 = 57 - level with the asphalt it stands on - while the per-triangle rule looked at 9,773 tris and would have called 512 a healthy 27 per triangle. BASECOLOR IS A FLAT DARKEN, AND THE ONE BEFORE IT WAS PER-CHANNEL AND WRONG, which is the finding of this prop worth carrying even though the bake it was fitted to is gone. the 100k route's bake came back TEAL (atlas 60/91/104 from a near-neutral cool 70/73/76 reference), propstat suggested the usual per-channel fit [0.65, 0.27, 0.2] to neutralise the mean, and the cast was NOT uniform over the model: the body was teal and the dark glazing was not, so a factor with a 2.4x R-to-G ratio corrected the body and turned every windscreen and side window RUST BROWN, seen live from the game camera and invisible in every number propstat prints. a per-channel factor can only be right when the cast it corrects is the whole surface's; here it was one material's. this bake does not have the problem at all - 63/67/74 atlas, 64/68/73 sampled, tracking the reference's own hue - so the flat 0.53 is simply a level fit, landing it at 46/49/53 PASS 7: baked AO. `ao` is FITTED so the bake costs 20% of the prop's LEVEL and no more (mean COLOR_0 = 0.80, one step from `ao * 0.20 / (1 - mean)`), because every prop here was value-fitted and a flat 0.55 drops some of them 37%. Shipped ao 0.26.",
-      "last_converted": "2026-09-17T09:54:54Z",
-      "last_sig": "n1/-1/1024/0.005/facility/car-lamps-off.png/-/noMR/bc0.53,0.53,0.53,1/ao0.26,-,-,-",
-      "ao": 0.26
+      "tex": 2048,
+      "roughness": 1,
+      "note": "The compound car park's compact hatchback (render.facility.FacilityCars), modelled by hand in Blender: one smooth skin over a profile traced off the ref's side, front and top views, wheels in dark arches, mirrors, a roof lip, bumper steps, a plain closed pan below; parked, so the lamps are dead glass and there is no emissive map. 4,216 tris, 3.412 x 7.488 x 2.8, front wheels at y -2.35. No aerial: it would stand over 2.8 and shrink the car. models-src/facility/kit/car.py (shape in car_shape.py) off facility/ref/car-src.png; 2048 sheet painted by car_sheet.py, shut lines and mud by position. Replaces the TRELLIS car (9,773 tris) and its lamps-off atlas.",
+      "last_converted": "2026-12-22T19:51:40Z",
+      "last_sig": "n1/-1/2048/0.01/-/-/rf1"
     },
     "facility/lot-tyres": {
       "src": "facility/lot-tyres-hand.glb",
