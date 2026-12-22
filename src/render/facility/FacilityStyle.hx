@@ -523,7 +523,7 @@ class FacilityStyle
   public static inline var LOT_PROP_MAX = 14;
   // world heights, and with them the widths: render.Models.instanced scales by HEIGHT alone. at the
   // half-metre unit WALL_H 6.0 fixes, these are a 0.75 m road cone, a 0.6 m stack of three tyres
-  // (1.36 units across, a 0.68 m tyre) and a 1.2 m cable drum
+  // (1.35 units across, a 0.68 m tyre) and a 1.2 m cable drum
   public static inline var LOT_CONE_H = 1.5;
   public static inline var LOT_TYRES_H = 1.2;
   public static inline var LOT_REEL_H = 2.4;

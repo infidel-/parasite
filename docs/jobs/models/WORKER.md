@@ -109,7 +109,7 @@ below, and its foot.
 - Charcoal steel, clean, a little dirt at the foot, no rust. Ribs on the head are modelled. In the whole view the ref shows a
   sliver of light at the head's side: a slip, the panel is underneath only.
 
-### `w-lot-tyres`: kit `facility`, piece `lot-tyres`, 1,200 tris (shipped 4,865), 5 rounds
+### `w-lot-tyres`: kit `facility`, piece `lot-tyres`, 1,460 tris (shipped 4,865), 5 rounds
 Three worn tyres stacked in the compound's car park. The ref shows the stack, its side, its top.
 - Box 1.352 x 1.352 x 1.2, each tyre 0.4 high, outer radius 0.676, waist between two about 0.62, hole radius 0.39 at the lips
   and wider inside. The middle one sits a touch off centre, inside the box.
@@ -133,7 +133,7 @@ so trace those four and check on the other two.
   crosses the middle; bonnet, roof, front and rear get their own. If 1024 px is too coarse for the shut lines, say so
   early with `--ask`: a 2048 sheet is possible.
 
-### `w-drum`: kit `sewer`, piece `drum`, 700 tris (shipped 4,826), 5 rounds
+### `w-drum`: kit `sewer`, piece `drum`, 800 tris (shipped 4,826), 5 rounds
 An old 200-litre steel drum in a sewer corner. The ref shows it whole, its side, its top.
 - Box 1.228 x 1.228 x 1.8, round; rims at top and bottom and two hoops, as drawn. Lid sunk under the top rim, two bungs on it.
 - At least 24 sides, smooth round, hoops and rims with real thickness. The dent in the middle band is modelled, shallow.
@@ -141,14 +141,13 @@ An old 200-litre steel drum in a sewer corner. The ref shows it whole, its side,
   round the foot. All of it by position round the drum: no seam where the sheet's ends meet.
 - The facility has drums of its own (`drum-*-hand`): share nothing with them.
 
-### `w-crates`: kit `sewer`, piece `crates`, 1,200 tris (shipped 4,818), 5 rounds
-Two lidded plastic crates, the upper turned on the lower. The ref shows the stack, its side, its top. Its side view draws both
-crates square on, a slip: the turn is the one in the other two views.
-- Box 1.655 x 1.646 x 1.65; no corner further than 0.858 from the middle (it stands in a corner of two walls).
-- Each crate: tapered walls, rounded upright corners, ribs, stepped rim, sunk lid with a border, hand-hold slots at the short
-  ends, a latch on each long side. Slots and latches have real depth. The crates touch: no gap, no overlap.
-- Slate-blue plastic, upper one lighter; scuffed edges, mud from the floor up and along the lid's border. No rust: the brown
-  in the ref is dried mud.
+### `w-crates`: kit `sewer`, piece `crates`, 1,200 tris (shipped 4,818), 7 rounds
+A plastic crate stacked on another like it. The user: "crates we can probably do one and then stack".
+- ONE crate, 600 tris, built and painted once with the whole sheet, placed twice: the lower square to the front, the upper
+  turned about 54 degrees (or that + 180, to show another side). Design: the ref's upper crate, slots at the short ends,
+  latches on the long sides, two ribs a side. The ref draws two slightly different ones; that goes into `agreed`.
+- The stack stays inside 1.655 x 1.646 x 1.65, no corner further than 0.858 from the middle (it stands in a corner of two walls).
+- Slate-blue plastic, scuffed edges, mud from the foot up and in the lid's corners. No rust: the brown in the ref is dried mud.
 
 ### `w-cable`: kit `sewer`, piece `cable`, 1,200 tris (shipped 4,891), 5 rounds
 A coil of heavy cable flat on the sewer floor. The ref shows it whole, its side, its top.

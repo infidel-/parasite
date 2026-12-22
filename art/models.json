@@ -316,22 +316,14 @@
       "ao": 0.3
     },
     "facility/lamp-post": {
-      "src": "facility/lamp-post-100k.glb",
-      "emissiveSrc": "facility/lamp-post-emissive.png",
-      "tris": 1500,
-      "tex": 320,
-      "error": 0.005,
-      "seed100k": 793476705,
-      "dropMR": true,
-      "baseColor": [
-        0.1,
-        0.1,
-        0.1,
-        1
-      ],
-      "note": "the facility compound's own lamp: a modern slim tapered mast with a shrouded downlight head cantilevered on a short arm, instanced along the walkway kerb and through the park (render.facility.FacilityLamps). the `src` IS the 100k master - there is no second generation run, because models.mjs decimates out of it into app/models and never writes back over it, so the archive and the source are one file. 1.22x split, so the offline route works. COMPONENTS READ 3 AT 70.4% AND THE GATE CALLS THAT A REJECT - it is not one, for exactly the reason wild/guard-rail records: the three pieces are the MAST (34,840 verts), the HEAD (12,211) and the BASE PLATE (2,439), which is what the object is made of, and that is the shipped conifer's 2-at-51/49 shape rather than the 96-at-24% blob cloud the gate exists to catch. its reference came back IN BAND on the first try (subject luma p50 71 against the 69-77 that bakes correctly) and needed no in-code correction - and propstat's own --lift must NOT be used on it: charcoal steel against the #5a5d63 backdrop leaves a subject margin of only 14, so lift's soft key lands at alpha 0.54 and would composite the mast half-dissolved into its own backdrop. baked at atlas mean 139/140/141, far over the 46-52 family, so baseColor is a straight linear darken. MR came back metal max 219 - dropMR, or it renders BLACK under debug key 1 rather than chrome. THE EMISSIVE MAP IS GENERATED, NOT PAINTED, and that is the answer to \"the atlas layout is unknown\" that an earlier pass gave up on: it is built by tools/emissive.py off the BUILT glb (never the master, or the mask misses a chart the decimation moved), regenerate with: python3 tools/emissive.py app/models/facility/lamp-post.glb -o models-src/facility-lamp-post-emissive.png --box=-0.05,0.05,0.445,0.4845,0.036,0.13 --res 320 --dilate 1 --tint 9db4d4 --preview /tmp/prev.png. that box is the head's LENS AND SIDES WITH THE TOP EXCLUDED (the top face is the band y > 0.4859): 194 tris, 7.0% of the surface, 4.4% of the atlas. three earlier boxes are worth not repeating. the WHOLE head box read as a glowing white card, because the head is a flat slab whose biggest face is the top and the camera looks down. filtering that by averaged NORMAL (ny < -0.5) fixed nothing, because the strays it was blamed for were the DILATION crossing into neighbouring charts - 22 unselected triangles lit from y -0.498 to +0.484, i.e. the mast down to the base plate. and the LENS ALONE (y up to 0.456) is physically right and invisible: the head is 0.35 x 0.20 x 0.43 world units and its underside faces away from an overhead camera, so nothing on the fixture glowed and only the cone and the ground pool said it was on. author at tex (320), not 512, or models.mjs's resize puts back the ramp the bleed mask removed. it replaced an additive quad hung at the bulb, which was fixed-yaw (the render.particles.Sprites FRONTAL pose) on a mast that yaws to face the surface it lights, so the card sat across the housing at an arbitrary angle and read as a sticker. tris 1500 is 'as low as it will go' — the seam network floors it at 2,434 — and tex is sized for THAT count and not for a power of two: 256 put it at 26 texels/tri, well under the ~43-55 a TRELLIS 2048 export is authored at, which does not shrink the map but deletes it. 320 lands on 42",
-      "last_converted": "2026-08-28T19:28:14Z",
-      "last_sig": "n1/1500/320/0.005/-/facility/lamp-post-emissive.png@3/noMR/bc0.1,0.1,0.1,1"
+      "src": "facility/lamp-post-hand.glb",
+      "emissiveSrc": "facility/lamp-post-hand-emissive.png",
+      "tris": -1,
+      "tex": 1024,
+      "roughness": 1,
+      "note": "The research compound's own lamp, modelled by hand in Blender: a square tapering mast with a cap, a bolted bracket and arm, a level head with cut cooling slots on top and one lit panel under it, a flush door low on the mast, a bolted plate. 500 tris, 0.601 x 1.334 x 5.9, forward -y. models-src/facility/kit/lamp-post.py off facility/ref/lamp-post-src.png; sheet painted by lamp-post_sheet.py. The emissive map lights the panel only. Mast at 0.370 behind the box's middle, head to 0.667 in front (FacilityStyle.LAMP_POLE_Z, LAMP_HEAD_Z). Replaces the TRELLIS mast (2,434 tris).",
+      "last_converted": "2026-12-22T17:27:39Z",
+      "last_sig": "n1/-1/1024/0.01/-/facility/lamp-post-hand-emissive.png@3/rf1"
     },
     "facility/car": {
       "src": "facility/car.glb",
@@ -353,22 +345,13 @@
       "ao": 0.26
     },
     "facility/lot-tyres": {
-      "src": "facility/lot-tyres.glb",
+      "src": "facility/lot-tyres-hand.glb",
       "tris": -1,
-      "tex": 512,
-      "error": 0.005,
-      "seed": 1312091227,
-      "dropMR": true,
-      "baseColor": [
-        0.64,
-        0.64,
-        0.64,
-        1
-      ],
-      "note": "a stack of three worn car tyres, dropped junk in the compound's parking lot (render.facility.FacilityDebris). GENERATED AT THE BUDGET (decimationTarget 5000 -> 4,865) and ships tris -1. THE CLEANEST DROP OF THE THREE: 1 COMPONENT AT 100%, which is what a stack of touching toroids should be and is not what a lace-and-holes subject usually returns - the holes cost the offline decimate route (split 1.86x) and not the prop, exactly as wild/bush-bramble records. the reference needed NO correction: subject p50 65 against the 69-77 band and a subject margin of 24, because the prompt asked for MID GREY sun-faded rubber rather than black. THAT WORDING IS THE WHOLE ENTRY - a black tyre stack is the sewer/bags case verbatim (near-black subject, TRELLIS reads the darkness as SHADOW and invents a hue), and the fix is painting the reference mid-value and letting baseColor darken the bake, which is the direction that works. tex 512 lands 53 texels/tri. MR came back metal max 165 - dropMR, read per glb and never assumed from a sibling. baseColor is a FLAT 0.64 rather than propstat's near-identical per-channel fit: the bake is 63/62/61, neutral, so there is no cast to correct and only a level to move, onto the 46-52 family PASS 7: baked AO. `ao` is FITTED so the bake costs 20% of the prop's LEVEL and no more (mean COLOR_0 = 0.80, one step from `ao * 0.20 / (1 - mean)`), because every prop here was value-fitted and a flat 0.55 drops some of them 37%. Shipped ao 0.44.",
-      "last_converted": "2026-09-01T17:47:50Z",
-      "last_sig": "n1/-1/512/0.005/-/-/noMR/bc0.64,0.64,0.64,1/ao0.44,-,-,-",
-      "ao": 0.44
+      "tex": 1024,
+      "roughness": 1,
+      "note": "Three worn car tyres stacked in the compound's car park, modelled by hand in Blender: 28-sided lathes with rounded shoulders, sidewalls, beads and the inside as far as the hole shows it, the middle one a touch off centre. 1,456 tris, 1.352 across, 1.2 high. models-src/facility/kit/lot-tyres.py off facility/ref/lot-tyres-src.png; sheet painted by lot-tyres_sheet.py (tread slots, grooves and mud by angle and radius, so they cross the shoulder). Replaces the TRELLIS stack (4,865 tris).",
+      "last_converted": "2026-12-22T17:26:17Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/rf1"
     },
     "facility/computer-monitor": {
       "src": "facility/computer-monitor.glb",

@@ -842,3 +842,21 @@ Same box (0.749 x 2.288 x 6.4) and post, so `DowntownStyle.lamp`'s offsets stand
 Live, one downtown area (220 posts): every arm reaches over its road, the cone starts at the panel, no console errors.
 
 **Verdict: landed.**
+
+## The research compound's lamp post and tyre stack are modelled by hand (2026-12-22)
+
+**Changed:** `facility/lamp-post` (TRELLIS, 2,434 tris) and `facility/lot-tyres` (4,865) are now hand models with script-painted
+sheets, `models-src/facility/kit/`: 500 and 1,456 tris, 1024 px. Same labels and boxes, so `LAMP_*` and `LOT_TYRES_H` stand.
+
+- The old lamp's glow map lit a ragged patch over half the head; the new one lights one flat panel under it, and the cone
+  starts at that panel.
+- The first two of six built in parallel, a worker each (`docs/worker-loop.md`), 5 review rounds apiece, $11.17 and $9.47.
+- The tyres' ceiling went from 1,200 to 1,456: with one 45 degree cut for a shoulder the stack read as a machined part, and
+  the tread slots kinked across it. Three steps a shoulder fixed both.
+- A close-up at a span of 0.5 shows a 1024 sheet's texels 6 px wide, and every critic calls that soft. Keep close-ups at a span
+  of about 1, or say in `agreed` what the sheet's density is; 247 to 272 px a unit has been accepted by the user three times.
+- No `baseColor` on either: the compound is dark enough as it is.
+
+Live, one compound (23 posts, 5 stacks), no console errors.
+
+**Verdict: landed.**
