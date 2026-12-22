@@ -158,9 +158,8 @@ class DowntownStyle {
       s.specialSlot = -1;      // no metal warehouses
       s.roofDowntown = true;
       s.penthouseWall = 'textures/downtown/wall-mechanical.png';
-      // downtown swaps the residential lamp for the PBR street-lamp2 prop. NOTE the offsets below are
-      // rotated by the lamp yaw ONLY — Models.yawFix's extra -PI/2 for this prop turns the MODEL, not
-      // the offset frame, so local +Z is still "toward the road" here: the arm reach belongs in dz.
+      // downtown swaps the residential lamp for street-lamp2. local +Z is "toward the road", so the arm
+      // reach belongs in dz.
       // the post sits one CELL/2 back from the cell centre, i.e. exactly on the walkway/road edge
       // (residential pdz 2.6 overhangs the kerb by 0.6; a downtown post standing in the gutter reads
       // wrong against the wide pavements). height/cone + the shared live-spotlight pool stay on

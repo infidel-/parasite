@@ -717,7 +717,7 @@ class RenderConfig {
   // baked glb props (make models -> app/models/), loaded via render.Models
   public static final MODELS = {
     streetLamp: 'models/street-lamp.glb',
-    streetLamp2: 'models/street-lamp2.glb', // PBR variant (base + normal + metallic-roughness maps)
+    streetLamp2: 'models/street-lamp2.glb', // downtown's
     // the street dumpsters the parasite hides in (objects.Dumpster, render.world.ObjModels): the city's
     // green bin and the slums' rusted one, lid thrown back. hand-modelled, models-src/city/kit/
     cityDumpster: 'models/city/dumpster.glb',

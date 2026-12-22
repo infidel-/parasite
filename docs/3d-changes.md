@@ -822,3 +822,23 @@ Live, one slums area (146 lit posts): cone and light start at the glass, lit, fl
 errors.
 
 **Verdict: landed.**
+
+## The downtown street lamp is modelled by hand, and `Models.yawFix` goes (2026-12-22)
+
+**Changed:** `street-lamp2` was a TRELLIS glb (3,000 tris, 256 px, base, normal and metal maps), authored sideways and turned at
+load by `Models.yawFix`. It is now `models-src/city/kit/street-lamp2.py`: 500 tris, 1024 px, 786 KB, facing forward like every
+other piece. `yawFix` had no other entry, so the function is gone; a glb that faces the wrong way is turned in its source.
+Same box (0.749 x 2.288 x 6.4) and post, so `DowntownStyle.lamp`'s offsets stand.
+
+- The general half of the first lamp's code moved to `models-src/facility/paintlib.py`. With it, the user's known taste in
+  the brief and a cap of 5 rounds, this lamp cost $9.94 against $29.57.
+- **`propstat`'s `baseColor` fit is for the family mean, not for the place.** Its 0.51 put the lamp in the outdoor band and
+  the head, ribs and collars vanished against the downtown night. Three levels live in one pose picked 1.0, still darker
+  than the old lamp.
+- Downtown regenerates on every visit, so a before/after pose needs the area saved to a slot first; the old glb copied over
+  the built one for one load gives the "before".
+- The glow map keeps the old colour (255, 250, 191), and the halo is the same in one pose.
+
+Live, one downtown area (220 posts): every arm reaches over its road, the cone starts at the panel, no console errors.
+
+**Verdict: landed.**

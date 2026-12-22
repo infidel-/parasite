@@ -105,8 +105,8 @@ class SewerArea implements Area3D
 // than re-rolling on re-entry. No habitat organ takes it any more: each was generated from a single
 // front-on reference and so has exactly one authored face (see PropYaw in render.world.ObjModels).
 // FRONTAL is a plain 0: the tunnel camera rests looking down -Z with no yaw of its own, so unturned IS
-// facing it. a glb whose authored front does not point that way is corrected in render.Models.yawFix,
-// baked into the verts at load — that is a fact about the model, not about how a prop is posed
+// facing it. a glb whose authored front does not point that way is turned in its
+// source — that is a fact about the model, not about how a prop is posed
   function objYaw(col:Int, row:Int, mode:render.world.ObjModels.PropYaw):Float
     {
       switch (mode)

@@ -23,15 +23,15 @@
       "last_sig": "n1/-1/1024/0.01/-/city/city-street-lamp-painted-emissive.png@3/bc0.59,0.59,0.59,1/rf1"
     },
     "street-lamp2": {
-      "src": "street-lamp2.glb",
-      "texSrc": "street-lamp2.png",
-      "emissiveSrc": "street-lamp2-emissive.png",
+      "src": "city/city-street-lamp2-painted.glb",
+      "emissiveSrc": "city/city-street-lamp2-painted-emissive.png",
       "emissiveStrength": 3,
-      "tris": 3000,
-      "tex": 256,
-      "error": 0.005,
-      "last_converted": "2026-07-06T19:19:51Z",
-      "last_sig": "n1/3000/256/0.005/street-lamp2.png/street-lamp2-emissive.png@3"
+      "tris": -1,
+      "tex": 1024,
+      "roughness": 1,
+      "note": "Downtown street lamp, modelled by hand in Blender: stepped plinth, eight-sided cabinet with a hinged door and lock, round post with two collars turning square over the bend, flat head with cooling ribs on top and one lit panel under it. 500 tris, 0.749 x 2.288 x 6.4, forward -y. models-src/city/kit/street-lamp2.py off city/ref/street-lamp2-src.png, on facility/paintlib.py; sheet painted by street-lamp2_sheet.py. The emissive map lights the panel only. No baseColor: at the 0.51 propstat fits, the head and collars sank into the downtown night. Replaces the TRELLIS lamp (3,000 tris), which was authored sideways.",
+      "last_converted": "2026-12-22T16:10:19Z",
+      "last_sig": "n1/-1/1024/0.01/-/city/city-street-lamp2-painted-emissive.png@3/rf1"
     },
     "sewer/exit": {
       "src": "sewer/ladder-hand.glb",

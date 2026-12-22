@@ -3,7 +3,7 @@
 ## 1.2.1
 
 ### Changes
-- art: new residential street lamp
+- art: new street lamps
 - ui: [beta] Spanish, Brazilian Portuguese, Russian, Simplified Chinese, Japanese translations
 - ui: font options Noto Sans, Tektur, Handjet, Tiny5, Rubik Glitch
 - ui: translation fixes from an external review

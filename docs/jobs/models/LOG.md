@@ -189,3 +189,48 @@ One entry per iteration: phase, files, what changed, what was checked. Newest la
   the user accepted: no pixel differs by more than 1 of 255 (10 on the door and back sheet). No `make`, no game check.
 - **Images:** `/tmp/parasite-review/city-street-lamp@painted/final3b/` (`BELOW-shipped-left-new-right.png`, and every sheet of the
   final state); round 12's own in `12/`.
+
+## Phase 4: `street-lamp2` (worker)
+- **Shared code:** `models-src/facility/paintlib.py`, one file for both halves: `Charts`, `loft`, `solid`, `block`, `ngon`, `rounded`,
+  `finish` in Blender; `Texels` (noise, distances, edge light, contact), `raster`, `bleed`, `run` under python3. New in it: `finish`
+  lists the mesh's sharp edges for the painter, so edge light needs no hand-written distances; stacked patches may be
+  rectangles and scaled. The accepted `street-lamp` files are untouched.
+- **Files (store):** `city/kit/street-lamp2.py`, `street-lamp2_sheet.py`, `street-lamp2_views.json`, `_street-lamp2-uv.json`;
+  `textures-src/city/Unused/street-lamp2-painted.png`; `city/city-street-lamp2-painted-emissive.png`.
+- **Read off the ref:** the head leans 12 degrees (the box edges give 12 to 13.6), 0.276 thick, 0.988 long, its seam at 73%; the cabinet
+  is six-sided with a corner to the front and its door on the front right face; collars six-sided, 0.408 across, at 4.02 to 4.25 and
+  4.78 to 5.01. Base view solves at az 42.5 el 32.5, head at 40.5/31.5, below at 37.5/-20, the whole lamp at 40/26.
+- **Own look, before round 1:** ink pools round the post (its cut corners were taken as round), chips too big, streaks on the head too
+  heavy, keyhole a blur (hinges and lock now at 1.8 times the density).
+- **Round 1**, 15:55 to 15:57 UTC, $0.70, 8 to fix, 7 nits. Fix: contact line at the upper step doubled; arm's crease starts from
+  nowhere; blotchy halo round every joint; no shadow band under the collars; run-off streaks cut off hard; keyhole small; hinges
+  boxes with cross lines; seam's light line steps at the head's corners. Nits: ring in the lock; lone chips; cabinet's edge
+  lines strong; grain furry; arm straight, then bent; upper step wide; ribs wide.
+  All taken: hinges are six-sided pins (paid by a ring of the post), the arm is one curve from collar to head, the head's sides lie in
+  one strip on the sheet, grain is random per cell instead of smooth noise, chips gone, contact lines thin; the rest in numbers.
+- **Round 2**, 15:59:55 to 16:01:35 UTC, $0.57, 1 to fix, 8 nits. Fix: the ribs' far ends stop too far from the head's back. Nits: upright
+  above the collar short; shadow under the collars deep; a hard-edged band over the door; streaks on the head and cabinet; rib
+  shadows ragged; keyhole blocky; hinges 8% long; steps 7% low.
+  All taken but the steps, whose heights (0.13, 0.23) are the brief's.
+- **Round 3**, 16:02:13 to 16:04:02 UTC, $0.59, 2 to fix, 7 nits. Fix: streaks down the head's round corners; the lock's dark ring uneven.
+  Nits: keyhole soft; rib ends framed; door gap uneven; the post's edge at 55% of its width, drawn at 33%; steps a tenth low;
+  smudges at the feet; faint bands on a collar.
+  All taken but the keyhole (the sheet has no more texels for it) and the steps (the brief's heights, now in `agreed`). The
+  arm's crease lies on a mesh edge now, a corner of the cut, and is painted along the mesh's own steps.
+- **Round 4**, 16:05:14 to 16:06:40 UTC, $0.54, 2 to fix, 5 nits. Fix: the lock's wall black, so the disc seems to float from the side; its
+  dark ring hidden below by the raised disc, thick above. Nits: ring in stair steps; hinges blotchy; grain slants on the
+  cabinet's sides; dark lines at the feet of cabinet and step; collars as dark as the post.
+  All taken: the ring is painted on the disc's own front, which is as wide as the ring now; grain is random per texel.
+- **Round 5, the last**, 16:07:32 to 16:08:58 UTC, $0.54, 2 to fix, 4 nits. Fix: the arm is eight-sided, drawn square; the lock's disc sits on an
+  octagon, so its ring is uneven. Nits: keyhole soft; hinge ends capped; shadow under the collars scalloped; ribs spread 6% wide.
+  All taken after the round but the keyhole: over the bend's first five steps the post's section turns from eight-sided into a square one (0.19 wide,
+  corners cut 0.02); the lock has twelve sides, paid by one step of the bend (9 now); shadow level, ribs at 0.095.
+  **No critic has seen that state**, only my own look.
+- **Closed at the cap of 5: no clean round.** Critics $2.94. To fix, by round: 8, 1, 2, 2, 2.
+  `PIECE city-street-lamp2-painted tris 500 0.749 x 2.288 x 6.400 holes 0 coplanar 0 islands 1 texel_off 0 inside_out 0`
+- **Checked on the exported glb:** 500 tris, x +-0.3745, y 0 to 6.4, z +-1.144, panel on the +z side (0.51 x 0.80, border 0.095). Glow one
+  colour (255, 250, 191), 34 px inside its rectangle, the panel's UVs at least 6 px inside that; two triangles touch it.
+- **Off the ref on purpose** (in `agreed`): ribs centred, collars square to the lamp, panel larger and pale, no painted-in left light;
+  cabinet 0.49 wide and steps 0.13 / 0.23 high by the brief, both about a tenth under the drawing.
+- **Images:** `/tmp/parasite-review/city-street-lamp2@painted/final/` (`BELOW-`, `HEAD-`, `GAME-`, `FULL-shipped-left-new-right.png`, and every
+  sheet of the final state). `city/street-lamp2-review.blend` holds old (turned to face -y) and new. No `make`, no game check.

@@ -477,7 +477,7 @@ class FacilityArea implements Area3D
 // which way an object prop faces from its cell, one branch per render.world.ObjModels.PropYaw
 //
 // FRONTAL is a plain 0: this camera rests with no yaw of its own, so unturned IS facing it — and a
-// glb whose authored front points elsewhere is corrected once in render.Models.yawFix, which is a
+// glb whose authored front points elsewhere is turned in its source, which is a
 // fact about the model rather than about how a prop is posed. WALL turns its back on the adjacent
 // masonry, asked of the same isWall the vision mask is attached on. HASHED takes a full-circle turn
 // off the CELL, so several of a prop in one compound are not clones and a re-entry gives the same

@@ -49,9 +49,8 @@ class CityWarm
       // first city most sessions ever build
       var slCity = CityGen.generate(seed, citygen.CityProfile.Profiles.forArea(AREA_CITY_LOW));
       World.build(s, slCity, seed, render.world.AreaStyle.forArea(AREA_CITY_LOW), WARM_NO_GROUND);
-      // the downtown lamp (street-lamp2) is a distinct PBR material program from the residential lamp
-      // buildScene already compiled — instance one into the warm scene so the first downtown entry
-      // reuses it instead of recompiling on the first frame
+      // the downtown lamp (street-lamp2): instance one into the warm scene, so the first downtown entry
+      // finds its program compiled and its maps uploaded
       Models.instanced(s, RenderConfig.MODELS.streetLamp2, [{ x: 0.0, z: 0.0, yaw: 0.0 }], CityConfig.CELL * 1.6, SOLID);
       // on-demand effects never present at static-build time: park throwaway instances so they warm too
       var g = new Group();

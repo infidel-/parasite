@@ -1,8 +1,7 @@
 # Generated models redone by hand in Blender (worker brief)
 
-**Status: phase 4, `street-lamp2`. Phases 2, 3 and 3b are done and accepted: skip them, but read 3b and the last entry of
-`LOG.md`, the user's taste is in there.** You touch no tracked file but `docs/jobs/models/LOG.md`, and run no `make`: the
-controller wires `art/models.json` and the game's code.
+**Status: phases 2 to 4 are done and accepted. Nothing to build until the controller briefs phase 5: read this file, say you
+are ready, and hold.**
 (The controller updates this line at each phase boundary.)
 
 **Controller:** session `models` (`ListAgents`, `SendMessage`). You are the worker: read `docs/worker-loop.md` § Worker

@@ -1421,7 +1421,7 @@ class ObjModels
                   // reads as pushed UP through it rather than set down on it
       // its brightest face measures one bin (~30-60 degrees) off dead-on rather than square to the
       // camera like the other three, so it shows a little under half the crystal it could. That is a
-      // yawFix in render.Models, not a PropYaw, and it has not been spent
+      // turn of the source glb, not a PropYaw, and it has not been spent
       yaw: FRONTAL,
       // THE one organ that really lights its room. pale rather than the saturated crystal green the
       // surface glow uses: a point light washes every surface it reaches, and at full saturation it
