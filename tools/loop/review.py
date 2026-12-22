@@ -24,6 +24,7 @@ from the front (-y) to the right (+x), el lifts it. close: one per joint, per wo
 Rounds: /tmp/parasite-review/<kit>-<name>/<NN>/ (renders, sheets, verdict.json).
 """
 import datetime
+import hashlib
 import json
 import math
 import os
@@ -143,6 +144,17 @@ def flat(p, bg):
     return b.convert("RGB")
 
 
+def stale(kit, base):
+    """stop when the sheet was painted for another layout than the mesh has now: a round on it judges nothing"""
+    uv = kit / f"_{base}-uv.json"
+    painted = kit / f"_{base}-uv.json.painted"
+    if not uv.exists() or not painted.exists():
+        return
+    now_ = hashlib.md5(json.dumps(json.loads(uv.read_text()), sort_keys=True).encode()).hexdigest()
+    if now_ != painted.read_text().strip():
+        sys.exit("STALE SHEET: the mesh's layout has changed since the sheet was painted. Paint it again, then review.")
+
+
 def render(kit, name, out):
     """every view of the piece into `out`; the sheets the critic reads"""
     base = name.partition("@")[0]
@@ -168,6 +180,7 @@ def render(kit, name, out):
     if not piece or not all((out / f"_{n}.png").exists() for n in [*v["ref_views"], *v["close"]]):
         sys.exit("the render failed:\n" + (log.stdout + log.stderr)[-3000:])
     print("\n".join(piece))
+    stale(area / "kit", base)
     sheets = []
     for n, c in v["ref_views"].items():
         a = ref.crop(c["crop"])

@@ -1,7 +1,7 @@
 # Generated models redone by hand in Blender (worker brief)
 
-**Status: four pieces at once, one worker each (`humvee`, `tank`, `heli`, `plane`). Your session's name is `w-<piece>`: build THAT
-piece, in its section below, in the review loop, to its end. Report, then hold.**
+**Status: three pieces at once, one worker each (`spaceship`, `plant`, `bush-bramble`). Your session's name is `w-<piece>`: build
+THAT piece, in its section below, in the review loop, to its end. Report, then hold.**
 (The controller updates this line.)
 
 **Controller:** session `models` (`ListAgents`, `SendMessage`). You are the worker: read `docs/worker-loop.md` § Worker
@@ -19,7 +19,7 @@ ceilings are ceilings, not targets.
 Out of scope, don't touch: the sewer portal, habitat growths, the underground lab, cult organs, haeresis lairs.
 
 ## What the user is known to want
-Twelve models are accepted; this is what it took. Don't wait to be told again.
+Sixteen models are accepted; this is what it took. Don't wait to be told again.
 - **Close to the ref in every view**, proportions first. They overlay it in their head and zoom in on single faces.
 - They turn the piece over: from straight below, from above, from behind. No hole, no unpainted side, no lazy back.
 - Joints: one part runs INTO the other, at the place the ref draws. No gap, no step, no part riding over another.
@@ -110,9 +110,13 @@ each round's list, what is left and why, the shipped model beside yours, one vie
 - `paintlib` has `Packed` (packs charts by true outline, a quarter denser than boxes; its search is kept in a json), `q.grit`
   (fine grain without strokes), `q.dots` (sparse round specks), `spark`. `q.noise` squares up on level and upright faces: turn its
   frame (`TURN` in `sewer/kit/drum_sheet.py`). A `draft` switch on the painter makes a look four times as fast.
+- **The game draws no back faces.** `inside_out` counts single faces wound inward too now: the car shipped with holes between its spokes.
+- `pl.Packed(..., grid=8)` on a 2048 sheet packs in one minute instead of eight. `review.py` stops when the mesh's layout changed after
+  the paint (one humvee round was wasted on that): build, paint, then review.
+- The sheet's paint is judged in the game at about 0.6 of its level, the controller's number; paint what the ref shows.
 - `buildlib.check` rounds normals to 0.01, so a gap a few thousandths wide on a turned part reads as closed: look.
 
-### `w-humvee`: kit `military`, piece `humvee`, 5,000 tris (shipped 9,971), 2048 px, 8 rounds
+### `w-humvee`: kit `military`, piece `humvee`, 5,800 tris (shipped 9,971), 2048 px, 8 rounds
 A parked military light utility 4x4: wide and low, four doors, a cargo bed under a canvas cover. The ref has six views: two from
 above the corners, and side, front, rear and top drawn straight on. Trace those four, check on the other two. It draws one
 vehicle, but its views may differ by a few pixels: the side view leads for lengths and heights, the front for widths.
