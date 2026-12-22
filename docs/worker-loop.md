@@ -49,6 +49,11 @@ mesh gates, so those became its finish line, and "report, then hold" rewarded ha
 - **The job's own settings:** a `settings.json` beside the brief is passed to the worker by `start-worker.sh`: the hook
   above, and `ponytail` off (its "first lazy solution that works" is the opposite of the job). A worker already running
   under an older `start-worker.sh` needs its pane restarted once to get them.
+- **Several at once** (2026-12-22, six pieces): one brief with a section per piece, one worker a piece named after it, and the
+  controller starts them itself in a tmux session of their own when the user says so:
+  `tmux new-window -d -t models: -n car -c $PWD "bash -c 'MODEL=opus tools/loop/start-worker.sh <brief> w-car; exec fish'"`.
+  `start-worker.sh` exports `PARASITE_WORKER`, so gate, busy flag and `--ask` are each worker's own; the controller sets a
+  gate with `--for w-car`. Each writes its own log file. Blender goes through `tools/loop/blender`, three at a time.
 - **What it costs:** `review.py --cost` prints each round's bill, worker and critic, at list price. The first street lamp: $6.95 to the end of round 1,
   $13.67 to round 5, $21.53 to round 10. Rounds 6 to 10 were touches, and two clean rounds in a row never came: each
   fresh critic notices other things.

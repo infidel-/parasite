@@ -11,9 +11,8 @@ import review
 
 if not review.GATE.exists():
     sys.exit(0)
-ask = review.ROOT / "ask"
-if ask.exists():
-    ask.unlink()
+if review.STOP_OK.exists():
+    review.STOP_OK.unlink()
     sys.exit(0)
 # a round is running in the background: its end wakes the worker
 if review.BUSY.exists() and pathlib.Path("/proc/" + review.BUSY.read_text()).exists():
@@ -24,10 +23,9 @@ if not left:
     sys.exit(0)
 # five stops in a row without a new round: it is stuck, and holding it only burns money
 n = sum(len(review.rounds(k)) for k in gate["keys"])
-held = review.ROOT / "held.json"
-last = json.loads(held.read_text()) if held.exists() else {}
+last = json.loads(review.HELD.read_text()) if review.HELD.exists() else {}
 count = last["count"] + 1 if last.get("rounds") == n else 1
-held.write_text(json.dumps({"rounds": n, "count": count}))
+review.HELD.write_text(json.dumps({"rounds": n, "count": count}))
 if count > 5:
     sys.exit(0)
 print("Not finished, keep going:\n" + "\n".join(left) + "\nFix every fault of the last round, then run "

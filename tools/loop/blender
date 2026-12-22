@@ -1,0 +1,16 @@
+#!/bin/bash
+# tools/loop/blender <args>: Windows Blender, headless use, run from /mnt/c. At most SLOTS at once over all workers
+# (six modellers share one laptop); the rest wait their turn. A slot is a lock held by this shell, so a killed run frees it.
+SLOTS=3
+BL="/mnt/c/Program Files/Blender Foundation/Blender 5.1/blender.exe"
+mkdir -p /tmp/parasite-review
+while :; do
+  for i in $(seq $SLOTS); do
+    exec 9> "/tmp/parasite-review/slot-$i"
+    if flock -n 9; then
+      cd /mnt/c && "$BL" "$@" 9>&-
+      exit $?
+    fi
+  done
+  sleep 0.5
+done

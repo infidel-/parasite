@@ -3,7 +3,7 @@
 
     tools/loop/review.py <kit> <name>[@art]            a round: renders, then the critic. Counted.
     tools/loop/review.py <kit> <name>[@art] --look     the renders alone, for your own look. Not counted.
-    tools/loop/review.py --gate <kit>/<name>[@art] ... [--cap 10]    controller: the pieces the worker may not stop on
+    tools/loop/review.py --gate <kit>/<name>[@art] ... [--cap 10] [--for <worker>]    controller: the pieces it may not stop on
     tools/loop/review.py --ask "<question>"            worker: allow ONE stop, to wait for the controller's answer
     tools/loop/review.py --cost [session name]         what each round cost, critic and worker
 
@@ -39,9 +39,12 @@ import env  # noqa: E402
 
 SRC = pathlib.Path(env.ENV["MODELS_SRC"])
 ROOT = pathlib.Path("/tmp/parasite-review")
-GATE = ROOT / "gate.json"
-BUSY = ROOT / "busy"
-BLENDER = "/mnt/c/Program Files/Blender Foundation/Blender 5.1/blender.exe"
+# whose gate, set by start-worker.sh: several workers run at once, each held by its own pieces only
+WHO = os.environ.get("PARASITE_WORKER", "model-worker")
+GATE = ROOT / f"gate-{WHO}.json"
+BUSY = ROOT / f"busy-{WHO}"
+STOP_OK = ROOT / f"ask-{WHO}"
+HELD = ROOT / f"held-{WHO}.json"
 CAP = 10
 # claude-opus-5-6, $ a token: input, 5 min cache write, 1 h cache write, cache read, output
 PRICE = {"in": 4e-6, "w5": 5e-6, "w1h": 8e-6, "read": 0.2e-6, "out": 20e-6}
@@ -159,9 +162,8 @@ def render(kit, name, out):
     job = {"kit_build": win(SRC / "city/kit_build.py"), "kit": kit, "name": name,
         "glow": win(SRC / v["glow"]) if v.get("glow") else None, "shots": shots}
     (out / "job.json").write_text(json.dumps(job))
-    log = subprocess.run([BLENDER, "--background", "--factory-startup", "--python",
-        win(REPO / "tools/loop/blender_views.py"), "--", win(out / "job.json")], cwd="/mnt/c", capture_output=True,
-        text=True)
+    log = subprocess.run([str(REPO / "tools/loop/blender"), "--background", "--factory-startup", "--python",
+        win(REPO / "tools/loop/blender_views.py"), "--", win(out / "job.json")], capture_output=True, text=True)
     piece = [x for x in log.stdout.splitlines() if x.startswith("PIECE")]
     if not piece or not all((out / f"_{n}.png").exists() for n in [*v["ref_views"], *v["close"]]):
         sys.exit("the render failed:\n" + (log.stdout + log.stderr)[-3000:])
@@ -231,7 +233,7 @@ def spent(name, t0, t1):
 
 
 def cost(name):
-    gate = json.loads(GATE.read_text())
+    gate = json.loads((ROOT / f"gate-{name}.json").read_text())
     for key in gate["keys"]:
         t, total = gate["start"][:19], 0.0
         for i, r in enumerate(rounds(key), 1):
@@ -253,13 +255,18 @@ def main():
             i = a.index("--cap")
             cap = int(a[i + 1])
             del a[i:i + 2]
-        GATE.write_text(json.dumps({"keys": [k.replace("/", "-", 1) for k in a[1:]], "cap": cap, "start": now()}))
-        print(GATE.read_text())
+        gate = GATE
+        if "--for" in a:
+            i = a.index("--for")
+            gate = ROOT / f"gate-{a[i + 1]}.json"
+            del a[i:i + 2]
+        gate.write_text(json.dumps({"keys": [k.replace("/", "-", 1) for k in a[1:]], "cap": cap, "start": now()}))
+        print(gate.read_text())
     elif a[0] == "--ask":
-        (ROOT / "ask").write_text(a[1])
+        STOP_OK.write_text(a[1])
         print("one stop allowed: message the controller with the question, then stop")
     elif a[0] == "--cost":
-        cost(a[1] if len(a) > 1 else "model-worker")
+        [cost(n) for n in a[1:] or [WHO]]
     else:
         kit, name = a[0], a[1]
         key = f"{kit}-{name}"

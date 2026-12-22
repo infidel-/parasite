@@ -16,6 +16,8 @@ MODEL="${MODEL:-sonnet}"
 [ -f "$BRIEF" ] || { echo "no brief: $BRIEF"; exit 1; }
 cd "$REPO"
 FLAG="/tmp/parasite-worker-restart-$NAME"
+# review.py and the stop hook keep one gate per worker
+export PARASITE_WORKER="$NAME"
 SETTINGS=()
 [ -f "$(dirname "$BRIEF")/settings.json" ] && SETTINGS=(--settings "$(dirname "$BRIEF")/settings.json")
 rm -f "$FLAG"

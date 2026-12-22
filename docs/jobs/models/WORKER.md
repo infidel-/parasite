@@ -1,12 +1,14 @@
 # Generated models redone by hand in Blender (worker brief)
 
-**Status: phases 2 to 4 are done and accepted. Nothing to build until the controller briefs phase 5: read this file, say you
-are ready, and hold.**
-(The controller updates this line at each phase boundary.)
+**Status: six pieces at once, one worker each. Your session's name is `w-<piece>`: build THAT piece, in its section below, in
+the review loop, to its end. Report, then hold.**
+(The controller updates this line.)
 
 **Controller:** session `models` (`ListAgents`, `SendMessage`). You are the worker: read `docs/worker-loop.md` § Worker
 first. The controller makes every paid image, drives the live game and commits. **You never use CDP** (no
 `mcp__chrome-devtools__*`, no `make reload`), never call an image or 3D generator, never touch git state.
+**The one tracked file you write is your own log, `docs/jobs/models/log/<piece>.md`.** `LOG.md` is the lamps' history: its
+last entry (`street-lamp2`) shows what a good run and a good report look like.
 
 ## Goal
 Nineteen TRELLIS/Meshy models are redone as hand-built Blender models: cleaner, far fewer triangles, same place and
@@ -16,22 +18,33 @@ ceilings are ceilings, not targets.
 
 Out of scope, don't touch: the sewer portal, habitat growths, the underground lab, cult organs, haeresis lairs.
 
+## What the user is known to want
+Two lamps are accepted; this is what it took. Don't wait to be told again.
+- **Close to the ref in every view**, proportions first. They overlay it in their head and zoom in on single faces.
+- They turn the piece over: from straight below, from above, from behind. No hole, no unpainted side, no lazy back.
+- Joints: one part runs INTO the other, at the place the ref draws. No gap, no step, no part riding over another.
+- Fixings are low, dark, and rusty at the foot only if the piece rusts. Nothing "too high and too light-gray".
+- Rust, dirt and chips cross edges without a break and start where water, hands or wheels would start them.
+- Corners the ref draws round are round. Round things look round: enough sides, and shaded smooth.
+- A lit panel is one flat even field: no lines, facets or frames across it, in the middle of its part, large.
+- **Not too dark.** The paint is as light as the ref draws it; I only ever darken it in the game.
+
 ## The kit
 `models-src/city/kit_build.py` (read its header, then `models-src/facility/buildlib.py`'s, then `docs/3d-models.md`
 § Hand-modelling in Blender over MCP: every rule there was paid for). One module per piece, `build(t)` returning
 `p.done()`. `models-src` is `MODELS_SRC` in `env`; the path has a space, so quote it everywhere.
 
-Run it headless, from `/mnt/c`, never through the `blender` MCP (~7 s a run):
+Run it headless through `tools/loop/blender`, never `blender.exe` itself and never the `blender` MCP (~7 s a run). Six
+workers share this laptop: that script lets three Blenders run at once and the rest wait, so a run may sit for a moment.
 
-    BL="/mnt/c/Program Files/Blender Foundation/Blender 5.1/blender.exe"
     K='C:\YandexDisk\PC LIGHTSTAR\Projects\Parasite\Assets\Models-src\city\kit_build.py'
-    "$BL" --background --factory-startup --python "$K" -- [kit=<area>] <run> ...
+    tools/loop/blender --background --factory-startup --python "$K" -- [kit=<area>] <run> ...
 
 - Area kits: `facility`, `sewer`, `military`, `scenario-a`, `wild`, `corp`. City is the default and takes no `kit=`.
 - Modules: `models-src/<area>/kit/<name>.py`. Output: city `city-<name>.glb`, the rest `<name>-hand.glb`.
 - Runs: `turn <name> <out>` (front-right and back), `compare <name> <out>` (the shipped model left, yours right, from
   the iso and the game camera), `export <name>`, `blend <out.blend> <name>[@art] ...`.
-- `<name>@<art>` wears the sheet `<sheet>-<art>.png`. Never name an art `b`: `-b.png` is a piece's second sheet.
+- No `@art` on these pieces: one sheet each, `textures-src/<area>/Unused/<name>.png`.
 - The shipped glbs are kept in `models-src/old/<label>.glb`. Never write there.
 - Output paths must be Windows paths: `wslpath -w` of a folder in your scratchpad.
 - FORWARD is Blender -y, which is the game's +z. World units, half a metre each.
@@ -41,12 +54,12 @@ Run it headless, from `/mnt/c`, never through the `blender` MCP (~7 s a run):
   controller had both passed: you can't judge your own model. So the judging is a command, and it isn't yours:
   1. Once per piece, solve the ref's camera and write `models-src/<area>/kit/<name>_views.json` (format in the header of
      `tools/loop/review.py`): one entry per view the ref draws, a zoomed one per detail in it, and a close-up of every
-     joint, every worn part and every side the ref hides. `street-lamp_views.json` is the example.
+     joint, every worn part and every side the ref hides. `models-src/city/kit/street-lamp2_views.json` is the example.
   2. `tools/loop/review.py <kit> <name>[@art] --look`: the renders beside the ref, for your own eye. Free, as often as
      you like. Read the sheets and fix what you see before you pay for a round.
   3. `tools/loop/review.py <kit> <name>[@art]`: a round. A fresh critic that knows nothing of your work lists the faults,
      `fix` or `nit`. Takes a minute or two: run it with a 10 minute timeout.
-  4. Write the round to `LOG.md` (its number, a line a fault, what you did), fix EVERY `fix` and each `nit` that is cheap,
+  4. Write the round to your log (its number, a line a fault, what you did), fix EVERY `fix` and each `nit` that is cheap,
      go to 2. "Can't be seen from the game camera" is no reason to skip one: the user zooms in and inspects single faces.
      A `fix` you think is wrong: say why in the log and, if the ref proves you right, add it to `agreed` in the views.
   **It ends at two rounds in a row with no `fix`, or at the cap: 5 rounds for lamps and small props, 10 for vehicles and
@@ -58,17 +71,11 @@ Run it headless, from `/mnt/c`, never through the `blender` MCP (~7 s a run):
 - **Same height, footprint, front and centre as the shipped glb**, so no placement number moves. The game scales by
   height and centres on the bounding box, so a stray part that widens the box shifts the whole model. If a number has
   to move, say so in the report; don't edit it on your own.
-- **Same label, new source:** in `art/models.json` the entry keeps its key; `src` points at your glb, `tris` -1,
-  `roughness` 1 (spaceship: keep its own value), and `baseColor`, `lift`, `sat`, `texSrc`, `seed*`, `ao*`, `dropMR`
-  go unless you fitted them on the new model. Rewrite the `note`: what it is, tris, size, script, sheet, what it
-  replaces. Then `make models` and `python3 tools/propstat.py` on the built glb (luma 46-52 outdoors, ~78 indoors).
-- **The old source glb, its ref and its maps** move to that folder's `Unused/` after the controller accepts the model.
+- **The controller wires, converts and moves files:** `art/models.json`, `make models`, the paint's level in the game, the old
+  sources. You leave all of that alone, and run no `make`.
 - **A lit rectangle bleeds.** The game samples both maps wrapped and mipped, so a cell on the sheet's left edge picks up
   glow from the right edge, and a neighbour picks it up across the border. The emissive map is lit only 32 px or more
   inside its rectangle, and the lit faces' UVs sit inside that. (`street-lamp`: orange hairlines on the hood.)
-- **`<label>.png` beside a source is worn silently.** `tools/models.mjs` takes `models-src/<label>.png` as the base map
-  when `texSrc` is absent. `street-lamp2.png` is the one left; move it to `Unused/` with the old source. If propstat's
-  atlas means equal the old model's, this is why.
 - **Textures are painted by script, and WEAR IS PAINTED IN 3D.** Lay the piece out first: every face that shows rust,
   chips or streaks gets its OWN place on the sheet (no two faces share one), at one density for faces that meet. Then
   bake a position map and a normal map off the built mesh (rasterise the UV triangles in numpy: texel -> model x, y, z),
@@ -77,126 +84,82 @@ Run it headless, from `/mnt/c`, never through the `blender` MCP (~7 s a run):
   crosses an edge without a break, because both faces read the same field. Never paint wear per rectangle. Pad every
   island 8 px outward. Drawn details (a door, hinges) go by position too.
 - **Its own texture per model.** Never borrow another model's or another area's sheet.
-- **Ceilings (tris):** lamps 500; small props 700; crates, bricks, bags, tyres 1,200; car, humvee 3,500; tank, heli,
-  plane 6,000; spaceship 8,000; bramble, corp plant 1,500.
+- **Ceilings (tris)** are in your piece's section. Detail first; stay under.
+- **Shared files are read-only:** `kit_build.py`, `buildlib.py`, `paintlib.py`, `tools/loop/*`, the finished lamps, other workers'
+  pieces. Something missing in them goes into your own module; name it in the report, and I merge what is general.
 - Comments in modules: what the piece is, where each cell of its sheet goes, the measured numbers. No job history.
 
-## Phases
-Each ends with a `LOG.md` entry, a one-line message to the controller, and a **hold**. `cd src && make` at the end of a
-phase that touched Haxe or `art/models.json`.
+## The pieces
+Refs are `models-src/<area>/ref/<piece>-src.png` (the `-1`, `-2` files are the two takes; use the one without a number). Every
+number is measured on the shipped glb at its height in the game: `models-src/old/<area>/<piece>.glb`. Paint with
+`models-src/facility/paintlib.py` (its header explains it; `city/kit/street-lamp2.py` and `_sheet.py` are the worked example).
+1024 px sheets. Report: the `PIECE` line, each round's list, what is left and why, the shipped model beside yours, one view
+from straight below, and `models-src/<area>/<piece>-review.blend` with old and new side by side.
 
-### Phase 2: remove dead files
-Files: `art/models.json`, `src/render/RenderConfig.hx`, `src/render/facility/{FacilityStyle,FacilityGround,FacilityDeco,FacilityWork,FacilityDebris,FacilityKit,FacilityRoof,FacilityArea,FacilityWarm}.hx`.
+### `w-lamp-post`: kit `facility`, piece `lamp-post`, 500 tris (shipped 2,434), 5 rounds
+The research compound's own mast, along its kerbs and through its park. The ref shows it whole, its head from above and from
+below, and its foot.
+- Box 0.601 x 1.334 x 5.9. The game hangs things on it: the mast stands at y +0.374, the head reaches forward (-y) to -0.667.
+- Mast: square, 0.31 wide at 1 up, 0.25 at 3, 0.20 at 5.3, on up to 5.9; base plate 0.60 square at the bottom, its back at +0.667
+  (so 0.586 deep, or centre it a hair forward; the box rules). A cable hangs off the mast higher up: keep its faces plain.
+- Head: 0.375 wide, level, from y -0.667 to about 0, its underside at 5.60 and its top at 5.83; short arm and bolted bracket to
+  the mast. The light hangs at y -0.354, 5.6 up: the panel lies over it.
+- One flat light panel in the middle of the head's underside, large, even dark border. Emissive map
+  `facility/lamp-post-hand-emissive.png`: the panel only, flat (157, 180, 212), by the bleed rule.
+- Charcoal steel, clean, a little dirt at the foot, no rust. Ribs on the head are modelled. In the whole view the ref shows a
+  sliver of light at the head's side: a slip, the panel is underneath only.
 
-1. **Fourteen replaced models:** `facility/` `bench-park`, `fence-park`, `trash-bin`, `roof-ac`, `roof-dish`,
-   `lot-cone`, `lot-reel`, `gas-cylinders`, `lab-trolley`, `toilet`, `chair`, `drum-steel`, `drum-bio`, `drum-rad`.
-   Remove each one's `art/models.json` entry, its `RenderConfig.MODELS` row where it has one, and its built glb under
-   `BUILD/resources/app/models/`. Their `-hand` twins stay as they are, names included.
-2. **Their switches**, all `true` today: `DECO_DRUM_BLENDER`, `BIN_BLENDER`, `LOT_BLENDER`, `FENCE_BLENDER`,
-   `BENCH_BLENDER`, `TOILET_BLENDER`, `CHAIR_BLENDER`, `ROOF_BLENDER`. Delete the constant and the dead branch, keep
-   what the `true` branch does (`FacilityKit`'s `yaw0` included), and cut the comments down to what is still true.
-   `ENTRY_BLENDER` and every `DECO_*_GLB` stay: those switch to geometry built in code.
-3. `FacilityArea.EXTRA` lists `facilityToilet` and `facilityChair`, which are the dead ones. It should name what is
-   drawn (`FacilityDeco.TOILET_PATH`, `FacilityWork.CHAIR_PATH`). Order and length must not change: `green` is
-   index-aligned with it.
-4. **Six orphan built glbs**, in no manifest and no source: `cave/rubble`, `city/bag-pile`, `city/sack-pile`,
-   `city/tyres`, `library/books`, `military/rifle-rack-hand`. Grep for each once more, then delete the built glb.
-5. **Sources are moved, never deleted:** each dead model's glb, `-src.png`, `-100k` master and maps go to
-   `models-src/facility/Unused/`; the orphans' source glbs to their own folder's `Unused/`. `sewer/drum.glb` and its
-   files STAY: `sewer/drum` still ships from them. Check nothing else in `art/models.json` or a build script reads a
-   file before moving it.
-6. Check: no reference to a removed key, label or flag left in `src/`, `tests/`, `examples/`, `tools/`,
-   `parasite-mod-sdk/`. Then `cd src && make`.
+### `w-lot-tyres`: kit `facility`, piece `lot-tyres`, 1,200 tris (shipped 4,865), 5 rounds
+Three worn tyres stacked in the compound's car park. The ref shows the stack, its side, its top.
+- Box 1.352 x 1.352 x 1.2, each tyre 0.4 high, outer radius 0.676, waist between two about 0.62, hole radius 0.39 at the lips
+  and wider inside. The middle one sits a touch off centre, inside the box.
+- Real lathes: tread band, shoulder, bulging sidewall, bead lip, and the inside of the tyre as far as one can see down the
+  hole. At least 28 sides, smooth. The shoulder's tread blocks: paint them by angle and radius on both sides of the shoulder
+  edge, and notch the silhouette only if the triangles allow.
+- `city/kit/tyres.py` is another tyre of ours: look at its lathe if it helps, share nothing with it, sheet included.
 
-### Phase 3: `street-lamp`, second build
-Kit: city. Module `city/kit/street-lamp.py` and its painter `street-lamp_sheet.py`: keep what works, rewrite the rest. Ref:
-`models-src/city/ref/street-lamp-src.png` (whole lamp, head from above, head from below, base).
-One art now, `street-lamp@painted`; the generated sheet is out, and with it the shared sheet plan
-(`street-lamp_layout.py`): lay the sheet out as the rules above need.
+### `w-car`: kit `facility`, piece `car`, 3,500 tris (shipped 9,773), 10 rounds
+A parked compact hatchback. The ref has six views: two from above the corners, and side, front, rear and top drawn straight on,
+so trace those four and check on the other two.
+- Box 3.412 x 7.488 x 2.8, mirrors included, forward -y, wheels on the ground. It fits a parking bay, so the box is exact.
+- Body half width 1.55 at the waist, 1.24 at 2.4 up, 1.08 at 2.7; roof highest about y +1; bonnet's top 1.60 at y -3, 2.11 at -1.5;
+  tail 1.97 high at y 3.4. Wheels touch at y -2.19 and +2.46, outer face at x 1.52, radius about 0.55.
+- **No aerial:** it would stand over 2.8 and shrink the whole car. Put that in `agreed`.
+- Parked, switched off: headlamps unlit grey glass, tail lamps dark red. No emissive map. No text on the plates, no badge.
+- The body is one smooth skin: no facets on bonnet, roof or doors, a crisp crease only where the ref has one. Shut lines, seals,
+  grille slats, handles, lamp glass by position; mirrors, wheels, spoiler lip, wheel arches, bumper steps modelled. Wheels sit
+  in dark arches with a gap. The underside is one plain dark pan, closed.
+- Perfectly symmetrical mesh. Both sides may share their place on the sheet (the one exception to "own place"), if no wear
+  crosses the middle; bonnet, roof, front and rear get their own. If 1024 px is too coarse for the shut lines, say so
+  early with `--ask`: a 2048 sheet is possible.
 
-**The user's four faults, in their words where it matters:**
-1. **The arm rides over the hood.** The arm's top faces are above the hood's top (6.4 against 6.37): "it should go into the
-   middle". The arm runs into the hood's BACK, at the middle of its height, and the hood's top is the highest point of
-   the lamp (6.4), as on the shipped lamp.
-2. **The glass goes back to the OLD form** ("i dig the old lighted part form better - it's thinner and texture has no
-   lines"). This is the one agreed difference from the ref. Measured on `old/street-lamp.glb` at 6.4: a shallow bowl
-   0.52 wide and 0.55 deep at the hood, its flat bottom 0.32 x 0.33, corners cut so it reads as an octagon from below;
-   bottom at 5.77, going up into the hood at 6.05; middle 0.65 in front of the box's centre. No bars, no frame, no
-   streaks: one even cream. Emissive (251, 193, 122), flat, strength 3. The hood goes back to the ref's proportions.
-3. **The bolts are "too high and too light-gray with no rust for some reason".** In the ref they are low, dark steel, with
-   rust at the foot and a rust pool on the plate round each. Half the height or less.
-4. **"rust alignment is broken".** Each face wore its own patch of the sheet, so rust stopped at every edge. In the ref it
-   sits where water would: a pool round each bolt, the plate's edges with short runs down its sides, the collar's
-   bottom edge spilling onto the post below, a run under each rivet. None on the cabinet's faces.
+### `w-drum`: kit `sewer`, piece `drum`, 700 tris (shipped 4,826), 5 rounds
+An old 200-litre steel drum in a sewer corner. The ref shows it whole, its side, its top.
+- Box 1.228 x 1.228 x 1.8, round; rims at top and bottom and two hoops, as drawn. Lid sunk under the top rim, two bungs on it.
+- At least 24 sides, smooth round, hoops and rims with real thickness. The dent in the middle band is modelled, shallow.
+- Dull blue-green paint, rust from under the rims, at the hoops and round the bungs, runs straight down, a tide line of silt
+  round the foot. All of it by position round the drum: no seam where the sheet's ends meet.
+- The facility has drums of its own (`drum-*-hand`): share nothing with them.
 
-What must hold: box 0.77 x 2.18 x 6.4, built at 6.4; post 0.82 BEHIND the box's centre (Blender +y). The light hangs 0.6
-in front of the centre, 5.6 up, just under the glass, as on the shipped lamp. 500 tris at most; the bars' are free now.
-Emissive map: the glass only, by the bleed rule.
+### `w-crates`: kit `sewer`, piece `crates`, 1,200 tris (shipped 4,818), 5 rounds
+Two lidded plastic crates, the upper turned on the lower. The ref shows the stack, its side, its top. Its side view draws both
+crates square on, a slip: the turn is the one in the other two views.
+- Box 1.655 x 1.646 x 1.65; no corner further than 0.858 from the middle (it stands in a corner of two walls).
+- Each crate: tapered walls, rounded upright corners, ribs, stepped rim, sunk lid with a border, hand-hold slots at the short
+  ends, a latch on each long side. Slots and latches have real depth. The crates touch: no gap, no overlap.
+- Slate-blue plastic, upper one lighter; scuffed edges, mud from the floor up and along the lid's border. No rust: the brown
+  in the ref is dried mud.
 
-Report with the `PIECE` line, the round count, each round's list, what is left and why, the last round's side-by-side
-images, and `models-src/city/street-lamp-review.blend` (old and new). Then hold.
+### `w-cable`: kit `sewer`, piece `cable`, 1,200 tris (shipped 4,891), 5 rounds
+A coil of heavy cable flat on the sewer floor. The ref shows it whole, its side, its top.
+- Box 1.296 x 1.277 x 0.24, ties included; nothing further than 0.664 from the middle.
+- Two layers of three turns, each tube about 0.115 thick, laid close but not evenly; one outer end cut square with four copper
+  cores; two cable ties. Tubes with 6 to 8 sides, smooth, and enough steps round that the ring reads as a circle (28 or more).
+  Leave out faces nobody can see: a tube's side against its neighbour, the underside of the lower layer (`buildlib.check`
+  counts holes, so close what you cut, or sink one part into another).
+- Dark charcoal rubber, not black, with the thin faded yellow stripe running ALONG the cable unbroken; scuffs on top, silt in the
+  gaps. The stripe goes by distance along and angle round the tube, so give the tubes charts that run along them.
 
-### Phase 3b: `street-lamp`, the head from below
-The user, on a shot from below with the shipped lamp beside ours: "almost good. one more thing: i want rounded corners and
-large lamp part in the center". "base ok": base, post, arm, collar, bolts and all their wear stay as they are.
-
-Measured from below (new against shipped): our hood is a plain rectangle, the shipped one has cut corners about 0.09 x 0.13.
-Our glass sits 0.055 in front of the hood's middle, and its flat bottom is 0.32 wide under a 0.52 rim, with eight flat-shaded
-facets round it, so it reads small. The shipped rim is the same size, but shaded smooth it reads as one big panel.
-
-1. **Hood: rounded corners**, all four, through its whole height: underside, lip, slope and top. Radius about 0.1 at the lip,
-   smaller at the top, two segments a corner or more, shaded so it turns softly. Width 0.771, front -1.09, back -0.11,
-   heights and slopes don't move: the box and the arm's joint hang on them.
-2. **Glass: larger, in the exact middle of the hood's underside** (x 0, y -0.6). Rim about 0.57 x 0.72, so an even dark
-   border of about 0.1 to 0.13 is left all round; flat bottom at least 0.8 of the rim; corners rounded like the hood's.
-   Still thin: bottom at 5.80 or higher. Shaded so that from below it is ONE soft even cream panel: no facet that reads
-   as a line or a dark wedge.
-3. **The paint follows the new shape:** the hood's lip chips and corner wear run round the corners without a break, the
-   shade round the glass on the underside fits its new outline, and the lit patch keeps the bleed rule at its new size.
-
-Ceiling 560 for this lamp (the corners are the user's ask); don't take triangles from other parts to pay for them.
-In `street-lamp_views.json`: rewrite `agreed`'s glass line, add one for the hood's rounded corners (both differ from the
-ref and are wanted), and add a close-up straight from below and one of a front corner of the hood.
-The gate is at 12, so this change has two rounds. Report as in phase 3, with a straight-from-below image of the shipped
-lamp beside ours, and save `street-lamp-review.blend` again. Then hold.
-
-### Phase 4: `street-lamp2`, the downtown lamp
-Kit: city. Module `city/kit/street-lamp2.py`, painter `street-lamp2_sheet.py`, art `street-lamp2@painted`, sheet
-`textures-src/city/Unused/street-lamp2-painted.png`. Ref: `models-src/city/ref/street-lamp2-src.png` (whole lamp, head from
-above, head from below, base). The gate is set on it at 5 rounds, so look hard with `--look` before you pay for one.
-
-**First, the shared code.** `street-lamp.py`'s `Charts`, `loft`, `solid`, `facing` and the painter's general parts (raster of
-the UV triangles to position and normal maps, noise, distance, edge wear, padding) are what every next model needs. Lift
-them into `models-src/facility/paintlib.py` beside `buildlib.py`, with a short header on how to use it, and build this lamp
-on it. Leave the accepted `street-lamp` files as they are.
-
-**What must hold**, measured on `old/street-lamp2.glb` turned to face forward (it is authored sideways, its arm along +x;
-the game turns it with `Models.yawFix`, which the controller removes, so BUILD IT FACING -y like every other piece):
-- Box 0.749 x 2.288 x 6.4, built at 6.4. The base is the box's width: 0.749 square, from y 0.399 to 1.144. Post, cabinet
-  and base are centred on y 0.772.
-- Post half width 0.1. Cabinet 0.49 wide, its shoulder ends at 1.2 up, base steps at 0.13 and 0.23. Collars where the ref has
-  them (the shipped upper one is at 4.8, 0.41 wide).
-- Head 0.70 wide, front at y -1.144, back about -0.12, between 5.9 and 6.4. The shipped head leans, its front higher by about
-  12 degrees; take the lean the ref draws, inside those heights. The head's top is the highest point of the lamp.
-- The light hangs at y -0.8, 5.6 up. The lit panel lies over it.
-
-**What the user is known to want** (from the first lamp, so don't wait to be told):
-- The lit panel is one flat, even field in the middle of the head's underside, large (shipped: 0.52 x 0.75), with an even dark
-  border; no frame lines or facets across it. Colour of the glow: the shipped map's, a pale warm yellow (255, 250, 191).
-- The head's upright corners softly rounded, small, as on the shipped lamp (about 0.04).
-- The arm runs into the middle of the head's back. Joints have no gap, no step and no part riding over another.
-- They look from straight below, from above and at single faces.
-- The cooling ribs on the head's top are modelled, not painted: the game's camera looks down on them.
-
-**Paint:** the ref's cool grey steel. Downtown is kept up: light rubbed edges, a little grime where water sits, no rust, as
-the ref has none. Hinges, lock, door seam and the seam round the head go by position.
-
-500 tris at most (shipped: 3,000). Emissive map: the panel only, by the bleed rule.
-
-Report as in phase 3: the `PIECE` line, each round's list, what is left and why, a straight-from-below image, the shipped
-lamp beside ours, and `models-src/city/street-lamp2-review.blend` with old and new side by side (the old one turned to
-face the same way). Then hold.
-
-### Phases 5 to 9
-Briefed here when their turn comes: facility `lamp-post`, `lot-tyres`, `car`; the seven sewer props; `humvee`, `tank`,
-`heli`, `plane`; `spaceship`; trials of `bush-bramble` and the corp `plant`.
+## Later
+Sewer `bags`, `block`, `bricks`, `pipe`; `humvee`, `tank`, `heli`, `plane`; `spaceship`; trials of `bush-bramble` and the corp
+`plant`. Briefed here when their turn comes.
