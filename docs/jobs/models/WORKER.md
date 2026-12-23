@@ -175,7 +175,7 @@ A dead broken trunk. 5.6 high, about 2.9 x 2.5. The crown of splinters is modell
 real groove; bark plates stand off the bare wood by a small real step at their main edges; five broken limbs with splintered ends, one long
 one forked; two shelves of fungus. Pale bare wood against dark bark is what it reads by.
 
-### `w-street-tree`: the CITY kit (no `kit=`), piece `street-tree`, 2,800 tris (shipped 1,944)
+### `w-street-tree`: the CITY kit (no `kit=`), piece `street-tree`, 3,400 tris (shipped 1,944)
 Downtown's young street tree. 4.93 high; **its cast-iron grate is 1.85 square, flat on the paving, 0.04 high, and its middle is the
 middle of the box** (it lies in the paving's joints), crown about 2.0 across. Grate slots are painted, the soil sits a little lower. Slim
 trunk, a wooden stake with one black tie, five rising branches, some twelve clumps. Output `city/city-street-tree.glb`, sheet
