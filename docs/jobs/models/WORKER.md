@@ -1,7 +1,7 @@
 # Generated models redone by hand in Blender (worker brief)
 
-**Status: three pieces at once, one worker each (`spaceship`, `plant`, `bush-bramble`). Your session's name is `w-<piece>`: build
-THAT piece, in its section below, in the review loop, to its end. Report, then hold.**
+**Status: `spaceship` and five trees, one worker each (`spruce`, `oak`, `bare-tree`, `snag`, `street-tree`). Your session's name is
+`w-<piece>`: build THAT piece, in its section below, in the review loop, to its end. Report, then hold.**
 (The controller updates this line.)
 
 **Controller:** session `models` (`ListAgents`, `SendMessage`). You are the worker: read `docs/worker-loop.md` § Worker
@@ -116,73 +116,6 @@ each round's list, what is left and why, the shipped model beside yours, one vie
 - The sheet's paint is judged in the game at about 0.6 of its level, the controller's number; paint what the ref shows.
 - `buildlib.check` rounds normals to 0.01, so a gap a few thousandths wide on a turned part reads as closed: look.
 
-### `w-humvee`: kit `military`, piece `humvee`, 5,800 tris (shipped 9,971), 2048 px, 8 rounds
-A parked military light utility 4x4: wide and low, four doors, a cargo bed under a canvas cover. The ref has six views: two from
-above the corners, and side, front, rear and top drawn straight on. Trace those four, check on the other two. It draws one
-vehicle, but its views may differ by a few pixels: the side view leads for lengths and heights, the front for widths.
-- Box 4.958 (x, mirrors included) x 9.233 (y, tow hooks included) x 4.2 (lifting eyes on the roof included), forward -y, wheels
-  on the ground. The height is the ref's own (the shipped one is 3.8; the controller moves the number in the game). The shipped glb at 3.8: body half width 2.10, tyres' outer face 2.23, bonnet's top 2.4 at the nose to 2.75 at the
-  screen, roof about 3.62, wheels touch at y about -3.3 and +2.9, belly 0.9 up. Where the ref differs inside the box, the ref wins.
-- **It is a flat-sided thing, not a car:** true flat panels, crisp folds with a small worn bevel, straight lines. No smooth skin.
-- **Wheels:** one, built and painted once, placed four times. Big and chunky: the tread blocks break the OUTLINE, as the ref draws
-  them from the side and the front (modelled notches at the tyre's shoulder; the grooves between them may be paint). Deep dish,
-  ring of bolts, dark open arches with a gap all round, and what shows through under the body (axle or a plain dark pan) closed.
-- **Canvas:** its broad soft folds are modelled a little, enough that the outline isn't a box, and painted along the same lines; it hangs
-  over the bed's edge with a hem, held by the straps and buckles where the ref has them. Smooth shaded, cloth and not plate.
-- Modelled: mirrors on arms, tow hooks (rings you can see through), bumpers, lifting eyes, bonnet catches, hinges, wipers, the window
-  recesses, the slots of the nose. Painted by position: shut lines, bonnet grille's slats, handles' recess, panel lines, seams.
-- Parked, switched off: headlamps unlit grey glass, markers dull amber, tail lamps dark red. No emissive map. No text, no star.
-- Symmetrical mesh. Both sides may share their place on the sheet if no wear crosses the middle; everything seen from above gets its own.
-- Colour as the ref: clearly olive green, bonnet and roof the same green as the doors, canvas browner. Dust along sills, arches, tyres.
-- The game camera looks from above and in front: bonnet, screen, roof and canvas are what the player sees. A net hangs over it at 6.4.
-
-### For the three big ones (`tank`, `heli`, `plane`)
-- The ref has six views: two from above the corners; side, top (nose left), front and rear drawn straight on. Trace those four, check on
-  the other two. I measured them: they fit the box to 2% (the plane's top view draws its span 4% short: the box wins).
-- 2048 px, symmetrical mesh, both sides may share their place on the sheet if no wear crosses the middle; what is seen from above gets
-  its own. Like parts (wheels, blades, links, engines) are one, built and painted once, placed many times.
-- They are large, so a sheet gives fewer px a unit than a prop's: about 60 to 120. Frame close-ups in the views file at 3 units or more
-  (`plane`: 5), and put the sheet's density in `agreed`. Give the density to what the player sees: from above and in front.
-- Parked, switched off: nothing glows, no emissive map. No text, star or number. Muted olive drab as the ref draws it, never lime.
-- Clean, large, true surfaces: the user's complaint about the old ones is melted, lumpy plates. Panel lines are thin, even and
-  straight; wear is sparse, fine and soft-edged. Smooth normals across round parts, hard ones at real edges, no shading patches.
-- Thin things (aerials, rails, blades, flap fairings) are closed solids with real thickness, seen from below as well.
-
-### `w-tank`: kit `military`, piece `tank`, 7,000 tris (shipped 29,975), 8 rounds
-A parked main battle tank with a wedge-fronted turret.
-- Box 5.434 (x) x 15.039 (y, gun included) x 4.9 (aerials included), gun straight forward to -y, tracks on the ground. Shipped glb: hull
-  from y -3.8 to 7.5, turret from -0.6 to 6.4, turret's top 3.4 to 3.8, sight 4.2, gun's axis 2.89 up, hull half width 2.70.
-- **Flat armour plates with crisp worn edges**; round only the gun, hatches, wheels, aerials.
-- **Tracks:** the links break the outline at front, rear and foot (modelled pads or notches), the run sags as the ref draws it, and is closed
-  all round. Seven road wheels a side with dark gaps between them, drive wheel with teeth, idler; the skirt hangs in front of their tops.
-- Modelled: mantlet, gun with its sleeves and a hollow muzzle, hatches, sight with its glass, rail rack (bars you see through), tow hooks,
-  lamp boxes, mudguards, engine grilles' frames. Painted by position: slats, panel lines, bolts.
-
-### `w-heli`: kit `military`, piece `heli`, 5,500 tris (shipped 9,436), 8 rounds
-A parked utility helicopter on skids.
-- Box 20.451 (x, rotor) x 24.124 (y) x 9.0 (tip of the tail rotor), nose to -y, skids on the ground. Shipped glb: main rotor a level cross at z
-  about 7.6, its middle at y -2.3, reach 10.23, one pair of blades along y; cabin from y -10.2 to 0, half width 1.70 (skids 2.26), roof
-  5.1 to 5.6; boom z 1.8 to 3.95 at y 1.8, 2.4 to 3.95 at 6.3; stabiliser half width 2.6 at y 7 to 9; tail rotor on the pilot's LEFT.
-- **The body is one smooth rounded skin** (the car's way: a function traced off side, front and top), the boom growing out of it without a step,
-  the engine housing set on it with a crisp foot. Windows lie in it, framed, not on it.
-- One main blade, placed four times: a flat plank with thickness, a cuff, a yellow tip band. A hub with depth, not a disc: the ref's stack
-  of plates, four arms, bolts. Tail rotor with two blades standing as drawn.
-- Skids are round tubes, bent up in front, on two arched cross tubes that run into the belly. Exhaust hollow and dark inside, soot behind it.
-- The rotor covers the cabin from above, but the camera sees the body between the blades: don't save on the roof.
-
-### `w-plane`: kit `military`, piece `plane`, 6,500 tris (shipped 189,544), 8 rounds
-A parked twin-jet transport with a high wing and a T-tail.
-- Box 28.002 (x, span) x 26.975 (y) x 9.0, nose to -y, wheels on the ground. **Its outline from above and what stands near the floor are used by
-  the game** (walkable cells, contact shadow), so keep to the shipped glb: fuselage half width 1.79, wheel fairings 3.2 at y -4.6 to 1.4; wing from
-  y -3 to 1.2 at the root, tips at -0.9 to 1.0; engines at |x| 5.4 to 7.5, y -5.97 forward, z 2.2 to 4.5; tail from y 8, tailplane half width
-  4.93 at y 10 to 13.4, z 8.0 to 9.0; the belly 0.95 up. Below 1.75 nothing stands outside |x| 2.35 (wheels) or behind y 5.8.
-- **One smooth round fuselage** (the car's way: a function traced off side, front and top), upswept tail, nose cone of the same skin in dark; the wing
-  runs INTO its top with a clean root. Wings are true aerofoils, thin at the tip, straight edges, slightly drooping as the front view draws them.
-- Engines round (28 sides or more), hollow: ring, fan with its blades painted and a modelled cone, dark hollow exhaust; pylons run into the wing.
-- Modelled: flap fairings (four a wing), wheels one by one, nose leg, fairings, small caps on wing and tail tips. Painted: windows, doors, flap,
-  aileron, rudder and elevator lines, ramp's outline, hatches.
-- It stands in a hangar and the camera looks down on it: wing tops, spine and tailplane are what the player sees.
-
 ### `w-spaceship`: kit `scenario-a`, piece `spaceship`, 8,000 tris (shipped 99,983), 2048 px, 10 rounds
 The landed alien saucer, on a podium in a hangar and later in the wild. The ref has six views: from above the front, from above the
 rear, straight from above (front down), front, side, and from below the front.
@@ -202,24 +135,51 @@ rear, straight from above (front down), front, side, and from below the front.
   and their mirrors; amber lamps (1.25, 3.04, 5.34), slits (2.67, 2.98, 5.06), the front slot (0, 3.69, 4.69). Where the ref differs, the ref wins.
 - Hull violet-blue, as light as drawn; no white glint anywhere. The game camera looks from above and in front.
 
-### Trials: `plant` and `bush-bramble`. One attempt each: if it isn't better than the shipped one, that stays
-**The game draws every material SINGLE-SIDED**, so a leaf needs a face for its top and one for its underside (back to back is fine; tell the
-gates what `buildlib`'s header says about it). Leaves are a few shapes built once and placed many times, each turned, tilted and sized
-its own way, folded along the midrib; no leaf floats, each has its foot on a stalk. Three or four leaf paintings on the sheet, not one.
-No alpha: the outline is the mesh.
+## The trees
+The game's trees are turned shapes: a ball on a stick, stacked paper cones, bent pipes. They are rebuilt from new refs. Each ref has four
+views in a row: from above the front corner, front, side, straight from above. **The views show one tree but differ in detail:
+the front view leads for the outline, the top view for the spread; say in `agreed` what you settled.** The examples to read first are
+`corp/kit/plant.py` (leaves, both sides, wear per leaf) and `wild/kit/bush-bramble.py` (tubes along curves), with their logs.
 
-### `w-plant`: kit `corp`, piece `plant`, 2,500 tris (shipped 4,206), 1024 px, 5 rounds
-A potted fiddle-leaf fig in an office. The ref: from above the front corner, front, side, top.
-- Box about 1.40 x 1.44 x 3.0, pot on the ground, trunk in the middle; the height is exact, the width within 5%.
-- Pot: a true round cylinder (24 sides or more, smooth), rim with thickness, groove, saucer, soil below the rim. Trunk forks into branches.
-- Some forty leaves: large broad paddles, big ones low and outside, small ones on top, overlapping into one full egg-shaped head,
-  as full from the back as from the front. The outline is what sells it: no straight-edged diamonds.
-- Leaves fresh mid green in three tones, undersides paler, midribs pale; pot warm ochre.
+- **The game draws every material SINGLE-SIDED and has no alpha here: the outline is the mesh.** What is flat (a bough, a leaf clump's
+  shell) needs a face for its top and one for its underside.
+- **Foliage is built from a few parts, placed many times**, each turned, tilted, scaled its own way: a CLUMP is a shallow domed shell
+  whose edge is cut into big pointed leaves (the ref draws them large), two or three layers of it overlapping, with a darker shell
+  below, some 80 to 120 triangles; a BOUGH is a long folded spray with a saw-toothed edge, some 16 to 24, underside included. Three
+  or four paintings of each on the sheet, not one. The saw teeth and leaf points that make the OUTLINE are mesh, the rest is paint.
+- **Shade a crown as a crown:** the leaves' normals lean away from the middle of their clump (`shade`), so a clump is lighter on top and
+  darker below and no single face goes black. Paint the same: light on top, dark inside and underneath, so that clumps read apart.
+- Open gaps where the ref has them: limbs are seen running INTO the crown, and every clump or bough has its foot on a branch.
+- Trunks and limbs: round, tapering, six to eight sides, smooth; a fork grows out of its limb without a step or a gap. Bark runs along the
+  limb (its furrows follow the curve, not the world), no seam. Root feet flare and end ON the ground, z 0.
+- As full from the back and the sides as from the front. The camera looks down from high up (18 to 55 units), so the top view matters most.
+- Dozens stand in one view at worst, so the ceilings hold. 1024 px sheets, 6 rounds each. Colours as the ref has them, not darker.
+- The game puts the middle of the BOUNDING BOX on the cell: keep the trunk's foot within 0.5 of it, sideways and deep.
+- The height is exact, the widths within 5%. `models-src/old/<area>/<piece>.glb` is the tree yours replaces, at its height in the game.
+- `compare`'s light makes leaves look glossy; judge on the review sheets.
 
-### `w-bush-bramble`: kit `wild`, piece `bush-bramble`, 2,000 tris (shipped 4,894), 1024 px, 5 rounds
-A low sprawling bramble in the woods; hundreds stand in one area, so the ceiling is hard. The ref: above, top, front, side.
-- Box about 2.86 x 2.84 x 1.0 (exact height), crown in the middle on the ground; nothing further than 1.6 from the middle.
-- Some sixteen canes from one tight crown, arching over and down all round, with clear gaps. Smooth even tubes, three or four sides
-  are enough this thin, tapering to a point; thorns sparse, two or three faces each. Tips that come down end ON the ground.
-- Clusters of three leaves on the outer two thirds of each cane, enough that it reads as leafy from the game's camera, which looks down.
-- Canes reddish brown, greener outside; leaves mid green, clearly lighter than the canes.
+### `w-spruce`: kit `wild`, piece `spruce`, 2,600 tris (shipped 824)
+A wild spruce. 7.5 high, about 3.6 across. Nine or so uneven whorls of separate drooping boughs, tips turned up, dark gaps between the whorls with
+the trunk showing, a thin leading shoot, dead stubs under the lowest boughs. From above: a star of boughs in layers.
+
+### `w-oak`: kit `wild`, piece `oak`, 3,000 tris (shipped 800)
+An old oak in leaf, also in the research compound's park. 9.5 high, 8.2 across (the ref a touch narrower). **No leaf below 3.1 up: the player
+walks under it.** Flared foot at most 3.6 across, four or five crooked limbs, some sixteen clumps, uneven outline, open underside.
+
+### `w-bare-tree`: kit `wild`, piece `bare-tree`, 1,900 tris (shipped 588)
+A leafless twisted tree. 6.5 high, about 5.7 x 4. Four main limbs, each forking twice or three times down to some fifty pointed ends; elbows and
+kinks as drawn; the hollow knot is modelled, moss painted by position. Thin twigs have three sides, limbs six. The twist shows in the bark.
+
+### `w-snag`: kit `wild`, piece `snag`, 1,600 tris (shipped 400)
+A dead broken trunk. 5.6 high, about 2.9 x 2.5. The crown of splinters is modelled, round a dark hollow with a floor; the split down the side is a
+real groove; bark plates stand off the bare wood by a small real step at their main edges; five broken limbs with splintered ends, one long
+one forked; two shelves of fungus. Pale bare wood against dark bark is what it reads by.
+
+### `w-street-tree`: the CITY kit (no `kit=`), piece `street-tree`, 2,800 tris (shipped 1,944)
+Downtown's young street tree. 4.93 high; **its cast-iron grate is 1.85 square, flat on the paving, 0.04 high, and its middle is the
+middle of the box** (it lies in the paving's joints), crown about 2.0 across. Grate slots are painted, the soil sits a little lower. Slim
+trunk, a wooden stake with one black tie, five rising branches, some twelve clumps. Output `city/city-street-tree.glb`, sheet
+`textures-src/city/Unused/street-tree.png`. Leave the old `city/kit/tree.py` and `city/city-tree.glb` alone.
+
+## Later
+`birch`, `pine`, `fern`, `juniper`: four plants the game doesn't have yet. Briefed here when their turn comes.
