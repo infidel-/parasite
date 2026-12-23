@@ -1,6 +1,6 @@
 # Generated models redone by hand in Blender (worker brief)
 
-**Status: `spaceship` and five trees, one worker each (`spruce`, `oak`, `bare-tree`, `snag`, `street-tree`). Your session's name is
+**Status: four new plants, one worker each (`birch`, `pine`, `fern`, `juniper`). Your session's name is
 `w-<piece>`: build THAT piece, in its section below, in the review loop, to its end. Report, then hold.**
 (The controller updates this line.)
 
@@ -116,25 +116,6 @@ each round's list, what is left and why, the shipped model beside yours, one vie
 - The sheet's paint is judged in the game at about 0.6 of its level, the controller's number; paint what the ref shows.
 - `buildlib.check` rounds normals to 0.01, so a gap a few thousandths wide on a turned part reads as closed: look.
 
-### `w-spaceship`: kit `scenario-a`, piece `spaceship`, 8,000 tris (shipped 99,983), 2048 px, 10 rounds
-The landed alien saucer, on a podium in a hangar and later in the wild. The ref has six views: from above the front, from above the
-rear, straight from above (front down), front, side, and from below the front.
-- Box 12.762 x 12.762 x 6.26 (the ref's own height; the shipped one stands 5.5, the controller moves the number), front to -y, feet on the
-  ground. **The disc is a true circle 12.762 across, its axis the middle of the box**: the
-  shipped one was out of round. The ramp's tip stands at y -6.15, just inside the rim, as the side view draws it, because the podium's
-  deck is 6.2 in radius; the ref's top view shows it 0.6 further out: that goes into `agreed`. All feet inside radius 5.6.
-- Turned surfaces, smooth: the rim is a crisp edge of 64 sides or so, dome and ring 32 or more. No facet and no shading patch on the disc.
-- Modelled: the ring of recessed panels round the dome and the vents near the rim (real recesses with walls and a raised frame), the dark
-  band under the rim, the doorway with its inside walls, the ramp with rails and treads, five legs (hinge, two struts, knee, round
-  foot), the round plate below with its ribs, lamp frames. Painted: panel lines, scuffs. Like parts are built once and turned.
-- **The lit parts are matched by hue in the game** (`src/render/world/ObjModels.hx`, `lamps`), so this piece has an emissive map, `glow` in `paintlib`, of
-  two flat colours and nothing else: AMBER e0c23c on the doorway's inside walls, the two round lamps and all the slits; CYAN 56c8e0 on the twelve
-  hull lamps. No third colour, no gradient, no soft edge that mixes the two; black everywhere else. The brief's rule on
-  lit cells holds (32 px inside their rectangle), and no amber place lies next to a cyan one. On the base sheet they are painted as the ref has them.
-- Lamps on the shipped ship, (x, z up, front distance): cyan (3.1, 2.4, 4.0) (4.9, 2.8, 3.3) (5.9, 2.6, 0.1) (4.9, 2.4, -2.5) (4.0, 2.7, -4.3) (1.0, 2.7, -5.7)
-  and their mirrors; amber lamps (1.25, 3.04, 5.34), slits (2.67, 2.98, 5.06), the front slot (0, 3.69, 4.69). Where the ref differs, the ref wins.
-- Hull violet-blue, as light as drawn; no white glint anywhere. The game camera looks from above and in front.
-
 ## The trees
 The game's trees are turned shapes: a ball on a stick, stacked paper cones, bent pipes. They are rebuilt from new refs. Each ref has four
 views in a row: from above the front corner, front, side, straight from above. **The views show one tree but differ in detail:
@@ -158,28 +139,34 @@ the front view leads for the outline, the top view for the spread; say in `agree
 - The height is exact, the widths within 5%. `models-src/old/<area>/<piece>.glb` is the tree yours replaces, at its height in the game.
 - `compare`'s light makes leaves look glossy; judge on the review sheets.
 
-### `w-spruce`: kit `wild`, piece `spruce`, 2,600 tris (shipped 824)
-A wild spruce. 7.5 high, about 3.6 across. Nine or so uneven whorls of separate drooping boughs, tips turned up, dark gaps between the whorls with
-the trunk showing, a thin leading shoot, dead stubs under the lowest boughs. From above: a star of boughs in layers.
+### What the five finished trees taught (`log/spruce.md`, `oak.md`, `bare-tree.md`, `snag.md`, `street-tree.md`)
+Read the log and the kit file of the one nearest to yours first; take its helpers over instead of writing them again.
+- **None of the five got a clean round; faults went from about 18 to about 13.** What the critic keeps finding is needle and leaf detail
+  that the triangles can't hold. Spend rounds on outline, gaps, light on top and dark below, and joints; let fine teeth be paint.
+- `wild/kit/oak.py` `shell`/`finish`: leaf clumps as copies of a few shapes, one painting each. Three shells a clump read fuller from
+  the side than two. `wild/kit/spruce.py` `across`, `whole`, `Patch`: a toothed bough with its underside, a chart from an outline.
+- `wild/kit/bare-tree.py` `Tree.hole`, `Tree.tube`, `Tree.mend`: a branch grown out of a face of its parent, no seam.
+- **Paint bark by the point on the tree, not by the face** (`along`/`bark` in `oak_sheet.py`, `around` in `snag_sheet.py`): grain runs over
+  joints and doesn't smear, kink or zigzag.
+- A twig's foot buried in its parent counts as fully shaded and comes out black: give it the parent's shade.
+- Dark inner boughs or domes close the wedges of background between tiers; budget some 20 triangles each from the start.
+- The game's night takes a lot of light away: paint at the ref's level, never darker.
 
-### `w-oak`: kit `wild`, piece `oak`, 3,000 tris (shipped 800)
-An old oak in leaf, also in the research compound's park. 9.5 high, 8.2 across (the ref a touch narrower). **No leaf below 3.1 up: the player
-walks under it.** Flared foot at most 3.6 across, four or five crooked limbs, some sixteen clumps, uneven outline, open underside.
+### `w-birch`: kit `wild`, piece `birch`, 2,800 tris (new, nothing shipped)
+A wild silver birch. 8.5 high, about 3.4 x 3.0. Two unequal white stems from one low fork, black dashes and diamond scars, dark rough foot; thin
+dark drooping branches; some eighteen small hanging leaf clumps set apart, so that the WHITE STEMS SHOW THROUGH the crown: that is what it reads by.
 
-### `w-bare-tree`: kit `wild`, piece `bare-tree`, 1,900 tris (shipped 588)
-A leafless twisted tree. 6.5 high, about 5.7 x 4. Four main limbs, each forking twice or three times down to some fifty pointed ends; elbows and
-kinks as drawn; the hollow knot is modelled, moss painted by position. Thin twigs have three sides, limbs six. The twist shows in the bark.
+### `w-pine`: kit `wild`, piece `pine`, 2,400 tris (new)
+An old wind-shaped Scots pine. 9.5 high, about 5.4 x 3.3. Trunk with one slow S-bend, bare to 5 up, dark plates below turning orange above; crooked orange
+limbs; some eleven flat needle pads in uneven layers with open sky between them, each domed on top, flat and dark below. Lopsided on purpose, but
+keep the trunk's foot within 0.6 of the box's middle.
 
-### `w-snag`: kit `wild`, piece `snag`, 1,600 tris (shipped 400)
-A dead broken trunk. 5.6 high, about 2.9 x 2.5. The crown of splinters is modelled, round a dark hollow with a floor; the split down the side is a
-real groove; bark plates stand off the bare wood by a small real step at their main edges; five broken limbs with splintered ends, one long
-one forked; two shelves of fungus. Pale bare wood against dark bark is what it reads by.
+### `w-fern`: kit `wild`, piece `fern`, 1,300 tris (new)
+A large forest fern. 0.95 high to the top of the coil, about 2.3 across. Some eighteen arching fronds from one scaly crown, each folded along its stem, with a
+toothed outline and an underside, tips hanging to just above the ground; two coiled young ones, one dead brown frond. From above a clear star.
 
-### `w-street-tree`: the CITY kit (no `kit=`), piece `street-tree`, 3,400 tris (shipped 1,944)
-Downtown's young street tree. 4.93 high; **its cast-iron grate is 1.85 square, flat on the paving, 0.04 high, and its middle is the
-middle of the box** (it lies in the paving's joints), crown about 2.0 across. Grate slots are painted, the soil sits a little lower. Slim
-trunk, a wooden stake with one black tie, five rising branches, some twelve clumps. Output `city/city-street-tree.glb`, sheet
-`textures-src/city/Unused/street-tree.png`. Leave the old `city/kit/tree.py` and `city/city-tree.glb` alone.
+### `w-juniper`: kit `wild`, piece `juniper`, 1,500 tris (new)
+A wild juniper. 2.0 high, about 1.45 x 1.35. Twisted stems from one foot, bare low down; some fourteen upright flame-shaped sprays of different heights, the
+tallest off the middle, dark gaps between them, toothed edges, sharp tips; a few dusty blue berries. Spiky outline, never a cone or a ball.
 
-## Later
-`birch`, `pine`, `fern`, `juniper`: four plants the game doesn't have yet. Briefed here when their turn comes.
+`models-src/old/wild/<piece>.glb` holds an old round tree or bush for these four, only so that `compare` and `blend` run; it is not what they replace.
