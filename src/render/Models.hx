@@ -32,6 +32,7 @@ typedef InstancedProp = {
   var matrices:Array<Matrix4>; // full per-placement transforms (all instances)
   var centres:Array<Vector3>;  // per-placement world position, for the frustum test
   @:optional var spheres:Array<Sphere>; // per-placement world bounding sphere, built by cullExact's first call
+  @:optional var dropped:Bool; // thrown away by drop(): a glb that lands later stays out of the scene
 };
 
 // the material a batch draws with. one InstancedMesh = one material, so a level that wants two looks
@@ -404,10 +405,22 @@ class Models {
               prop.centres.push(pos);
             }
           untyped inst.instanceMatrix.needsUpdate = true;
-          scene.add(inst);
+          // the mesh is made either way: callers patch it behind their own callback on the same load
+          if (prop.dropped != true)
+            scene.add(inst);
           prop.mesh = inst;
         });
       return prop;
+    }
+
+// take a batch out of the scene for good, whether or not its glb has landed. one still loading used to
+// arrive after its batch was rebuilt and stay: a second copy, never patched and never culled, drawn
+// over the good one (the ship's lamps stood flat in the wilderness)
+  public static function drop(prop:InstancedProp):Void
+    {
+      prop.dropped = true;
+      if (prop.mesh != null)
+        prop.mesh.removeFromParent();
     }
 
 // per-frame frustum cull for a bulk-instanced prop: pack only the instances whose centre is within

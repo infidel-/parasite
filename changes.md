@@ -18,6 +18,7 @@
 - cult: Carnis Board, Vein Ticker and Stakeholder Flesh have their own outcome text
 - cult: trade logs say resources, not power
 - game: job titles fit the worker's sex
+- render: a prop could be drawn twice, the second copy with its lights flat
 - ui: English typos and clearer wording (turret Rotate, hints, labels)
 - ui: title fonts draw Cyrillic and CJK
 - ui: translations agree in gender

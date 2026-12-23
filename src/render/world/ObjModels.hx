@@ -2700,8 +2700,7 @@ class ObjModels
       for (b in batches)
         {
           for (p in [ b.solid, b.ghost, b.hull ])
-            if (p.mesh != null)
-              p.mesh.removeFromParent(); // a chunk group's, when the glb was cached at area build
+            Models.drop(p); // out of a chunk group, when the glb was cached at area build
           if (b.ghost.mesh != null)
             b.ghost.mesh.material.dispose();
           if (b.hull.mesh != null)

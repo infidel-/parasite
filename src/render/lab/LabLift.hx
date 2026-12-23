@@ -168,7 +168,6 @@ class LabLift
   public static function dispose(set:LabLiftSet):Void
     {
       for (p in [ set.deck, set.shaft ])
-        if (p.mesh != null)
-          p.mesh.removeFromParent();
+        Models.drop(p);
     }
 }

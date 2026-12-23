@@ -953,3 +953,22 @@ dogwood 492 → 1,896, street tree 1,944 → 3,370. New: birch 3,288, pine 2,386
 Live: one compound, two forests, one downtown, one base, one tower, no console errors.
 
 **Verdict: landed.**
+
+## A batch thrown away while its glb loads no longer lands in the scene (2026-12-24)
+
+**Seen as:** the spaceship's lamps stood flat in the wilderness, blamed at first on `WildArea` skipping `PropGlow`. It does not: the
+hook sat on the material. Three ships stood in one place, two of them leftovers drawn over the glowing one.
+
+**Cause:** `refreshObjects` disposes the object batches and builds them again. `ObjModels.dispose` could only remove a mesh that existed;
+a batch whose glb was still loading had none, and its loader callback added the mesh afterwards. Such a copy is in no list, so it is
+never patched (no glow, no vision mask) and never culled (its tactical outline shows too). Any object prop in any area, on its first load.
+
+**Changed:** `Models.drop` marks the batch and removes the mesh; `Models.instanced` leaves a dropped batch's mesh out of the scene. The mesh
+is still made, because callers patch `prop.mesh` behind their own callback on the same load (`CorpArea.indoorProps`, `LabVats`) and a
+null there throws. Used by `ObjModels.dispose`, `LabLift` and `LabVats`; door leaves are built at once and need none.
+
+**Measured:** ship added during its first load and rebuilt once: 9 meshes before, 3 after (solid, ghost, outline), glow hook on.
+
+**Trap:** count the meshes of a prop before asking why its material looks wrong.
+
+**Verdict: landed.**

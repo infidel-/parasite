@@ -547,8 +547,7 @@ class LabVats
   public static function dispose(set:LabVatSet):Void
     {
       for (p in [ set.frame, set.clone, set.slumped, set.fluid, set.glass ])
-        if (p.mesh != null)
-          p.mesh.removeFromParent();
+        Models.drop(p);
       if (set.ghost != null)
         set.ghost.removeFromParent();
 
