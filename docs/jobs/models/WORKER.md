@@ -152,7 +152,7 @@ Read the log and the kit file of the one nearest to yours first; take its helper
 - Dark inner boughs or domes close the wedges of background between tiers; budget some 20 triangles each from the start.
 - The game's night takes a lot of light away: paint at the ref's level, never darker.
 
-### `w-birch`: kit `wild`, piece `birch`, 2,800 tris (new, nothing shipped)
+### `w-birch`: kit `wild`, piece `birch`, 3,300 tris (new, nothing shipped)
 A wild silver birch. 8.5 high, about 3.4 x 3.0. Two unequal white stems from one low fork, black dashes and diamond scars, dark rough foot; thin
 dark drooping branches; some eighteen small hanging leaf clumps set apart, so that the WHITE STEMS SHOW THROUGH the crown: that is what it reads by.
 
