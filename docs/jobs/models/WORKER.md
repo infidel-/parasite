@@ -1,6 +1,6 @@
 # Generated models redone by hand in Blender (worker brief)
 
-**Status: four new plants, one worker each (`birch`, `pine`, `fern`, `juniper`). Your session's name is
+**Status: the last two old bushes, one worker each (`laurel`, `dogwood`). Your session's name is
 `w-<piece>`: build THAT piece, in its section below, in the review loop, to its end. Report, then hold.**
 (The controller updates this line.)
 
@@ -152,21 +152,22 @@ Read the log and the kit file of the one nearest to yours first; take its helper
 - Dark inner boughs or domes close the wedges of background between tiers; budget some 20 triangles each from the start.
 - The game's night takes a lot of light away: paint at the ref's level, never darker.
 
-### `w-birch`: kit `wild`, piece `birch`, 3,300 tris (new, nothing shipped)
-A wild silver birch. 8.5 high, about 3.4 x 3.0. Two unequal white stems from one low fork, black dashes and diamond scars, dark rough foot; thin
-dark drooping branches; some eighteen small hanging leaf clumps set apart, so that the WHITE STEMS SHOW THROUGH the crown: that is what it reads by.
+### What the four new plants taught (`log/birch.md`, `pine.md`, `fern.md`, `juniper.md`, and `plant.md`)
+- `fern` and `juniper` ended best (7 `fix` each): few kinds of part, clear gaps, an outline that no ball or cone would give.
+- **No dark line round a leaf.** The user sent the potted fig back for it: a drawn rim reads as an outline shader. A leaf stands off the one
+  below by its tone (light on top, dark below), never by an ink edge, even where the ref draws one. Put that in `agreed`.
+- The lowest and innermost leaves are painted a step darker than the top ones.
+- The birch's clumps read as palm tufts: a clump is an uneven rosette of leaves of different lengths, not a star of equal ones.
+- Paint the ref's colours. The controller takes the saturation down in `art/models.json`, for every model.
 
-### `w-pine`: kit `wild`, piece `pine`, 2,400 tris (new)
-An old wind-shaped Scots pine. 9.5 high, about 5.4 x 3.3. Trunk with one slow S-bend, bare to 5 up, dark plates below turning orange above; crooked orange
-limbs; some eleven flat needle pads in uneven layers with open sky between them, each domed on top, flat and dark below. Lopsided on purpose, but
-keep the trunk's foot within 0.6 of the box's middle.
+### `w-laurel`: kit `wild`, piece `laurel`, 1,500 tris (replaces the round bush, 390 or so)
+A low wild laurel. 1.1 high, about 2.2 x 1.9. Some eleven rosettes of long pointed leaves, clearly different in size, leaning outward and
+overlapping, two standing higher off the middle, the outer ones hanging nearly to the ground; dark gaps between them, short crooked stems from one
+foot running into them; a few yellowish leaves. An uneven lobed mound, never a ball, and from above never a circle.
 
-### `w-fern`: kit `wild`, piece `fern`, 1,500 tris (new)
-A large forest fern. 0.95 high to the top of the coil, about 2.3 across. Some eighteen arching fronds from one scaly crown, each folded along its stem, with a
-toothed outline and an underside, tips hanging to just above the ground; two coiled young ones, one dead brown frond. From above a clear star.
+### `w-dogwood`: kit `wild`, piece `dogwood`, 1,500 tris (replaces the upright bush)
+A wild red-stemmed dogwood. 1.55 high, about 1.9 x 1.6. Some nine thin crooked dark red canes spread from one foot like an open fan all round, bare and
+clearly seen over the lower half, some forked once; at their ends some twelve small leaf clumps set apart at different heights, two of them russet;
+one cane stands higher than the rest, off the middle. THE RED CANES SHOWING THROUGH are what it reads by, also from above.
 
-### `w-juniper`: kit `wild`, piece `juniper`, 1,500 tris (new)
-A wild juniper. 2.0 high, about 1.45 x 1.35. Twisted stems from one foot, bare low down; some fourteen upright flame-shaped sprays of different heights, the
-tallest off the middle, dark gaps between them, toothed edges, sharp tips; a few dusty blue berries. Spiky outline, never a cone or a ball.
-
-`models-src/old/wild/<piece>.glb` holds an old round tree or bush for these four, only so that `compare` and `blend` run; it is not what they replace.
+`models-src/old/wild/<piece>.glb` is the old bush at its old height; the dogwood is meant to come out higher than that one.
