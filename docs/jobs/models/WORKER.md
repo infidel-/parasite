@@ -161,7 +161,7 @@ An old wind-shaped Scots pine. 9.5 high, about 5.4 x 3.3. Trunk with one slow S-
 limbs; some eleven flat needle pads in uneven layers with open sky between them, each domed on top, flat and dark below. Lopsided on purpose, but
 keep the trunk's foot within 0.6 of the box's middle.
 
-### `w-fern`: kit `wild`, piece `fern`, 1,300 tris (new)
+### `w-fern`: kit `wild`, piece `fern`, 1,500 tris (new)
 A large forest fern. 0.95 high to the top of the coil, about 2.3 across. Some eighteen arching fronds from one scaly crown, each folded along its stem, with a
 toothed outline and an underside, tips hanging to just above the ground; two coiled young ones, one dead brown frond. From above a clear star.
 
