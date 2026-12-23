@@ -160,12 +160,12 @@ Read the log and the kit file of the one nearest to yours first; take its helper
 - The birch's clumps read as palm tufts: a clump is an uneven rosette of leaves of different lengths, not a star of equal ones.
 - Paint the ref's colours. The controller takes the saturation down in `art/models.json`, for every model.
 
-### `w-laurel`: kit `wild`, piece `laurel`, 1,500 tris (replaces the round bush, 390 or so)
+### `w-laurel`: kit `wild`, piece `laurel`, 1,900 tris (replaces the round bush, 390 or so)
 A low wild laurel. 1.1 high, about 2.2 x 1.9. Some eleven rosettes of long pointed leaves, clearly different in size, leaning outward and
 overlapping, two standing higher off the middle, the outer ones hanging nearly to the ground; dark gaps between them, short crooked stems from one
 foot running into them; a few yellowish leaves. An uneven lobed mound, never a ball, and from above never a circle.
 
-### `w-dogwood`: kit `wild`, piece `dogwood`, 1,500 tris (replaces the upright bush)
+### `w-dogwood`: kit `wild`, piece `dogwood`, 1,900 tris (replaces the upright bush)
 A wild red-stemmed dogwood. 1.55 high, about 1.9 x 1.6. Some nine thin crooked dark red canes spread from one foot like an open fan all round, bare and
 clearly seen over the lower half, some forked once; at their ends some twelve small leaf clumps set apart at different heights, two of them russet;
 one cane stands higher than the rest, off the middle. THE RED CANES SHOWING THROUGH are what it reads by, also from above.
