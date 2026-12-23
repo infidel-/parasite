@@ -7,7 +7,9 @@
 - art: new cars, lamp posts and tyre stacks in the research compound
 - art: new military vehicles
 - art: new sewer clutter
+- art: new spaceship
 - art: new street lamps
+- art: new trees, bushes and ferns
 - ui: [beta] Spanish, Brazilian Portuguese, Russian, Simplified Chinese, Japanese translations
 - ui: font options Noto Sans, Tektur, Handjet, Tiny5, Rubik Glitch
 - ui: translation fixes from an external review

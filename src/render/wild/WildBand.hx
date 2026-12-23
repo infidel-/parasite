@@ -23,12 +23,10 @@ typedef WildBandStyle = {
   deadChance:Float,
   // odds an open cell also gets a loose stone (render.wild.WildProps.small)
   smallRocks:Float,
-  // PROPS index per Const.TILE_TREE1 + i, so the variant the 2D generator already rolled into the
-  // saved grid still picks the model — the band only changes WHICH four models those four IDs mean
+  // PROPS indices for a tree, a TILE_BUSH and a TILE_ROCK cell, picked by the cell's own hash.
+  // REPETITION IS THE WEIGHT: an index listed twice in a four-entry array comes up half the time,
+  // which is one mechanism for all three lists instead of a chance constant per pair
   trees:Array<Int>,
-  // PROPS indices for a TILE_BUSH and a TILE_ROCK cell, picked by the cell's own hash. REPETITION IS
-  // THE WEIGHT: an index listed twice in a four-entry array comes up half the time, which is one
-  // mechanism for all three lists instead of a chance constant per pair
   bushes:Array<Int>,
   rocks:Array<Int>,
 };
@@ -56,11 +54,13 @@ class WildBand
     earthChance: 0.004,
     deadChance: 0.030,
     smallRocks: 0.05,
-    // leafy: the bare broadleaf is demoted to the fourth slot and the dead snag drops out entirely,
-    // so a wood reads as a wood rather than as a stand of skeletons
-    trees: [WildStyle.TREE_CONIFER, WildStyle.TREE_BROADLEAF_FULL, WildStyle.TREE_BROADLEAF_FULL,
-      WildStyle.TREE_BROADLEAF],
-    bushes: [WildStyle.BUSH_DOME, WildStyle.BUSH_UPRIGHT, WildStyle.BUSH_BRAMBLE],
+    // leafy: one bare tree in nine and no dead snag, so a wood reads as a wood rather than as a stand
+    // of skeletons. ferns are the forest floor's own
+    trees: [WildStyle.TREE_CONIFER, WildStyle.TREE_CONIFER, WildStyle.TREE_BROADLEAF_FULL,
+      WildStyle.TREE_BROADLEAF_FULL, WildStyle.TREE_BROADLEAF_FULL, WildStyle.TREE_BIRCH,
+      WildStyle.TREE_BIRCH, WildStyle.TREE_PINE, WildStyle.TREE_BROADLEAF],
+    bushes: [WildStyle.FERN, WildStyle.FERN, WildStyle.FERN, WildStyle.BUSH_BRAMBLE,
+      WildStyle.BUSH_DOME, WildStyle.BUSH_UPRIGHT],
     rocks: [WildStyle.ROCK_BOULDER, WildStyle.LOG_FALLEN, WildStyle.LOG_FALLEN, WildStyle.ROCK_CLUSTER],
   };
 
@@ -76,12 +76,12 @@ class WildBand
     earthChance: 0.008,
     deadChance: 0.013,
     smallRocks: 0.08,
-    // the ONE-TO-ONE mapping the four tile IDs went in with, and the reason the other two rows are
-    // written as full arrays rather than as edits to this one
-    trees: [WildStyle.TREE_CONIFER, WildStyle.TREE_BROADLEAF, WildStyle.TREE_BROADLEAF_FULL,
-      WildStyle.TREE_DEAD],
-    bushes: [WildStyle.BUSH_DOME, WildStyle.BUSH_UPRIGHT, WildStyle.BUSH_BRAMBLE,
-      WildStyle.BUSH_BRAMBLE],
+    // a bit of everything, scattered: birches and lone oaks lead, juniper and bramble on open ground
+    trees: [WildStyle.TREE_BIRCH, WildStyle.TREE_BIRCH, WildStyle.TREE_BROADLEAF_FULL,
+      WildStyle.TREE_BROADLEAF_FULL, WildStyle.TREE_CONIFER, WildStyle.TREE_PINE,
+      WildStyle.TREE_BROADLEAF, WildStyle.TREE_DEAD],
+    bushes: [WildStyle.JUNIPER, WildStyle.JUNIPER, WildStyle.BUSH_BRAMBLE, WildStyle.BUSH_BRAMBLE,
+      WildStyle.BUSH_DOME, WildStyle.BUSH_UPRIGHT],
     rocks: [WildStyle.ROCK_BOULDER, WildStyle.ROCK_BOULDER, WildStyle.ROCK_CLUSTER],
   };
 
@@ -94,11 +94,12 @@ class WildBand
     earthChance: 0.030,
     deadChance: 0.004,
     smallRocks: 0.16,
-    // conifers and snags: what survives on a rock face, and nothing in leaf
-    trees: [WildStyle.TREE_CONIFER, WildStyle.TREE_CONIFER, WildStyle.TREE_DEAD,
+    // wind-bent pines, spruces and snags: what survives on a rock face, and nothing in leaf
+    trees: [WildStyle.TREE_PINE, WildStyle.TREE_PINE, WildStyle.TREE_PINE, WildStyle.TREE_CONIFER,
+      WildStyle.TREE_CONIFER, WildStyle.TREE_CONIFER, WildStyle.TREE_DEAD, WildStyle.TREE_DEAD,
       WildStyle.TREE_BROADLEAF],
-    bushes: [WildStyle.BUSH_BRAMBLE, WildStyle.BUSH_BRAMBLE, WildStyle.BUSH_DOME,
-      WildStyle.BUSH_UPRIGHT],
+    bushes: [WildStyle.JUNIPER, WildStyle.JUNIPER, WildStyle.JUNIPER, WildStyle.BUSH_BRAMBLE,
+      WildStyle.BUSH_BRAMBLE, WildStyle.BUSH_DOME, WildStyle.BUSH_UPRIGHT],
     rocks: [WildStyle.ROCK_CLUSTER, WildStyle.ROCK_OUTCROP, WildStyle.ROCK_OUTCROP,
       WildStyle.ROCK_BOULDER],
   };

@@ -793,22 +793,26 @@ class RenderConfig {
     caveCrystals: 'models/cave/crystals.glb',       // glowing prisms off a rock base
     caveFungus: 'models/cave/fungus.glb',           // glowing cap mushrooms off a root lump
     caveRoots: 'models/cave/roots.glb',             // root curtain hung down a wall from the lip
-    // wilderness scatter, placed off the area's own tile grid by render.wild.WildProps. FOUR trees,
-    // one per tile ID the 2D generator rolls (Const.TILE_TREE1 + 0..3), so the variant already written
-    // into the saved grid picks the model. every one of them is HAND-MODELLED in models-src/wild
-    // (*_build.py) except the bramble, which is still the TRELLIS bake — see the models.json notes
-    wildTreeBroadleaf: 'models/wild/tree-bare-hand.glb',          // bare broadleaf, thick forked limbs, no foliage
-    wildTreeDead: 'models/wild/tree-dead-hand.glb',               // dead snag, ragged top, broken bare limbs
+    // wilderness scatter, placed off the area's own tile grid by render.wild.WildProps: a tree or
+    // bush tile says that a plant stands there, the terrain band (render.wild.WildBand) and the cell's
+    // hash say which. every one of them is HAND-MODELLED in models-src/wild
+    // (kit/*.py, the older ones *_build.py) — see the models.json notes
+    wildTreeBroadleaf: 'models/wild/tree-bare-hand.glb',          // leafless twisted tree, four limbs forking down to twigs
+    wildTreeDead: 'models/wild/tree-dead-hand.glb',               // dead snag, splintered top round a hollow, bark half gone
     wildRockBoulder: 'models/wild/rock-boulder-hand.glb',         // low weathered boulder, chipped facets
     wildRockCluster: 'models/wild/rock-cluster-hand.glb',         // three angular slabs fused into one mass
     wildBushBramble: 'models/wild/bush-bramble.glb',              // low sprawling bramble, interlocking thorny canes
+    wildTreeBirch: 'models/wild/birch.glb',                       // silver birch, two white stems through hanging leaf clumps
+    wildTreePine: 'models/wild/pine.glb',                         // old Scots pine, bare orange trunk, flat needle pads
+    wildFern: 'models/wild/fern.glb',                             // forest fern, a star of arching fronds
+    wildJuniper: 'models/wild/juniper.glb',                       // juniper, upright pointed sprays on bare stems
     // the planting, shared by the wilderness scatter and the facility's park
-    // (render.facility.FacilityGround.GREEN): the conifer as five lobed skirts over a bole, and the
-    // shrub dealt out into two silhouettes
-    wildTreeConiferHand: 'models/wild/tree-conifer-hand.glb',     // lobed conifer, 824 tris against 4,880
-    wildTreeBroadleafHand: 'models/wild/tree-broadleaf-hand.glb', // broadleaf, one deep lobed crown, 800 against 4,866
-    wildBushDomeHand: 'models/wild/bush-dome-hand.glb',           // shrub dome, one lathe plus an off-centre crown
-    wildBushUprightHand: 'models/wild/bush-upright-hand.glb',     // upright shrub, three canes each with a crown
+    // (render.facility.FacilityGround.GREEN): the two trees in leaf, and the shrub dealt out into two
+    // silhouettes
+    wildTreeConiferHand: 'models/wild/tree-conifer-hand.glb',     // spruce, whorls of separate drooping boughs
+    wildTreeBroadleafHand: 'models/wild/tree-broadleaf-hand.glb', // oak, leaf clumps on crooked limbs
+    wildBushDomeHand: 'models/wild/bush-dome-hand.glb',           // low laurel, an uneven mound of leaf rosettes
+    wildBushUprightHand: 'models/wild/bush-upright-hand.glb',     // red-stemmed dogwood, leaf clumps on bare canes
     // the two BAND props: what a TILE_ROCK cell means in the forest and in the mountains respectively
     // (render.wild.WildBand), where plains keeps the two rocks above
     wildLogFallen: 'models/wild/log-fallen-hand.glb',             // fallen trunk, broken at both ends, one stub

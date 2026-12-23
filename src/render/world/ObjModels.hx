@@ -779,12 +779,12 @@ class ObjModels
       keys: [ 'event_spaceshipStudyShip', 'event_spaceshipStart',
         'event_spaceshipSuccess', 'event_spaceshipFailure' ],
       path: RenderConfig.MODELS.scenarioSpaceship,
-      // 12.8 world units across at this height (the bake's widest/height is 2.32), so the saucer
+      // 12.8 world units across at this height (the model's widest/height is 2.04), so the saucer
       // covers 3.2 cells of the study pad's 5 and stops well short of its rim — and just overhangs
       // the podium's own 12.4-wide deck, which is a saucer standing on a dais rather than a lid
       // sitting on a jar. the ceiling is the shed's own: FacilityStyle.WALL_H 6.0 plus ~3.4 of arc
-      // rise, against the 1.15 of deck under it
-      h: 5.5,
+      // rise, against the 1.15 of deck under it: 7.4 of ship and deck under 9.4 of roof
+      h: 6.26,
       // FLAT ON WHATEVER IT STANDS ON, and the podium is not it: a row's `sink` follows the model
       // everywhere it is placed, so the negative lift that put this ship on the dais put the
       // wilderness one 3.07 units into the air as well. The dais is a property of the CELL and is
@@ -799,18 +799,16 @@ class ObjModels
       fly: null,
       shine: null,
       eyes: null,
-      // THE TWO LIT FAMILIES, each matched back off the emissive map by the tint its triangles
+      // THE TWO LIT FAMILIES, each matched back off the emissive map by the tint its texels
       // were painted in. They differ in rate by design and not by taste: a ship whose lamps all
       // breathed together would read as one light behind a lampshade, and what says "this thing is
       // running" is the parts of it disagreeing.
       //
-      // WHICH TRIANGLES CARRY WHICH TINT IS PAINTED IN THE GAME (render.PolyPaint, street-debug
-      // key T) and baked by `tools/emissive.py --tris`. It used to be a bounding box on the
-      // centroid narrowed by the triangles' own albedo, and the cyan family came out as 4,983
-      // scattered patches: a luminance threshold cannot see what a lamp disc is
+      // WHICH TEXELS CARRY WHICH TINT is written by the hand model's own sheet painter
+      // (models-src/scenario-a/kit/spaceship_sheet.py), on the same layout as its albedo
       lamps: {
         list: [
-          // THE ENTRANCE: the lit ramp doorway. Amber rather than the marker's own yellow — a
+          // THE ENTRANCE: the lit ramp doorway, and the amber lamps and bars round it. Amber rather than the marker's own yellow — a
           // doorway is a lit interior seen through a hole, and 2.2 x 0.90 puts its peak well over
           // BLOOM_THRESHOLD 0.9 so the opening halos rather than merely being pale.
           //

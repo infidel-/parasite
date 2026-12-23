@@ -45,6 +45,12 @@ typedef FloorProp = {
   // does the fake indoor reflection go on it? see `batch` — TRUE for anything that is supposed to
   // be metal or lacquer, FALSE for anything organic
   var env:Bool;
+  // how far up the wall its contact shadow goes, when that is less than `h`: a crown on a stem
+  // touches the wall with nothing at its very top
+  @:optional var halo:Float;
+  // the radius of a round contact shadow under its foot, for a prop whose foot is much smaller than
+  // the footprint above: the floor field spreads a 1.35 crown thin and shows nothing at the pot
+  @:optional var foot:Float;
 };
 
 // the seven glb props of the corp tower: the workstation on a desk, the chair at it, the WC pan in
@@ -91,6 +97,8 @@ class CorpProps
       // over 184, the MR map is a rough dielectric (mean 0/253/0, metal max 0) and
       // render.Models.toLambert drops it anyway — there is no specular speck in the ART at all
       env: false,
+      halo: CorpStyle.PLANT_HALO_H,
+      foot: CorpStyle.PLANT_POT_R,
     },
     // NO SCATTER OF ITS OWN ANY MORE: gen.corp.CorpKitchen deals the kitchen's cooler into its snack
     // corner, and a stride over every wall-backed kitchen cell stood a second one beside the fridge
@@ -666,8 +674,25 @@ class CorpProps
                 a1: (c.dir < 2 ? x : z) + p.w / 2,
                 len: 1,
                 y: 0.0,
-                h: p.h,
+                h: (p.halo != null ? p.halo : p.h),
               });
+              // and under the pot itself, drawn round. it never reaches the wall `off` keeps it from,
+              // so its plate is only there because every pool has one
+              if (p.foot != null)
+                FacilityDetail.deck({
+                  cx: x,
+                  cz: z,
+                  hw: p.foot,
+                  hd: p.foot,
+                  yaw: 0.0,
+                  y: 0.0,
+                  plate: {
+                    x0: x - CELL / 2,
+                    x1: x + CELL / 2,
+                    z0: z - CELL / 2,
+                    z1: z + CELL / 2,
+                  },
+                });
             }
         }
     }

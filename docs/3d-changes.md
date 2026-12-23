@@ -927,3 +927,29 @@ Live, one 60 x 60 sewer and one compound (5 cars), no console errors.
 Live: one base, one tower (83 figs), one forest (111 brambles), no console errors.
 
 **Verdict: landed.**
+
+## The spaceship, all trees and all bushes are modelled by hand, and every redone model is desaturated (2026-12-24)
+
+**Changed:** `scenario-a/kit/spaceship.py` 99,998 → 7,984 tris, 2048 px. The old Blender plants were closed lumps with leaves painted
+on; the new ones have leaves: spruce 824 → 2,730, oak 800 → 2,980, bare tree 588 → 1,890, snag 400 → 1,572, laurel 272 → 1,900,
+dogwood 492 → 1,896, street tree 1,944 → 3,370. New: birch 3,288, pine 2,386, fern 1,498, juniper 1,500. Labels stand.
+
+- **A script-painted sheet comes out 2-4x too light, and Blender cannot show it.** Visible leaves had an albedo of 6-13%, the old plants
+  3-4%, the park's lawn 1%. Reported twice ("desaturate", then "still bright and saturated, this is AT NIGHT"); the first fix set
+  `sat` alone, by feel. Every new model needs both `sat` and `baseColor`.
+- **Fit them against the OLD glb in the game, one spot, one camera.** 90th percentile of the pixels, old / first / now: oak 23 / 37 / 25,
+  spruce 22 / 35 / 22, laurel 20 / 42 / 23, dogwood 20 / 37 / 21. An offline albedo sum gave the direction and overshot: single leaves
+  shade each other, a lump does not.
+- **Trap: the park has no moon shadows more than 90 units from the player.** A free camera sent across the compound shows none at all.
+- Park shrubs cast again (`GreenProp.casts` is gone). They were switched off at 4,955 tris each; now 1,500-1,900, into a map that
+  renders only when its box moves.
+- **The export embeds the sheet: paint first, export second.** The dogwood was exported 6 s before its last repaint and wore stripes.
+  All 30 redone glbs compared with their sheets: only that one.
+- No dark outline round a leaf; it reads as a drawing. The potted fig lost its own, and stands in a floor pool now
+  (`FacilityDetail.deck`) under a shorter wall halo.
+- The plane's panel lines ended in the open: hatches are closed shapes, joints full rings. The humvee's side lamp lay under the corner's
+  worn edge, moved back until it is whole. The helicopter went from `baseColor` 0.6 to 0.35.
+
+Live: one compound, two forests, one downtown, one base, one tower, no console errors.
+
+**Verdict: landed.**

@@ -20,7 +20,8 @@
       "roughness": 1,
       "note": "Residential street lamp, modelled by hand in Blender: bolted plate, cabinet with a door, post with cut corners bent into the hood's back, riveted collar, hood with rounded corners, a shallow glass centred under it. 560 tris, 0.77 x 2.18 x 6.4, forward -y. models-src/city/kit/street-lamp.py off city/ref/street-lamp-src.png; sheet painted by street-lamp_sheet.py (wear by model position, so rust crosses edges). The emissive map lights the glass only and is also the broken lamp's darkening mask. Replaces the TRELLIS lamp (1,251 tris).",
       "last_converted": "2026-12-22T15:15:18Z",
-      "last_sig": "n1/-1/1024/0.01/-/city/city-street-lamp-painted-emissive.png@3/bc0.59,0.59,0.59,1/rf1"
+      "last_sig": "n1/-1/1024/0.01/-/city/city-street-lamp-painted-emissive.png@3/bc0.59,0.59,0.59,1/st0.7/rf1",
+      "sat": 0.7
     },
     "street-lamp2": {
       "src": "city/city-street-lamp2-painted.glb",
@@ -31,7 +32,8 @@
       "roughness": 1,
       "note": "Downtown street lamp, modelled by hand in Blender: stepped plinth, eight-sided cabinet with a hinged door and lock, round post with two collars turning square over the bend, flat head with cooling ribs on top and one lit panel under it. 500 tris, 0.749 x 2.288 x 6.4, forward -y. models-src/city/kit/street-lamp2.py off city/ref/street-lamp2-src.png, on facility/paintlib.py; sheet painted by street-lamp2_sheet.py. The emissive map lights the panel only. No baseColor: at the 0.51 propstat fits, the head and collars sank into the downtown night. Replaces the TRELLIS lamp (3,000 tris), which was authored sideways.",
       "last_converted": "2026-12-22T16:10:19Z",
-      "last_sig": "n1/-1/1024/0.01/-/city/city-street-lamp2-painted-emissive.png@3/rf1"
+      "last_sig": "n1/-1/1024/0.01/-/city/city-street-lamp2-painted-emissive.png@3/st0.7/rf1",
+      "sat": 0.7
     },
     "sewer/exit": {
       "src": "sewer/ladder-hand.glb",
@@ -56,7 +58,8 @@
       ],
       "note": "Tunnel clutter: the broken half of a hollow concrete block, a ribbed steel bar in the break (render.sewer.SewerProps), modelled by hand in Blender: true cast faces with chips cut out, the hollow right through, the broken end a net of flat planes that only shade while its lumps and stones are painted by a 3D field of their own. 864 tris, 1.029 x 0.491 x 0.7, so SewerStyle's r 0.80 stands. baseColor 0.75 as sewer/pipe's, the same concrete. models-src/sewer/kit/block.py off sewer/ref/block-src.png; sheet painted by block_sheet.py. Replaces the TRELLIS block (3,198 tris).",
       "last_converted": "2026-12-22T19:57:06Z",
-      "last_sig": "n1/-1/1024/0.01/-/-/bc0.75,0.75,0.75,1/rf1"
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.75,0.75,0.75,1/st0.7/rf1",
+      "sat": 0.7
     },
     "sewer/bricks": {
       "src": "sewer/bricks-hand.glb",
@@ -65,7 +68,8 @@
       "roughness": 1,
       "note": "Tunnel clutter: a low heap of broken bricks and concrete lumps on a mound of grit (render.sewer.SewerProps), modelled by hand in Blender, every piece placed by the ref's top view with its own shape and its own place on the sheet, 304 px a unit; one brick has its three holes modelled. 1,282 tris, 1.626 x 1.495 x 0.45, furthest point 0.917 from the middle, so SewerStyle's r 2.06 stands. models-src/sewer/kit/bricks.py (shapes in bricks_shape.py) off sewer/ref/bricks-src.png; sheet painted by bricks_sheet.py. Replaces the TRELLIS heap (4,659 tris).",
       "last_converted": "2026-12-22T19:45:26Z",
-      "last_sig": "n1/-1/1024/0.01/-/-/rf1"
+      "last_sig": "n1/-1/1024/0.01/-/-/st0.7/rf1",
+      "sat": 0.7
     },
     "sewer/pipe": {
       "src": "sewer/pipe-hand.glb",
@@ -80,7 +84,8 @@
       ],
       "note": "Tunnel clutter: a short broken length of concrete sewer pipe on its side (render.sewer.SewerProps), modelled by hand in Blender: a round tube open right through, a chipped collar at one end, jagged teeth through the wall's thickness at the other. 932 tris, 0.787 x 1.457 x 0.8, furthest point 0.815 from the middle, so SewerStyle's r 1.02 stands. models-src/sewer/kit/pipe.py off sewer/ref/pipe-src.png; sheet painted by pipe_sheet.py (mud, slime and streaks by height in the world, the stones in the breaks by position). baseColor 0.75, judged live in one pose: at 1 its concrete (sRGB 80) stood out of the dark floor as if lit, at 0.55 (the drum's level) it vanished. Replaces the TRELLIS pipe (5,890 tris).",
       "last_converted": "2026-12-22T19:20:24Z",
-      "last_sig": "n1/-1/1024/0.01/-/-/bc0.75,0.75,0.75,1/rf1"
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.75,0.75,0.75,1/st0.7/rf1",
+      "sat": 0.7
     },
     "sewer/portal-pillar-l": {
       "src": "sewer/portal-pillar.glb",
@@ -193,7 +198,8 @@
       "roughness": 1,
       "note": "Tunnel clutter: a 200-litre steel drum (render.sewer.SewerProps), modelled by hand in Blender: 24-sided body with rolled rims and two hoops, a sunk lid with two bungs, one dent in the middle band. 784 tris, 1.228 across, 1.8 high, so SewerStyle's r 0.34 stands. models-src/sewer/kit/drum.py off sewer/ref/drum-src.png; sheet painted by drum_sheet.py (rust from the rims, hoops and bungs and the silt line all by position, no seam behind). Replaces the TRELLIS drum (4,826 tris).",
       "last_converted": "2026-12-22T17:41:25Z",
-      "last_sig": "n1/-1/1024/0.01/-/-/rf1"
+      "last_sig": "n1/-1/1024/0.01/-/-/st0.7/rf1",
+      "sat": 0.7
     },
     "sewer/crates": {
       "src": "sewer/crates-hand.glb",
@@ -202,7 +208,8 @@
       "roughness": 1,
       "note": "Tunnel clutter: two plastic stacking crates (render.sewer.SewerProps), modelled by hand in Blender: ONE crate (588 tris: tapered walls, ribs, stepped rim, sunk lid, hand slots, latches with a pocket) placed twice, the upper turned 53 + 180 degrees, so both wear one sheet at 306 px a unit. 1,176 tris, 1.612 x 1.645 x 1.65, furthest corner 0.825 from the middle (SewerStyle's r 0.52 allows 0.858). models-src/sewer/kit/crates.py off sewer/ref/crates-src.png; sheet painted by crates_sheet.py. Replaces the TRELLIS stack (4,818 tris).",
       "last_converted": "2026-12-22T17:51:04Z",
-      "last_sig": "n1/-1/1024/0.01/-/-/rf1"
+      "last_sig": "n1/-1/1024/0.01/-/-/st0.7/rf1",
+      "sat": 0.7
     },
     "sewer/cable": {
       "src": "sewer/cable-hand.glb",
@@ -211,7 +218,8 @@
       "roughness": 1,
       "note": "Tunnel clutter: a coil of heavy cable flat on the floor (render.sewer.SewerProps), modelled by hand in Blender: two layers of three turns, one end cut square with four copper cores, two cable ties that follow the turns. 1,392 tris, 1.295 x 1.277 x 0.24, furthest point 0.661 from the middle, so SewerStyle's r 2.77 stands. models-src/sewer/kit/cable.py off sewer/ref/cable-src.png; sheet painted by cable_sheet.py (the stripe goes by distance along and angle round the tube). Replaces the TRELLIS coil (4,891 tris).",
       "last_converted": "2026-12-22T17:45:57Z",
-      "last_sig": "n1/-1/1024/0.01/-/-/rf1"
+      "last_sig": "n1/-1/1024/0.01/-/-/st0.7/rf1",
+      "sat": 0.7
     },
     "sewer/bags": {
       "src": "sewer/bags-hand.glb",
@@ -220,7 +228,8 @@
       "roughness": 1,
       "note": "Tunnel clutter: five tied refuse sacks, four on the floor and one on top (render.sewer.SewerProps), modelled by hand in Blender: one floor sack and one top sack placed turned, each with its own place on the sheet at 318 px a unit (folds, mud, dark lines where they press on each other). 1,790 tris, 1.227 x 1.21 x 1.0, furthest point 0.725 from the middle, so SewerStyle's r 0.73 stands. models-src/sewer/kit/bags.py off sewer/ref/bags-src.png; sheet painted by bags_sheet.py. Replaces the TRELLIS heap (4,496 tris).",
       "last_converted": "2026-12-22T19:12:12Z",
-      "last_sig": "n1/-1/1024/0.01/-/-/rf1"
+      "last_sig": "n1/-1/1024/0.01/-/-/st0.7/rf1",
+      "sat": 0.7
     },
     "wild/bush-bramble": {
       "src": "wild/bush-bramble-hand.glb",
@@ -228,14 +237,15 @@
       "tex": 1024,
       "roughness": 1,
       "baseColor": [
-        0.75,
-        0.75,
-        0.75,
+        0.42,
+        0.42,
+        0.42,
         1
       ],
       "note": "Wilderness: a low sprawling thorny bramble, the second TILE_BUSH model (render.wild.WildProps splits the cells by hash), drawn at h 1.0, 2.86 across. Modelled by hand in Blender (models-src/wild/kit/bush-bramble.py): sixteen canes traced off the top view of models-src/wild/ref/bush-bramble-src.png, leaves in threes with a face for either side. The sheet is painted by bush-bramble_sheet.py. The TRELLIS one it replaces (4,894 tris, bare lumpy canes) is models-src/old/wild/bush-bramble.glb.",
       "last_converted": "2026-12-22T23:21:35Z",
-      "last_sig": "n1/-1/1024/0.01/-/-/bc0.75,0.75,0.75,1/rf1"
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.42,0.42,0.42,1/st0.39/rf1",
+      "sat": 0.39
     },
     "habitat/biomineral": {
       "src": "habitat/biomineral.glb",
@@ -307,7 +317,8 @@
       "roughness": 1,
       "note": "The research compound's own lamp, modelled by hand in Blender: a square tapering mast with a cap, a bolted bracket and arm, a level head with cut cooling slots on top and one lit panel under it, a flush door low on the mast, a bolted plate. 500 tris, 0.601 x 1.334 x 5.9, forward -y. models-src/facility/kit/lamp-post.py off facility/ref/lamp-post-src.png; sheet painted by lamp-post_sheet.py. The emissive map lights the panel only. Mast at 0.370 behind the box's middle, head to 0.667 in front (FacilityStyle.LAMP_POLE_Z, LAMP_HEAD_Z). Replaces the TRELLIS mast (2,434 tris).",
       "last_converted": "2026-12-22T17:27:39Z",
-      "last_sig": "n1/-1/1024/0.01/-/facility/lamp-post-hand-emissive.png@3/rf1"
+      "last_sig": "n1/-1/1024/0.01/-/facility/lamp-post-hand-emissive.png@3/st0.7/rf1",
+      "sat": 0.7
     },
     "facility/car": {
       "src": "facility/car-hand.glb",
@@ -316,7 +327,8 @@
       "roughness": 1,
       "note": "The compound car park's compact hatchback (render.facility.FacilityCars), modelled by hand in Blender: one smooth skin over a profile traced off the ref's side, front and top views, wheels in dark arches, mirrors, a roof lip, bumper steps, a plain closed pan below; parked, so the lamps are dead glass and there is no emissive map. 4,216 tris, 3.412 x 7.488 x 2.8, front wheels at y -2.35. No aerial: it would stand over 2.8 and shrink the car. models-src/facility/kit/car.py (shape in car_shape.py) off facility/ref/car-src.png; 2048 sheet painted by car_sheet.py, shut lines and mud by position. Replaces the TRELLIS car (9,773 tris) and its lamps-off atlas.",
       "last_converted": "2026-12-22T22:45:56Z",
-      "last_sig": "n1/-1/2048/0.01/-/-/rf1"
+      "last_sig": "n1/-1/2048/0.01/-/-/st0.7/rf1",
+      "sat": 0.7
     },
     "facility/lot-tyres": {
       "src": "facility/lot-tyres-hand.glb",
@@ -325,7 +337,8 @@
       "roughness": 1,
       "note": "Three worn car tyres stacked in the compound's car park, modelled by hand in Blender: 28-sided lathes with rounded shoulders, sidewalls, beads and the inside as far as the hole shows it, the middle one a touch off centre. 1,456 tris, 1.352 across, 1.2 high. models-src/facility/kit/lot-tyres.py off facility/ref/lot-tyres-src.png; sheet painted by lot-tyres_sheet.py (tread slots, grooves and mud by angle and radius, so they cross the shoulder). Replaces the TRELLIS stack (4,865 tris).",
       "last_converted": "2026-12-22T17:26:17Z",
-      "last_sig": "n1/-1/1024/0.01/-/-/rf1"
+      "last_sig": "n1/-1/1024/0.01/-/-/st0.7/rf1",
+      "sat": 0.7
     },
     "facility/computer-monitor": {
       "src": "facility/computer-monitor.glb",
@@ -851,40 +864,68 @@
       "last_sig": "n1/-1/1024/0.01/-/facility/hangar-podium-emissive.png@2/rf1/ao0.5,-,128,0.45"
     },
     "wild/tree-conifer-hand": {
-      "src": "wild/tree-conifer-hand.glb",
+      "src": "wild/spruce-hand.glb",
       "tris": -1,
-      "tex": 512,
-      "note": "hand-modelled off models-src/wild/conifer_build.py, and THE ART IS A GEN PUT THROUGH models-src/wild/sheet_build.py. TWO SHEETS OFF ONE 1k 2x2 GEN, because a 2x2 is four cells and the park needs FIVE: every plant wants a light tone, a DARKER TONE OF THE SAME FOLIAGE and bark, and the conifer's foliage is needles where the broadleaf's and the shrubs' is leaves. The first sheet shipped four, so the conifer's lower two skirts took the dark BROADLEAF cell and the tree wore needles above and leaves below -- reported as its lower half being off the wrong sub-texture, and it was. Splitting is free rather than cheap: tools/models.mjs writes every label its own resized copy, so these glbs already carried a 512 each and sharing one source bought nothing. THE TILING IS IMPOSED AND NOT REQUESTED, because four tiling quadrants in one image is something the model cannot check, and every part of every plant here is a LATHE whose u runs 0..1 once around -- so a cell's LEFT edge column abuts its RIGHT edge column all the way up the seam, which was one hard vertical line down every tree and every shrub. Each cell's INSET band (buildlib.cell insets 2 px, so the columns that meet are 2 and 509 and tiling the full quadrant leaves a 4-px step in the only place it matters) is blended with a copy of itself rolled half a turn, weight 1 at the wrap and smoothstepped to 0 by 40 px: the rolled copy is continuous exactly where the original is not, and the weight is back to zero a few dozen pixels in so the middle of the cell keeps its own contrast. Measured, mean |left-right| against the mean step between neighbouring columns: needle 9.99 -> 9.73 against a grain of 9.65, leaf 12.46 -> 6.96 against 6.52, bark 11.80 -> 7.00 against 7.85, needle-dark 9.99 -> 7.54 against 7.48, leaf-dark 7.18 -> 4.48 against 4.62 -- the wrap is no worse a discontinuity than the art's own grain, and no seam shows in a Blender render at either elevation or 47 degrees of pitch. LEVELS DID NOT MOVE: each cell is multiplied PER CHANNEL IN LINEAR LIGHT onto the mean the crop sheet measured (light 59.8/63.5/57.4, leaf 49.9/53.0/47.7, bark 48.4/47.4/46.7, dark 43.2/45.9/41.2), which is why a vividly green gen ships very nearly neutral -- that IS the park's fitted palette, taken from what the glbs these replace shipped, and holding it is the point. Per channel and not a scalar because the target is a measured triple; the multiply is flat, so nothing clips and the mottle keeps its shape. No baseColor, lift or sat is carried. THE BRIEF IS TWO NUMBERS, and ONE OF THEM HAS SINCE MOVED. FacilityGround.GREEN draws this at h 7.5 and Models.instanced scales by HEIGHT alone, so it is built AT world size and the batch's scale stays 1. The first cut also matched the retired glb's own 0.341 plan aspect (2.5575 x 2.5575 x 7.5) and THAT WAS REPORTED AS TOO NARROW; it now runs 0.44, i.e. 3.30 x 3.30 x 7.5, z_min 0, holes 0, coplanar 0. 0.44 IS THE CELL'S CEILING AND NOT A TASTE: `green` jitters a plant by 0.20 of a 4-unit cell and scales it by up to PLANT_SCALE_JIT 1.10, and `lean` zeroes the offset toward anything that is not grass, so the tree has to fit its own cell at max scale -- 0.44 * 1.10 * 7.5 / 2 = 1.815 against a 2.0 half-cell, 0.185 clear -- and the only thing it can ever overlap is a NEIGHBOURING LAWN CELL, which in a park is two trees standing together. At 0.48 it overhangs with no jitter at all. 824 tris against 4,880, and the shipped albedo samples 51/55/50 against the old glb's 52/56/49. A CONE IS NOT A CONIFER, which is what the generated one was and what was reported as wanting more curves: FIVE LOBED skirts overlapping by a third, each a lathe turned on a sixteen-point scallop (inset 0.68) over a four-band concave taper, the top one running to a real point, over a tapered bole and with NO limbs. TWO CUTS WERE RENDERED IN BLENDER AGAINST A GREY PLANE AND REJECTED BY EYE, which is the only instrument for a silhouette and the reason this prop took three: three long tiers read as a STACK OF FUNNELS, a top ring at 0.10 of its radius gave the tree a FLAT TOP, and six 0.055-radius swept limbs under the bottom skirt read as SPIDER LEGS. The game could not have shown any of it -- this compound is permanently night and the park is its darkest corner. TWO FAULTS CAUGHT BY `measure` AND NOT BY EYE: the limbs dropped to z -0.91 (tips under the lawn, and the piece 8.41 tall, so the batch's height scale walked the whole footprint), and the scallop on its own phase put a lobe on +x and a valley on +y for a 0.87 plan aspect on a tree that has to be round -- turning the section half a step makes both axes reach the same 0.966 of the radius, which RAD_K divides back out. ONE DENSITY FOR THE WHOLE MODEL, through buildlib.uvfit, AND THAT IS WHAT THE FIRST PASS GOT WRONG. Each script carried a `fit` that handed a lathe the full cell for one turn and a v-band matched to its aspect: isotropic, but the density it lands on is cellW / circ, so every piece got its own. Measured as surface AREA at the wrong density -- conifer 10.9% over 2x the median and 13.7% under half, broadleaf 7.2% and 55.5%, dome 6.7% and 8.0%, upright 34.1% and 0%, sprawl 6.4% and 42.2%, with p95 running 308 to 1,679 texels per unit against medians of 28 to 129. A CAP WAS WORSE AGAIN: `disc_uv` over a whole cell puts a 0.17-unit circle on 256 texels, sixteen times the band beside it. Reported from the game as the tops looking wrong and a jump from a face at u 0.725..0.775 to one running u 0.557..0.69 straight above it, and on the broadleaf as the secondary crowns being at a different u,v scale from the main one. Now each model names a `SCALE` once -- HALF its largest circumference -- and every piece and every cap asks uvfit for the slice that lands on cellW / SCALE. After: 0.5-1.8% of area over 2x, NOTHING under half, p95 70-250 against medians 25-95, anisotropy median 1.22-1.59. What is left is the lathe APEX, which every converging lathe has. A SUB-RECT NEEDS A MIRRORED WRAP, which is the other half of the fix: a plain wrap abuts a rect's left edge against its right, so it closes only on art that tiles across exactly that rect -- true for at most one rect per cell, which is why the first pass had to hand every piece the whole cell. Mirrored (u 0 -> 1 -> 0) left meets left and right meets right, so ANY sub-rect closes on ANY art, and the half in SCALE is because a mirrored turn crosses its slice twice -- which also DOUBLES the density for free. THE FOLD MUST LAND ON A VERTEX: a fold inside a face collapses that face's u to a line, measured as 40 zero-area UV triangles on each 16-point model, because `section` turns the ring by PHASE and a flat 0.75 seam then sits exactly between two vertices. `SEAM = 0.75 + PHASE / 2pi` puts both folds back on one. 0 smears on all five. AND THE TIER TONES ARE A LADDER OF THREE AND NOT A PAIR: at light over dark, a 28% step with two skirts on each side of it, the tree read as ROUGHLY SPLIT IN TWO HALVES. conifer-sheet.png now carries the same needle mottle at 0.95 / 0.875 / 0.80 of the crop sheet's own level and the skirts take dark, mid, mid, light, light bottom to top. The ladder sits a rung BELOW light rather than starting on it, because with four of five skirts off the top two rungs the tree came back at luma 57.6, out of the 46-52 outdoor family; it now samples 52/55/50 against the retired glb's 52/56/49 and the two-tone version's 53/56/51. Trunk 0.23/0.15, doubled: the old radii were fitted to a tree 2.5575 across and it is now 3.30, so the bole read as a wire.",
+      "tex": 1024,
       "roughness": 1,
-      "last_converted": "2026-09-16T19:34:55Z",
-      "last_sig": "n1/-1/512/0.01/-/-/rf1"
+      "note": "Wilderness and the research compound's park: a wild spruce, drawn at h 7.5, 3.6 across. Modelled by hand in Blender (models-src/wild/kit/spruce.py) off models-src/wild/ref/spruce-src.png: some twelve uneven whorls of separate drooping boughs with a toothed outline, each with an upper and a lower side (the game draws no back faces). The sheet is painted by spruce_sheet.py. It replaces a hand model of stacked lathe skirts (824 tris, conifer_build.py), kept as models-src/old/wild/tree-conifer-hand.glb.",
+      "last_converted": "2026-12-23T00:46:49Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.5,0.5,0.5,1/st0.48/rf1",
+      "sat": 0.48,
+      "baseColor": [
+        0.5,
+        0.5,
+        0.5,
+        1
+      ]
     },
     "wild/bush-dome-hand": {
-      "src": "wild/bush-dome-hand.glb",
+      "src": "wild/laurel-hand.glb",
       "tris": -1,
-      "tex": 512,
-      "note": "hand-modelled off models-src/wild/bush_build.py, and THE ART IS A GEN PUT THROUGH models-src/wild/sheet_build.py. TWO SHEETS OFF ONE 1k 2x2 GEN, because a 2x2 is four cells and the park needs FIVE: every plant wants a light tone, a DARKER TONE OF THE SAME FOLIAGE and bark, and the conifer's foliage is needles where the broadleaf's and the shrubs' is leaves. The first sheet shipped four, so the conifer's lower two skirts took the dark BROADLEAF cell and the tree wore needles above and leaves below -- reported as its lower half being off the wrong sub-texture, and it was. Splitting is free rather than cheap: tools/models.mjs writes every label its own resized copy, so these glbs already carried a 512 each and sharing one source bought nothing. THE TILING IS IMPOSED AND NOT REQUESTED, because four tiling quadrants in one image is something the model cannot check, and every part of every plant here is a LATHE whose u runs 0..1 once around -- so a cell's LEFT edge column abuts its RIGHT edge column all the way up the seam, which was one hard vertical line down every tree and every shrub. Each cell's INSET band (buildlib.cell insets 2 px, so the columns that meet are 2 and 509 and tiling the full quadrant leaves a 4-px step in the only place it matters) is blended with a copy of itself rolled half a turn, weight 1 at the wrap and smoothstepped to 0 by 40 px: the rolled copy is continuous exactly where the original is not, and the weight is back to zero a few dozen pixels in so the middle of the cell keeps its own contrast. Measured, mean |left-right| against the mean step between neighbouring columns: needle 9.99 -> 9.73 against a grain of 9.65, leaf 12.46 -> 6.96 against 6.52, bark 11.80 -> 7.00 against 7.85, needle-dark 9.99 -> 7.54 against 7.48, leaf-dark 7.18 -> 4.48 against 4.62 -- the wrap is no worse a discontinuity than the art's own grain, and no seam shows in a Blender render at either elevation or 47 degrees of pitch. LEVELS DID NOT MOVE: each cell is multiplied PER CHANNEL IN LINEAR LIGHT onto the mean the crop sheet measured (light 59.8/63.5/57.4, leaf 49.9/53.0/47.7, bark 48.4/47.4/46.7, dark 43.2/45.9/41.2), which is why a vividly green gen ships very nearly neutral -- that IS the park's fitted palette, taken from what the glbs these replace shipped, and holding it is the point. Per channel and not a scalar because the target is a measured triple; the multiply is flat, so nothing clips and the mottle keeps its shape. No baseColor, lift or sat is carried. the dome the old glb was trying to be, one lathe and a second smaller crown pushed off centre and sunk into it so the outline does not read as a turned object. 272 tris against 4,955, 1.9004 x 1.9982 x 1.1, z_min 0. GREEN draws it at h 1.1, its own height, so the scale is 1 and it is 2.00 across where the old dome was 2.10 -- inside the cell with the row's 0.28 of jitter. ONE DENSITY FOR THE WHOLE MODEL, through buildlib.uvfit, AND THAT IS WHAT THE FIRST PASS GOT WRONG. Each script carried a `fit` that handed a lathe the full cell for one turn and a v-band matched to its aspect: isotropic, but the density it lands on is cellW / circ, so every piece got its own. Measured as surface AREA at the wrong density -- conifer 10.9% over 2x the median and 13.7% under half, broadleaf 7.2% and 55.5%, dome 6.7% and 8.0%, upright 34.1% and 0%, sprawl 6.4% and 42.2%, with p95 running 308 to 1,679 texels per unit against medians of 28 to 129. A CAP WAS WORSE AGAIN: `disc_uv` over a whole cell puts a 0.17-unit circle on 256 texels, sixteen times the band beside it. Reported from the game as the tops looking wrong and a jump from a face at u 0.725..0.775 to one running u 0.557..0.69 straight above it, and on the broadleaf as the secondary crowns being at a different u,v scale from the main one. Now each model names a `SCALE` once -- HALF its largest circumference -- and every piece and every cap asks uvfit for the slice that lands on cellW / SCALE. After: 0.5-1.8% of area over 2x, NOTHING under half, p95 70-250 against medians 25-95, anisotropy median 1.22-1.59. What is left is the lathe APEX, which every converging lathe has. A SUB-RECT NEEDS A MIRRORED WRAP, which is the other half of the fix: a plain wrap abuts a rect's left edge against its right, so it closes only on art that tiles across exactly that rect -- true for at most one rect per cell, which is why the first pass had to hand every piece the whole cell. Mirrored (u 0 -> 1 -> 0) left meets left and right meets right, so ANY sub-rect closes on ANY art, and the half in SCALE is because a mirrored turn crosses its slice twice -- which also DOUBLES the density for free. THE FOLD MUST LAND ON A VERTEX: a fold inside a face collapses that face's u to a line, measured as 40 zero-area UV triangles on each 16-point model, because `section` turns the ring by PHASE and a flat 0.75 seam then sits exactly between two vertices. `SEAM = 0.75 + PHASE / 2pi` puts both folds back on one. 0 smears on all five. AND THE DOME PROFILE IS SEVEN RINGS CLOSING TO 0.06, not five closing to 0.18: a 0.18 top ring is a flat disc a fifth of the shrub across and four straight steps below it are not a curve, which together were the reported 'tops look dumb'. It is a half-ellipse now, which is what the glb it replaces read as. Costs 80 tris a crown -- dome 192 -> 272, upright and sprawl 372 -> 492. A THIRD, SPRAWLING SHRUB WAS BUILT AND REMOVED: its crown was squashed on one axis with three low runners, and the squash was the only thing separating it from the dome IN PLAN, which is the axis this camera mostly sees. At 0.58 it read as a pancake and at 0.80 it read as the dome again, so it was cut on looks rather than retuned a third time. TILE_BUSH now deals TWO variants, not three.",
+      "tex": 1024,
+      "note": "Wilderness and the research compound's park: a low laurel on a bush tile, drawn at h 1.1, 2.2 across. Modelled by hand in Blender (models-src/wild/kit/laurel.py) off models-src/wild/ref/laurel-src.png: uneven rosettes of long pointed leaves in a lobed mound, dark leaves between them, crooked stems from one foot. The sheet is painted by laurel_sheet.py. The turned ball it replaces is models-src/old/wild/bush-dome-hand.glb.",
       "roughness": 1,
-      "last_converted": "2026-09-16T19:34:56Z",
-      "last_sig": "n1/-1/512/0.01/-/-/rf1"
+      "last_converted": "2026-12-23T11:46:43Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.46,0.46,0.46,1/st0.37/rf1",
+      "sat": 0.37,
+      "baseColor": [
+        0.46,
+        0.46,
+        0.46,
+        1
+      ]
     },
     "wild/bush-upright-hand": {
-      "src": "wild/bush-upright-hand.glb",
+      "src": "wild/dogwood-hand.glb",
       "tris": -1,
-      "tex": 512,
-      "note": "hand-modelled off models-src/wild/bush_build.py, and THE ART IS A GEN PUT THROUGH models-src/wild/sheet_build.py. TWO SHEETS OFF ONE 1k 2x2 GEN, because a 2x2 is four cells and the park needs FIVE: every plant wants a light tone, a DARKER TONE OF THE SAME FOLIAGE and bark, and the conifer's foliage is needles where the broadleaf's and the shrubs' is leaves. The first sheet shipped four, so the conifer's lower two skirts took the dark BROADLEAF cell and the tree wore needles above and leaves below -- reported as its lower half being off the wrong sub-texture, and it was. Splitting is free rather than cheap: tools/models.mjs writes every label its own resized copy, so these glbs already carried a 512 each and sharing one source bought nothing. THE TILING IS IMPOSED AND NOT REQUESTED, because four tiling quadrants in one image is something the model cannot check, and every part of every plant here is a LATHE whose u runs 0..1 once around -- so a cell's LEFT edge column abuts its RIGHT edge column all the way up the seam, which was one hard vertical line down every tree and every shrub. Each cell's INSET band (buildlib.cell insets 2 px, so the columns that meet are 2 and 509 and tiling the full quadrant leaves a 4-px step in the only place it matters) is blended with a copy of itself rolled half a turn, weight 1 at the wrap and smoothstepped to 0 by 40 px: the rolled copy is continuous exactly where the original is not, and the weight is back to zero a few dozen pixels in so the middle of the cell keeps its own contrast. Measured, mean |left-right| against the mean step between neighbouring columns: needle 9.99 -> 9.73 against a grain of 9.65, leaf 12.46 -> 6.96 against 6.52, bark 11.80 -> 7.00 against 7.85, needle-dark 9.99 -> 7.54 against 7.48, leaf-dark 7.18 -> 4.48 against 4.62 -- the wrap is no worse a discontinuity than the art's own grain, and no seam shows in a Blender render at either elevation or 47 degrees of pitch. LEVELS DID NOT MOVE: each cell is multiplied PER CHANNEL IN LINEAR LIGHT onto the mean the crop sheet measured (light 59.8/63.5/57.4, leaf 49.9/53.0/47.7, bark 48.4/47.4/46.7, dark 43.2/45.9/41.2), which is why a vividly green gen ships very nearly neutral -- that IS the park's fitted palette, taken from what the glbs these replace shipped, and holding it is the point. Per channel and not a scalar because the target is a measured triple; the multiply is flat, so nothing clips and the mottle keeps its shape. No baseColor, lift or sat is carried. three canes splaying out of one root, each carrying its own small crown, and the middle one takes the darker cell. 492 tris, 1.7886 x 1.7125 x 1.082, z_min 0.018, with the three crowns OVERLAPPING at 0.58..0.66 of the half-width -- at the first cut's 0.38..0.46 they rendered as three separate mushrooms on sticks, and a shrub is one mass with a lumpy top -- and that 0.016 is the fix for a fault `measure` caught: `sweep` builds each ring SQUARE TO THE DIRECTION OF TRAVEL, so a root ring centred on the ground plane hangs half of itself under it (z_min -0.026, a shrub sunk a centimetre into the lawn), and the path starts at the cane's own radius instead. Narrower than the dome on purpose: 1.79 across against 2.00, and taller at 1.13 in its GREEN row. ONE DENSITY FOR THE WHOLE MODEL, through buildlib.uvfit, AND THAT IS WHAT THE FIRST PASS GOT WRONG. Each script carried a `fit` that handed a lathe the full cell for one turn and a v-band matched to its aspect: isotropic, but the density it lands on is cellW / circ, so every piece got its own. Measured as surface AREA at the wrong density -- conifer 10.9% over 2x the median and 13.7% under half, broadleaf 7.2% and 55.5%, dome 6.7% and 8.0%, upright 34.1% and 0%, sprawl 6.4% and 42.2%, with p95 running 308 to 1,679 texels per unit against medians of 28 to 129. A CAP WAS WORSE AGAIN: `disc_uv` over a whole cell puts a 0.17-unit circle on 256 texels, sixteen times the band beside it. Reported from the game as the tops looking wrong and a jump from a face at u 0.725..0.775 to one running u 0.557..0.69 straight above it, and on the broadleaf as the secondary crowns being at a different u,v scale from the main one. Now each model names a `SCALE` once -- HALF its largest circumference -- and every piece and every cap asks uvfit for the slice that lands on cellW / SCALE. After: 0.5-1.8% of area over 2x, NOTHING under half, p95 70-250 against medians 25-95, anisotropy median 1.22-1.59. What is left is the lathe APEX, which every converging lathe has. A SUB-RECT NEEDS A MIRRORED WRAP, which is the other half of the fix: a plain wrap abuts a rect's left edge against its right, so it closes only on art that tiles across exactly that rect -- true for at most one rect per cell, which is why the first pass had to hand every piece the whole cell. Mirrored (u 0 -> 1 -> 0) left meets left and right meets right, so ANY sub-rect closes on ANY art, and the half in SCALE is because a mirrored turn crosses its slice twice -- which also DOUBLES the density for free. THE FOLD MUST LAND ON A VERTEX: a fold inside a face collapses that face's u to a line, measured as 40 zero-area UV triangles on each 16-point model, because `section` turns the ring by PHASE and a flat 0.75 seam then sits exactly between two vertices. `SEAM = 0.75 + PHASE / 2pi` puts both folds back on one. 0 smears on all five. AND THE DOME PROFILE IS SEVEN RINGS CLOSING TO 0.06, not five closing to 0.18: a 0.18 top ring is a flat disc a fifth of the shrub across and four straight steps below it are not a curve, which together were the reported 'tops look dumb'. It is a half-ellipse now, which is what the glb it replaces read as. Costs 80 tris a crown -- dome 192 -> 272, upright and sprawl 372 -> 492. A THIRD, SPRAWLING SHRUB WAS BUILT AND REMOVED: its crown was squashed on one axis with three low runners, and the squash was the only thing separating it from the dome IN PLAN, which is the axis this camera mostly sees. At 0.58 it read as a pancake and at 0.80 it read as the dome again, so it was cut on looks rather than retuned a third time. TILE_BUSH now deals TWO variants, not three.",
+      "tex": 1024,
+      "note": "Wilderness and the research compound's park: a red-stemmed dogwood on a bush tile, drawn at h 1.55, 1.9 across. Modelled by hand in Blender (models-src/wild/kit/dogwood.py) off models-src/wild/ref/dogwood-src.png: thin crooked red canes from one foot, bare below, small leaf clumps set apart at their ends, two of them russet. The sheet is painted by dogwood_sheet.py. The three umbrellas on sticks it replaces are models-src/old/wild/bush-upright-hand.glb.",
       "roughness": 1,
-      "last_converted": "2026-09-16T19:34:56Z",
-      "last_sig": "n1/-1/512/0.01/-/-/rf1"
+      "last_converted": "2026-12-23T11:48:53Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.36,0.36,0.36,1/st0.41/rf1",
+      "sat": 0.41,
+      "baseColor": [
+        0.36,
+        0.36,
+        0.36,
+        1
+      ]
     },
     "wild/tree-broadleaf-hand": {
-      "src": "wild/tree-broadleaf-hand.glb",
+      "src": "wild/oak-hand.glb",
       "tris": -1,
-      "tex": 512,
-      "note": "hand-modelled off models-src/wild/broadleaf_build.py, and THE ART IS A GEN PUT THROUGH models-src/wild/sheet_build.py. TWO SHEETS OFF ONE 1k 2x2 GEN, because a 2x2 is four cells and the park needs FIVE: every plant wants a light tone, a DARKER TONE OF THE SAME FOLIAGE and bark, and the conifer's foliage is needles where the broadleaf's and the shrubs' is leaves. The first sheet shipped four, so the conifer's lower two skirts took the dark BROADLEAF cell and the tree wore needles above and leaves below -- reported as its lower half being off the wrong sub-texture, and it was. Splitting is free rather than cheap: tools/models.mjs writes every label its own resized copy, so these glbs already carried a 512 each and sharing one source bought nothing. THE TILING IS IMPOSED AND NOT REQUESTED, because four tiling quadrants in one image is something the model cannot check, and every part of every plant here is a LATHE whose u runs 0..1 once around -- so a cell's LEFT edge column abuts its RIGHT edge column all the way up the seam, which was one hard vertical line down every tree and every shrub. Each cell's INSET band (buildlib.cell insets 2 px, so the columns that meet are 2 and 509 and tiling the full quadrant leaves a 4-px step in the only place it matters) is blended with a copy of itself rolled half a turn, weight 1 at the wrap and smoothstepped to 0 by 40 px: the rolled copy is continuous exactly where the original is not, and the weight is back to zero a few dozen pixels in so the middle of the cell keeps its own contrast. Measured, mean |left-right| against the mean step between neighbouring columns: needle 9.99 -> 9.73 against a grain of 9.65, leaf 12.46 -> 6.96 against 6.52, bark 11.80 -> 7.00 against 7.85, needle-dark 9.99 -> 7.54 against 7.48, leaf-dark 7.18 -> 4.48 against 4.62 -- the wrap is no worse a discontinuity than the art's own grain, and no seam shows in a Blender render at either elevation or 47 degrees of pitch. LEVELS DID NOT MOVE: each cell is multiplied PER CHANNEL IN LINEAR LIGHT onto the mean the crop sheet measured (light 59.8/63.5/57.4, leaf 49.9/53.0/47.7, bark 48.4/47.4/46.7, dark 43.2/45.9/41.2), which is why a vividly green gen ships very nearly neutral -- that IS the park's fitted palette, taken from what the glbs these replace shipped, and holding it is the point. Per channel and not a scalar because the target is a measured triple; the multiply is flat, so nothing clips and the mottle keeps its shape. No baseColor, lift or sat is carried. THE SAME CONSTRUCTION AS THE CONIFER, which is the whole reason it is cheap: a scalloped unit section turned over a profile, `fit` cutting each piece a cell band of its own aspect, one tapered eight-sided bole. A conifer is five shallow skirts up a cone; a broadleaf is ONE DEEP LOBED SPHEROID with two smaller ones SUNK into it, not stacked on it -- their job is the shoulder they put in the outline, because a single lathe reads as a turned object from every angle. 800 tris against 4,866, 6.8799 x 6.745 x 9.5, z_min 0, holes 0, coplanar 0. EVERY DIMENSION IS A NUMBER THE REPO ALREADY MEASURED on the glb it replaces, and every one of them is a clearance or a placement figure: h 9.5 in FacilityGround.GREEN with Models.instanced scaling by HEIGHT alone, so this is built at world size and the batch's scale stays 1; bbox widest/height 0.71 kept on the nose (0.724 as built, the offset lumps); THE CROWN FLARES AT 0.35 OF THE HEIGHT and that is the only reason h is 9.5 -- 3.33 world units of clearance under the lowest leaves against a 3-unit player sprite, where the retired Unused/-lowcrown skirted to 0.22 and the player walked head-first into the foliage; and the bole holds 14% of the crown's half-width, a THICK BARE TRUNK, where Unused/-parasol is what a 7% stick under a wide crown produces (an umbrella). ITS WIDTH IS FAR OVER THE CELL CEILING THE CONIFER IS HELD TO (0.71 * 1.10 * 9.5 / 2 = 3.71 against a 2.0 half-cell) AND THAT IS PRE-EXISTING AND DELIBERATE: this tree has always overhung, `lean` only ever offsets it toward another lawn cell, and narrowing it would move the park's spacing for no reported fault. IT ALSO DROPS `sink`: the generated canopy ran to the ground and ended in a ragged fringe of holes and spikes, which BROADLEAF_SINK 0.09 buries; this one ends in a closed cap 3.33 up, so there is nothing to bury and burying it would eat a third of the clearance. FacilityGround resolves the path and the sink TOGETHER for that reason. ONE DENSITY FOR THE WHOLE MODEL, through buildlib.uvfit, AND THAT IS WHAT THE FIRST PASS GOT WRONG. Each script carried a `fit` that handed a lathe the full cell for one turn and a v-band matched to its aspect: isotropic, but the density it lands on is cellW / circ, so every piece got its own. Measured as surface AREA at the wrong density -- conifer 10.9% over 2x the median and 13.7% under half, broadleaf 7.2% and 55.5%, dome 6.7% and 8.0%, upright 34.1% and 0%, sprawl 6.4% and 42.2%, with p95 running 308 to 1,679 texels per unit against medians of 28 to 129. A CAP WAS WORSE AGAIN: `disc_uv` over a whole cell puts a 0.17-unit circle on 256 texels, sixteen times the band beside it. Reported from the game as the tops looking wrong and a jump from a face at u 0.725..0.775 to one running u 0.557..0.69 straight above it, and on the broadleaf as the secondary crowns being at a different u,v scale from the main one. Now each model names a `SCALE` once -- HALF its largest circumference -- and every piece and every cap asks uvfit for the slice that lands on cellW / SCALE. After: 0.5-1.8% of area over 2x, NOTHING under half, p95 70-250 against medians 25-95, anisotropy median 1.22-1.59. What is left is the lathe APEX, which every converging lathe has. A SUB-RECT NEEDS A MIRRORED WRAP, which is the other half of the fix: a plain wrap abuts a rect's left edge against its right, so it closes only on art that tiles across exactly that rect -- true for at most one rect per cell, which is why the first pass had to hand every piece the whole cell. Mirrored (u 0 -> 1 -> 0) left meets left and right meets right, so ANY sub-rect closes on ANY art, and the half in SCALE is because a mirrored turn crosses its slice twice -- which also DOUBLES the density for free. THE FOLD MUST LAND ON A VERTEX: a fold inside a face collapses that face's u to a line, measured as 40 zero-area UV triangles on each 16-point model, because `section` turns the ring by PHASE and a flat 0.75 seam then sits exactly between two vertices. `SEAM = 0.75 + PHASE / 2pi` puts both folds back on one. 0 smears on all five. Its crown closes to 0.05 of its radius rather than 0.12, for the reason the shrubs' does: a top ring at a tenth of the radius is a flat disc, not a crown.",
+      "tex": 1024,
       "roughness": 1,
-      "last_converted": "2026-09-16T19:34:56Z",
-      "last_sig": "n1/-1/512/0.01/-/-/rf1"
+      "baseColor": [
+        0.42,
+        0.42,
+        0.42,
+        1
+      ],
+      "note": "Wilderness and the research compound's park: an old oak in leaf, drawn at h 9.5, 8.45 across. Modelled by hand in Blender (models-src/wild/kit/oak.py) off models-src/wild/ref/oak-src.png: a leaning trunk with root feet, crooked limbs running into some sixteen leaf clumps of overlapping toothed shells. NO LEAF HANGS BELOW 3.24, because the 3.0 actor walks under it. The sheet is painted by oak_sheet.py. It replaces a hand model of one lathed crown (800 tris, broadleaf_build.py), kept as models-src/old/wild/tree-broadleaf-hand.glb.",
+      "last_converted": "2026-12-23T00:56:12Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.42,0.42,0.42,1/st0.32/rf1",
+      "sat": 0.32
     },
     "wild/guard-rail-hand": {
       "src": "wild/guard-rail-hand.glb",
@@ -896,22 +937,36 @@
       "last_sig": "n1/-1/512/0.01/-/-/rf1"
     },
     "wild/tree-dead-hand": {
-      "src": "wild/tree-dead-hand.glb",
+      "src": "wild/snag-hand.glb",
       "tris": -1,
-      "tex": 512,
-      "note": "the dead snag, replacing the TRELLIS wild/tree-dead (4,784 tris): a flared trunk broken off ragged at the top and three UNLIKE broken limbs stripped to bare deadwood (a heavy one drooping past horizontal low down, a thin one climbing steep, a thick stub near the top), all WIND-TWISTED: each ring turns 0.32 rad a unit up the trunk (0.9 on the limbs) so the bark spirals, and the axis crooks by up to 0.45 (limbs 0.22) with the limbs rooted on the bent axis. Rings every 0.5 rather than 1.0 so the bend is a curve, not a kinked pipe. 400 tris, 5.6 tall (WildStyle h) at aspect 0.47 against the old 0.47. Hand-modelled off models-src/wild/deadwood_build.py: one tapered-limb primitive with bark bookmatched up its length at SCALE 2.0 (~127 texels a unit, the rocks' and the rail's density) and a jagged broken tip in pale deadwood. Art is rock-sheet.png cells 2/3 (sheet_build.py off rock-sheet-gen.png, levelled by a FLAT scalar onto the old glbs' shipped luma, bark 47 / deadwood 53). buildlib.check 0 holes / 0 coplanar / 1 island, texel_off 0. No baseColor/lift/sat; roughness 1 keeps it on the Lambert path.",
+      "tex": 1024,
       "roughness": 1,
-      "last_converted": "2026-10-03T18:41:39Z",
-      "last_sig": "n1/-1/512/0.01/-/-/rf1"
+      "note": "Wilderness: a dead trunk broken off in a storm, drawn at h 5.6, 2.9 across. Modelled by hand in Blender (models-src/wild/kit/snag.py) off models-src/wild/ref/snag-src.png: a crown of splinters round a dark hollow, a split down one side, bark plates standing off pale bare wood, five broken limbs, two shelves of fungus, root feet. The sheet is painted by snag_sheet.py. It replaces a hand model of a bent tube (400 tris, deadwood_build.py), kept as models-src/old/wild/tree-dead-hand.glb.",
+      "last_converted": "2026-12-23T01:09:37Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.28,0.28,0.28,1/st0.54/rf1",
+      "sat": 0.54,
+      "baseColor": [
+        0.28,
+        0.28,
+        0.28,
+        1
+      ]
     },
     "wild/tree-bare-hand": {
-      "src": "wild/tree-bare-hand.glb",
+      "src": "wild/bare-tree-hand.glb",
       "tris": -1,
-      "tex": 512,
-      "note": "the bare broadleaf, replacing the TRELLIS wild/tree-broadleaf (4,934 tris): a flared, wind-twisted, crooked trunk forking into three UNLIKE limbs (deadwood_build.BARE_LIMBS: a steep leader, a long low spreading limb, a short one snapped early, each leaving the trunk at its own height and thickness) that fork again, every fork rooted on its parent's BENT axis at 0.78 of the parent's radius there (KNEE_K: a 6-sided limb's faces stand at 0.866, so 0.9 put root-cap corners through them, reported as holes). A limb and the limb that CONTINUES it off its tip are ONE tube (deadwood_build.chain: rings swept along a neighbour-averaged path, radius tapering through the knee, bark bookmatched up the whole length), because two tubes at a knee never matched — different side counts, radii and bark density, so the grain stopped dead and every cap, sleeve or dome over the seam was reported from the game. The trunk grows on into the leader the same way. The first cut dealt three copies 120 degrees apart at one pitch and length and read as a candelabra. 588 tris, 6.5 tall (WildStyle h) at aspect 0.77 against the old 0.84: narrower, so its footprint is inside the old one. Hand-modelled off models-src/wild/deadwood_build.py: one tapered-limb primitive with bark bookmatched up its length at SCALE 2.0 (~127 texels a unit, the rocks' and the rail's density) and a jagged broken tip in pale deadwood. Art is rock-sheet.png cells 2/3 (sheet_build.py off rock-sheet-gen.png, levelled by a FLAT scalar onto the old glbs' shipped luma, bark 47 / deadwood 53). buildlib.check 0 holes / 0 coplanar / 1 island, texel_off 0. No baseColor/lift/sat; roughness 1 keeps it on the Lambert path.",
+      "tex": 1024,
       "roughness": 1,
-      "last_converted": "2026-10-03T18:41:39Z",
-      "last_sig": "n1/-1/512/0.01/-/-/rf1"
+      "note": "Wilderness: a leafless, wind-twisted old tree, drawn at h 6.5, 5.9 across. Modelled by hand in Blender (models-src/wild/kit/bare-tree.py) off models-src/wild/ref/bare-tree-src.png: root feet, a hollow knot, four main limbs that fork down to some fifty twig ends, each branch grown out of a face of its parent. The sheet is painted by bare-tree_sheet.py. It replaces a hand model of a few bent tubes (588 tris, deadwood_build.py), kept as models-src/old/wild/tree-bare-hand.glb.",
+      "last_converted": "2026-12-23T00:59:33Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.5,0.5,0.5,1/st0.45/rf1",
+      "sat": 0.45,
+      "baseColor": [
+        0.5,
+        0.5,
+        0.5,
+        1
+      ]
     },
     "wild/log-fallen-hand": {
       "src": "wild/log-fallen-hand.glb",
@@ -977,15 +1032,16 @@
       "last_sig": "n1/-1/512/0.01/-/-/rf1"
     },
     "scenario-a/spaceship": {
-      "src": "scenario-a/scenario-spaceship.glb",
-      "tris": 100000,
+      "src": "scenario-a/spaceship-hand.glb",
+      "tris": -1,
       "tex": 2048,
-      "error": 0.005,
-      "emissiveSrc": "scenario-a/spaceship-emissive.png",
+      "roughness": 0.8,
+      "emissiveSrc": "scenario-a/spaceship-hand-emissive.png",
       "emissiveStrength": 0.35,
-      "note": "the alien ship of the crash-landing scenario, standing on the hangar's study podium and later on its wilderness pad (render.world.ObjModels). SUPPLIED AS A 584,186-tri master with a 2048 atlas, so this is the decimate route and it takes one cleanly: propstat reads 1 component at 100% and a 1.05x split on the source. tris 100000 and tex 2048 are the SECOND cut and both are the owner's call rather than a fit -- the first shipped 6,000 tris at 1024, which is what texels-per-triangle asks for and which measured 46.1 texels per world unit at h 5.5 against the ground's own 57. At 100k the saucer's ribs and its landing legs are geometry instead of a normal map's suggestion, and the prop is one instance drawn once: it takes the compound from 98k triangles to 276k and holds 60fps on this rig. NO baseColor, and that is the measurement rather than an omission: propstat's 0.52 suggestion is keyed on the 46-52 OUTDOOR family, and this prop's life is spent indoors on a hangar floor, where the repainted interior (floor 95, wall 111) wants ~78. The raw bake lands at 75/72/79, which is that number already. THE EMISSIVE MAP IS A MARKER AND NOT A LIGHT, which is why its strength is 0.35 and not the family's 3: render.world.PropGlow's `lamps` column matches its tints back by normalised hue and gives each family its own colour, beat and phase, so all the map says is WHICH TEXELS belong to which family. IT IS PAINTED PER TEXEL IN THE GAME and the game writes the png: render.PolyPaint (street-debug key T) brushes a world-space capsule resolved through the geometry -- every triangle the sweep reaches has its uv triangle rasterised and each covered texel back-projected barycentrically and tested against the capsule -- and SAVE writes the finished 2048 png through host.debug.writeImage into <userData>/debug/, from where it is copied to models-src/scenario-a/spaceship-emissive.png. tools/models.mjs embeds emissiveSrc VERBATIM, so those bytes are the shipped bytes and the prop on screen after a save is the prop that ships. THE UNIT USED TO BE A TRIANGLE AND THAT IS WHAT THIS REPLACES, for three measured reasons: propstat reads 41 texels/tri at 2048, so at the old 1024 a triangle was about three texels across and every lamp came out a faceted blob; tools/emissive.py's bleed guard kept 1.098% while eating 1.637%, which forced --near, which lit every triangle that merely TOUCHED the selection; and compositing the families with ImageChops.lighter left 893 texels of e0c8e0, a hue 0.73 from amber and 0.62 from cyan against a 0.25 tolerance, matching no family and glowing as nothing. The export now grows each family two texels into the GUTTER ONLY -- texels no triangle covers -- so foreign bleed is zero by construction rather than by a guard that also ate the mask, and nothing painted is ever removed. The 2048 seed was generated once by models-src/scenario-a/spaceship_emissive.py from the last triangle selection (spaceship-paint.json, amber 1795 / cyan 3623 tris) rasterised with no outline and no dilation; that script is not in the loop any more. TWO FAMILIES AND NOT THREE: the near-white crown lens is gone, because white is the hardest marker on this prop (the cap's albedo is bimodal, dark navy shell at luma 66-89 against the glass at 185-250) and two lamps plus a white one read as a light show rather than a machine. Re-seed and re-paint after any change to tris here -- the seed reads the BUILT glb, so the selection follows the decimation, and spaceship-paint.json records the triangle count it was painted against so a stale seed refuses instead of lighting an unrelated surface.",
-      "last_converted": "2026-09-19T20:53:31Z",
-      "last_sig": "n1/100000/2048/0.005/-/scenario-a/spaceship-emissive.png@0.35"
+      "note": "the alien ship of the crash-landing scenario, on the hangar's study podium and later on its wilderness pad (render.world.ObjModels). HAND-MODELLED in Blender off models-src/scenario-a/ref/spaceship-src.png by scenario-a/kit/spaceship.py: 7,984 tris against the generated one's 99,983, 12.762 across and 6.263 high, jointed legs, a ramp with boards, a lit doorway. Sheet textures-src/scenario-a/Unused/spaceship.png, painted by kit/spaceship_sheet.py. NO baseColor: it stands on a lit hangar floor. THE EMISSIVE MAP IS A MARKER AND NOT A LIGHT, which is why its strength is 0.35 and not the family's 3: render.world.PropGlow's `lamps` column matches its tints back by normalised hue and gives each family its own colour, beat and phase. The map holds exactly three colours, black, amber e0c23c (doorway, lamps and light bars) and cyan 56c8e0 (the eleven hull lamps), written by spaceship_sheet.py on the same layout as the sheet: repaint both together.",
+      "last_converted": "2026-12-23T00:23:42Z",
+      "last_sig": "n1/-1/2048/0.01/-/scenario-a/spaceship-hand-emissive.png@0.35/st0.7/rf0.8",
+      "sat": 0.7
     },
     "scenario-a/case": {
       "src": "scenario-a/scenario-case.glb",
@@ -1039,8 +1095,9 @@
         1
       ],
       "note": "The tower's potted fiddle-leaf fig (render.corp.CorpProps), drawn at CorpStyle.PLANT_H 2.8, 1.33 across. Modelled by hand in Blender (models-src/corp/kit/plant.py): some 55 leaves of a few shapes, each turned, tilted and folded its own way, every one with a face for its top and one for its underside, since the game draws no back faces; a round pot. The sheet is painted by plant_sheet.py off models-src/corp/ref/plant-src.png. baseColor 0.52, picked live beside a reception desk: at the old one's 0.64 the leaves stood out of the room. The TRELLIS one it replaces (4,206 tris) is models-src/old/corp/plant.glb.",
-      "last_converted": "2026-12-22T23:21:14Z",
-      "last_sig": "n1/-1/1024/0.01/-/-/bc0.52,0.52,0.52,1/rf1"
+      "last_converted": "2026-12-23T11:09:53Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.52,0.52,0.52,1/st0.75/rf1",
+      "sat": 0.75
     },
     "corp/cooler": {
       "src": "corp/corp-cooler.glb",
@@ -1416,7 +1473,8 @@
       ],
       "note": "The main battle tank of a military base's motor pool, on its Const.MIL_TANK_SIZE footprint, every other vehicle under a camo net (render.military.MilitaryVehicles), drawn at h 4.9, modelled by hand in Blender (models-src/military/kit/tank.py, tank_shape.py): 5.434 x 15.039 with its gun, under the net's 6.4, forward +z. Flat plates, a track of separate shoes, one road wheel placed 14 times; the sheet is painted by tank_sheet.py off models-src/military/ref/tank-src.png. The Meshy one it replaces (29,975 tris, melted plates) is models-src/old/military/tank.glb. baseColor 0.6/0.57/0.62, picked live in the motor pool: at 1 the sheet's olive (83/98/56) shines beside everything else at night.",
       "last_converted": "2026-12-22T22:17:04Z",
-      "last_sig": "n1/-1/2048/0.01/-/-/bc0.6,0.57,0.62,1/rf1"
+      "last_sig": "n1/-1/2048/0.01/-/-/bc0.6,0.57,0.62,1/st0.75/rf1",
+      "sat": 0.75
     },
     "military/humvee": {
       "src": "military/humvee-hand.glb",
@@ -1430,8 +1488,9 @@
         1
       ],
       "note": "Military light utility 4x4 in the motor pool on its Const.MIL_HUMVEE_SIZE footprint under a camo net (render.military.MilitaryVehicles), drawn at h 4.2: 4.96 x 9.23, forward +z. Modelled by hand in Blender (models-src/military/kit/humvee.py): flat panels, one wheel with a cut tread placed four times, a canvas cover with soft folds; the sheet painted by humvee_sheet.py off models-src/military/ref/humvee-src.png, whose proportions stand a tenth higher than the TRELLIS one it replaces (h 3.8, 9,971 tris, models-src/old/military/humvee.glb).",
-      "last_converted": "2026-12-22T22:43:43Z",
-      "last_sig": "n1/-1/2048/0.01/-/-/bc0.6,0.57,0.62,1/rf1"
+      "last_converted": "2026-12-23T19:08:01Z",
+      "last_sig": "n1/-1/2048/0.01/-/-/bc0.6,0.57,0.62,1/st0.8/rf1",
+      "sat": 0.8
     },
     "military/heli": {
       "src": "military/heli-hand.glb",
@@ -1439,14 +1498,15 @@
       "tex": 2048,
       "roughness": 1,
       "baseColor": [
-        0.6,
-        0.57,
-        0.62,
+        0.35,
+        0.33,
+        0.36,
         1
       ],
       "note": "Military utility helicopter standing on the base's helipad, its Const.MIL_HELI_SIZE footprint (render.military.MilitaryVehicles), drawn at h 9.0: 20.45 x 24.12 with its rotor, which overhangs the footprint above everything; forward +z. Modelled by hand in Blender (models-src/military/kit/heli.py, heli_shape.py), the sheet painted by heli_sheet.py off models-src/military/ref/heli-src.png. The TRELLIS one it replaces (9,436 tris) is models-src/old/military/heli.glb.",
       "last_converted": "2026-12-22T22:39:52Z",
-      "last_sig": "n1/-1/2048/0.01/-/-/bc0.6,0.57,0.62,1/rf1"
+      "last_sig": "n1/-1/2048/0.01/-/-/bc0.35,0.33,0.36,1/st0.8/rf1",
+      "sat": 0.8
     },
     "military/plane": {
       "src": "military/plane-hand.glb",
@@ -1460,8 +1520,9 @@
         1
       ],
       "note": "High-wing TWIN-JET transport parked INSIDE a military base's hangar on its Const.MIL_PLANE_SIZE footprint (render.military.MilitaryVehicles), drawn at h 9.0: 28.0 span and 26.98 long, forward +z, under the two-storey hangar's 12 (MilitaryStyle.HANGAR_H). Modelled by hand in Blender (models-src/military/kit/plane.py, plane_shape.py), the sheet painted by plane_sheet.py off models-src/military/ref/plane-src.png. Its cover of the footprint from above is the old one's cell for cell (Const.MIL_PLANE_MASK, a fifth of a cell or more). The Meshy one it replaces (189,544 tris) is models-src/old/military/plane.glb.",
-      "last_converted": "2026-12-22T22:39:48Z",
-      "last_sig": "n1/-1/2048/0.01/-/-/bc0.42,0.38,0.45,1/rf1"
+      "last_converted": "2026-12-23T11:12:33Z",
+      "last_sig": "n1/-1/2048/0.01/-/-/bc0.42,0.38,0.45,1/st0.8/rf1",
+      "sat": 0.8
     },
     "military/sandbag-hand": {
       "src": "military/sandbag-hand.glb",
@@ -4213,19 +4274,20 @@
       ]
     },
     "city/tree": {
-      "src": "city/city-tree.glb",
+      "src": "city/city-street-tree.glb",
       "tris": -1,
-      "tex": 512,
+      "tex": 1024,
       "roughness": 1,
-      "note": "the DOWNTOWN street tree in a cast-iron grate, staked, six leaf masses; at the kerb. Its sheet's grid sits at x 511 / y 488. Hand-modelled in Blender (models-src/city/kit/tree.py through kit_build.py, half-metre units), its own pack4 sheet textures-src/city/Unused/prop-tree.png painted by edit_image off its reference models-src/city/ref/tree-src.png. A street ground prop: render.world.StreetProps.ground scatters it per AreaStyle.groundProps, one instanced batch per city.  baseColor a FLAT 0.42: it sampled luma ~77 against the outdoor family's 46-52.",
-      "last_converted": "2026-10-17T19:20:50Z",
-      "last_sig": "n1/-1/512/0.01/-/-/bc0.42,0.42,0.42,1/rf1",
       "baseColor": [
-        0.42,
-        0.42,
-        0.42,
+        0.3,
+        0.3,
+        0.3,
         1
-      ]
+      ],
+      "note": "The DOWNTOWN street tree: a young linden staked in a cast-iron grate, drawn at h 4.93 (render.world.DowntownStyle), 2.0 across, the grate 1.85 square in the middle of the box so that it sits in the middle of its paving cell. Modelled by hand in Blender (models-src/city/kit/street-tree.py) off models-src/city/ref/street-tree-src.png: five rising branches into thirteen clumps of closed leaves. The sheet is painted by street-tree_sheet.py. A street ground prop: render.world.StreetProps scatters it, one instanced batch per city. It replaces a hand model with six ball-shaped leaf masses (1,944 tris, city/kit/tree.py), kept as models-src/old/city/tree.glb.",
+      "last_converted": "2026-12-23T01:09:14Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.3,0.3,0.3,1/st0.75/rf1",
+      "sat": 0.75
     },
     "city/planter": {
       "src": "city/city-planter.glb",
@@ -4941,6 +5003,70 @@
         0.75,
         1
       ]
+    },
+    "wild/pine": {
+      "src": "wild/pine-hand.glb",
+      "tris": -1,
+      "tex": 1024,
+      "roughness": 1,
+      "baseColor": [
+        0.42,
+        0.42,
+        0.42,
+        1
+      ],
+      "note": "Wilderness, mostly the mountains: an old wind-shaped Scots pine, drawn at h 9.5, 5.4 across. Modelled by hand in Blender (models-src/wild/kit/pine.py) off models-src/wild/ref/pine-src.png: an S-bent trunk, bare to 5 units, dark plates below and orange above, eleven flat needle pads, each a lit shell over a dark one. The sheet is painted by pine_sheet.py.",
+      "last_converted": "2026-12-23T05:53:59Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.42,0.42,0.42,1/st0.5/rf1",
+      "sat": 0.5
+    },
+    "wild/fern": {
+      "src": "wild/fern-hand.glb",
+      "tris": -1,
+      "tex": 1024,
+      "roughness": 1,
+      "baseColor": [
+        0.36,
+        0.36,
+        0.36,
+        1
+      ],
+      "note": "Wilderness, the forest floor: a large fern on a bush tile, drawn at h 0.95, 2.3 across. Modelled by hand in Blender (models-src/wild/kit/fern.py) off models-src/wild/ref/fern-src.png: seventeen arching fronds from one scaly crown, each folded along its stem and with an underside, one of them dead, and two coiled young ones. The sheet is painted by fern_sheet.py.",
+      "last_converted": "2026-12-23T05:44:15Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.36,0.36,0.36,1/st0.36/rf1",
+      "sat": 0.36
+    },
+    "wild/juniper": {
+      "src": "wild/juniper-hand.glb",
+      "tris": -1,
+      "tex": 1024,
+      "roughness": 1,
+      "note": "Wilderness (plains and mountains) and the research compound's park: a juniper on a bush tile, drawn at h 2.0, 1.4 across. Modelled by hand in Blender (models-src/wild/kit/juniper.py) off models-src/wild/ref/juniper-src.png: upright pointed sprays, each a three-sided prism with one toothed face, on bare twisted stems, with a few blue berries. The sheet is painted by juniper_sheet.py.",
+      "last_converted": "2026-12-23T05:46:02Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.6,0.6,0.6,1/st0.57/rf1",
+      "sat": 0.57,
+      "baseColor": [
+        0.6,
+        0.6,
+        0.6,
+        1
+      ]
+    },
+    "wild/birch": {
+      "src": "wild/birch-hand.glb",
+      "tris": -1,
+      "tex": 1024,
+      "roughness": 1,
+      "baseColor": [
+        0.33,
+        0.33,
+        0.33,
+        1
+      ],
+      "note": "Wilderness (forest and plains) and the research compound's park: a silver birch, drawn at h 8.5, 3.4 across. Modelled by hand in Blender (models-src/wild/kit/birch.py) off models-src/wild/ref/birch-src.png: two unequal white stems from one low fork, some twenty hanging leaf clumps set apart so that the stems show through. The sheet is painted by birch_sheet.py.",
+      "last_converted": "2026-12-23T11:10:19Z",
+      "last_sig": "n1/-1/1024/0.01/-/-/bc0.33,0.33,0.33,1/st0.33/rf1",
+      "sat": 0.33
     }
   }
 }

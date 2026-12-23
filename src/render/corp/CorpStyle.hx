@@ -641,6 +641,10 @@ class CorpStyle
   public static inline var WORK_EVERY = 2;
   public static inline var PLANT_H = 2.8;      // 1.4 m
   public static inline var PLANT_W = 1.35;
+  // its wall shadow stops short of the crown's top, and its pot (0.30 in radius at this height) has a
+  // round shadow of its own on the floor
+  public static inline var PLANT_HALO_H = 2.1;
+  public static inline var PLANT_POT_R = 0.42;
   public static inline var COOLER_H = 2.2;     // 1.1 m
   // and the two footprints, MEASURED on the built glbs rather than chosen: both props are
   // hand-modelled at world size now (models-src/corp/appliance_build.py), so the collar's 0.03

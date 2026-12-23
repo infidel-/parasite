@@ -39,13 +39,6 @@ typedef GreenProp = {
   // the row is the only one for its tile and the test costs a comparison
   variant:Int,
   variants:Int,
-  // does it cast a shadow? every other prop in the game does — render.Models.instanced turns both
-  // shadow flags on for a real batch — and the park shrub is the one thing that says otherwise. an
-  // instanced batch is drawn into the moon's shadow map as many times as it is drawn into the frame,
-  // so 163 shrubs at 4955 tris each were 45% of the park's triangles for a dome 42 screen-pixels
-  // across whose moon shadow is a few pixels of lawn. the trees keep theirs — theirs is the shadow
-  // that reads. receives either way: a shrub standing in a tree's shadow still darkens
-  casts:Bool,
 };
 
 // the facility's OUTDOORS: the four ground surfaces, the kerb between them, and the park's trees,
@@ -73,12 +66,13 @@ class FacilityGround
   // and the park bench's, read by the GREEN table below
   public static final BENCH_PATH = RenderConfig.MODELS.facilityBenchParkHand;
 
-  // THE SHRUBS, which are TWO hand-modelled rows sharing one tile, dealt by a hash of the cell. Each
+  // THE SHRUBS, which are THREE hand-modelled rows sharing one tile, dealt by a hash of the cell. Each
   // row carries its OWN height rather than a shared one, because render.Models.instanced scales by
   // HEIGHT alone. A THIRD, SPRAWLING SHRUB WAS BUILT AND REMOVED: the squash on one axis was the only
-  // thing separating it from the dome IN PLAN, which is the axis this camera mostly sees, and it read
-  // either as a pancake or as the dome. `casts` stays false on both for the reason GreenProp.casts
-  // gives: a shrub is drawn into the moon's shadow map as often as into the frame
+  // thing separating it from the round shrub of the time IN PLAN, which is the axis this camera mostly
+  // sees, and it read either as a pancake or as that shrub. the juniper is the third now because it
+  // differs in plan as well: a dark spiky star, and the tallest of the three. all three cast: the
+  // moon's map skipped them while a shrub was 4,955 tris, and without a shadow they float on the lawn
   static final BUSHES:Array<GreenProp> = [
     {
       tile: Const.TILE_BUSH,
@@ -87,30 +81,37 @@ class FacilityGround
       jitter: 0.28,
       scaleJit: FacilityStyle.PLANT_SCALE_JIT,
       faces: false,
-      casts: false,
       variant: 0,
-      variants: 2,
+      variants: 3,
     },
     {
       tile: Const.TILE_BUSH,
       path: RenderConfig.MODELS.wildBushUprightHand,
-      h: 1.13,
+      h: 1.55,
       jitter: 0.28,
       scaleJit: FacilityStyle.PLANT_SCALE_JIT,
       faces: false,
-      casts: false,
       variant: 1,
-      variants: 2,
+      variants: 3,
+    },
+    {
+      tile: Const.TILE_BUSH,
+      path: RenderConfig.MODELS.wildJuniper,
+      h: 2.0,
+      jitter: 0.28,
+      scaleJit: FacilityStyle.PLANT_SCALE_JIT,
+      faces: false,
+      variant: 2,
+      variants: 3,
     },
   ];
 
-  // the park is dressed with the wilderness's own plants: same night, same style, and TWO of the
-  // four trees the tile ids distinguish. the other two are dead wood and have no row here — +3 is
-  // the dead snag outright, and +1 is `tree-broadleaf`, a BARE broadleaf with thick limbs and no
-  // foliage, which is a dead tree by any reading however the wilderness files it. `green` folds both
-  // ids onto the two that are in leaf. a maintained institutional park keeps no dead wood, and doing
-  // it on this side as well as in the generator is what makes it RETROACTIVE: an area saved before
-  // the generator stopped dealing those ids still has them on its grid
+  // the park is dressed with the wilderness's own plants: same night, same style, and only the trees
+  // in leaf — the spruce on one tile id, the oak and the birch sharing another. +1 and +3 were the
+  // bare tree and the dead snag, which have no row here; `green` folds both ids onto the two that
+  // have. a maintained institutional park keeps no dead wood, and doing it on this side as well as in
+  // the generator is what makes it RETROACTIVE: an area saved before the generator stopped dealing
+  // those ids still has them on its grid
   public static final GREEN:Array<GreenProp> = [
     {
       tile: Const.TILE_TREE1,
@@ -119,7 +120,6 @@ class FacilityGround
       jitter: 0.20,
       scaleJit: FacilityStyle.PLANT_SCALE_JIT,
       faces: false,
-      casts: true,
       variant: 0,
       variants: 1,
     },
@@ -130,9 +130,18 @@ class FacilityGround
       jitter: 0.22,
       scaleJit: FacilityStyle.PLANT_SCALE_JIT,
       faces: false,
-      casts: true,
       variant: 0,
-      variants: 1,
+      variants: 2,
+    },
+    {
+      tile: Const.TILE_TREE1 + 2,
+      path: RenderConfig.MODELS.wildTreeBirch,
+      h: 8.5,
+      jitter: 0.20,
+      scaleJit: FacilityStyle.PLANT_SCALE_JIT,
+      faces: false,
+      variant: 1,
+      variants: 2,
     },
   ].concat(BUSHES).concat([
     // the park bench, which the generator writes as an unwalkable grass cell beside its path. it is
@@ -148,7 +157,6 @@ class FacilityGround
       // BIN_BACK, both fitted against a fixed 3.57-unit seat), so a scaled bench would walk its bin
       scaleJit: 0.0,
       faces: true,
-      casts: true,
       variant: 0,
       variants: 1,
     },
@@ -359,15 +367,13 @@ class FacilityGround
         {
           var p = Models.instanced(scene, GREEN[i].path, places[i], GREEN[i].h, SOLID);
           props.push(p);
-          // the mask and the shadow flag have to be applied behind the loader callback, because the
-          // mesh does not exist until the glb resolves — and only for a batch that actually placed
-          // something, or an empty batch's material is patched and warmed for nothing
-          var casts = GREEN[i].casts;
+          // the mask has to be applied behind the loader callback, because the mesh does not exist
+          // until the glb resolves — and only for a batch that actually placed something, or an empty
+          // batch's material is patched and warmed for nothing
           if (places[i].length > 0)
             Models.get(GREEN[i].path, function(_)
               {
                 VisionMask.patchMesh(p.mesh);
-                p.mesh.castShadow = casts;
               });
         }
       return props;
@@ -438,7 +444,7 @@ class FacilityGround
     }
 
 // one axis of a plant's jitter, CANCELLED when it leans at a cell that is not lawn. the generated
-// shrub this was measured on was 2.10 world units across (the hand-modelled dome is 2.0, built to it)
+// shrub this was measured on was 2.10 world units across (the hand-modelled laurel is 2.2)
 // and the jitter reaches 0.28 of a 4-unit cell = 1.12, which is 2.17 against a half-cell of 2.0 — at full lean a bush
 // crossed its own boundary and came out over the park path, or past the railing, which stands
 // FENCE_INSET inside that boundary. leaning INWARD is untouched, so an edge cell keeps half its
@@ -556,8 +562,7 @@ class FacilityGround
       // drawn into the moon's shadow map as many times as it is drawn into the frame, so the second
       // draw is a second call the moment the batch is in view at all: measured from a corridor with
       // one bin visible, 66 calls with the shadow against 65 without and 64 with the batch hidden
-      // outright. one 0.97-unit drum is not worth half the cost of the whole fitting, which is the
-      // park shrub's own finding (see GreenProp.casts) reached from the other end
+      // outright. one 0.97-unit drum is not worth half the cost of the whole fitting
       if (places.length > 0)
         Models.get(BIN_PATH, function(_)
           {

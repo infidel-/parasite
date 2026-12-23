@@ -83,14 +83,15 @@ class WildStyle
   // --- the props (render.wild.WildProps) ---
   // `h` IS NOT A FREE NUMBER: render.Models.instanced scales a prop by HEIGHT ALONE, so a row's world
   // WIDTH is `h * (widest / height)` of the glb's own bbox. measured on the hand-modelled set, in
-  // table order: conifer 0.44, bare broadleaf 0.91, broadleaf 0.71, dead 0.52, boulder 3.74, cluster
-  // 1.34, dome shrub 1.82, bramble 2.86, log 3.80, outcrop 2.05, large 1.69, rail 2.50, upright shrub
-  // 1.65. each rebuild was sized to the aspect of the TRELLIS glb it replaced, so no `h` or `r` moved.
+  // table order: conifer 0.48, bare broadleaf 0.91, broadleaf 0.89, dead 0.52, boulder 3.74, cluster
+  // 1.34, laurel 2.00, bramble 2.86, log 3.80, outcrop 2.05, large 1.69, rail 2.50, dogwood
+  // 1.23. each rebuild was sized to the aspect of the TRELLIS glb it replaced, so no `h` or `r` moved
+  // (but for the dogwood's, which stands higher than the shrub it took over from).
   // the boulder is the reason this is written down — at the 1.5 it went in with, a 3.67 aspect made
   // it 5.5 units across, well over a cell.
   //
-  // the trees are 25% taller than they went in at (6.0 / 5.2), by request. that puts the conifer 4.8
-  // world units across and the broadleaf 5.5, both over the 4-unit cell — which is CORRECT for a
+  // the trees are 25% taller than they went in at (6.0 / 5.2), by request. that puts the conifer 3.6
+  // world units across and the broadleaf 8.5, the latter over the 4-unit cell — which is CORRECT for a
   // canopy and would not be for a rock: a boulder IS its footprint, where an overhanging canopy is
   // what a tree does, and only the trunk has to sit inside the blocked cell. the standing caution is
   // unchanged though: an actor billboard is 3 world units and there is no occlusion fade out here, so
@@ -116,13 +117,11 @@ class WildStyle
       jitter: 0.22,
     },
     // the only prop out here whose `h` is set by CLEARANCE rather than by look, and the tallest thing
-    // in the area because of it. the hand-modelled crown closes in a cap 3.33 units up
-    // (models-src/wild/broadleaf_build.py: the bole is bare through the bottom 0.35 of the height), so
-    // 9.5 leaves the 3.0 actor billboard clear. the first generated mesh had no such number at all:
+    // in the area because of it. the hand-modelled oak's lowest leaf hangs 3.24 units up at this
+    // height (models-src/wild/kit/oak.py), so 9.5 leaves the 3.0 actor billboard clear. the first generated mesh had no such number at all:
     // its canopy skirted down to ~22% of its height and the player walked head-first into the foliage.
     //
-    // being TALL is not what costs footprint here, the bbox is: at aspect 0.71 this is the narrowest
-    // tree of the four for its height, so 9.5 draws 6.7 world units across
+    // its crown is wide with it: at aspect 0.89, 9.5 draws 8.5 world units across
     {
       path: RenderConfig.MODELS.wildTreeBroadleafHand,
       h: 9.5,
@@ -150,12 +149,12 @@ class WildStyle
     {
       path: RenderConfig.MODELS.wildBushDomeHand,
       h: 1.1,
-      r: 0.80,
+      r: 0.88,
       jitter: 0.28,
     },
-    // the second bush, and the widest prop out here: aspect 2.86 against the dome's 1.82, so a lower
+    // the second bush, and the widest prop out here: aspect 2.86 against the laurel's 2.00, so a lower
     // `h` still draws WIDER — 2.9 world units across at 1.0. that is the shape difference doing the
-    // work, a sprawling bramble beside a rounded scrub, rather than two domes at two sizes
+    // work, a sprawling bramble beside a low leafy mound, rather than two mounds at two sizes
     {
       path: RenderConfig.MODELS.wildBushBramble,
       h: 1.0,
@@ -222,17 +221,43 @@ class WildStyle
       r: 1.25,
       jitter: 0.0,
     },
-    // the park's second hand-modelled shrub, three canes each with a crown — the dome's partner on a
+    // the park's second hand-modelled shrub, a dogwood on bare red canes — the laurel's partner on a
     // bush tile, as it is in render.facility.FacilityGround.BUSHES. appended so no index above moves
     {
       path: RenderConfig.MODELS.wildBushUprightHand,
-      h: 1.13,
-      r: 0.80,
+      h: 1.55,
+      r: 0.61,
+      jitter: 0.28,
+    },
+    // two more trees and two more low plants, appended for the same reason. aspects 0.40, 0.56, 2.40
+    // and 0.71. the birch's clumps hang to 2 units, below the actor's 3.0, but its crown is narrower
+    // than the blocked cell it stands in; the pine is bare to 5
+    {
+      path: RenderConfig.MODELS.wildTreeBirch,
+      h: 8.5,
+      r: 0.15,
+      jitter: 0.20,
+    },
+    {
+      path: RenderConfig.MODELS.wildTreePine,
+      h: 9.5,
+      r: 0.13,
+      jitter: 0.20,
+    },
+    {
+      path: RenderConfig.MODELS.wildFern,
+      h: 0.95,
+      r: 1.00,
+      jitter: 0.30,
+    },
+    {
+      path: RenderConfig.MODELS.wildJuniper,
+      h: 2.0,
+      r: 0.35,
       jitter: 0.28,
     },
   ];
-  // indices into PROPS, named where the model builder picks them. the four trees are FIRST and in
-  // order, because render.wild.WildModel maps Const.TILE_TREE1 + 0..3 straight onto them
+  // indices into PROPS, named where the terrain bands list them (render.wild.WildBand)
   public static inline var TREE_CONIFER = 0;
   public static inline var TREE_BROADLEAF = 1;
   public static inline var TREE_BROADLEAF_FULL = 2;
@@ -248,6 +273,10 @@ class WildStyle
   public static inline var ROCK_LARGE = 12;
   public static inline var GUARD_RAIL = 13;
   public static inline var BUSH_UPRIGHT = 14;
+  public static inline var TREE_BIRCH = 15;
+  public static inline var TREE_PINE = 16;
+  public static inline var FERN = 17;
+  public static inline var JUNIPER = 18;
   // WHICH of these a bush, rock or tree tile means is per-band (render.wild.WildBand) — the band holds
   // weighted lists of these indices rather than a chance constant per pair
   // the small rocks are the full-size ones at a tenth of their height, and the number is literal —

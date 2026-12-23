@@ -219,8 +219,9 @@ class DowntownStyle {
         },
         {
           path: render.RenderConfig.MODELS.cityTree,
-          h: 4.62,
-          depth: 2.3,
+          // the grate is 1.85 square at this height
+          h: 4.93,
+          depth: 2.0,
           spot: KERB,
           chance: 0.08,
           // square on: its grate lies in the paving's joints

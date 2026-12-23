@@ -1,7 +1,6 @@
 # Generated models redone by hand in Blender (worker brief)
 
-**Status: the last two old bushes, one worker each (`laurel`, `dogwood`). Your session's name is
-`w-<piece>`: build THAT piece, in its section below, in the review loop, to its end. Report, then hold.**
+**Status: all pieces are built and in the game. Nothing to do; hold.**
 (The controller updates this line.)
 
 **Controller:** session `models` (`ListAgents`, `SendMessage`). You are the worker: read `docs/worker-loop.md` § Worker
