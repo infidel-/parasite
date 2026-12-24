@@ -1,5 +1,6 @@
 {
  "strings": {
+  "\n1 to 9 in the body window - use an inventory item, Shift + 1 to 9 - grow a body feature<br>\nNumpad 5 with NumLock off - skip a turn<br>": "1 bis 9 im Körperfenster - Inventargegenstand benutzen, Umschalt + 1 bis 9 - Körpermerkmal wachsen lassen<br>\nNumpad 5 bei ausgeschaltetem NumLock - Runde aussetzen<br>",
   "\"Destroy that!\"": "„Vernichtet das!“",
   "\"Destroy {ai, select, m{him} f{her} other{it}}!\"": "„Vernichtet {ai, select, m{ihn} f{sie} n{es} other{es}}!“",
   "\"Leave us!\"": "„Lasst uns allein!“",

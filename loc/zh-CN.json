@@ -79216,11 +79216,31 @@
      "t": null
     }
    ]
+  },
+  "8101a4a67a10d038": {
+   "s": "\n1 to 9 in the body window - use an inventory item, Shift + 1 to 9 - grow a body feature<br>\nNumpad 5 with NumLock off - skip a turn<br>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "在身体窗口中，1至9 - 使用物品栏物品，Shift + 1至9 - 培育身体特征<br>\n小键盘5（关闭NumLock时） - 跳过一回合<br>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "在身体窗口中，1至9——使用物品栏物品，Shift+1至9——培育身体特征<br>\n小键盘5（关闭NumLock时）——跳过一回合<br>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 147,
-  "input": 1638098,
-  "output": 335588
+  "calls": 149,
+  "input": 1653006,
+  "output": 336081
  }
 }

@@ -12281,6 +12281,15 @@
    "where": "PediaConst.builtinContents"
   },
   {
+   "s": "\n1 to 9 in the body window - use an inventory item, Shift + 1 to 9 - grow a body feature<br>\nNumpad 5 with NumLock off - skip a turn<br>",
+   "kind": "T",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "vars": [],
+   "where": "PediaConst.builtinContents"
+  },
+  {
    "s": "Life of a Parasite",
    "kind": "T",
    "loc": [

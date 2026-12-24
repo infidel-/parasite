@@ -79249,11 +79249,31 @@
      "t": null
     }
    ]
+  },
+  "8101a4a67a10d038": {
+   "s": "\n1 to 9 in the body window - use an inventory item, Shift + 1 to 9 - grow a body feature<br>\nNumpad 5 with NumLock off - skip a turn<br>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "1 a 9 en la ventana del cuerpo - usar un objeto del inventario, Shift + 1 a 9 - hacer crecer un rasgo corporal<br>\n5 del teclado numérico con Bloq Num desactivado - pasar un turno<br>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "1 a 9 en la ventana del cuerpo - usar un objeto del inventario, Mayús + 1 a 9 - hacer crecer un rasgo corporal<br>\n5 del teclado numérico con Bloq Num desactivado - pasar un turno<br>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 154,
-  "input": 1781657,
-  "output": 503421
+  "calls": 156,
+  "input": 1797369,
+  "output": 504030
  }
 }

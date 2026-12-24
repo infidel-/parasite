@@ -1,5 +1,6 @@
 {
  "strings": {
+  "\n1 to 9 in the body window - use an inventory item, Shift + 1 to 9 - grow a body feature<br>\nNumpad 5 with NumLock off - skip a turn<br>": "在身体窗口中，1至9 - 使用物品栏物品，Shift + 1至9 - 培育身体特征<br>\n小键盘5（关闭NumLock时） - 跳过一回合<br>",
   "\"Destroy that!\"": "“消灭那个！”",
   "\"Destroy {ai, select, m{him} f{her} other{it}}!\"": "“消灭{ai, select, m{他} f{她} other{它}}！”",
   "\"Leave us!\"": "“离开这里！”",

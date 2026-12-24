@@ -611,7 +611,7 @@ class Tty
       // these take the whole screen, as the pedia does
       var isFull = switch (lastState)
         {
-          case UISTATE_GOALS, UISTATE_EVOLUTION, UISTATE_CULT: true;
+          case UISTATE_GOALS, UISTATE_BODY, UISTATE_LOG, UISTATE_TIMELINE, UISTATE_EVOLUTION, UISTATE_CULT: true;
           default: false;
         }
       var tabs = part('hud-buttons', cols);

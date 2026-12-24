@@ -77467,11 +77467,32 @@
      "t": null
     }
    ]
+  },
+  "8101a4a67a10d038": {
+   "s": "\n1 to 9 in the body window - use an inventory item, Shift + 1 to 9 - grow a body feature<br>\nNumpad 5 with NumLock off - skip a turn<br>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "ボディウィンドウで1〜9 - 所持品を使う、Shift + 1〜9 - 身体特徴を成長させる<br>\nNumLockオフでテンキーの5 - 1ターン待機<br>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "ボディウィンドウで1〜9 - 所持品を使う、Shift＋1〜9 - 身体特徴を成長させる<br>\nNumLockオフでテンキーの5 - 1ターン待機<br>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"body window\" is not in the glossary; I chose ボディウィンドウ. \"skip a turn\" became 1ターン待機, the usual roguelike wording. \"grow a body feature\" became 身体特徴を成長させる, following 成長ポイント."
   }
  },
  "totals": {
-  "calls": 139,
-  "input": 1631821,
-  "output": 387936
+  "calls": 141,
+  "input": 1647407,
+  "output": 388411
  }
 }

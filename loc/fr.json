@@ -81038,11 +81038,31 @@
      "t": null
     }
    ]
+  },
+  "8101a4a67a10d038": {
+   "s": "\n1 to 9 in the body window - use an inventory item, Shift + 1 to 9 - grow a body feature<br>\nNumpad 5 with NumLock off - skip a turn<br>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "1 à 9 dans la fenêtre du corps - utiliser un objet de l’inventaire, Maj + 1 à 9 - développer une caractéristique corporelle<br>\n5 du pavé numérique avec Verr. Num désactivé - passer un tour<br>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "1 à 9 dans la fenêtre du corps - utiliser un objet de l’inventaire, Maj + 1 à 9 - développer une caractéristique corporelle<br>\n5 du pavé numérique avec Verr. Num désactivé - passer un tour<br>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 194,
-  "input": 2041347,
-  "output": 619893
+  "calls": 196,
+  "input": 2055812,
+  "output": 620599
  }
 }

@@ -1,5 +1,6 @@
 {
  "strings": {
+  "\n1 to 9 in the body window - use an inventory item, Shift + 1 to 9 - grow a body feature<br>\nNumpad 5 with NumLock off - skip a turn<br>": "1–9 в окне тела — использовать предмет из инвентаря, Shift + 1–9 — вырастить особенность тела<br>\nNumpad 5 при выключенном NumLock — пропустить ход<br>",
   "\"Destroy that!\"": "«Уничтожьте это!»",
   "\"Destroy {ai, select, m{him} f{her} other{it}}!\"": "«Уничтожьте {ai, select, m{его} f{ее} other{это}}!»",
   "\"Leave us!\"": "«Оставьте нас!»",

@@ -132,7 +132,10 @@ V - look around the map: arrows move the cursor, Enter acts on that spot, ESC le
 Tab, Shift + Tab - pick a button in a window, Enter or Space - press it, Left / Right - change an option<br>
 [ and ] - scroll the side panel<br>
 LMB - move, attack or press a button, RMB - look, mouse wheel - scroll<br>
-Ctrl + C - autosave and quit<br>"),
+Ctrl + C - autosave and quit<br>") +
+            T("
+1 to 9 in the body window - use an inventory item, Shift + 1 to 9 - grow a body feature<br>
+Numpad 5 with NumLock off - skip a turn<br>"),
         },
         {
           id: 'lifeParasite',

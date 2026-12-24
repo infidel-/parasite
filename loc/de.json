@@ -80830,11 +80830,32 @@
     }
    ],
    "doubt": "\"Enter handelt\" was a literal calque of \"Enter acts\" and reads oddly in German, so it is now \"Enter führt aus\". The line is 53 characters, right at the 130 % limit for this HUD line. \"Pfeiltasten\" would be clearer but runs too long. \"Pfeile\" is the word only, so the no-arrow-glyph rule is not affected."
+  },
+  "8101a4a67a10d038": {
+   "s": "\n1 to 9 in the body window - use an inventory item, Shift + 1 to 9 - grow a body feature<br>\nNumpad 5 with NumLock off - skip a turn<br>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "1 bis 9 im Körperfenster - Inventargegenstand benutzen, Umschalt + 1 bis 9 - Körpermerkmal wachsen lassen<br>\nNumpad 5 bei ausgeschaltetem NumLock - Runde aussetzen<br>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "1 bis 9 im Körperfenster - Inventargegenstand benutzen, Shift + 1 bis 9 - Körpermerkmal wachsen lassen<br>\nNumpad 5 bei ausgeschaltetem NumLock - Runde aussetzen<br>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "I kept the key names Shift, Numpad and NumLock as they appear in the English. German keyboards often label them Umschalt, Ziffernblock and Num, so the glossary may want to set these."
   }
  },
  "totals": {
-  "calls": 183,
-  "input": 2141677,
-  "output": 669905
+  "calls": 186,
+  "input": 2166065,
+  "output": 671171
  }
 }

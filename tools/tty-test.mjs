@@ -169,7 +169,8 @@ check(opened >= 20, 'only ' + opened + ' windows opened');
 const turns = game.turns;
 await key('z');
 check(game.turns == turns + 1, 'z does not wait a turn');
-await click([...document.querySelectorAll('.hud-act')].find((e) => e.querySelector('.hud-key')?.textContent == 'Z').querySelector('.hud-label').textContent);
+// with its key: the label alone can be a part of another line
+await click('Z  ' + [...document.querySelectorAll('.hud-act')].find((e) => e.querySelector('.hud-key')?.textContent == 'Z').querySelector('.hud-label').textContent);
 check(game.turns == turns + 2, 'a click on Wait does not wait a turn');
 await key('\x1bOR');
 await until('F3 to open the log', () => ui._state == 'UISTATE_LOG');
@@ -309,8 +310,8 @@ check(marks(noob).length > 0, 'NOOB cannot be marked');
 const rowOf = (el) => tty.frame.findIndex((l) => l.some((c) => c.el != null && el.contains(c.el)));
 check(rowOf(document.querySelector('.difficulty-title')) < rowOf(strips[0]), 'the difficulty title is not on top');
 
-// the goals, evolution and cult windows fill the screen, and an improvement is marked over its whole width
-for (const name of ['UISTATE_GOALS', 'UISTATE_EVOLUTION', 'UISTATE_CULT']) {
+// the windows with tabs fill the screen, and an improvement is marked over its whole width
+for (const name of ['UISTATE_GOALS', 'UISTATE_BODY', 'UISTATE_LOG', 'UISTATE_TIMELINE', 'UISTATE_EVOLUTION', 'UISTATE_CULT']) {
   if (name == 'UISTATE_EVOLUTION' && game.player.state != 'PLR_STATE_HOST')
     continue;
   ui.set_state(name);

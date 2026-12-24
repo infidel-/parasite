@@ -79252,11 +79252,32 @@
     }
    ],
    "doubt": "\"arrows move\" does not say what moves. I took it as the look cursor and wrote « стрелки — курсор » to keep the label short."
+  },
+  "8101a4a67a10d038": {
+   "s": "\n1 to 9 in the body window - use an inventory item, Shift + 1 to 9 - grow a body feature<br>\nNumpad 5 with NumLock off - skip a turn<br>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "1–9 в окне тела — использовать предмет из инвентаря, Shift + 1–9 — вырастить особенность тела<br>\nNumpad 5 при выключенном NumLock — пропустить ход<br>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "1–9 в окне тела — использовать предмет из инвентаря, Shift + 1–9 — вырастить особенность тела<br>\nNumpad 5 при выключенном NumLock — пропустить ход<br>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "Названия клавиш (Shift, Numpad, NumLock) оставлены латиницей, как на клавиатуре. «1 to 9» передано диапазоном «1–9» ради краткости и единообразия с «Shift + 1–9». Дефисы-разделители заменены на тире « — » по правилам типографики."
   }
  },
  "totals": {
-  "calls": 151,
-  "input": 1768501,
-  "output": 640147
+  "calls": 153,
+  "input": 1784419,
+  "output": 640753
  }
 }

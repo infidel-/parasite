@@ -79252,11 +79252,31 @@
      "t": null
     }
    ]
+  },
+  "8101a4a67a10d038": {
+   "s": "\n1 to 9 in the body window - use an inventory item, Shift + 1 to 9 - grow a body feature<br>\nNumpad 5 with NumLock off - skip a turn<br>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "1 a 9 na janela do corpo - usar um item do inventário, Shift + 1 a 9 - desenvolver uma característica corporal<br>\n5 do teclado numérico com NumLock desligado - pular um turno<br>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "1 a 9 na janela do corpo - usar um item do inventário, Shift + 1 a 9 - desenvolver uma característica corporal<br>\n5 do teclado numérico com NumLock desligado - pular um turno<br>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 153,
-  "input": 1775982,
-  "output": 494357
+  "calls": 155,
+  "input": 1791677,
+  "output": 494857
  }
 }

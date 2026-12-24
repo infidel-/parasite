@@ -1,5 +1,6 @@
 {
  "strings": {
+  "\n1 to 9 in the body window - use an inventory item, Shift + 1 to 9 - grow a body feature<br>\nNumpad 5 with NumLock off - skip a turn<br>": "1 a 9 en la ventana del cuerpo - usar un objeto del inventario, Shift + 1 a 9 - hacer crecer un rasgo corporal<br>\n5 del teclado numérico con Bloq Num desactivado - pasar un turno<br>",
   "\"Destroy that!\"": "«¡Destruyan eso!»",
   "\"Destroy {ai, select, m{him} f{her} other{it}}!\"": "«¡Destrúyan{ai, select, m{lo} f{la} other{lo}}!»",
   "\"Leave us!\"": "«¡Déjennos!»",
