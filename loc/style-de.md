@@ -28,6 +28,8 @@ Register („du“) confirmed by the developer. The glossary is corrected by han
 - English loanwords in compounds take a hyphen: „Blackops-Agent“, „BazaarNet-Konto“.
 - Numbers: a plain number, as in the English.
 - ALL CAPS stays ALL CAPS („EVOLUTION“); ß in caps is „SS“.
+- No arrow characters: most of the game's fonts have none, and one use takes them out of the font
+  list. The PgUp and PgDn keys are „Bild auf“ and „Bild ab“.
 
 ## Noun forms in placeholders
 

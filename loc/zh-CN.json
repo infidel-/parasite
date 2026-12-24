@@ -78898,11 +78898,329 @@
     }
    ],
    "doubt": "{from} is also a power key. The note only requires a select on {power}, but I wrapped {from} in the same select so English keys never show."
+  },
+  "e90bb6b5bb2d5b55": {
+   "s": "<br>\n<b>Terminal version:</b><br>\nAdd --tty to the launch options of the game to play it in a console window<br>\nAdd --tty-font=24 for bigger letters (8 to 72, 16 is the usual size) in the plain Windows console, which remembers it; other terminals have their own zoom<br>\n? - show the keys and what the letters on the map mean<br>\nArrows - movement, Home / End / PgUp / PgDn - diagonal movement<br>\nV - look around the map: arrows move the cursor, Enter acts on that spot, ESC leaves<br>\nTab, Shift + Tab - pick a button in a window, Enter or Space - press it, Left / Right - change an option<br>\n[ and ] - scroll the side panel<br>\nLMB - move, attack or press a button, RMB - look, mouse wheel - scroll<br>\nCtrl + C - autosave and quit<br>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<br>\n<b>终端版本：</b><br>\n在游戏启动选项中添加--tty，即可在控制台窗口中游玩<br>\n在原生Windows控制台中添加--tty-font=24可放大字体（范围8到72，常用大小为16），控制台会记住该设置；其他终端有各自的缩放功能<br>\n? - 显示按键说明及地图上各字母的含义<br>\n方向键 - 移动，Home / End / PgUp / PgDn - 斜向移动<br>\nV - 查看地图：方向键移动光标，Enter对该位置执行操作，ESC退出<br>\nTab、Shift + Tab - 选择窗口中的按钮，Enter或空格 - 按下按钮，左 / 右 - 更改选项<br>\n[ 和 ] - 滚动侧边栏<br>\n鼠标左键 - 移动、攻击或按下按钮，鼠标右键 - 查看，鼠标滚轮 - 滚动<br>\nCtrl + C - 自动存档并退出<br>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<br>\n<b>终端版本：</b><br>\n在游戏启动选项中添加--tty，即可在控制台窗口中游玩<br>\n在原生Windows控制台中添加--tty-font=24可放大字体（范围8到72，常用大小为16），控制台会记住该设置；其他终端有各自的缩放功能<br>\n? - 显示按键说明及地图上各字母的含义<br>\n方向键 - 移动，Home / End / PgUp / PgDn - 斜向移动<br>\nV - 查看地图：方向键移动光标，Enter对该位置执行操作，ESC退出<br>\nTab、Shift + Tab - 选择窗口中的按钮，Enter或空格 - 按下按钮，左 / 右 - 更改选项<br>\n[ 和 ] - 滚动侧边栏<br>\n鼠标左键 - 移动、攻击或按下按钮，鼠标右键 - 查看，鼠标滚轮 - 滚动<br>\nCtrl + C - 自动存档并退出<br>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2bcd86eaecf7b27c": {
+   "s": "a guard: capitals are armed",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the letter G: armed people are drawn as capital letters",
+   "t": "守卫：大写字母为持械者",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "守卫：大写字母为持械者"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "0476988e608a95f3": {
+   "s": "a civilian",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a letter: a person on the map",
+   "t": "平民",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "平民"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3530ee5df975c87f": {
+   "s": "wary",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a yellow letter: a person who is getting suspicious",
+   "t": "起疑",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "起疑"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"wary\" (getting suspicious) rendered as 起疑 to keep it distinct from 已警觉 (alerted) in the legend."
+  },
+  "afdf9bb77a470b9c": {
+   "s": "alerted",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a red letter: a person who knows about the player",
+   "t": "已警觉",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "已警觉"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6f99be742b2f8204": {
+   "s": "a cultist",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a pink letter: a member of the player's cult",
+   "t": "信徒",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "信徒"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"a cultist\" (a member of the player's cult) translated as 信徒 per glossary follower = 信徒, since the legend marks the player's own cult members."
+  },
+  "ef84368ef634874f": {
+   "s": "a door",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol +",
+   "t": "门",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "门"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "71f6dedb28500c32": {
+   "s": "a way out",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol >: an exit from the area, stairs or a hatch",
+   "t": "出口",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "出口"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b5d4f5af99549778": {
+   "s": "an item",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol !: a thing lying on the ground",
+   "t": "物品",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "物品"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "682eb43a22f39808": {
+   "s": "a body",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol %: a dead body, a corpse",
+   "t": "尸体",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "尸体"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3e5a089e469c376c": {
+   "s": "an organ",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol &: an organ the parasite has grown in its habitat",
+   "t": "器官",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "器官"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "77da3413728f0a67": {
+   "s": "Make the terminal at least {w}x{h}.",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.draw",
+   "field": "say",
+   "vars": [
+    "w",
+    "h"
+   ],
+   "kind": "T",
+   "t": "请将终端窗口调整到至少{w}x{h}。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "请将终端窗口调整到至少{w}x{h}。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "1e0a42aa0cd52811": {
+   "s": "Arrows and Home, End, PgUp, PgDn: move. V: look around the map. Tab: pick in a window.<br>F1-F6 or Q and a letter: windows. F9: options. F10: exit. Esc: menu. Space: hide the panel. [ and ]: scroll it.<br>Mouse: left moves, attacks and presses, right looks, the wheel scrolls. Shift with a number repeats the action.",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawHelp",
+   "kind": "T",
+   "t": "方向键及Home、End、PgUp、PgDn：移动。V：查看地图。Tab：在窗口中选择。<br>F1-F6或Q加字母：打开窗口。F9：选项。F10：退出。Esc：菜单。空格：隐藏面板。[和]：滚动面板。<br>鼠标：左键移动、攻击和按下按钮，右键查看，滚轮滚动。Shift加数字：重复该操作。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "方向键及Home、End、PgUp、PgDn：移动。V：查看地图。Tab：在窗口中选择。<br>F1-F6或Q加字母：打开窗口。F9：选项。F10：退出。Esc：菜单。空格：隐藏面板。[和]：滚动面板。<br>鼠标：左键移动、攻击和按下按钮，右键查看，滚轮滚动。Shift加数字：重复该操作。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a21ae65d5ea09f0b": {
+   "s": "Tab picks, Enter presses",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawWindow",
+   "kind": "T",
+   "note": "key hint drawn over a window's border: Tab selects a button, Enter presses it. Keep it short",
+   "t": "Tab选择，Enter确认",
+   "status": "reviewed",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Tab选择，回车确认"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e6f35a8d15146420": {
+   "s": "Look: arrows move, Enter acts, Esc leaves",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawHUD",
+   "kind": "T",
+   "t": "观察：方向键移动，Enter执行，Esc退出",
+   "status": "reviewed",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "观察：方向键移动，回车执行，Esc退出"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 141,
-  "input": 1590616,
-  "output": 332796
+  "calls": 147,
+  "input": 1638098,
+  "output": 335588
  }
 }

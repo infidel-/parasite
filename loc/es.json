@@ -78932,11 +78932,328 @@
      "t": null
     }
    ]
+  },
+  "e90bb6b5bb2d5b55": {
+   "s": "<br>\n<b>Terminal version:</b><br>\nAdd --tty to the launch options of the game to play it in a console window<br>\nAdd --tty-font=24 for bigger letters (8 to 72, 16 is the usual size) in the plain Windows console, which remembers it; other terminals have their own zoom<br>\n? - show the keys and what the letters on the map mean<br>\nArrows - movement, Home / End / PgUp / PgDn - diagonal movement<br>\nV - look around the map: arrows move the cursor, Enter acts on that spot, ESC leaves<br>\nTab, Shift + Tab - pick a button in a window, Enter or Space - press it, Left / Right - change an option<br>\n[ and ] - scroll the side panel<br>\nLMB - move, attack or press a button, RMB - look, mouse wheel - scroll<br>\nCtrl + C - autosave and quit<br>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<br>\n<b>Versión para terminal:</b><br>\nAñade --tty a las opciones de lanzamiento del juego para jugar en una ventana de consola<br>\nAñade --tty-font=24 para agrandar las letras (de 8 a 72; 16 es el tamaño habitual) en la consola básica de Windows, que lo recuerda; los demás programas de terminal tienen su propio zoom<br>\n? - ver las teclas y el significado de las letras del mapa<br>\nFlechas - movimiento, Inicio / Fin / RePág / AvPág - movimiento en diagonal<br>\nV - examinar el mapa: las flechas mueven el cursor, Enter actúa en ese punto, ESC sale<br>\nTab, Shift + Tab - elegir un botón en una ventana, Enter o Espacio - pulsarlo, Izquierda / Derecha - cambiar una opción<br>\n[ y ] - desplazar el panel lateral<br>\nClic izquierdo - moverse, atacar o pulsar un botón, clic derecho - examinar, rueda - desplazar<br>\nCtrl + C - guardar automáticamente y salir<br>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<br>\n<b>Versión para terminal:</b><br>\nAñade --tty a las opciones de lanzamiento del juego para jugar en una ventana de consola<br>\nAñade --tty-font=24 para agrandar las letras (de 8 a 72; 16 es el tamaño habitual) en la consola básica de Windows, que lo recuerda; los demás programas de terminal tienen su propio zoom<br>\n? - ver las teclas y el significado de las letras del mapa<br>\nFlechas - movimiento, Inicio / Fin / RePág / AvPág - movimiento en diagonal<br>\nV - examinar el mapa: las flechas mueven el cursor, Enter actúa en ese punto, ESC sale<br>\nTab, Shift + Tab - elegir un botón en una ventana, Enter o Espacio - pulsarlo, Izquierda / Derecha - cambiar una opción<br>\n[ y ] - desplazar el panel lateral<br>\nClic izquierdo - moverse, atacar o pulsar un botón, clic derecho - examinar, rueda - desplazar<br>\nCtrl + C - guardar automáticamente y salir<br>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2bcd86eaecf7b27c": {
+   "s": "a guard: capitals are armed",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the letter G: armed people are drawn as capital letters",
+   "t": "un guardia: en mayúscula si va armado",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "un guardia: en mayúscula si va armado"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "0476988e608a95f3": {
+   "s": "a civilian",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a letter: a person on the map",
+   "t": "un civil",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "un civil"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3530ee5df975c87f": {
+   "s": "wary",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a yellow letter: a person who is getting suspicious",
+   "t": "receloso",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "receloso"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "afdf9bb77a470b9c": {
+   "s": "alerted",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a red letter: a person who knows about the player",
+   "t": "alertado",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "alertado"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6f99be742b2f8204": {
+   "s": "a cultist",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a pink letter: a member of the player's cult",
+   "t": "un seguidor",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "un seguidor"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "ef84368ef634874f": {
+   "s": "a door",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol +",
+   "t": "una puerta",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "una puerta"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "71f6dedb28500c32": {
+   "s": "a way out",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol >: an exit from the area, stairs or a hatch",
+   "t": "una salida",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "una salida"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b5d4f5af99549778": {
+   "s": "an item",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol !: a thing lying on the ground",
+   "t": "un objeto",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "un objeto"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "682eb43a22f39808": {
+   "s": "a body",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol %: a dead body, a corpse",
+   "t": "un cadáver",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "un cadáver"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3e5a089e469c376c": {
+   "s": "an organ",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol &: an organ the parasite has grown in its habitat",
+   "t": "un órgano",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "un órgano"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "77da3413728f0a67": {
+   "s": "Make the terminal at least {w}x{h}.",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.draw",
+   "field": "say",
+   "vars": [
+    "w",
+    "h"
+   ],
+   "kind": "T",
+   "t": "Amplía la consola hasta al menos {w}x{h}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Amplía la consola hasta al menos {w}x{h}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "«terminal» is masculine in Spain and feminine in Latin America. I wrote «consola» in string 12 and «programas de terminal» in string 1 to avoid the gender split."
+  },
+  "1e0a42aa0cd52811": {
+   "s": "Arrows and Home, End, PgUp, PgDn: move. V: look around the map. Tab: pick in a window.<br>F1-F6 or Q and a letter: windows. F9: options. F10: exit. Esc: menu. Space: hide the panel. [ and ]: scroll it.<br>Mouse: left moves, attacks and presses, right looks, the wheel scrolls. Shift with a number repeats the action.",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawHelp",
+   "kind": "T",
+   "t": "Flechas e Inicio, Fin, RePág, AvPág: moverse. V: examinar el mapa. Tab: elegir en una ventana.<br>F1-F6 o Q y una letra: ventanas. F9: opciones. F10: salir. Esc: menú. Espacio: ocultar el panel. [ y ]: desplazarlo.<br>Clic izquierdo: moverse, atacar y pulsar; clic derecho: examinar; rueda: desplazar. Shift con un número repite la acción.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Flechas e Inicio, Fin, RePág, AvPág: moverse. V: examinar el mapa. Tab: elegir en una ventana.<br>F1-F6 o Q y una letra: ventanas. F9: opciones. F10: salir. Esc: menú. Espacio: ocultar el panel. [ y ]: desplazarlo.<br>Clic izquierdo: moverse, atacar y pulsar; clic derecho: examinar; rueda: desplazar. Shift con un número repite la acción."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a21ae65d5ea09f0b": {
+   "s": "Tab picks, Enter presses",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawWindow",
+   "kind": "T",
+   "note": "key hint drawn over a window's border: Tab selects a button, Enter presses it. Keep it short",
+   "t": "Tab elige, Enter pulsa",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Tab elige, Enter pulsa"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e6f35a8d15146420": {
+   "s": "Look: arrows move, Enter acts, Esc leaves",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawHUD",
+   "kind": "T",
+   "t": "Mirar: flechas mueven, Enter actúa, Esc sale",
+   "status": "reviewed",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Mirar: flechas mueven, Intro actúa, Esc sale"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 148,
-  "input": 1731740,
-  "output": 497690
+  "calls": 154,
+  "input": 1781657,
+  "output": 503421
  }
 }

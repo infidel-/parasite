@@ -32364,7 +32364,8 @@
     "src/tty/MapView.hx"
    ],
    "vars": [],
-   "where": "MapView.add"
+   "where": "MapView.add",
+   "note": "map legend, after the letter G: armed people are drawn as capital letters"
   },
   {
    "s": "a civilian",
@@ -32373,7 +32374,8 @@
     "src/tty/MapView.hx"
    ],
    "vars": [],
-   "where": "MapView.add"
+   "where": "MapView.add",
+   "note": "map legend, after a letter: a person on the map"
   },
   {
    "s": "wary",
@@ -32382,7 +32384,8 @@
     "src/tty/MapView.hx"
    ],
    "vars": [],
-   "where": "MapView.add"
+   "where": "MapView.add",
+   "note": "map legend, after a yellow letter: a person who is getting suspicious"
   },
   {
    "s": "alerted",
@@ -32391,7 +32394,8 @@
     "src/tty/MapView.hx"
    ],
    "vars": [],
-   "where": "MapView.add"
+   "where": "MapView.add",
+   "note": "map legend, after a red letter: a person who knows about the player"
   },
   {
    "s": "a cultist",
@@ -32400,7 +32404,8 @@
     "src/tty/MapView.hx"
    ],
    "vars": [],
-   "where": "MapView.add"
+   "where": "MapView.add",
+   "note": "map legend, after a pink letter: a member of the player's cult"
   },
   {
    "s": "a door",
@@ -32409,7 +32414,8 @@
     "src/tty/MapView.hx"
    ],
    "vars": [],
-   "where": "MapView.add"
+   "where": "MapView.add",
+   "note": "map legend, after the symbol +"
   },
   {
    "s": "a way out",
@@ -32418,7 +32424,8 @@
     "src/tty/MapView.hx"
    ],
    "vars": [],
-   "where": "MapView.add"
+   "where": "MapView.add",
+   "note": "map legend, after the symbol >: an exit from the area, stairs or a hatch"
   },
   {
    "s": "an item",
@@ -32427,7 +32434,8 @@
     "src/tty/MapView.hx"
    ],
    "vars": [],
-   "where": "MapView.add"
+   "where": "MapView.add",
+   "note": "map legend, after the symbol !: a thing lying on the ground"
   },
   {
    "s": "a body",
@@ -32436,7 +32444,8 @@
     "src/tty/MapView.hx"
    ],
    "vars": [],
-   "where": "MapView.add"
+   "where": "MapView.add",
+   "note": "map legend, after the symbol %: a dead body, a corpse"
   },
   {
    "s": "an organ",
@@ -32445,7 +32454,8 @@
     "src/tty/MapView.hx"
    ],
    "vars": [],
-   "where": "MapView.add"
+   "where": "MapView.add",
+   "note": "map legend, after the symbol &: an organ the parasite has grown in its habitat"
   },
   {
    "s": "Make the terminal at least {w}x{h}.",
@@ -32461,14 +32471,13 @@
    "field": "say"
   },
   {
-   "s": " Look: arrows move, Enter acts, Esc leaves ",
+   "s": "Look: arrows move, Enter acts, Esc leaves",
    "kind": "T",
    "loc": [
     "src/tty/Tty.hx"
    ],
    "vars": [],
-   "where": "Tty.drawHUD",
-   "field": "say"
+   "where": "Tty.drawHUD"
   },
   {
    "s": "Arrows and Home, End, PgUp, PgDn: move. V: look around the map. Tab: pick in a window.<br>F1-F6 or Q and a letter: windows. F9: options. F10: exit. Esc: menu. Space: hide the panel. [ and ]: scroll it.<br>Mouse: left moves, attacks and presses, right looks, the wheel scrolls. Shift with a number repeats the action.",
@@ -32480,14 +32489,14 @@
    "where": "Tty.drawHelp"
   },
   {
-   "s": " Tab picks, Enter presses ",
+   "s": "Tab picks, Enter presses",
    "kind": "T",
    "loc": [
     "src/tty/Tty.hx"
    ],
    "vars": [],
    "where": "Tty.drawWindow",
-   "field": "say"
+   "note": "key hint drawn over a window's border: Tab selects a button, Enter presses it. Keep it short"
   },
   {
    "s": "specimen &middot; unclassified",

@@ -78932,11 +78932,331 @@
      "t": null
     }
    ]
+  },
+  "e90bb6b5bb2d5b55": {
+   "s": "<br>\n<b>Terminal version:</b><br>\nAdd --tty to the launch options of the game to play it in a console window<br>\nAdd --tty-font=24 for bigger letters (8 to 72, 16 is the usual size) in the plain Windows console, which remembers it; other terminals have their own zoom<br>\n? - show the keys and what the letters on the map mean<br>\nArrows - movement, Home / End / PgUp / PgDn - diagonal movement<br>\nV - look around the map: arrows move the cursor, Enter acts on that spot, ESC leaves<br>\nTab, Shift + Tab - pick a button in a window, Enter or Space - press it, Left / Right - change an option<br>\n[ and ] - scroll the side panel<br>\nLMB - move, attack or press a button, RMB - look, mouse wheel - scroll<br>\nCtrl + C - autosave and quit<br>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<br>\n<b>Версия для терминала:</b><br>\nДобавь --tty в параметры запуска игры, чтобы играть в окне консоли<br>\nДобавь --tty-font=24 для более крупных букв (от 8 до 72, обычный размер — 16) в стандартной консоли Windows, которая его запоминает; в других терминалах масштаб настраивается по-своему<br>\n? — показать клавиши и значение букв на карте<br>\nСтрелки — движение, Home / End / PgUp / PgDn — движение по диагонали<br>\nV — осмотр карты: стрелки двигают курсор, Enter — действие в этой точке, ESC — выход<br>\nTab, Shift + Tab — выбрать кнопку в окне, Enter или Пробел — нажать ее, Влево / Вправо — изменить параметр<br>\n[ и ] — прокрутка боковой панели<br>\nЛКМ — движение, атака или нажатие кнопки, ПКМ — осмотр, колесо мыши — прокрутка<br>\nCtrl + C — автосохранение и выход<br>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<br>\n<b>Версия для терминала:</b><br>\nДобавь --tty в параметры запуска игры, чтобы играть в окне консоли<br>\nДобавь --tty-font=24 для более крупных букв (от 8 до 72, обычный размер — 16) в стандартной консоли Windows, которая его запоминает; в других терминалах масштаб настраивается по-своему<br>\n? — показать клавиши и значение букв на карте<br>\nСтрелки — движение, Home / End / PgUp / PgDn — движение по диагонали<br>\nV — осмотр карты: стрелки двигают курсор, Enter — действие в этой точке, ESC — выход<br>\nTab, Shift + Tab — выбрать кнопку в окне, Enter или Пробел — нажать ее, Влево / Вправо — изменить параметр<br>\n[ и ] — прокрутка боковой панели<br>\nЛКМ — движение, атака или нажатие кнопки, ПКМ — осмотр, колесо мыши — прокрутка<br>\nCtrl + C — автосохранение и выход<br>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "2bcd86eaecf7b27c": {
+   "s": "a guard: capitals are armed",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the letter G: armed people are drawn as capital letters",
+   "t": "охранник: заглавные вооружены",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "охранник: заглавные вооружены"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "0476988e608a95f3": {
+   "s": "a civilian",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a letter: a person on the map",
+   "t": "гражданский",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "гражданский"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3530ee5df975c87f": {
+   "s": "wary",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a yellow letter: a person who is getting suspicious",
+   "t": "настороже",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "настороже"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "afdf9bb77a470b9c": {
+   "s": "alerted",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a red letter: a person who knows about the player",
+   "t": "знает о тебе",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "знает о тебе"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"alerted\" = a person who knows about the player; chose « знает о тебе » over « встревожен » to separate it clearly from « настороже » (wary)."
+  },
+  "6f99be742b2f8204": {
+   "s": "a cultist",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a pink letter: a member of the player's cult",
+   "t": "последователь",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "последователь"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"a cultist\" rendered with the glossary term « последователь » (cult follower), not « культист »."
+  },
+  "ef84368ef634874f": {
+   "s": "a door",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol +",
+   "t": "дверь",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "дверь"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "71f6dedb28500c32": {
+   "s": "a way out",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol >: an exit from the area, stairs or a hatch",
+   "t": "выход",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "выход"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b5d4f5af99549778": {
+   "s": "an item",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol !: a thing lying on the ground",
+   "t": "предмет",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "предмет"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "682eb43a22f39808": {
+   "s": "a body",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol %: a dead body, a corpse",
+   "t": "труп",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "труп"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3e5a089e469c376c": {
+   "s": "an organ",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol &: an organ the parasite has grown in its habitat",
+   "t": "орган",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "орган"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "77da3413728f0a67": {
+   "s": "Make the terminal at least {w}x{h}.",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.draw",
+   "field": "say",
+   "vars": [
+    "w",
+    "h"
+   ],
+   "kind": "T",
+   "t": "Растяни терминал хотя бы до {w}x{h}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Растяни терминал хотя бы до {w}x{h}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "1e0a42aa0cd52811": {
+   "s": "Arrows and Home, End, PgUp, PgDn: move. V: look around the map. Tab: pick in a window.<br>F1-F6 or Q and a letter: windows. F9: options. F10: exit. Esc: menu. Space: hide the panel. [ and ]: scroll it.<br>Mouse: left moves, attacks and presses, right looks, the wheel scrolls. Shift with a number repeats the action.",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawHelp",
+   "kind": "T",
+   "t": "Стрелки и Home, End, PgUp, PgDn: движение. V: осмотр карты. Tab: выбор в окне.<br>F1-F6 или Q и буква: окна. F9: настройки. F10: выход. Esc: меню. Пробел: скрыть панель. [ и ]: прокрутить ее.<br>Мышь: левая кнопка — движение, атака и нажатие, правая — осмотр, колесо — прокрутка. Shift с цифрой повторяет действие.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Стрелки и Home, End, PgUp, PgDn: движение. V: осмотр карты. Tab: выбор в окне.<br>F1-F6 или Q и буква: окна. F9: настройки. F10: выход. Esc: меню. Пробел: скрыть панель. [ и ]: прокрутить ее.<br>Мышь: левая кнопка — движение, атака и нажатие, правая — осмотр, колесо — прокрутка. Shift с цифрой повторяет действие."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a21ae65d5ea09f0b": {
+   "s": "Tab picks, Enter presses",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawWindow",
+   "kind": "T",
+   "note": "key hint drawn over a window's border: Tab selects a button, Enter presses it. Keep it short",
+   "t": "Tab — выбор, Enter — нажатие",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Tab — выбор, Enter — нажать"
+    },
+    {
+     "pass": 2,
+     "t": "Tab — выбор, Enter — нажатие"
+    }
+   ],
+   "doubt": "Changed only to make the two halves parallel (noun + noun instead of noun + infinitive). The length stays within limit."
+  },
+  "e6f35a8d15146420": {
+   "s": "Look: arrows move, Enter acts, Esc leaves",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawHUD",
+   "kind": "T",
+   "t": "Осмотр: стрелки — курсор, Enter — действие, Esc — выход",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Осмотр: стрелки — курсор, Enter — действие, Esc — выход"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"arrows move\" does not say what moves. I took it as the look cursor and wrote « стрелки — курсор » to keep the label short."
   }
  },
  "totals": {
-  "calls": 145,
-  "input": 1717935,
-  "output": 635451
+  "calls": 151,
+  "input": 1768501,
+  "output": 640147
  }
 }

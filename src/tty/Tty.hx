@@ -144,6 +144,8 @@ class Tty
         game.ui.state = UISTATE_MAINMENU;
         touch();
         js.Node.setInterval(tick, 50);
+        if (!isSilent)
+          js.Node.setInterval(new Ambience(game).tick, 50);
         return null;
       });
     }
@@ -416,7 +418,9 @@ class Tty
           var line = frame[look.y - map.top];
           if (line != null && line[look.x - map.left] != null)
             line[look.x - map.left].bg = BG_FOCUS;
-          stamp([ say(T(' Look: arrows move, Enter acts, Esc leaves '), 0xFFFFFF) ], 0, mapH - 1, mapW);
+          // tr: one line drawn over a border while looking around the map: the arrows move a cursor there, not the
+          // player, and no turn passes. Keep it short
+          stamp([ say(' ' + T('Look: arrows move, Enter acts, Esc leaves') + ' ', 0xFFFFFF) ], 0, mapH - 1, mapW);
         }
       drawTooltip();
       if (isHelp)
@@ -586,7 +590,8 @@ class Tty
       if (tabs.length > 0)
         stamp(tabs, (cols - tabs[0].length) >> 1, 0);
       drawBox([ for (l in lines) DomText.pad([], 1, null).concat(l) ], x, y, w + 2, h);
-      var hint = say(T(' Tab picks, Enter presses '), DIM);
+      // tr: key hint drawn over a window's border: Tab selects a button, Enter presses it. Keep it short
+      var hint = say(' ' + T('Tab picks, Enter presses') + ' ', DIM);
       if (targets.length > 0 &&
           hint.length <= w)
         stamp([ hint ], x + 2, y + h + 1);

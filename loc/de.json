@@ -80509,11 +80509,332 @@
      "t": "{cult:Der} tauscht {cost, plural, one{# Ressource} other{# Ressourcen}} aus dem Bereich {from, select, combat{Kampf} media{Medien} lawfare{Justiz} corporate{Wirtschaft} political{Politik} other{Macht}} gegen {gain, plural, one{# Ressource} other{# Ressourcen}} im Bereich {power, select, combat{Kampf} media{Medien} lawfare{Justiz} corporate{Wirtschaft} political{Politik} other{Macht}}."
     }
    ]
+  },
+  "2bcd86eaecf7b27c": {
+   "s": "a guard: capitals are armed",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the letter G: armed people are drawn as capital letters",
+   "t": "eine Wache: Großbuchstaben sind bewaffnet",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "eine Wache: Großbuchstaben sind bewaffnet"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"a guard\": I chose „eine Wache“ over „ein Wachmann“ because it is shorter and gender-neutral."
+  },
+  "0476988e608a95f3": {
+   "s": "a civilian",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a letter: a person on the map",
+   "t": "ein Zivilist",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "ein Zivilist"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3530ee5df975c87f": {
+   "s": "wary",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a yellow letter: a person who is getting suspicious",
+   "t": "misstrauisch",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "misstrauisch"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "afdf9bb77a470b9c": {
+   "s": "alerted",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a red letter: a person who knows about the player",
+   "t": "alarmiert",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "alarmiert"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6f99be742b2f8204": {
+   "s": "a cultist",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a pink letter: a member of the player's cult",
+   "t": "ein Anhänger",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "ein Anhänger"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"a cultist\" is translated as „ein Anhänger“, following the glossary entry \"follower (cult)\". If the map legend should say \"cult member\" more explicitly, „ein Kultanhänger“ would be an alternative."
+  },
+  "ef84368ef634874f": {
+   "s": "a door",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol +",
+   "t": "eine Tür",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "eine Tür"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "71f6dedb28500c32": {
+   "s": "a way out",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol >: an exit from the area, stairs or a hatch",
+   "t": "ein Ausgang",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "ein Ausgang"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b5d4f5af99549778": {
+   "s": "an item",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol !: a thing lying on the ground",
+   "t": "ein Gegenstand",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "ein Gegenstand"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "682eb43a22f39808": {
+   "s": "a body",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol %: a dead body, a corpse",
+   "t": "eine Leiche",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "eine Leiche"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3e5a089e469c376c": {
+   "s": "an organ",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol &: an organ the parasite has grown in its habitat",
+   "t": "ein Organ",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "ein Organ"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "77da3413728f0a67": {
+   "s": "Make the terminal at least {w}x{h}.",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.draw",
+   "field": "say",
+   "vars": [
+    "w",
+    "h"
+   ],
+   "kind": "T",
+   "t": "Vergrößere das Terminal auf mindestens {w}x{h}.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Vergrößere das Terminal auf mindestens {w}x{h}."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e90bb6b5bb2d5b55": {
+   "s": "<br>\n<b>Terminal version:</b><br>\nAdd --tty to the launch options of the game to play it in a console window<br>\nAdd --tty-font=24 for bigger letters (8 to 72, 16 is the usual size) in the plain Windows console, which remembers it; other terminals have their own zoom<br>\n? - show the keys and what the letters on the map mean<br>\nArrows - movement, Home / End / PgUp / PgDn - diagonal movement<br>\nV - look around the map: arrows move the cursor, Enter acts on that spot, ESC leaves<br>\nTab, Shift + Tab - pick a button in a window, Enter or Space - press it, Left / Right - change an option<br>\n[ and ] - scroll the side panel<br>\nLMB - move, attack or press a button, RMB - look, mouse wheel - scroll<br>\nCtrl + C - autosave and quit<br>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<br>\n<b>Terminal-Version:</b><br>\nFüge --tty zu den Startoptionen des Spiels hinzu, um es in einem Konsolenfenster zu spielen<br>\nFüge --tty-font=24 für größere Buchstaben hinzu (8 bis 72, üblich ist 16). Das gilt in der einfachen Windows-Konsole, die sich die Größe merkt; andere Terminals haben ihren eigenen Zoom<br>\n? - Tasten und die Bedeutung der Zeichen auf der Karte anzeigen<br>\nPfeiltasten - Bewegung, Pos1 / Ende / Bild auf / Bild ab - diagonale Bewegung<br>\nV - auf der Karte umsehen: Pfeiltasten bewegen den Cursor, Enter führt an dieser Stelle eine Aktion aus, ESC beendet<br>\nTab, Umschalt + Tab - Schaltfläche in einem Fenster wählen, Enter oder Leertaste - sie drücken, Links / Rechts - Option ändern<br>\n[ und ] - Seitenleiste scrollen<br>\nLinke Maustaste - bewegen, angreifen oder Schaltfläche drücken, rechte Maustaste - umsehen, Mausrad - scrollen<br>\nStrg + C - automatisch speichern und beenden<br>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<br>\n<b>Terminal-Version:</b><br>\nFüge --tty zu den Startoptionen des Spiels hinzu, um es in einem Konsolenfenster zu spielen<br>\nFüge --tty-font=24 für größere Buchstaben hinzu (8 bis 72, üblich ist 16). Das gilt in der einfachen Windows-Konsole, die sich die Größe merkt; andere Terminals haben ihren eigenen Zoom<br>\n? - Tasten anzeigen und was die Zeichen auf der Karte bedeuten<br>\nPfeiltasten - Bewegung, Pos1 / Ende / Bild auf / Bild ab - diagonale Bewegung<br>\nV - auf der Karte umsehen: Pfeiltasten bewegen den Cursor, Enter führt an dieser Stelle eine Aktion aus, ESC beendet<br>\nTab, Umschalt + Tab - Schaltfläche in einem Fenster wählen, Enter oder Leertaste - sie drücken, Links / Rechts - Option ändern<br>\n[ und ] - Seitenleiste scrollen<br>\nLinke Maustaste - bewegen, angreifen oder Schaltfläche drücken, rechte Maustaste - umsehen, Mausrad - scrollen<br>\nStrg + C - automatisch speichern und beenden<br>"
+    },
+    {
+     "pass": 2,
+     "t": "<br>\n<b>Terminal-Version:</b><br>\nFüge --tty zu den Startoptionen des Spiels hinzu, um es in einem Konsolenfenster zu spielen<br>\nFüge --tty-font=24 für größere Buchstaben hinzu (8 bis 72, üblich ist 16). Das gilt in der einfachen Windows-Konsole, die sich die Größe merkt; andere Terminals haben ihren eigenen Zoom<br>\n? - Tasten und die Bedeutung der Zeichen auf der Karte anzeigen<br>\nPfeiltasten - Bewegung, Pos1 / Ende / Bild auf / Bild ab - diagonale Bewegung<br>\nV - auf der Karte umsehen: Pfeiltasten bewegen den Cursor, Enter führt an dieser Stelle eine Aktion aus, ESC beendet<br>\nTab, Umschalt + Tab - Schaltfläche in einem Fenster wählen, Enter oder Leertaste - sie drücken, Links / Rechts - Option ändern<br>\n[ und ] - Seitenleiste scrollen<br>\nLinke Maustaste - bewegen, angreifen oder Schaltfläche drücken, rechte Maustaste - umsehen, Mausrad - scrollen<br>\nStrg + C - automatisch speichern und beenden<br>"
+    }
+   ],
+   "doubt": "\"which remembers it\" refers to the font size. I split this into two sentences so it reads clearly in German."
+  },
+  "1e0a42aa0cd52811": {
+   "s": "Arrows and Home, End, PgUp, PgDn: move. V: look around the map. Tab: pick in a window.<br>F1-F6 or Q and a letter: windows. F9: options. F10: exit. Esc: menu. Space: hide the panel. [ and ]: scroll it.<br>Mouse: left moves, attacks and presses, right looks, the wheel scrolls. Shift with a number repeats the action.",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawHelp",
+   "kind": "T",
+   "t": "Pfeiltasten und Pos1, Ende, Bild auf, Bild ab: bewegen. V: auf der Karte umsehen. Tab: in einem Fenster wählen.<br>F1-F6 oder Q und ein Buchstabe: Fenster. F9: Optionen. F10: beenden. Esc: Menü. Leertaste: Leiste ausblenden. [ und ]: sie scrollen.<br>Maus: links bewegt, greift an und drückt, rechts sieht sich um, das Rad scrollt. Umschalt mit einer Zahl wiederholt die Aktion.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Pfeiltasten und Pos1, Ende, Bild auf, Bild ab: bewegen. V: auf der Karte umsehen. Tab: in einem Fenster wählen.<br>F1-F6 oder Q und ein Buchstabe: Fenster. F9: Optionen. F10: beenden. Esc: Menü. Leertaste: Leiste ausblenden. [ und ]: sie scrollen.<br>Maus: links bewegt, greift an und drückt, rechts sieht sich um, das Rad scrollt. Umschalt mit einer Zahl wiederholt die Aktion."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"the panel\" is the side panel. I used „Leiste“ to keep the line short."
+  },
+  "a21ae65d5ea09f0b": {
+   "s": "Tab picks, Enter presses",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawWindow",
+   "kind": "T",
+   "note": "key hint drawn over a window's border: Tab selects a button, Enter presses it. Keep it short",
+   "t": "Tab wählt, Enter drückt",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Tab wählt, Enter drückt"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e6f35a8d15146420": {
+   "s": "Look: arrows move, Enter acts, Esc leaves",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawHUD",
+   "kind": "T",
+   "t": "Umsehen: Pfeile bewegen, Enter führt aus, Esc beendet",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Umsehen: Pfeile bewegen, Enter handelt, Esc beendet"
+    },
+    {
+     "pass": 2,
+     "t": "Umsehen: Pfeile bewegen, Enter führt aus, Esc beendet"
+    }
+   ],
+   "doubt": "\"Enter handelt\" was a literal calque of \"Enter acts\" and reads oddly in German, so it is now \"Enter führt aus\". The line is 53 characters, right at the 130 % limit for this HUD line. \"Pfeiltasten\" would be clearer but runs too long. \"Pfeile\" is the word only, so the no-arrow-glyph rule is not affected."
   }
  },
  "totals": {
-  "calls": 174,
-  "input": 2064186,
-  "output": 657723
+  "calls": 183,
+  "input": 2141677,
+  "output": 669905
  }
 }

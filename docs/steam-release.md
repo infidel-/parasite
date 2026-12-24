@@ -40,7 +40,9 @@ started from, or in the first installed one of a list. It waits for the game to 
   terminals have their own zoom.
 - **Sound** comes from a second, hidden copy of the game's program that the terminal game starts (`Parasite.exe
   --tty-sound`, `electron/tty/sound.mjs`, `MainElectron.runSound`). It ends with the game. No sound and no sound options
-  on Linux without a desktop, or when `main.mjs` is run by a node outside the game's folder (WSL).
+  on Linux without a desktop, or when `main.mjs` is run by a node outside the game's folder (WSL). The ambience of an
+  area is normally run by its 3D view; here `src/tty/Ambience.hx` builds the same sound classes and ticks them, so a new
+  area type needs its line there too.
 - **A language change on Windows opens a new console**: the game leaves with `HostFiles.EXIT_RESTART` and the launcher
   starts it again. Restarting inside the same console once crashed Win10's `conhost.exe` (2026-12-24, not reproduced in
   about 200 tries).

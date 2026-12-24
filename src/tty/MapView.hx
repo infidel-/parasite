@@ -234,15 +234,25 @@ class MapView
           add('H', 0xC9A8EF, Loc.tr(WorldConst.getAreaInfo(AREA_HABITAT).name));
           return DomText.wrap(line, w);
         }
+      // tr: map legend, after the letter G: armed people are drawn as capital letters
       add('G', 0xD0D4DC, T('a guard: capitals are armed'));
+      // tr: map legend, after a letter: a person on the map
       add('c', 0xD0D4DC, T('a civilian'));
+      // tr: map legend, after a yellow letter: a person who is getting suspicious
       add('c', 0xFFE03C, T('wary'));
+      // tr: map legend, after a red letter: a person who knows about the player
       add('c', 0xFF5B45, T('alerted'));
+      // tr: map legend, after a pink letter: a member of the player's cult
       add('c', 0xFD97FF, T('a cultist'));
+      // tr: map legend, after the symbol +
       add('+', 0xD8A050, T('a door'));
+      // tr: map legend, after the symbol >: an exit from the area, stairs or a hatch
       add('>', 0xFFFFFF, T('a way out'));
+      // tr: map legend, after the symbol !: a thing lying on the ground
       add('!', 0x8EEE43, T('an item'));
+      // tr: map legend, after the symbol %: a dead body, a corpse
       add('%', 0xC05050, T('a body'));
+      // tr: map legend, after the symbol &: an organ the parasite has grown in its habitat
       add('&', 0xFD97FF, T('an organ'));
       return DomText.wrap(line, w);
     }

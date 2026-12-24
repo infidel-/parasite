@@ -275,7 +275,8 @@ with ids folded (`_list.N`, `_ai[]`), and writes both saves to `tests/out/roundt
 `tools/tty-test.mjs` boots `bin/tty.js` on a pretend terminal in a folder of its own (`tests/out/tty-<pid>`, removed
 at the end), loads a fixture and reads the drawn frames: every window opens at the right size, Tab reaches its
 buttons, keys, a click on an action, a click that walks, the name shown over somebody, a picker's choices, the sound
-commands (to a pretend sound window), and no exception in the log. `node tools/tty-test.mjs --size 80x24 --lang ja --save <fixture>` picks the screen, language and
+commands (to a pretend sound window), the ambience of every kind of area (needs the installed game's sounds, skipped
+without them; `--show SOUNDS` lists what plays), and no exception in the log. `node tools/tty-test.mjs --size 80x24 --lang ja --save <fixture>` picks the screen, language and
 save; `--show UISTATE_CULT,HUD` (or `all`) prints the frames as text. A save made with mods uses the dev install's.
 
 ## When something fails

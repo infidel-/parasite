@@ -77149,11 +77149,329 @@
      "t": null
     }
    ]
+  },
+  "e90bb6b5bb2d5b55": {
+   "s": "<br>\n<b>Terminal version:</b><br>\nAdd --tty to the launch options of the game to play it in a console window<br>\nAdd --tty-font=24 for bigger letters (8 to 72, 16 is the usual size) in the plain Windows console, which remembers it; other terminals have their own zoom<br>\n? - show the keys and what the letters on the map mean<br>\nArrows - movement, Home / End / PgUp / PgDn - diagonal movement<br>\nV - look around the map: arrows move the cursor, Enter acts on that spot, ESC leaves<br>\nTab, Shift + Tab - pick a button in a window, Enter or Space - press it, Left / Right - change an option<br>\n[ and ] - scroll the side panel<br>\nLMB - move, attack or press a button, RMB - look, mouse wheel - scroll<br>\nCtrl + C - autosave and quit<br>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<br>\n<b>ターミナル版：</b><br>\nゲームの起動オプションに--ttyを追加すると、コンソールウィンドウでプレイできます<br>\nWindows標準のコンソールでは、--tty-font=24を追加すると文字が大きくなります（8〜72、通常は16）。この設定はコンソールに記憶されます。他のターミナルにはそれぞれ独自のズーム機能があります<br>\n? - キー一覧と、マップ上の文字の意味を表示<br>\n矢印キー - 移動、Home / End / PgUp / PgDn - 斜め移動<br>\nV - マップを見回す：矢印キーでカーソル移動、Enterでその場所に対して行動、ESCで終了<br>\nTab、Shift + Tab - ウィンドウ内のボタンを選択、EnterまたはSpace - ボタンを押す、左 / 右キー - オプションを変更<br>\n[ / ] - サイドパネルをスクロール<br>\n左クリック - 移動、攻撃、ボタンを押す、右クリック - 調べる、マウスホイール - スクロール<br>\nCtrl + C - オートセーブして終了<br>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<br>\n<b>ターミナル版：</b><br>\nゲームの起動オプションに--ttyを追加すると、コンソールウィンドウでプレイできます<br>\nWindows標準のコンソールでは、--tty-font=24を追加すると文字が大きくなります（8〜72、通常は16）。この設定はコンソールに記憶されます。他のターミナルにはそれぞれ独自のズーム機能があります<br>\n? - キー一覧と、マップ上の文字の意味を表示<br>\n矢印キー - 移動、Home / End / PgUp / PgDn - 斜め移動<br>\nV - マップを見回す：矢印キーでカーソル移動、Enterでその場所に対して行動、ESCで終了<br>\nTab、Shift + Tab - ウィンドウ内のボタンを選択、EnterまたはSpace - ボタンを押す、左 / 右キー - オプションを変更<br>\n[ / ] - サイドパネルをスクロール<br>\n左クリック - 移動、攻撃、ボタンを押す、右クリック - 調べる、マウスホイール - スクロール<br>\nCtrl + C - オートセーブして終了<br>"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ],
+   "doubt": "\"Left / Right\" rendered as 左 / 右キー (arrow keys), not the LMB/RMB mouse buttons."
+  },
+  "2bcd86eaecf7b27c": {
+   "s": "a guard: capitals are armed",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the letter G: armed people are drawn as capital letters",
+   "t": "警備員：大文字は武装",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "警備員：大文字は武装"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "0476988e608a95f3": {
+   "s": "a civilian",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a letter: a person on the map",
+   "t": "民間人",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "民間人"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3530ee5df975c87f": {
+   "s": "wary",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a yellow letter: a person who is getting suspicious",
+   "t": "不審がる",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "不審"
+    },
+    {
+     "pass": 2,
+     "t": "不審がる"
+    }
+   ],
+   "doubt": "「不審」 could be read as \"the person looks suspicious\". The note means a person who is becoming suspicious of the player, so I changed it to 「不審がる」. 「疑念」 would also work if a noun is preferred in the legend."
+  },
+  "afdf9bb77a470b9c": {
+   "s": "alerted",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a red letter: a person who knows about the player",
+   "t": "警戒",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "警戒"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6f99be742b2f8204": {
+   "s": "a cultist",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a pink letter: a member of the player's cult",
+   "t": "信者",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "信者"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "ef84368ef634874f": {
+   "s": "a door",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol +",
+   "t": "ドア",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "ドア"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "71f6dedb28500c32": {
+   "s": "a way out",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol >: an exit from the area, stairs or a hatch",
+   "t": "出口",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "出口"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b5d4f5af99549778": {
+   "s": "an item",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol !: a thing lying on the ground",
+   "t": "アイテム",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "アイテム"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "682eb43a22f39808": {
+   "s": "a body",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol %: a dead body, a corpse",
+   "t": "死体",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "死体"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3e5a089e469c376c": {
+   "s": "an organ",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol &: an organ the parasite has grown in its habitat",
+   "t": "器官",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "器官"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "77da3413728f0a67": {
+   "s": "Make the terminal at least {w}x{h}.",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.draw",
+   "field": "say",
+   "vars": [
+    "w",
+    "h"
+   ],
+   "kind": "T",
+   "t": "ターミナルのサイズを{w}x{h}以上にしてください。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "ターミナルのサイズを{w}x{h}以上にしてください。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "1e0a42aa0cd52811": {
+   "s": "Arrows and Home, End, PgUp, PgDn: move. V: look around the map. Tab: pick in a window.<br>F1-F6 or Q and a letter: windows. F9: options. F10: exit. Esc: menu. Space: hide the panel. [ and ]: scroll it.<br>Mouse: left moves, attacks and presses, right looks, the wheel scrolls. Shift with a number repeats the action.",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawHelp",
+   "kind": "T",
+   "t": "矢印キー、Home、End、PgUp、PgDn：移動。V：マップを見回す。Tab：ウィンドウ内で選択。<br>F1〜F6、またはQと文字キー：ウィンドウ。F9：オプション。F10：終了。Esc：メニュー。Space：パネルを隠す。[ / ]：パネルをスクロール。<br>マウス：左で移動・攻撃・ボタンを押す、右で調べる、ホイールでスクロール。Shiftと数字でアクションを繰り返す。",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "矢印キー、Home、End、PgUp、PgDn：移動。V：マップを見回す。Tab：ウィンドウ内で選択。<br>F1〜F6、またはQと文字キー：ウィンドウ。F9：オプション。F10：終了。Esc：メニュー。Space：パネルを隠す。[ / ]：パネルをスクロール。<br>マウス：左で移動・攻撃・ボタンを押す、右で調べる、ホイールでスクロール。Shiftと数字でアクションを繰り返す。"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a21ae65d5ea09f0b": {
+   "s": "Tab picks, Enter presses",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawWindow",
+   "kind": "T",
+   "note": "key hint drawn over a window's border: Tab selects a button, Enter presses it. Keep it short",
+   "t": "Tabで選択、Enterで決定",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Tabで選択、Enterで決定"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e6f35a8d15146420": {
+   "s": "Look: arrows move, Enter acts, Esc leaves",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawHUD",
+   "kind": "T",
+   "t": "調べる：矢印キーで移動、Enterで実行、Escで終了",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "調べる：矢印キーで移動、Enterで実行、Escで終了"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 133,
-  "input": 1582234,
-  "output": 383853
+  "calls": 139,
+  "input": 1631821,
+  "output": 387936
  }
 }

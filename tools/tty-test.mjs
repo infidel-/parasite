@@ -269,6 +269,50 @@ for (const topic of topics) {
   check(blank >= n - 1 && !/\n\n\n/.test(lines.join('\n').trim()), 'an article of ' + n + ' paragraphs has ' + blank + ' blank lines');
 }
 
+// every kind of area starts its own ambience, which nobody hears on the way to the next one or in the region. the
+// sounds are the installed game's: the repo has none
+const soundDir = resolve(ENV.BUILD, 'resources', 'app', 'sound');
+// the wild's bed is on a base's margin too, where its gate is
+const beds = {
+  AREA_GROUND: 'wild', AREA_CITY_LOW: 'city', AREA_CITY_MEDIUM: 'city', AREA_CITY_HIGH: 'city', AREA_MILITARY_BASE: 'wild',
+  AREA_FACILITY: 'facility', AREA_SEWERS: 'sewer', AREA_UNDERGROUND_LAB: 'lab', AREA_CORP: 'corp', AREA_LIBRARY: 'library',
+  cave: 'cave', oldCity: 'city',
+};
+if (existsSync(soundDir)) {
+  globalThis.SoundManager = soundManager(() => () => {}, (url) => url);
+  host.assets.listSounds = () => readdirSync(soundDir, { recursive: true }).map((f) => f.replaceAll('\\', '/'));
+  const { sounds } = game.scene;
+  sounds.init();
+  const ambience = new globalThis.parasiteHx['tty.Ambience'](game);
+  // a fade never quite ends, so not the ones below 1 of 100
+  const heard = (least = 1) => Object.entries(sounds.loops.h).filter(([, l]) => l.volume > least).map(([key]) => key);
+  const ofType = (type) => Object.values(game.region._list.h).find((a) => a.typeID == type) ?? game.region.createArea(type);
+  // a habitat in the mountains is a cave, a city of an old save has no seed to build its plan from
+  const placeOf = {
+    cave: () => Object.assign(game.region.createArea('AREA_HABITAT'), { isHabitat: true, parentID: ofType('AREA_GROUND').id }),
+    oldCity: () => Object.assign(ofType('AREA_CITY_HIGH'), { cityGenSeed: -1 }),
+  };
+  for (const [type, bed] of Object.entries(beds)) {
+    try {
+      game.setLocation('LOCATION_REGION');
+      ambience.tick();
+      check(heard(0).length == 0, type + ': the region is not silent: ' + heard(0));
+      game.setLocation('LOCATION_AREA', (placeOf[type] ?? ofType)(type));
+      // four seconds, for the beds to fade in
+      for (let i = 0; i < 40; i++) {
+        ambience.last -= 100;
+        ambience.tick();
+      }
+    }
+    catch (e) {
+      check(false, type + ': ' + e.stack.split('\n').slice(0, 4).join(' '));
+    }
+    if (show.includes('SOUNDS'))
+      print(type + ': ' + heard().join(' '));
+    check(heard().some((key) => key.startsWith(bed)), type + ' is silent, or not its own: ' + heard());
+  }
+}
+
 // a save that failed to load from the menu leaves the game screen up with no world: nothing to draw, no fault
 const [area, region] = [game.area, game.region];
 ui.set_state('UISTATE_DEFAULT');

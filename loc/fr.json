@@ -80722,11 +80722,327 @@
      "t": null
     }
    ]
+  },
+  "e90bb6b5bb2d5b55": {
+   "s": "<br>\n<b>Terminal version:</b><br>\nAdd --tty to the launch options of the game to play it in a console window<br>\nAdd --tty-font=24 for bigger letters (8 to 72, 16 is the usual size) in the plain Windows console, which remembers it; other terminals have their own zoom<br>\n? - show the keys and what the letters on the map mean<br>\nArrows - movement, Home / End / PgUp / PgDn - diagonal movement<br>\nV - look around the map: arrows move the cursor, Enter acts on that spot, ESC leaves<br>\nTab, Shift + Tab - pick a button in a window, Enter or Space - press it, Left / Right - change an option<br>\n[ and ] - scroll the side panel<br>\nLMB - move, attack or press a button, RMB - look, mouse wheel - scroll<br>\nCtrl + C - autosave and quit<br>",
+   "loc": [
+    "src/const/PediaConst.hx"
+   ],
+   "where": "PediaConst.builtinContents",
+   "kind": "T",
+   "t": "<br>\n<b>Version terminal :</b><br>\nAjoutez --tty aux options de lancement du jeu pour y jouer dans une fenêtre de console<br>\nAjoutez --tty-font=24 pour des lettres plus grandes (de 8 à 72, 16 est la taille habituelle) dans la console Windows de base, qui s’en souvient ; les autres terminaux ont leur propre zoom<br>\n? - afficher les touches et la signification des lettres sur la carte<br>\nFlèches - déplacement, Home / End / PgUp / PgDn - déplacement en diagonale<br>\nV - observer la carte : les flèches déplacent le curseur, Entrée agit sur cet endroit, Échap quitte<br>\nTab, Maj + Tab - choisir un bouton dans une fenêtre, Entrée ou Espace - l’activer, Gauche / Droite - changer une option<br>\n[ et ] - faire défiler le panneau latéral<br>\nClic gauche - se déplacer, attaquer ou appuyer sur un bouton, clic droit - observer, molette - faire défiler<br>\nCtrl + C - sauvegarder automatiquement et quitter<br>",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "<br>\n<b>Version terminal :</b><br>\nAjoutez --tty aux options de lancement du jeu pour y jouer dans une fenêtre de console<br>\nAjoutez --tty-font=24 pour des lettres plus grandes (de 8 à 72, 16 est la taille habituelle) dans la console Windows de base, qui s’en souvient ; les autres terminaux ont leur propre zoom<br>\n? - afficher les touches et la signification des lettres sur la carte<br>\nFlèches - déplacement, Home / End / PgUp / PgDn - déplacement en diagonale<br>\nV - observer la carte : les flèches déplacent le curseur, Entrée agit sur cet endroit, Échap quitte<br>\nTab, Maj + Tab - choisir un bouton dans une fenêtre, Entrée ou Espace - l’activer, Gauche / Droite - changer une option<br>\n[ et ] - faire défiler le panneau latéral<br>\nClic gauche - se déplacer, attaquer ou appuyer sur un bouton, clic droit - observer, molette - faire défiler<br>\nCtrl + C - sauvegarde automatique et quitter<br>"
+    },
+    {
+     "pass": 2,
+     "t": "<br>\n<b>Version terminal :</b><br>\nAjoutez --tty aux options de lancement du jeu pour y jouer dans une fenêtre de console<br>\nAjoutez --tty-font=24 pour des lettres plus grandes (de 8 à 72, 16 est la taille habituelle) dans la console Windows de base, qui s’en souvient ; les autres terminaux ont leur propre zoom<br>\n? - afficher les touches et la signification des lettres sur la carte<br>\nFlèches - déplacement, Home / End / PgUp / PgDn - déplacement en diagonale<br>\nV - observer la carte : les flèches déplacent le curseur, Entrée agit sur cet endroit, Échap quitte<br>\nTab, Maj + Tab - choisir un bouton dans une fenêtre, Entrée ou Espace - l’activer, Gauche / Droite - changer une option<br>\n[ et ] - faire défiler le panneau latéral<br>\nClic gauche - se déplacer, attaquer ou appuyer sur un bouton, clic droit - observer, molette - faire défiler<br>\nCtrl + C - sauvegarder automatiquement et quitter<br>"
+    }
+   ]
+  },
+  "2bcd86eaecf7b27c": {
+   "s": "a guard: capitals are armed",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the letter G: armed people are drawn as capital letters",
+   "t": "un garde : majuscule = armé",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "un garde : majuscule = armé"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "0476988e608a95f3": {
+   "s": "a civilian",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a letter: a person on the map",
+   "t": "un civil",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "un civil"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3530ee5df975c87f": {
+   "s": "wary",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a yellow letter: a person who is getting suspicious",
+   "t": "méfiant",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "méfiant"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "afdf9bb77a470b9c": {
+   "s": "alerted",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a red letter: a person who knows about the player",
+   "t": "alerté",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "alerté"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "6f99be742b2f8204": {
+   "s": "a cultist",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after a pink letter: a member of the player's cult",
+   "t": "un fidèle",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "un fidèle"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "ef84368ef634874f": {
+   "s": "a door",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol +",
+   "t": "une porte",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "une porte"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "71f6dedb28500c32": {
+   "s": "a way out",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol >: an exit from the area, stairs or a hatch",
+   "t": "une sortie",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "une sortie"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "b5d4f5af99549778": {
+   "s": "an item",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol !: a thing lying on the ground",
+   "t": "un objet",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "un objet"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "682eb43a22f39808": {
+   "s": "a body",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol %: a dead body, a corpse",
+   "t": "un corps",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "un corps"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "3e5a089e469c376c": {
+   "s": "an organ",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "where": "MapView.add",
+   "kind": "T",
+   "note": "map legend, after the symbol &: an organ the parasite has grown in its habitat",
+   "t": "un organe",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "un organe"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "77da3413728f0a67": {
+   "s": "Make the terminal at least {w}x{h}.",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.draw",
+   "field": "say",
+   "vars": [
+    "w",
+    "h"
+   ],
+   "kind": "T",
+   "t": "Agrandissez le terminal à {w}x{h} au moins.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Agrandissez le terminal à au moins {w}x{h}."
+    },
+    {
+     "pass": 2,
+     "t": "Agrandissez le terminal à {w}x{h} au moins."
+    }
+   ]
+  },
+  "1e0a42aa0cd52811": {
+   "s": "Arrows and Home, End, PgUp, PgDn: move. V: look around the map. Tab: pick in a window.<br>F1-F6 or Q and a letter: windows. F9: options. F10: exit. Esc: menu. Space: hide the panel. [ and ]: scroll it.<br>Mouse: left moves, attacks and presses, right looks, the wheel scrolls. Shift with a number repeats the action.",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawHelp",
+   "kind": "T",
+   "t": "Flèches et Home, End, PgUp, PgDn : se déplacer. V : observer la carte. Tab : choisir dans une fenêtre.<br>F1-F6 ou Q et une lettre : fenêtres. F9 : options. F10 : quitter. Échap : menu. Espace : masquer le panneau. [ et ] : le faire défiler.<br>Souris : clic gauche pour se déplacer, attaquer et appuyer, clic droit pour observer, molette pour faire défiler. Maj avec un chiffre répète l’action.",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Flèches et Home, End, PgUp, PgDn : se déplacer. V : observer la carte. Tab : choisir dans une fenêtre.<br>F1-F6 ou Q et une lettre : fenêtres. F9 : options. F10 : quitter. Échap : menu. Espace : masquer le panneau. [ et ] : le faire défiler.<br>Souris : clic gauche pour se déplacer, attaquer et appuyer, clic droit pour observer, molette pour faire défiler. Maj avec un chiffre répète l’action."
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "a21ae65d5ea09f0b": {
+   "s": "Tab picks, Enter presses",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawWindow",
+   "kind": "T",
+   "note": "key hint drawn over a window's border: Tab selects a button, Enter presses it. Keep it short",
+   "t": "Tab choisit, Entrée valide",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Tab choisit, Entrée valide"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
+  },
+  "e6f35a8d15146420": {
+   "s": "Look: arrows move, Enter acts, Esc leaves",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "where": "Tty.drawHUD",
+   "kind": "T",
+   "t": "Observer : flèches bougent, Entrée agit, Échap quitte",
+   "status": "done",
+   "passes": [
+    {
+     "pass": 1,
+     "t": "Observer : flèches bougent, Entrée agit, Échap quitte"
+    },
+    {
+     "pass": 2,
+     "t": null
+    }
+   ]
   }
  },
  "totals": {
-  "calls": 188,
-  "input": 1995158,
-  "output": 613182
+  "calls": 194,
+  "input": 2041347,
+  "output": 619893
  }
 }
