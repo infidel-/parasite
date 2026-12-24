@@ -10,7 +10,7 @@
 - art: new spaceship
 - art: new street lamps
 - art: new trees, bushes and ferns
-- game: [beta] terminal version, played in a console window by keys and mouse
+- game: [beta] terminal version (launch option `--tty`), played in a console window by keys and mouse
 - ui: [beta] Spanish, Brazilian Portuguese, Russian, Simplified Chinese, Japanese translations
 - ui: font options Noto Sans, Tektur, Handjet, Tiny5, Rubik Glitch
 - ui: translation fixes from an external review

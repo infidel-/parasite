@@ -32,6 +32,8 @@
 			"FileExclusion" "*\\military\\*"
 			"FileExclusion" "*ambient-military*"
 			"FileExclusion" "*\\img\\cult\\*"
+			// the terminal version is built from the full game
+			"FileExclusion" "*\\app\\tty\\*"
 		}
 	}
 }

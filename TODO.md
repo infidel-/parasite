@@ -2,6 +2,13 @@
 
 Known open work, deferred on purpose. Remove an entry when it is done.
 
+## Terminal version
+
+- **Workshop mods don't load in it.** Local ones (`mods/`, `dev/`) do; the Workshop list comes from steamworks.js, which
+  only the electron main loads (`MainElectron.scanMods`). `src/tty/Host.hx` would need the installed items' folders.
+- **Starting it from Steam on Linux is untested** (`MainElectron.runTerminal`): Steam's runtime container may not see
+  the system's terminal programs, and then only the "No terminal program found" message shows.
+
 ## Localization
 
 - **Extended gameplay information is English only.** The 32 `game.info` / `game.infoChange` /

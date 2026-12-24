@@ -74,6 +74,8 @@ class Tty
   var mapW: Int;
   var mapH: Int;
 
+  // under everything: a terminal of any colour scheme shows the same game
+  static inline var BG = 0x0C0C0C;
   static inline var BG_FOCUS = 0x6B46A0;
   static inline var BG_HOVER = 0x2C2F3E;
   static inline var FRAME = 0x6A5490;
@@ -147,7 +149,7 @@ class Tty
         resize();
         touch();
       });
-      write('\x1b[?1049h\x1b[?25l\x1b[?1000h\x1b[?1003h\x1b[?1006h\x1b]0;Parasite\x07\x1b[2J');
+      write('\x1b[?1049h\x1b[?25l\x1b[?1000h\x1b[?1003h\x1b[?1006h\x1b]0;Parasite\x07\x1b[' + color(BG, 48) + 'm\x1b[2J');
       process.on('exit', closeTerminal);
       for (s in [ 'SIGTERM', 'SIGHUP', 'SIGINT' ])
         process.on(s, function() quit());
@@ -261,7 +263,7 @@ class Tty
             }
           if (c.bg != bg)
             {
-              buf.add('\x1b[' + (c.bg < 0 ? '49' : color(c.bg, 48)) + 'm');
+              buf.add('\x1b[' + color(c.bg < 0 ? BG : c.bg, 48) + 'm');
               bg = c.bg;
             }
           buf.add(c.ch);
@@ -270,7 +272,7 @@ class Tty
               StringTools.fastCodeAt(c.ch, 0) >= 0x2000)
             buf.add('\x1b[' + (x + (line[x + 1] != null && line[x + 1].ch == '' ? 3 : 2)) + 'G');
         }
-      buf.add('\x1b[0m\x1b[K');
+      buf.add('\x1b[0;' + color(BG, 48) + 'm\x1b[K');
       return buf.toString();
     }
 

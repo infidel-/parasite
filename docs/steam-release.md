@@ -21,6 +21,23 @@ logs and manifests in `C:\steamcmd\output\`.
 - Dev-only files in `app/` are cut by `FileExclusion` (the old steamworks.js, the pickpocket example mod's sounds,
   `md-to-steam.js`). A new one gets a new exclusion.
 
+- The Windows runtime also holds `node.exe` (24.15.0, the official build) and `LICENSE.node.txt`: `Parasite.exe` has
+  no console, so the terminal version runs in that one. The dev dir has its own copy.
+
+## The terminal version (`--tty`)
+`Parasite.exe --tty` (Linux: `./Parasite --tty`, itch: `./Parasite.sh --tty`) plays `resources/app/tty/` in place of
+the window (`MainElectron.runTerminal`): on Windows in a console window of its own, on Linux in the terminal it was
+started from, or in the first installed one of a list. It waits for the game to end, so Steam sees it running.
+- **Steam's launch selector is set by hand**: Steamworks → app `1920320` → Installation → General Installation →
+  Launch Options, a second entry with the same executable as the first, arguments `--tty`, and a description
+  ("Play Parasite (terminal, beta)"). One entry per OS; publish the change. Until then a player can type `--tty` into
+  Properties → Launch Options.
+- The demo leaves `tty/` out: it is built from the full game. After a demo preview build check in
+  `depot_build_1982221.log` that no `tty` file went up.
+- Checked 2026-12-24 with the shipped runtimes: Win10 (console host), Win11 (Windows Terminal), Linux in a terminal,
+  from a desktop with xterm, and with no display. **Not checked: Linux started by Steam itself**, whose runtime
+  container may hide the system's terminals.
+
 ## Releasing
 0. Localization check (CLAUDE.md rule): `python3 tools/loc/extract.py --strict` lists untranslated strings and
    missing nouns for every shipped language; `make loc lang=<code>` fills them. Tell the user what was missing.

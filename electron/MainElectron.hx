@@ -3,6 +3,7 @@
 import haxe.Json;
 import js.Node;
 import js.Node.__dirname;
+import js.node.ChildProcess;
 import js.node.Fs;
 import js.node.Path;
 import electron.main.App;
@@ -540,6 +541,61 @@ class MainElectron
       });
     }
 
+// the --tty switch: play the terminal version (src/tty/) in place of the window. blocks until it ends, so that Steam
+// sees the game running; electron's event loop would not start at all on a linux without a display
+  static function runTerminal()
+    {
+      var main = Path.join(HostFiles.appDir, 'tty', 'main.mjs');
+      var error = 'No terminal program found. Open one in the game folder and run: ./Parasite --tty';
+      var commands = [];
+      if (!Fs.existsSync(main))
+        error = 'The terminal version is not part of this build.';
+      // Parasite.exe has no console to draw in, so windows takes the node.exe beside it, in a console of its own
+      else if (Node.process.platform == 'win32')
+        {
+          if (Fs.existsSync('node.exe'))
+            commands = [ [ 'cmd.exe', '/c', 'start', '"Parasite"', '/max', '/wait', '.\\node.exe', main ] ];
+          else error = 'node.exe is missing from the game folder: the terminal version needs it.';
+        }
+      else
+        {
+          // the game's own binary is a node too. started from a terminal: play right there
+          Node.process.env['ELECTRON_RUN_AS_NODE'] = '1';
+          var game = [ Node.process.execPath, main ];
+          if (untyped Node.process.stdin.isTTY)
+            commands = [ game ];
+          // the ones that can wait for the game to end come first
+          else commands = [
+            for (term in [
+              [ 'konsole', '-e' ],
+              [ 'gnome-terminal', '--wait', '--' ],
+              [ 'xfce4-terminal', '--disable-server', '-x' ],
+              [ 'kitty' ],
+              [ 'alacritty', '-e' ],
+              [ 'foot' ],
+              [ 'x-terminal-emulator', '-e' ],
+              [ 'xterm', '-e' ],
+            ])
+              term.concat(game)
+          ];
+        }
+
+      // the first one that is installed
+      for (cmd in commands)
+        {
+          // the two windows options are not in the extern: start's own window shows, cmd's does not
+          var ret = ChildProcess.spawnSync(cmd[0], cmd.slice(1), cast {
+            stdio: 'inherit',
+            windowsHide: true,
+            windowsVerbatimArguments: true,
+          });
+          if (untyped ret.error == null)
+            Node.process.exit(0);
+        }
+      electron.main.Dialog.showErrorBox('Parasite', error);
+      Node.process.exit(1);
+    }
+
 // boot the game: log, steam, mods and the window
   static function start()
     {
@@ -637,6 +693,8 @@ class MainElectron
           HostFiles.userDir = App.getPath('userData');
           HostFiles.appDir = App.getAppPath();
         }
+      if (App.commandLine.hasSwitch('tty'))
+        runTerminal();
       // force sandbox on all renderers (mod hardening). the scary opt-out
       // --dangerous-disable-mod-sandbox is the only user-facing knob: when set
       // we add Chromium's builtin --no-sandbox ourselves and skip enableSandbox.
