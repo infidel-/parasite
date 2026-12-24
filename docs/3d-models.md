@@ -15,7 +15,10 @@ See also [`3d-textures.md`](3d-textures.md) (reference images and tiling art) an
 
 ## The default route: a ref, a build script in Blender, a critic
 
-**Every new or redone prop that has a SHAPE goes this way** (the user, 2026-12-24: "it should be our default one"). Thirty
+**ASK THE USER WHICH ROUTE before any ref or worker, once per set** (2026-12-24): this one, TRELLIS or Meshy, with the price and time of each
+for that set and your recommendation. Naming a route in the request answers it.
+
+**This is the one to recommend for every new or redone prop that has a SHAPE** (the user, 2026-12-24: "it should be our default one"). Thirty
 models were made so on 2026-12-22 to 24, lamps to plane to trees, and all were accepted: 189,544 → 6,498 tris on the plane, 99,998 →
 7,984 on the ship, 3,200 to 5,900 → 780 to 1,790 on the sewer props. What still goes elsewhere:
 
@@ -27,8 +30,8 @@ models were made so on 2026-12-22 to 24, lamps to plane to trees, and all were a
 | the user wants it quick or cheap | TRELLIS, the pipeline below: ~$0.03 and minutes |
 
 **The price is the worker, not the picture.** At list price $9 to $16 for a small prop (broken concrete took $22) and $11 to $13 for a plant,
-both in 30 to 90 minutes; $24 to $34 for a vehicle, in 1.5 to 3 hours. A ref is $0.05 to $0.11. Six at once take as long as the slowest. Name the
-price when you propose a set.
+both in 30 to 90 minutes; $24 to $34 for a vehicle, in 1.5 to 3 hours. A ref is $0.05 to $0.11. Six at once take as long as the slowest. These
+are the numbers for the route question.
 
 The controller's steps (the worker's are in the standing brief, [`jobs/models/WORKER.md`](jobs/models/WORKER.md)):
 

@@ -29,7 +29,8 @@ Worked examples of the emitted route: `FacilityTables.hx`, `FacilityEntry.hx`.
 
 ## A prop, the default → `docs/3d-models.md` § The default route
 
-Read that section, it is the whole recipe: measure what the game expects → a ref of SEVERAL VIEWS in one picture → a section in the
+**Ask the user which route first, once per set**: this one (recommended), TRELLIS or Meshy, with price and time for the set.
+Then read that section, it is the whole recipe: measure what the game expects → a ref of SEVERAL VIEWS in one picture → a section in the
 standing brief `docs/jobs/models/WORKER.md` → a gate and an Opus worker for each piece → your own look → wire → fit `sat` and
 `baseColor` in the game at night → show it in Blender. The worker never judges its own work: `tools/loop/review.py` does.
 
