@@ -181,6 +181,12 @@ if (game.location == 'LOCATION_AREA') {
   await until('a click to walk', () => game.playerArea.x == step[0] && game.playerArea.y == step[1]);
 }
 
+// a line fills the screen and nothing erases its last column after it
+for (const line of tty.frame) {
+  check(line.length == columns, 'a line of ' + line.length + ' cells on ' + columns + ' columns');
+  check(!tty.encode(line).includes('\x1b[K'), 'an erase wipes the last column');
+}
+
 // a picker steps through its choices, both ways
 ui.set_state('UISTATE_OPTIONS');
 const picker = document.getElementById('option-difficulty');

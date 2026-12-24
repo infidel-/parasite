@@ -272,7 +272,8 @@ class Tty
               StringTools.fastCodeAt(c.ch, 0) >= 0x2000)
             buf.add('\x1b[' + (x + (line[x + 1] != null && line[x + 1].ch == '' ? 3 : 2)) + 'G');
         }
-      buf.add('\x1b[0;' + color(BG, 48) + 'm\x1b[K');
+      // no erase to the end of the line: the cursor waits ON the last column of a full line, which it would wipe
+      buf.add('\x1b[0;' + color(BG, 48) + 'm');
       return buf.toString();
     }
 
