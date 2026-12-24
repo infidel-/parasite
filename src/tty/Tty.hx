@@ -609,7 +609,11 @@ class Tty
           default: false;
         }
       // these take the whole screen, as the pedia does
-      var isFull = (lastState == UISTATE_EVOLUTION || lastState == UISTATE_CULT);
+      var isFull = switch (lastState)
+        {
+          case UISTATE_GOALS, UISTATE_EVOLUTION, UISTATE_CULT: true;
+          default: false;
+        }
       var tabs = part('hud-buttons', cols);
       var w = cols - 4;
       var h = rows - 2 - tabs.length;

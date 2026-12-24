@@ -35,6 +35,9 @@ Object.defineProperty(doc, 'fonts', { value: stub });
 
 // what linkedom's form controls leave out
 const define = (tag, props) => Object.defineProperties(Object.getPrototypeOf(createElement(tag)), props);
+// the caret is always at the end (Tty.type)
+for (const tag of ['input', 'textarea'])
+  define(tag, { setSelectionRange: { value() {} }, select: { value() {} } });
 define('input', {
   valueAsNumber: { get() { return parseFloat(this.value); } },
   checked: {

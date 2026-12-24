@@ -32,6 +32,8 @@ process.on('exit', () => {
     unlinkSync(resolve(cwd, 'dev'));
   rmSync(cwd, { recursive: true, force: true });
 });
+// the game's handler swallows a throw up here, which would leave the test waiting forever
+setTimeout(() => process.exit(1), 40000).unref();
 process.chdir(cwd);
 const data = gunzipSync(readFileSync(resolve(root, 'tests', 'saves', save)));
 writeFileSync('save01.json', data);
@@ -307,8 +309,8 @@ check(marks(noob).length > 0, 'NOOB cannot be marked');
 const rowOf = (el) => tty.frame.findIndex((l) => l.some((c) => c.el != null && el.contains(c.el)));
 check(rowOf(document.querySelector('.difficulty-title')) < rowOf(strips[0]), 'the difficulty title is not on top');
 
-// the evolution and cult windows fill the screen, and an improvement is marked over its whole width
-for (const name of ['UISTATE_EVOLUTION', 'UISTATE_CULT']) {
+// the goals, evolution and cult windows fill the screen, and an improvement is marked over its whole width
+for (const name of ['UISTATE_GOALS', 'UISTATE_EVOLUTION', 'UISTATE_CULT']) {
   if (name == 'UISTATE_EVOLUTION' && game.player.state != 'PLR_STATE_HOST')
     continue;
   ui.set_state(name);
@@ -321,6 +323,24 @@ for (const name of ['UISTATE_EVOLUTION', 'UISTATE_CULT']) {
     check(isBlock(m) && m[0][1] - m[0][0] + 1 == columns - 4, 'an improvement is marked over ' + JSON.stringify(m));
   }
 }
+
+// the console: Tab completes, the arrows bring back what was typed; a new difficulty preset takes a name
+ui.set_state('UISTATE_DEFAULT');
+const line = document.getElementById('hud-console');
+await key(';');
+await key('debu');
+await key('\t');
+check(line.value.trim() == 'debug', 'Tab in the console makes "' + line.value + '"');
+await key('\r');
+if (!ui.hud.consoleVisible())
+  await key(';');
+await key('\x1b[A');
+check(line.value.trim() == 'debug', 'the up arrow in the console brings "' + line.value + '"');
+await sleep(30);
+await key('\x1b');
+ui.set_state('UISTATE_PRESETS');
+ui.components.h.UISTATE_PRESETS.newPreset(null);
+ui.set_state('UISTATE_DEFAULT');
 
 // the pedia keeps its size when an article is picked, cuts long names and sets paragraphs apart
 for (const id of ['msgConcentration', 'regionMode', 'hostAttributes'])
