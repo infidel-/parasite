@@ -3,10 +3,11 @@
 //   node resources/app/tty/main.mjs
 // this file only puts the browser globals in place; the shims are the ones tools/test.mjs plays the bots on
 import { createRequire } from 'node:module';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { modFetch, registerMods, stub } from './shim.mjs';
+import { endSound, soundManager, soundWindow } from './sound.mjs';
 import { parseHTML, prepareMatch } from './linkedom.mjs';
 
 const dir = dirname(fileURLToPath(import.meta.url));
@@ -74,12 +75,26 @@ elementProto.addEventListener = function (type, listener, options) {
     }, 30);
 };
 
+// the program that plays the sounds: Parasite.exe in the game's folder, on linux the one running this as its node.
+// without it, or without a desktop, the game is silent and its options say nothing of sound (tty.css)
+const player = (process.platform == 'win32' ? resolve(app, '../../Parasite.exe') : process.execPath);
+const hasSound = (process.platform == 'win32' ? existsSync(player) :
+  process.versions.electron != null && !!(process.env.DISPLAY || process.env.WAYLAND_DISPLAY));
+if (!hasSound)
+  doc.body.classList.add('silent');
+let modList = [];
+// a mod's file is mod://<id>/<path>, any other is the app's own
+const urlOf = (url) => {
+  const [, id, path] = /^mod:\/\/([^/]+)\/(.*)$/.exec(url) ?? [];
+  return pathToFileURL(id != null ? resolve(modList.find((m) => m.id == id).rootDir, path) : resolve(app, url)).href;
+};
+
 // the window's own events (beforeunload, unhandledrejection, blur) go through here
 const handlers = new Map();
 const fire = (type, e) => (handlers.get(type) ?? []).forEach((f) => f(e));
 Object.assign(globalThis, {
   THREE: stub,
-  SoundManager: stub,
+  SoundManager: hasSound ? soundManager((onEnd) => soundWindow(player, onEnd), urlOf) : stub,
   ResizeObserver: stub,
   localStorage: stub,
   document: doc,
@@ -122,11 +137,13 @@ process.on('uncaughtException', (e) => {
 const require = createRequire(import.meta.url);
 const bundles = process.env.PARASITE_TTY_DIR ?? dir;
 globalThis.ttyBoot = {
+  endSound,
   app,
   // a selector as a test to run on elements
   matcher: (selector) => prepareMatch(doc.body, selector),
   css: () => readFileSync(resolve(app, 'app.css'), 'utf8') + readFileSync(resolve(dir, 'tty.css'), 'utf8'),
   start: (mods) => {
+    modList = mods;
     registerMods(mods);
     globalThis.fetch = modFetch(mods);
     require(resolve(bundles, 'tty.js'));

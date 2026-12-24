@@ -12272,7 +12272,7 @@
    "field": "text"
   },
   {
-   "s": "<br>\n<b>Terminal version:</b><br>\nAdd --tty to the launch options of the game to play it in a console window<br>\n? - show the keys and what the letters on the map mean<br>\nArrows - movement, Home / End / PgUp / PgDn - diagonal movement<br>\nV - look around the map: arrows move the cursor, Enter acts on that spot, ESC leaves<br>\nTab, Shift + Tab - pick a button in a window, Enter or Space - press it, Left / Right - change an option<br>\n[ and ] - scroll the side panel<br>\nLMB - move, attack or press a button, RMB - look, mouse wheel - scroll<br>\nCtrl + C - autosave and quit<br>",
+   "s": "<br>\n<b>Terminal version:</b><br>\nAdd --tty to the launch options of the game to play it in a console window<br>\nAdd --tty-font=24 for bigger letters (8 to 72, 16 is the usual size) in the plain Windows console, which remembers it; other terminals have their own zoom<br>\n? - show the keys and what the letters on the map mean<br>\nArrows - movement, Home / End / PgUp / PgDn - diagonal movement<br>\nV - look around the map: arrows move the cursor, Enter acts on that spot, ESC leaves<br>\nTab, Shift + Tab - pick a button in a window, Enter or Space - press it, Left / Right - change an option<br>\n[ and ] - scroll the side panel<br>\nLMB - move, attack or press a button, RMB - look, mouse wheel - scroll<br>\nCtrl + C - autosave and quit<br>",
    "kind": "T",
    "loc": [
     "src/const/PediaConst.hx"

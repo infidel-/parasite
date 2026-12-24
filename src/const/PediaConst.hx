@@ -125,6 +125,7 @@ Hover over an NPC or an object - show a tooltip with what you know about it<br>"
             T("<br>
 <b>Terminal version:</b><br>
 Add --tty to the launch options of the game to play it in a console window<br>
+Add --tty-font=24 for bigger letters (8 to 72, 16 is the usual size) in the plain Windows console, which remembers it; other terminals have their own zoom<br>
 ? - show the keys and what the letters on the map mean<br>
 Arrows - movement, Home / End / PgUp / PgDn - diagonal movement<br>
 V - look around the map: arrows move the cursor, Enter acts on that spot, ESC leaves<br>

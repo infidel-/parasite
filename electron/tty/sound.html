@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Parasite</title>
+<script>
+// plays what the terminal version asks for (sound.mjs), one Audio per play, and says when one has played out
+const { ipcRenderer } = require('electron');
+const sounds = new Map();
+const level = (v) => Math.min(1, Math.max(0, v / 100));
+// a stop or a pause may come before the file has loaded, which play() reports as an error
+const play = (a) => a.play().catch(() => {});
+ipcRenderer.on('sound', (e, m) => {
+  if (m.do == 'play') {
+    const a = new Audio(m.url);
+    a.volume = level(m.volume);
+    a.muted = m.muted;
+    a.loop = m.loop;
+    a.onended = () => {
+      sounds.delete(m.n);
+      ipcRenderer.send('sound-end', m.n);
+    };
+    sounds.set(m.n, a);
+    play(a);
+    return;
+  }
+  const a = sounds.get(m.n);
+  if (a == null)
+    return;
+  switch (m.do) {
+    case 'stop':
+      a.pause();
+      sounds.delete(m.n);
+      break;
+    case 'volume':
+      a.volume = level(m.volume);
+      break;
+    case 'mute':
+      a.muted = m.muted;
+      break;
+    case 'pause':
+      a.pause();
+      break;
+    case 'resume':
+      play(a);
+      break;
+  }
+});
+</script>

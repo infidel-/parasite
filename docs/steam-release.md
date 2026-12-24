@@ -38,6 +38,12 @@ started from, or in the first installed one of a list. It waits for the game to 
   in the plain Windows console only (`MainElectron.setConsoleFont`, registry key `HKCU\Console\Parasite`). Windows
   keeps the size for later starts, as it does one set in the window's Properties → Font. Windows Terminal and Linux
   terminals have their own zoom.
+- **Sound** comes from a second, hidden copy of the game's program that the terminal game starts (`Parasite.exe
+  --tty-sound`, `electron/tty/sound.mjs`, `MainElectron.runSound`). It ends with the game. No sound and no sound options
+  on Linux without a desktop, or when `main.mjs` is run by a node outside the game's folder (WSL).
+- **A language change on Windows opens a new console**: the game leaves with `HostFiles.EXIT_RESTART` and the launcher
+  starts it again. Restarting inside the same console once crashed Win10's `conhost.exe` (2026-12-24, not reproduced in
+  about 200 tries).
 - The demo leaves `tty/` out: it is built from the full game. After a demo preview build check in
   `depot_build_1982221.log` that no `tty` file went up.
 - Checked 2026-12-24 with the shipped runtimes: Win10 (console host), Win11 (Windows Terminal), Linux in a terminal,

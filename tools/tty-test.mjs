@@ -8,6 +8,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { ENV } from './env.mjs';
+import { soundManager } from '../electron/tty/sound.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -280,6 +281,42 @@ game.isStarted = true;
 // a fault inside the game goes to the log through UI.onError
 const faults = readLog().split('\n').filter((l) => /^\d\d \w\w\w \d{4}/.test(l));
 check(faults.length == 0, 'exceptions: ' + faults.slice(0, 3).join(' | ').slice(0, 900));
+
+// what the sound window is told, one line per message, and what its end of a sound does
+const sent = [];
+let ended = null;
+const manager = soundManager((onEnd) => { ended = onEnd; return (m) => sent.push([m.n, m.do, m.volume ?? m.muted ?? ''].join(' ').trim()); }, (url) => url);
+let ends = 0;
+const song = manager.createSound({ id: 'song', url: 'a.mp3', volume: 30, onfinish: () => { ends++; song.play(); } });
+song.setVolume(20);
+song.play();
+song.mute();
+song.pause();
+song.play();
+ended(1);
+ended(1);
+check(ends == 1 && song.playState == 1 && manager.createSound({ id: 'song', url: 'b.mp3' }) == song, 'the end of a sound');
+manager.destroySound('song');
+ended(2);
+check(ends == 1 && song.playState == 0 && manager.createSound({ id: 'song', url: 'b.mp3' }) != song, 'a destroyed sound');
+check(sent.join() == '1 play 20,1 mute true,1 pause,1 resume,2 play 20,2 stop', 'the sound window was told ' + sent);
+
+// the ways out: a language change under the launcher asks for a new console, a lost terminal ends the game
+const { exit } = process;
+const codeOf = (f) => {
+  let code = null;
+  process.exit = (c) => { code ??= c; throw new Error('exit'); };
+  try { f(); } catch (e) {}
+  process.exit = exit;
+  return code;
+};
+process.env.PARASITE_LAUNCHER = '1';
+check(codeOf(() => host.reload()) == 75, 'a restart does not reach the launcher');
+for (const s of [stdin, process.stdout]) {
+  tty.isClosed = false;
+  check(codeOf(() => s.emit('error', new Error('EPIPE'))) === 0, 'the game stays without its terminal');
+}
+
 print('[tty] ' + columns + 'x' + rows + (lang ? ' ' + lang : '') + ': ' + opened + ' windows, ' + failed + ' failed, slowest frame ' + slow.ms + ' ms (' + slow.name + ')');
 isDone = true;
 process.exit(failed > 0 ? 1 : 0);

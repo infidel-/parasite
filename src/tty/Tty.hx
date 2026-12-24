@@ -132,10 +132,11 @@ class Tty
       // Sounds waits for soundmanager's onready, which never comes; the ends of music tracks still count on its lists
       @:privateAccess game.scene.sounds.init();
       map = new MapView(game);
-      // the first two cards of the options are not for a terminal (tty.css): the next two open in their place
+      // the video card of the options is not for a terminal, nor the audio one without sound (tty.css)
+      var isSilent = js.Browser.document.body.classList.contains('silent');
       var options: ui.Options = cast game.ui.getComponent(UISTATE_OPTIONS);
       for (i in 0...4)
-        @:privateAccess options.setCollapsed(options.cards[i], i < 2);
+        @:privateAccess options.setCollapsed(options.cards[i], i == 1 || (i == 0 && isSilent));
       mods.ModLoader.load(game).then(function(_) {
         for (m in mods.ModRegistry.enabled)
           if (m.hasModCss)
@@ -156,6 +157,18 @@ class Tty
       untyped process.stdin.setRawMode(true);
       process.stdin.setEncoding('utf8');
       process.stdin.on('data', onData);
+      // the terminal is gone (its program crashed): a game nobody sees would hold the lock for ever
+      var lost = function(e: Dynamic) {
+        // leaving already: closeTerminal finds it gone too
+        if (isClosed)
+          return;
+        game.ui.onError(e, '', 0, 0, e);
+        quit();
+      };
+      process.stdin.on('error', lost);
+      process.stdout.on('error', lost);
+      // only a write finds that out, and a still screen has none: hide the hidden cursor again
+      js.Node.setInterval(function() write('\x1b[?25l'), 2000);
       process.stdout.on('resize', function() {
         resize();
         touch();
@@ -174,6 +187,8 @@ class Tty
       isClosed = true;
       // the terminal may be gone already (its window closed)
       try {
+        // first: out of raw mode node starts to read a line, on the screen that goes away below
+        process.stdin.pause();
         untyped process.stdin.setRawMode(false);
         Fs.writeSync(untyped process.stdout.fd, '\x1b[?1006l\x1b[?1003l\x1b[?1000l\x1b[0m\x1b[?25h\x1b[?1049l');
       }
@@ -206,6 +221,10 @@ class Tty
       closeTerminal();
       if (!isRestart)
         process.exit(0);
+      // the launcher opens a new console for it
+      if (process.env['PARASITE_LAUNCHER'] != null)
+        process.exit(HostFiles.EXIT_RESTART);
+      js.Syntax.code("globalThis.ttyBoot").endSound();
       js.Syntax.code("globalThis.host").unlock(function() {
         js.node.ChildProcess.spawnSync(process.execPath, process.argv.slice(1), { stdio: 'inherit' });
         process.exit(0);

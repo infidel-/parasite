@@ -577,6 +577,9 @@ class HostFiles
         mlog('[mods]   - ' + m.id + ' v' + m.version + ' (' + m.source + ') @ ' + m.rootDir);
     }
 
+// the terminal version's exit code that asks its launcher to start it again (a language change)
+  public static inline var EXIT_RESTART = 75;
+
 // one version at a time in a folder: the 3D game and the terminal one would overwrite each other's autosave.
 // each holds a named socket, which the OS frees with the process, so a crash leaves nothing behind. cb gets
 // false when the other version runs already (and for the terminal, when another terminal does)

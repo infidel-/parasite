@@ -554,8 +554,10 @@ class MainElectron
       else if (Node.process.platform == 'win32')
         {
           setConsoleFont();
+          Node.process.env['PARASITE_LAUNCHER'] = '1';
           if (Fs.existsSync('node.exe'))
-            commands = [ [ 'cmd.exe', '/c', 'start', '"Parasite"', '/max', '/wait', '.\\node.exe', main ] ];
+            commands = [ [ 'cmd.exe', '/v:on', '/c', 'start', '"Parasite"', '/max', '/wait', '.\\node.exe', main,
+              '&', 'exit', '!errorlevel!' ] ];
           else error = 'node.exe is missing from the game folder: the terminal version needs it.';
         }
       else
@@ -585,16 +587,51 @@ class MainElectron
       for (cmd in commands)
         {
           // the two windows options are not in the extern: start's own window shows, cmd's does not
-          var ret = ChildProcess.spawnSync(cmd[0], cmd.slice(1), cast {
+          var run = function() return ChildProcess.spawnSync(cmd[0], cmd.slice(1), cast {
             stdio: 'inherit',
             windowsHide: true,
             windowsVerbatimArguments: true,
           });
+          var ret = run();
+          // a language change, on windows: in a new console, two copies in one have crashed it
+          while (ret.status == HostFiles.EXIT_RESTART)
+            ret = run();
           if (untyped ret.error == null)
             Node.process.exit(0);
         }
       electron.main.Dialog.showErrorBox('Parasite', error);
       Node.process.exit(1);
+    }
+
+// --tty-sound: the terminal version's sounds. it starts this program as its child and says what to play over node's
+// channel between the two (electron/tty/sound.mjs), to a page in a window that never shows
+  static function runSound()
+    {
+      // send and connected are not in the extern
+      var process: Dynamic = Node.process;
+      if (process.send == null)
+        process.exit(1);
+      App.disableHardwareAcceleration();
+      App.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+      App.on(ready, function(e) {
+        win = new BrowserWindow({
+          show: false,
+          webPreferences: {
+            nodeIntegration: true,
+            contextIsolation: false,
+            backgroundThrottling: false,
+          },
+        });
+        IpcMain.on('sound-end', function(e, n) process.send(n));
+        // what was sent before waits in the channel
+        win.loadFile('tty/sound.html').then(function(_) {
+          process.on('message', function(m) win.webContents.send('sound', m));
+          process.on('disconnect', function() App.exit(0));
+          if (!process.connected)
+            App.exit(0);
+          return null;
+        });
+      });
     }
 
 // --tty-font=24: the height of the terminal version's letters, in pixels. the windows console keeps settings per window
@@ -710,6 +747,11 @@ class MainElectron
       if (App.commandLine.hasSwitch('tty') ||
           App.commandLine.hasSwitch('tty-font'))
         runTerminal();
+      if (App.commandLine.hasSwitch('tty-sound'))
+        {
+          runSound();
+          return;
+        }
       // force sandbox on all renderers (mod hardening). the scary opt-out
       // --dangerous-disable-mod-sandbox is the only user-facing knob: when set
       // we add Chromium's builtin --no-sandbox ourselves and skip enableSandbox.
