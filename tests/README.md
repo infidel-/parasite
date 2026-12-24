@@ -10,6 +10,7 @@ states, broken invariants and saves that do not survive a load.
 | `make test args="--suite fuzz --start s21 --count 50"` | one suite, chosen start points and seeds |
 | `make test args="--run <id>"` | replay ONE run: the id a failure prints |
 | `make l2 count=N [steps=6000]` | the L2 balancing bot (suite `l2`) from both `l2-*` fixtures, N seeds each, and its tables in `reports/l2-balance.md` (not part of the soak or the quick cut) |
+| `make -C src tty-test` | the terminal version (`src/tty/`): every window, keys and clicks, at 156x42 and at 80x24 in German (~6 s); part of both `make` and `make test` |
 
 Arguments are `--suite all|smoke|fuzz|compat|roundtrip|continue|loc|tutorial|timeline|endgame|cult|l2|scenario`, `--start new,s1,save/<file>`
 (a start is `new`, `sandbox`, `mods`, a preset or a fixture, then console commands chained with `+`,
@@ -268,6 +269,14 @@ unique). Measured 2026-11-06: 24 of 39 sampled runs compared, all identical.
 **Roundtrip ignores** `messageList`/`hudMessageList` (a load logs "Game loaded from slot N.") and
 `visRev` (the renderer's sightline counter, which a load bumps). It reports each changed path once,
 with ids folded (`_list.N`, `_ai[]`), and writes both saves to `tests/out/roundtrip-*-{a,b}.json.gz`.
+
+## The terminal version's test
+
+`tools/tty-test.mjs` boots `bin/tty.js` on a pretend terminal in a folder of its own (`tests/out/tty-<pid>`, removed
+at the end), loads a fixture and reads the drawn frames: every window opens at the right size, Tab reaches its
+buttons, keys, a click on an action, a click that walks, the name shown over somebody, a picker's choices, and no
+exception in the log. `node tools/tty-test.mjs --size 80x24 --lang ja --save <fixture>` picks the screen, language and
+save; `--show UISTATE_CULT,HUD` (or `all`) prints the frames as text. A save made with mods uses the dev install's.
 
 ## When something fails
 

@@ -4,3 +4,13 @@
 .hud-gear { display: none; }
 /* app.css hides these by other means than display or opacity */
 #hud-goals .hud-eyebrow, .body-host-name { display: none; }
+/* a folded card */
+.win-card-wrap.collapsed { display: none; }
+/* options for the 3D view, the page's fonts and the window */
+.win-card:nth-of-type(2):has(.options-seg),
+.options-row:has(#option-font), .options-row:has(#option-fontTitle),
+.options-row:has(#option-lang) + .options-row ~ .options-row:has(.options-slider) { display: none; }
+/* the row counts, which count the hidden ones too */
+#window-options .win-count { display: none; }
+/* the damage number floating off a stat bar */
+.hud-bar-float { display: none; }

@@ -10,7 +10,11 @@ const OUT = join(ROOT, 'electron/tty/linkedom.mjs');
 const LICENSE = readFileSync(join(ROOT, 'tools/node_modules/linkedom/LICENSE'), 'utf8').trim();
 
 await esbuild.build({
-  stdin: { contents: "export { parseHTML } from 'linkedom';", resolveDir: join(ROOT, 'tools') },
+  // prepareMatch compiles a selector once: Element.matches parses it again on every call
+  stdin: {
+    contents: "export { parseHTML } from 'linkedom'; export { prepareMatch } from './node_modules/linkedom/esm/shared/matches.js';",
+    resolveDir: join(ROOT, 'tools'),
+  },
   bundle: true,
   minify: true,
   format: 'esm',

@@ -187,7 +187,7 @@ class MapView
               continue;
             var t = getTile(area, cells[x][y]);
             var k = (sees(x, y) ? 1.0 : 0.45);
-            set(out, x, y, t.ch, Css.dim(t.fg, k), (t.bg > 0 ? Css.dim(t.bg, k) : 0));
+            set(out, x, y, t.ch, Css.dim(t.fg, k), Css.dim(t.bg, k));
           }
 
       if (game.playerArea.path != null)
@@ -220,6 +220,30 @@ class MapView
             ai.entity.text != null &&
             sees(ai.x, ai.y))
           drawSpeech(out, ai.x, ai.y, ai.entity.text);
+    }
+
+// what the letters mean, for the help
+  public function legend(w: Int): Array<_Line>
+    {
+      var line: _Line = [];
+      function add(ch: String, fg: Int, name: String)
+        {
+          DomText.put(line, ch, fg, -1, true, null);
+          // held together by a no-break space
+          DomText.put(line, '\u00A0' + StringTools.replace(name, ' ', '\u00A0') + '  ', 0x91949B, -1, false, null);
+        }
+      add('@', 0xFFFFFF, T('you'));
+      add('G', 0xD0D4DC, T('a guard: capitals are armed'));
+      add('c', 0xD0D4DC, T('a civilian'));
+      add('c', 0xFFE03C, T('wary'));
+      add('c', 0xFF5B45, T('alerted'));
+      add('c', 0xFD97FF, T('a cultist'));
+      add('+', 0xD8A050, T('a door'));
+      add('>', 0xFFFFFF, T('a way out'));
+      add('!', 0x8EEE43, T('an item'));
+      add('%', 0xC05050, T('a body'));
+      add('&', 0xFD97FF, T('an organ'));
+      return DomText.wrap(line, w);
     }
 
 // is an object shown? the 3D view's rule
@@ -270,6 +294,10 @@ class MapView
       if ((tile >= Const.TILE_WINDOW1 && tile <= Const.TILE_WINDOW_HIGH) ||
           (tile >= Const.TILE_CORP_WINDOW1 && tile <= Const.TILE_CORP_WINDOWV3))
         return { ch: '||', fg: 0x6FB0D0, bg: 0x1D2C36 };
+      // open ground nobody walks, around a building
+      if (tile == Const.TILE_ALLEY_UNWALKABLE ||
+          tile == Const.TILE_WALKWAY_UNWALKABLE)
+        return { ch: ',', fg: 0x3A3E48, bg: 0 };
       if (tileset.isWalkable(tile))
         return { ch: '.', fg: 0x4A4F5C, bg: 0 };
       // blocks the way but not the eye: furniture, a counter, a fence

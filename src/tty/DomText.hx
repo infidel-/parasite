@@ -32,7 +32,7 @@ class DomText
   static inline var FREE = 5000;
   // behind an item that is on, active or selected
   public static inline var BG_ON = 0x3A2A55;
-  static var BLOCKS = ~/^(DIV|P|LI|UL|OL|FIELDSET|LEGEND|H[1-6]|HEADER|FOOTER|SECTION|ARTICLE|NAV|FORM|HR|DL|DT|DD|PRE)$/;
+  static var BLOCKS = ~/^(DIV|P|LI|UL|OL|FIELDSET|LEGEND|H[1-6]|HEADER|FOOTER|SECTION|ARTICLE|CENTER|NAV|FORM|HR|DL|DT|DD|PRE)$/;
   static var SKIPPED = ~/^(SVG|STYLE|SCRIPT|CANVAS|IMG|DEFS|HEAD|VIDEO)$/;
 
   public function new(c: Css)
@@ -61,7 +61,34 @@ class DomText
       var control = getControl(el, tag, w);
       if (control != null)
         return [ control ];
+      // a framed box to press reads as a button
+      if (isButton(el, tag))
+        {
+          var lines = arrange(el, tag, FREE);
+          if (lines.length != 1 ||
+              lines[0].length > w - 4)
+            return arrange(el, tag, w);
+          var line: _Line = [];
+          push(line, '[ ', el);
+          line = line.concat(lines[0]);
+          push(line, ' ]', el);
+          return [ align(line, el, w) ];
+        }
+      return arrange(el, tag, w);
+    }
 
+// does the stylesheet draw it as a button? the rows of a list have the hand cursor too, but no frame
+  function isButton(el: Element, tag: String): Bool
+    {
+      return (tag == 'BUTTON' || tag == 'DIV') &&
+        css.getOwn(el, 'cursor').indexOf('pointer') >= 0 &&
+        ~/^\d+px solid(?! transparent)/.match(css.getOwn(el, 'border')) &&
+        el.textContent.length <= 30;
+    }
+
+// lay out what is inside an element
+  function arrange(el: Element, tag: String, w: Int): Array<_Line>
+    {
       var lines = switch (displayOf(el, tag))
         {
           case 'flex', 'inline-flex':
@@ -117,6 +144,9 @@ class DomText
 // is the element switched on, open or picked? a terminal has no glow for it
   static function isOn(el: Element): Bool
     {
+      // a radio button's own box is hidden: its label is the button
+      if (el.tagName == 'LABEL')
+        return el.querySelector('input[checked]') != null;
       return el.classList.contains('on') ||
         el.classList.contains('active') ||
         el.classList.contains('selected');
@@ -146,8 +176,9 @@ class DomText
       else if (tag == 'SELECT')
         {
           var select: SelectElement = cast el;
-          var op = select.options[select.selectedIndex];
-          s = '< ' + (op == null ? '' : op.textContent != '' ? op.textContent : op.getAttribute('label') ?? '') + ' >';
+          var op: js.html.OptionElement = cast select.options[select.selectedIndex];
+          // linkedom keeps text and label as plain fields
+          s = '< ' + (op == null ? '' : op.textContent != '' ? op.textContent : op.label ?? op.text ?? '') + ' >';
         }
       // the shared toggle is an empty box the stylesheet paints
       else if (el.classList.contains('win-switch'))
@@ -288,11 +319,15 @@ class DomText
               lines.length <= 1 &&
               (StringTools.startsWith(display, 'inline') || getControl(child, tag, w) != null))
             {
-              space(run, child);
+              // boxes keep a space between them, but for a word set letter by letter
+              var isApartBox = (display == 'inline' || (lines.length > 0 && lines[0].length > 1));
+              if (isApartBox || isApart(child, 'left'))
+                space(run, child);
               for (l in lines)
                 for (c in l)
                   run.push(c);
-              space(run, child);
+              if (isApartBox || isApart(child, 'right'))
+                space(run, child);
               return;
             }
           flush();
@@ -375,7 +410,7 @@ class DomText
     }
 
 // break a run of cells into lines of at most w, at spaces where it can
-  static function wrap(run: _Line, w: Int): Array<_Line>
+  public static function wrap(run: _Line, w: Int): Array<_Line>
     {
       var out: Array<_Line> = [];
       var line: _Line = [];
@@ -426,7 +461,7 @@ class DomText
     {
       if (w >= FREE)
         return line;
-      var a = css.get(el, 'text-align');
+      var a = (el.tagName == 'CENTER' || el.tagName == 'BUTTON' ? 'center' : css.get(el, 'text-align'));
       var n = (a == 'center' ? (w - line.length) >> 1 : a == 'right' ? w - line.length : 0);
       return (n > 0 ? pad([], n, el).concat(line) : line);
     }
@@ -582,8 +617,15 @@ class DomText
       for (i in list)
         sum += i.width + gap;
 
+      // a row of short items too long to narrow (the window tabs) wraps like one the stylesheet lets wrap
+      var widths = shrink([ for (i in list) i.width ], w - gap * (list.length - 1));
+      var isShort = true;
+      for (i in list)
+        if (i.width > 12)
+          isShort = false;
       if (sum > w &&
-          StringTools.startsWith(css.get(el, 'flex-wrap') + css.get(el, 'flex-flow'), 'wrap'))
+          (StringTools.startsWith(css.get(el, 'flex-wrap') + css.get(el, 'flex-flow'), 'wrap') ||
+           (widths == null && isShort)))
         {
           var from = 0;
           while (from < list.length)
@@ -601,7 +643,6 @@ class DomText
           return out;
         }
 
-      var widths = shrink([ for (i in list) i.width ], w - gap * (list.length - 1));
       if (widths == null)
         {
           for (i in list)

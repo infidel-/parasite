@@ -60,7 +60,9 @@ class Tty
   var mouseY: Int;
   // the map cell looked at (mouse or keyboard), null for none
   var look: { x: Int, y: Int };
-  // is it moved with the arrows?
+  // is the help up?
+  var isHelp: Bool;
+  // is the look moved with the arrows?
   var isLooking: Bool;
   // lines scrolled off the open window and the side panel
   var scrollY: Int;
@@ -81,26 +83,10 @@ class Tty
 
   public static function main()
     {
-      var boot: Dynamic = js.Syntax.code("globalThis.ttyBoot"); // set by electron/tty/main.mjs, plain JS
-      if (untyped !process.stdin.isTTY ||
-          !process.stdout.isTTY)
-        {
-          Fs.writeSync(2, 'Parasite: this version needs a terminal window.\n');
-          process.exit(1);
-        }
-      HostFiles.appDir = boot.app;
-      HostFiles.lock(true, function(ok) {
-        if (ok)
-          {
-            new Tty(boot);
-            return;
-          }
-        Fs.writeSync(2, 'Parasite is running already from this folder. It uses the same saves: close it first.\n');
-        process.exit(1);
-      });
+      new Tty();
     }
 
-  public function new(boot: Dynamic)
+  public function new()
     {
       inst = this;
       shown = [];
@@ -113,17 +99,17 @@ class Tty
       targets = [];
       mouseX = mouseY = -1;
       isLooking = false;
+      isHelp = false;
       scrollY = scrollMax = panelY = 0;
       lastState = UISTATE_DEFAULT;
       // process is typed as node's, getColorDepth is newer than the extern
       isTrueColor = (untyped process.stdout.getColorDepth() >= 24);
 
-      installHost(boot);
       openTerminal();
-      css = new Css(boot.css());
-      for (m in mods.ModRegistry.enabled ?? [])
-        if (m.hasModCss)
-          css.parse(HostFiles.safeReadFile(Path.join(m.rootDir, 'mod.css')) ?? '');
+      var host: Dynamic = js.Syntax.code("globalThis.host"); // tty.Host's plain object
+      host.quit = function() quit();
+      host.reload = function() quit(true);
+      css = new Css(js.Syntax.code("globalThis.ttyBoot.css()"));
       dom = new DomText(css);
 
       // the engine's boot, as in Main.init but with no 3D warmup to wait for
@@ -134,82 +120,17 @@ class Tty
       FollowerLogic.game = game;
       CommandLogic.game = game;
       game.scene.init();
+      // Sounds waits for soundmanager's onready, which never comes; the ends of music tracks still count on its lists
+      @:privateAccess game.scene.sounds.init();
       map = new MapView(game);
       mods.ModLoader.load(game).then(function(_) {
         for (m in mods.ModRegistry.enabled)
           if (m.hasModCss)
-            css.parse(HostFiles.safeReadFile(Path.join(m.rootDir, 'mod.css')) ?? '');
+            css.parse(Fs.readFileSync(Path.join(m.rootDir, 'mod.css'), 'utf8'));
         game.ui.state = UISTATE_MAINMENU;
         touch();
         js.Node.setInterval(tick, 50);
         return null;
-      });
-    }
-
-// window.host for the game (HostBridge), straight on the files
-  function installHost(boot: Dynamic)
-    {
-      var isDebug = HostFiles.safeExists('.debug');
-      HostFiles.initLogSession();
-      HostFiles.scanSideload(process.cwd());
-      HostFiles.logMods();
-      boot.loadMods(HostFiles.modsList);
-      var none = function() return false;
-      js.Syntax.code("globalThis.host = {0}", {
-        platform: process.platform,
-        isDebug: isDebug,
-        settings: {
-          read: HostFiles.settingsRead,
-          write: HostFiles.settingsWrite,
-        },
-        profile: {
-          read: HostFiles.profileRead,
-          write: HostFiles.profileWrite,
-          exists: HostFiles.profileExists,
-        },
-        save: {
-          read: HostFiles.saveRead,
-          write: HostFiles.saveWrite,
-          exists: HostFiles.saveExists,
-          readMeta: HostFiles.saveReadMeta,
-          writeMeta: HostFiles.saveWriteMeta,
-          delete: HostFiles.saveDelete,
-        },
-        lang: function() return HostFiles.langBoot(),
-        consoleHistory: {
-          read: HostFiles.historyRead,
-          write: HostFiles.historyWrite,
-          exists: HostFiles.historyExists,
-        },
-        log: {
-          append: HostFiles.logAppend,
-        },
-        assets: {
-          listSounds: HostFiles.listSounds,
-        },
-        mods: {
-          list: function() return HostFiles.modsList,
-          rescan: function()
-            {
-              HostFiles.scanSideload(process.cwd());
-              return HostFiles.modsList;
-            },
-          openFolder: none,
-        },
-        shell: {
-          openExternal: none,
-        },
-        steam: {
-          active: none,
-        },
-        debug: {
-          writeRegionRoads: none,
-          writeRegionBuildings: none,
-          writeImage: none,
-        },
-        quit: function() quit(),
-        reload: function() quit(true),
-        onFocusChange: none,
       });
     }
 
@@ -238,8 +159,12 @@ class Tty
       if (isClosed)
         return;
       isClosed = true;
-      untyped process.stdin.setRawMode(false);
-      Fs.writeSync(1, '\x1b[?1006l\x1b[?1003l\x1b[?1000l\x1b[0m\x1b[?25h\x1b[?1049l');
+      // the terminal may be gone already (its window closed)
+      try {
+        untyped process.stdin.setRawMode(false);
+        Fs.writeSync(untyped process.stdout.fd, '\x1b[?1006l\x1b[?1003l\x1b[?1000l\x1b[0m\x1b[?25h\x1b[?1049l');
+      }
+      catch (e: Dynamic) {}
     }
 
   function write(s: String)
@@ -257,12 +182,18 @@ class Tty
 // leave the game the way closing its window does: Main's exit save, then out (or start over: a language change)
   function quit(isRestart = false)
     {
-      game.autosave(true);
-      HostFiles.endLogSession();
+      // nothing may keep the game from leaving
+      try {
+        game.autosave(true);
+      }
+      catch (e: Dynamic)
+        {
+          game.ui.onError(e, '', 0, 0, e);
+        }
       closeTerminal();
       if (!isRestart)
         process.exit(0);
-      HostFiles.unlock(function() {
+      js.Syntax.code("globalThis.host").unlock(function() {
         js.node.ChildProcess.spawnSync(process.execPath, process.argv.slice(1), { stdio: 'inherit' });
         process.exit(0);
       });
@@ -315,8 +246,9 @@ class Tty
       var fg = -2;
       var bg = -2;
       var bold = false;
-      for (c in line)
+      for (x in 0...line.length)
         {
+          var c = line[x];
           if (c.bold != bold)
             {
               buf.add(c.bold ? '\x1b[1m' : '\x1b[22m');
@@ -329,10 +261,14 @@ class Tty
             }
           if (c.bg != bg)
             {
-              buf.add('\x1b[' + (c.bg <= 0 ? '49' : color(c.bg, 48)) + 'm');
+              buf.add('\x1b[' + (c.bg < 0 ? '49' : color(c.bg, 48)) + 'm');
               bg = c.bg;
             }
           buf.add(c.ch);
+          // a sign some terminals draw two columns wide: say where the next one goes
+          if (c.ch != '' &&
+              StringTools.fastCodeAt(c.ch, 0) >= 0x2000)
+            buf.add('\x1b[' + (x + (line[x + 1] != null && line[x + 1].ch == '' ? 3 : 2)) + 'G');
         }
       buf.add('\x1b[0m\x1b[K');
       return buf.toString();
@@ -368,11 +304,16 @@ class Tty
           stamp([ say(T('Make the terminal at least {w}x{h}.', { w: MIN_COLS, h: MIN_ROWS }), 0xFFFFFF) ], 0, 0);
           return;
         }
+      // a save that failed to load leaves no world until the menu is back
+      if (game.isStarted &&
+          (game.location == LOCATION_AREA ? game.area == null : game.region == null))
+        return;
       var state = game.ui.state;
       if (state != lastState)
         {
           lastState = state;
-          scrollY = 0;
+          // the log opens at its end, the rest at the top
+          scrollY = (state == UISTATE_LOG ? 100000 : 0);
           focus = null;
           field = null;
           focusIndex = -1;
@@ -444,26 +385,46 @@ class Tty
           stamp([ say(T(' Look: arrows move, Enter acts, Esc leaves '), 0xFFFFFF) ], 0, mapH - 1, mapW);
         }
       drawTooltip();
+      if (isHelp)
+        drawHelp();
       if (game.ui.hud.consoleVisible())
         drawConsole();
     }
 
-// the side panel: place and turn, stats, actions, goals, windows
+// the keys and the map's letters
+  function drawHelp()
+    {
+      var lines = [];
+      for (s in T('Arrows and Home, End, PgUp, PgDn: move. V: look around the map. Tab: pick in a window.<br>F1-F6 or Q and a letter: windows. F9: options. F10: exit. Esc: menu. Space: hide the panel. [ and ]: scroll it.<br>Mouse: left moves, attacks and presses, right looks, the wheel scrolls. Shift with a number repeats the action.').split('<br>'))
+        for (l in dom.wrapText(s, 72))
+          lines.push(l);
+      lines.push([]);
+      for (l in map.legend(72))
+        lines.push(l);
+      drawBox([ for (l in lines) DomText.pad([], 1, null).concat(l) ], (cols - 76) >> 1, (rows - lines.length - 2) >> 1, 74, lines.length);
+    }
+
+// the side panel: place and turn, stats, actions, goals, windows. when it is too long, the stats give way to the actions
   function drawPanel(x: Int, w: Int)
     {
       var tabs = part('hud-buttons', w);
-      var lines = part('hud-topbar', w);
-      var isForma = (game.ui.hud.state == HUD_BASE_BUILDING);
-      for (id in (isForma ? [ 'hud-forma' ] : [ 'hud-info', 'hud-actions', 'hud-goals', 'hud-debug-info' ]))
-        {
-          var block = part(id, w);
-          if (block.length == 0)
-            continue;
-          if (lines.length > 0)
-            lines.push([]);
-          lines = lines.concat(block);
-        }
       var h = rows - tabs.length;
+      var lines = part('hud-topbar', w);
+      if (game.ui.hud.state == HUD_BASE_BUILDING)
+        lines = lines.concat(part('hud-forma', w));
+      else
+        {
+          var actions = part('hud-actions', w);
+          lines = lines.concat(part('hud-info', w));
+          if (lines.length + actions.length + 2 > h && panelY == 0)
+            lines = lines.slice(0, Std.int(Math.max(0, h - actions.length - 1)));
+          for (block in [ actions, part('hud-goals', w), part('hud-debug-info', w) ])
+            if (block.length > 0)
+              {
+                lines.push([]);
+                lines = lines.concat(block);
+              }
+        }
       panelY = Std.int(Math.max(0, Math.min(panelY, lines.length - h)));
       stamp(lines.slice(panelY, panelY + h), x, 0);
       if (panelY + h < lines.length)
@@ -490,6 +451,7 @@ class Tty
             return;
           el = cast game.ui.hud.areaTooltip.overlay.cloneNode();
           el.removeAttribute('style');
+          el.classList.add('visible');
           el.innerHTML = html;
           game.ui.hud.container.appendChild(el);
         }
@@ -583,6 +545,10 @@ class Tty
       if (tabs.length > 0)
         stamp(tabs, (cols - tabs[0].length) >> 1, 0);
       drawBox([ for (l in lines.slice(scrollY, scrollY + h)) DomText.pad([], 1, null).concat(l) ], x, y, w + 2, h);
+      var hint = say(T(' Tab picks, Enter presses '), DIM);
+      if (targets.length > 0 &&
+          hint.length <= w)
+        stamp([ hint ], x + 2, y + h + 1);
       if (scrollY > 0)
         stamp([ say('▲', 0xFFFFFF) ], x + w + 3, y + 1);
       if (scrollY < scrollMax)
@@ -668,7 +634,10 @@ class Tty
               continue;
             last = c.el;
             var e = clickable(c.el);
-            if (e != null && !seen.has(e))
+            // the letters of the options title are for the mouse to find
+            if (e != null &&
+                !seen.has(e) &&
+                e.closest('.options-title') == null)
               {
                 seen.add(e);
                 targets.push(e);
@@ -803,6 +772,8 @@ class Tty
     {
       mouseX = x;
       mouseY = y;
+      if (isDown && b & 96 == 0)
+        isHelp = false;
       // the wheel
       if (b & 64 != 0)
         {
@@ -1042,9 +1013,25 @@ class Tty
           if (onWindowKey(k))
             return;
         }
+      else if (isHelp)
+        {
+          isHelp = false;
+          return;
+        }
       else if (isLooking)
         {
           onLookKey(k);
+          return;
+        }
+      // the side panel, when it is longer than the screen
+      else if (k.key == '[' || k.key == ']')
+        {
+          panelY += (k.key == '[' ? -5 : 5);
+          return;
+        }
+      else if (k.key == '?')
+        {
+          isHelp = true;
           return;
         }
       else if (k.key == 'v' &&

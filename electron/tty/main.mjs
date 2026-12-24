@@ -1,5 +1,5 @@
 // the terminal version of the game: the real Game and UI on linkedom's DOM under plain node, drawn as text by
-// tty.Tty (src/tty/, built into tty.js). run from the game's folder:
+// tty.Tty (src/tty/, built into tty.js and tty-host.js). run from the game's folder:
 //   node resources/app/tty/main.mjs
 // this file only puts the browser globals in place; the shims are the ones tools/test.mjs plays the bots on
 import { createRequire } from 'node:module';
@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { modFetch, registerMods, stub } from './shim.mjs';
-import { parseHTML } from './linkedom.mjs';
+import { parseHTML, prepareMatch } from './linkedom.mjs';
 
 const dir = dirname(fileURLToPath(import.meta.url));
 // the stylesheet sits beside app.html, one level up; from the repo the bundle is bin/tty.js
@@ -51,7 +51,11 @@ define('input', {
 define('select', {
   selectedIndex: {
     get() { return Math.max(0, [...this.options].findIndex((o) => o.selected)); },
-    set(i) { [...this.options].forEach((o, n) => { o.selected = n == i; }); },
+    // linkedom unmarks the old choice itself, and does so for selected = false too
+    set(i) {
+      if (this.options[i])
+        this.options[i].selected = true;
+    },
   },
   value: {
     get() { return this.options[this.selectedIndex]?.value; },
@@ -113,13 +117,19 @@ process.on('uncaughtException', (e) => {
   globalThis.onerror(e?.message ?? String(e), '', 0, 0, e);
 });
 
-// what tty.Tty reads: the stylesheet's text, the app folder, and the mod loader to start once the mods are known
+// for the two bundles: tty.Host puts window.host in place and calls start() with the local mods, which brings up the
+// game with tty.Tty over it
+const require = createRequire(import.meta.url);
+const bundles = process.env.PARASITE_TTY_DIR ?? dir;
 globalThis.ttyBoot = {
   app,
+  // a selector as a test to run on elements
+  matcher: (selector) => prepareMatch(doc.body, selector),
   css: () => readFileSync(resolve(app, 'app.css'), 'utf8') + readFileSync(resolve(dir, 'tty.css'), 'utf8'),
-  loadMods: (mods) => {
+  start: (mods) => {
     registerMods(mods);
     globalThis.fetch = modFetch(mods);
+    require(resolve(bundles, 'tty.js'));
   },
   fire,
 };
@@ -130,4 +140,4 @@ const { inspect } = await import('node:util');
 for (const k of ['log', 'info', 'debug', 'warn', 'error', 'group', 'groupEnd'])
   console[k] = trace ? (...a) => appendFileSync(trace, a.map((x) => (typeof x == 'string' ? x : inspect(x))).join(' ') + '\n') : () => {};
 
-createRequire(import.meta.url)(process.env.PARASITE_TTY_JS ?? './tty.js');
+require(resolve(bundles, 'tty-host.js'));

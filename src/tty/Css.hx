@@ -8,8 +8,9 @@ import js.html.Element;
 
 // one selector of one rule
 typedef _CssRule = {
-  // full selector text, for Element.matches
   selector: String,
+  // the selector compiled, on its first use
+  test: Element -> Bool,
   // cascade order: specificity first, then the place in the file
   weight: Float,
   props: Map<String, String>,
@@ -29,10 +30,13 @@ class Css
     'color', 'display', 'visibility', 'opacity', 'cursor', 'flex-direction', 'flex-wrap', 'flex-flow',
     'grid-template-columns', 'justify-content', 'text-align', 'text-transform', 'white-space', 'animation',
     'margin-left', 'margin-right', 'margin', 'padding', 'padding-left', 'padding-right', 'gap', 'column-gap',
-    'flex', 'flex-grow', 'font-weight', 'grid-column', 'position', 'pointer-events',
+    'flex', 'flex-grow', 'font-weight', 'grid-column', 'position', 'pointer-events', 'border',
   ];
   // the ones a child takes from its parent
   static var INHERITED = [ 'color', 'visibility', 'text-align', 'text-transform', 'white-space', 'cursor', 'font-weight' ];
+
+  // the brightest channel of the darkest text
+  static inline var FAINTEST = 110;
 
   public function new(text: String)
     {
@@ -115,6 +119,7 @@ class Css
             rules.set(key, []);
           rules.get(key).push({
             selector: s,
+            test: null,
             weight: specificity(s) * 100000 + count++,
             props: props,
           });
@@ -178,9 +183,13 @@ class Css
           if (list == null)
             continue;
           for (r in list)
-            if (r.selector == key ||
-                (r.selector == ':root' ? key == 'html' : el.matches(r.selector)))
-              hits.push(r);
+            {
+              if (r.test == null)
+                r.test = (r.selector == key || r.selector == ':root' ? function(_) return true :
+                  js.Syntax.code("globalThis.ttyBoot.matcher({0})", r.selector));
+              if (r.test(el))
+                hits.push(r);
+            }
         }
       hits.sort(function(a, b) return (a.weight < b.weight ? -1 : 1));
       res = new Map();
@@ -267,8 +276,10 @@ class Css
             k *= Std.parseFloat(o);
           e = e.parentElement;
         }
-      // black on black reads as nothing: keep the faintest text legible
-      return (k < 1 ? dim(c, Math.max(k, 0.35)) : c);
+      c = dim(c, k);
+      // black on black reads as nothing: lift the faintest text to legible, in its own hue
+      var top = Math.max(c >> 16, Math.max((c >> 8) & 255, c & 255));
+      return (top < FAINTEST ? dim(c, FAINTEST / Math.max(top, 1)) : c);
     }
 
 // scale a colour towards black
@@ -293,7 +304,7 @@ class Css
             h = [ for (x in h.split('')) x + x ].join('');
           c = Std.parseInt('0x' + h.substr(0, 6));
           if (h.length == 8)
-            c = dim(c, Std.parseInt('0x' + h.substr(6)) / 255);
+            c = dim(c, Std.parseInt('0x' + h.substr(6, 2)) / 255);
         }
       else if (StringTools.startsWith(s, 'rgb'))
         {

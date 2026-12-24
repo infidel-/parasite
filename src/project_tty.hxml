@@ -1,5 +1,14 @@
 -lib hxnodejs
 -D electron
+-D js-es=6
+-dce full
+-js ../bin/tty-host.js
+-main tty.Host
+
+--next
+
+-lib hxnodejs
+-D electron
 -D headless
 -D js-es=6
 -dce no

@@ -33,13 +33,19 @@ electron: check-port
 	$(MAKE) tty
 	$(MAKE) loc-test
 	$(MAKE) test-quick
+	$(MAKE) tty-test
 	python3 ../tools/loc/extract.py --check
 
 # the terminal version (tty.Tty under node): bin/tty.js and electron/tty into the app
 tty: check-port
 	haxe project_tty.hxml --connect $(PORT) && \
     mkdir -p "$(APP)/tty" && \
-    cp ../bin/tty.js ../electron/tty/* "$(APP)/tty/"
+    cp ../bin/tty.js ../bin/tty-host.js ../electron/tty/* "$(APP)/tty/"
+
+# the terminal version's test (../tools/tty-test.mjs): every window, keys and clicks, on a big and on the smallest screen
+tty-test:
+	node ../tools/tty-test.mjs & a=$$!; \
+	node ../tools/tty-test.mjs --size 80x24 --lang de --save city-cult2-t44-v0.19.json.gz && wait $$a
 
 # loc.Loc self-check (formatter, noun forms, pseudo) under node
 loc-test: check-port

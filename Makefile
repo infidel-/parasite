@@ -24,6 +24,7 @@ gen:
 test:
 	cd src && haxe project_test.hxml
 	timeout 3600 node tools/test.mjs $(args)
+	$(MAKE) -C src tty tty-test
 
 # the l2 balancing bot (cult level 2) from both fixtures, count seeds each, and its report. See tests/README.md.
 # usage: make l2 [count=5] [steps=6000]

@@ -4,7 +4,8 @@
    "s": "you",
    "kind": "N",
    "loc": [
-    "src/AttackTarget.hx"
+    "src/AttackTarget.hx",
+    "src/tty/MapView.hx"
    ],
    "vars": [],
    "where": "AttackTarget.getLocNoun",
@@ -32348,6 +32349,96 @@
    "field": "name"
   },
   {
+   "s": "a guard: capitals are armed",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add"
+  },
+  {
+   "s": "a civilian",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add"
+  },
+  {
+   "s": "wary",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add"
+  },
+  {
+   "s": "alerted",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add"
+  },
+  {
+   "s": "a cultist",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add"
+  },
+  {
+   "s": "a door",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add"
+  },
+  {
+   "s": "a way out",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add"
+  },
+  {
+   "s": "an item",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add"
+  },
+  {
+   "s": "a body",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add"
+  },
+  {
+   "s": "an organ",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add"
+  },
+  {
    "s": "Make the terminal at least {w}x{h}.",
    "kind": "T",
    "loc": [
@@ -32368,6 +32459,25 @@
    ],
    "vars": [],
    "where": "Tty.drawHUD",
+   "field": "say"
+  },
+  {
+   "s": "Arrows and Home, End, PgUp, PgDn: move. V: look around the map. Tab: pick in a window.<br>F1-F6 or Q and a letter: windows. F9: options. F10: exit. Esc: menu. Space: hide the panel. [ and ]: scroll it.<br>Mouse: left moves, attacks and presses, right looks, the wheel scrolls. Shift with a number repeats the action.",
+   "kind": "T",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "vars": [],
+   "where": "Tty.drawHelp"
+  },
+  {
+   "s": " Tab picks, Enter presses ",
+   "kind": "T",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "vars": [],
+   "where": "Tty.drawWindow",
    "field": "say"
   },
   {
