@@ -1,6 +1,6 @@
-# Generated models redone by hand in Blender (worker brief)
+# Props modelled by hand in Blender (the standing worker brief)
 
-**Status: all pieces are built and in the game. Nothing to do; hold.**
+**Status: no piece is open. Nothing to do; hold.**
 (The controller updates this line.)
 
 **Controller:** session `models` (`ListAgents`, `SendMessage`). You are the worker: read `docs/worker-loop.md` § Worker
@@ -10,15 +10,13 @@ first. The controller makes every paid image, drives the live game and commits. 
 last entry (`street-lamp2`) shows what a good run and a good report look like.
 
 ## Goal
-Nineteen TRELLIS/Meshy models are redone as hand-built Blender models: cleaner, far fewer triangles, same place and
-size in the game. The user judges each group by eye in Blender and in the game. They have rejected hand models before
-for being **too simple** (flat colours, shared sheets, minimal triangles), so detail comes first and the triangle
-ceilings are ceilings, not targets.
-
-Out of scope, don't touch: the sewer portal, habitat growths, the underground lab, cult organs, haeresis lairs.
+A prop is built by script in Blender off its ref: clean, few triangles, the size and place the game expects. This is the
+game's default route for anything with a shape (`docs/3d-models.md`, first section, has the controller's half). The user judges
+each piece by eye in Blender and in the game. They have rejected hand models before for being **too simple** (flat colours, shared
+sheets, minimal triangles), so detail comes first and the triangle ceilings are ceilings, not targets.
 
 ## What the user is known to want
-Eighteen models are accepted; this is what it took. Don't wait to be told again.
+Thirty models are accepted; this is what it took. Don't wait to be told again.
 - **Close to the ref in every view**, proportions first. They overlay it in their head and zoom in on single faces.
 - They turn the piece over: from straight below, from above, from behind. No hole, no unpainted side, no lazy back.
 - Joints: one part runs INTO the other, at the place the ref draws. No gap, no step, no part riding over another.
@@ -61,13 +59,13 @@ workers share this laptop: that script lets three Blenders run at once and the r
   4. Write the round to your log (its number, a line a fault, what you did), fix EVERY `fix` and each `nit` that is cheap,
      go to 2. "Can't be seen from the game camera" is no reason to skip one: the user zooms in and inspects single faces.
      A `fix` you think is wrong: say why in the log and, if the ref proves you right, add it to `agreed` in the views.
-  **It ends at two rounds in a row with no `fix`, or at the cap: 5 rounds for lamps and small props, 10 for vehicles and
-  the ship (the user's numbers; the gate holds the one in force).** Until then a hook sends you back to work when you try
+  **It ends at two rounds in a row with no `fix`, or at the cap: 5 rounds for small props, 6 for plants, up to 10 for
+  vehicles and ships (the gate holds the one in force).** Until then a hook sends you back to work when you try
   to stop. Zero on the gates below is where the loop starts, not where it ends.
 - **The judgment is made on Blender renders.** No game shots.
 - **The ponytail plugin's rules (laziest solution, shortest diff) don't apply here.** This is art: do the full version.
 - **Gates, all of them:** `holes 0 coplanar 0 islands 1 texel_off 0 inside_out 0`. A nonzero one is not finished.
-- **Same height, footprint, front and centre as the shipped glb**, so no placement number moves. The game scales by
+- **Same height, footprint, front and centre as the shipped glb** (a new piece: the numbers in its section), so no placement number moves. The game scales by
   height and centres on the bounding box, so a stray part that widens the box shifts the whole model. If a number has
   to move, say so in the report; don't edit it on your own.
 - **The controller wires, converts and moves files:** `art/models.json`, `make models`, the paint's level in the game, the old
@@ -82,6 +80,7 @@ workers share this laptop: that script lets three Blenders run at once and the r
   bolt's foot, a plate's edge, a rivet, a joint where water sits), and streaks that run down -z from it. Then rust
   crosses an edge without a break, because both faces read the same field. Never paint wear per rectangle. Pad every
   island 8 px outward. Drawn details (a door, hinges) go by position too.
+- **Paint first, export second.** The glb carries the sheet as it was at the export; the dogwood went out with an old one.
 - **Its own texture per model.** Never borrow another model's or another area's sheet.
 - **Ceilings (tris)** are in your piece's section. Detail first; stay under.
 - **Shared files are read-only:** `kit_build.py`, `buildlib.py`, `paintlib.py`, `tools/loop/*`, the finished lamps, other workers'
@@ -158,6 +157,8 @@ Read the log and the kit file of the one nearest to yours first; take its helper
 - The lowest and innermost leaves are painted a step darker than the top ones.
 - The birch's clumps read as palm tufts: a clump is an uneven rosette of leaves of different lengths, not a star of equal ones.
 - Paint the ref's colours. The controller takes the saturation down in `art/models.json`, for every model.
+
+**The two sections below are done, kept as the pattern for a new one.**
 
 ### `w-laurel`: kit `wild`, piece `laurel`, 1,900 tris (replaces the round bush, 390 or so)
 A low wild laurel. 1.1 high, about 2.2 x 1.9. Some eleven rosettes of long pointed leaves, clearly different in size, leaning outward and

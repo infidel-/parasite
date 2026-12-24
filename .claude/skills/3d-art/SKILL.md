@@ -1,6 +1,6 @@
 ---
 name: 3d-art
-description: Generate, hand-model or fix 3D art for the parasite game — a glb prop (generated with TRELLIS or MODELLED IN BLENDER over the `blender` MCP), a tiling texture, a decal, a sprite, an emissive map, or a TRELLIS reference image. Use when asked for "new images", a new prop/texture/decal, for an object whose brief is an exact dimension, when a prop or surface reads wrong (blurry, shiny, too dark, wrong colour, smeared, mush), before running `make tex` / `make models`, or when deciding whether a new object should be a generated prop, a hand-modelled one, emitted geometry, or just a texture. Loads the pipeline docs; do not work these pipelines from memory.
+description: Generate, hand-model or fix 3D art for the parasite game — a glb prop (MODELLED IN BLENDER by a script off a ref, the default, or generated with TRELLIS), a tiling texture, a decal, a sprite, an emissive map, or a model's reference image. Use when asked for "new images", a new prop/texture/decal, for an object whose brief is an exact dimension, when a prop or surface reads wrong (blurry, shiny, too dark, wrong colour, smeared, mush), before running `make tex` / `make models`, or when deciding whether a new object should be a generated prop, a hand-modelled one, emitted geometry, or just a texture. Loads the pipeline docs; do not work these pipelines from memory.
 ---
 
 # 3D art: prop, texture, or neither
@@ -17,8 +17,8 @@ Ask what CARRIES the object: its **silhouette** or its **surface**?
 |---|---|---|
 | axis-aligned slabs — kiosk, bench, cabinet, low wall, skip | **emitted geometry**, `render/facility/FacilityGeom.hx` (`face`/`pane`/`cap`/`add`/`geom`) + a tiling texture | exact proportions, the game's own textures at full texel density, no unwrap lottery. Guard booth **7,431 tris → 34** |
 | a stripe, a rhythm, a material, a pattern you can name in one sentence | **a tiling texture** on emitted geometry | a bake cannot lose contrast the way TRELLIS lost the barrier's hazard bands (red-on-white → orange-on-tan). Boom barrier **3,098 tris → 22** |
-| a real irregular silhouette — plant, rock, vehicle, machine, fixture | **a generated glb prop** | this is what a mesh generator is for |
-| the brief is a NUMBER — an exact height, a parametric splay, a boolean cut, a shape that must land on existing constants | **hand-modelled in Blender over the `blender` MCP**, exported as a glb | dimensions are guaranteed rather than approximated, and it can wear the game's OWN textures instead of a bake. The workstation: **268/116/44 tris** against the generated one's 1,200 |
+| a real silhouette — plant, rock, vehicle, machine, fixture, anything on exact dimensions | **modelled in Blender: ref → build script → critic loop. THE DEFAULT** | thirty models made so, all accepted; the plane went 189,544 → 6,498 tris. $9-34 of worker each, 30 min to 3 h: say so when proposing |
+| flesh, organs; or the user wants it quick or cheap | **a generated glb prop** (TRELLIS; Meshy only when asked by name) | ~$0.03 and minutes |
 | several objects at once (crate + sack + cable coil) | **split it and say so** — one prop each | a composite bake shatters the atlas and no tri budget buys the silhouette back |
 
 Two smells that the surface is doing the work and you are about to generate the wrong thing: the
@@ -27,7 +27,13 @@ namable pattern.
 
 Worked examples of the emitted route: `FacilityTables.hx`, `FacilityEntry.hx`.
 
-## A prop → `docs/3d-models.md`
+## A prop, the default → `docs/3d-models.md` § The default route
+
+Read that section, it is the whole recipe: measure what the game expects → a ref of SEVERAL VIEWS in one picture → a section in the
+standing brief `docs/jobs/models/WORKER.md` → a gate and an Opus worker for each piece → your own look → wire → fit `sat` and
+`baseColor` in the game at night → show it in Blender. The worker never judges its own work: `tools/loop/review.py` does.
+
+## A generated prop → `docs/3d-models.md` § Generating a prop
 
 1. `generate_image` (`gpt-image-latest`, `gpt-image-2.6-sunburst`, `quality: "high"`) — ONE modern object, centred, whole, clear of the frame edges,
    **isometric from above one corner**, on flat pure **black** `#000000`, canonical **`style_prop`**
@@ -46,11 +52,10 @@ Worked examples of the emitted route: `FacilityTables.hx`, `FacilityEntry.hx`.
    and **re-measure the built glb**.
 5. Warm the new path in `View.hx`'s `Models.get` chain, one entry per material variant.
 
-## A hand-modelled prop → `docs/3d-models.md` § Hand-modelling in Blender over MCP
+## One small thing over the MCP → `docs/3d-models.md` § Hand-modelling in Blender over MCP
 
-The `blender` MCP drives the user's running Blender (registered at USER scope — it is already there,
-`claude mcp list` is the check; nothing to install per repo). It is the route when the brief is a
-number, and it buys no cheapness — argue the triangle budget separately.
+The older way, without a worker or a critic: the `blender` MCP drives the user's running Blender (USER scope, `claude mcp list` is the
+check). Only for a small thing not worth a ref, or to touch the file they have open. The rules for the script hold on both routes.
 
 1. **The build is a SCRIPT in `models-src/`, never hand-clicking** — `computer_build.py` is the
    worked example: constants at the top copied from `FacilityStyle`, one function per part, an

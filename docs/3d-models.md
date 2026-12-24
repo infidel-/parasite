@@ -1,7 +1,8 @@
 # 3D models: image → glb → the game
 
-`generate_image` → `image_to_3d` (TRELLIS 2 on Runware) → an entry in `art/models.json` →
-`make models`. Loaded on demand; the `3d-art` skill triggers it. `CLAUDE.md` keeps only the guards
+A prop with a shape is modelled in Blender by a script, off a ref, and judged by a critic: that is the DEFAULT, next
+section. Generating one (`generate_image` → `image_to_3d`, TRELLIS 2 on Runware) is the cheap route. Both end in an entry in
+`art/models.json` and `make models`. Loaded on demand; the `3d-art` skill triggers it. `CLAUDE.md` keeps only the guards
 that fire before this doc is opened (a box is not a prop; warm the new glb path).
 
 Every number below came out of [`tools/propstat.py`](../tools/propstat.py) and was paid for by
@@ -12,16 +13,60 @@ appending a second.
 See also [`3d-textures.md`](3d-textures.md) (reference images and tiling art) and
 [`3d-render.md`](3d-render.md) (what a prop costs in the frame).
 
-## The pipeline, and the tool every number comes from
+## The default route: a ref, a build script in Blender, a critic
 
-- **A new prop is generated, not hand-modelled** — unless its brief is a NUMBER, which is the Blender-over-MCP route below. Four steps: `generate_image` (`gpt-image-latest`, `gpt-image-2.6-sunburst`, `quality: "high"`) → **`image_to_3d`** (the `runware-trellis-2` MCP, Microsoft TRELLIS 2 on Runware) → an entry in `art/models.json` → **`make models`**. ~$0.03 and a couple of minutes per prop. The MCP server lives at `~/git/runware-trellis-2-mcp` (one tool, node/TS, `pnpm build`); `RUNWARE_API_KEY` comes from the shell env, and the project-scope entry in `.mcp.json` points its output dir at `MODELS_SRC` (the store, from `env`), so **do not `mv` the glb** — it lands where `make models` looks. A session that has not approved the project servers falls back to `<git root>/models-src`, a stray folder `.gitignore` hides: check the server banner.
+**Every new or redone prop that has a SHAPE goes this way** (the user, 2026-12-24: "it should be our default one"). Thirty
+models were made so on 2026-12-22 to 24, lamps to plane to trees, and all were accepted: 189,544 → 6,498 tris on the plane, 99,998 →
+7,984 on the ship, 3,200 to 5,900 → 780 to 1,790 on the sewer props. What still goes elsewhere:
+
+| the thing | route |
+|---|---|
+| axis-aligned slabs, or a pattern on a flat | emitted quads and a tiling texture ([`3d-geometry.md`](3d-geometry.md)) |
+| small and FLAT, lying on a surface | a cell of a clutter atlas ([`3d-textures.md`](3d-textures.md)) |
+| flesh and organs | generated: TRELLIS, or Meshy when the user asks for it by name. Plants and trees are NOT in this row, they go the default way |
+| the user wants it quick or cheap | TRELLIS, the pipeline below: ~$0.03 and minutes |
+
+**The price is the worker, not the picture.** At list price $9 to $16 for a small prop (broken concrete took $22) and $11 to $13 for a plant,
+both in 30 to 90 minutes; $24 to $34 for a vehicle, in 1.5 to 3 hours. A ref is $0.05 to $0.11. Six at once take as long as the slowest. Name the
+price when you propose a set.
+
+The controller's steps (the worker's are in the standing brief, [`jobs/models/WORKER.md`](jobs/models/WORKER.md)):
+
+1. **Measure what the game expects** and put it in the brief as numbers: the height it is drawn at, width and depth, which way is front,
+   what hangs on it (a bulb's place, a cable, a glow colour, walkable cells, a floor shadow). A redo: copy the shipped glb to
+   `models-src/old/<label>.glb` and render it from all sides.
+2. **The ref**, `gpt-image-2.6-sunburst`, `quality: "high"`, `style_prop` verbatim, on black. ONE object, but SEVERAL VIEWS of it in one picture
+   (corner from above front and rear, front, side, top; a ship from below too): the loop judges every view the ref draws and guesses the
+   rest. 1536x1024 on the 2K server; 2048x2048 for a long vehicle. For a redo the renders of the old model go in as input. It lands at
+   `models-src/<area>/ref/<piece>-src.png`. The user sees the refs before anything is built, unless they said to go on.
+3. **A section in the standing brief** for each piece: its numbers, its triangle ceiling, what it READS by. Then the status line. A new area
+   needs a row in `KITS` (`models-src/city/kit_build.py`).
+4. **A gate and a worker for each piece**, on Opus: `tools/loop/review.py --gate <kit>/<piece> --cap N --for w-<piece>`, then
+   `MODEL=opus tools/loop/start-worker.sh docs/jobs/models/WORKER.md w-<piece>` ([`worker-loop.md`](worker-loop.md), *Work judged by eye*). Caps: 5
+   for small props, 6 for plants, 8 to 10 for vehicles and ships.
+5. **The cap ends the loop, not a clean verdict.** None of the thirty got the two clean rounds in a row. Hard shapes ended at 0 to 9 faults,
+   rubble and sacks at 7 to 12, foliage at 7 to 17. So look yourself before you show it: joints, wear across edges, from straight below, from behind.
+6. **Wire it**: `src` and `"tris": -1`, `"roughness": 1` in `art/models.json`, `make models`; for a new label also the `RenderConfig.MODELS` path, the
+   warm row in `View.hx` and a contact shadow. Compare the glb with its sheet: the export embeds the sheet, so a repaint after it is lost.
+7. **Fit `sat` AND `baseColor` in the game, at night**, against the old glb at the same spot and camera, or against its neighbours if it is new.
+   A script-painted sheet comes out 2 to 4 times too light, and Blender's lit window hides that.
+8. **Show it**: `kit_build.py ... blend <out.blend> <piece>` puts old and new side by side; open it for the user. Their OK comes before the
+   commit. Then the old sources go to `Unused/`, and the lessons into the brief's "What ... taught" lists.
+
+## Generating a prop: the pipeline, and the tool every number comes from
+
+- **TRELLIS is the cheap route, no longer the default** (see the table above). Four steps: `generate_image` (`gpt-image-latest`, `gpt-image-2.6-sunburst`, `quality: "high"`) → **`image_to_3d`** (the `runware-trellis-2` MCP, Microsoft TRELLIS 2 on Runware) → an entry in `art/models.json` → **`make models`**. ~$0.03 and a couple of minutes per prop. The MCP server lives at `~/git/runware-trellis-2-mcp` (one tool, node/TS, `pnpm build`); `RUNWARE_API_KEY` comes from the shell env, and the project-scope entry in `.mcp.json` points its output dir at `MODELS_SRC` (the store, from `env`), so **do not `mv` the glb** — it lands where `make models` looks. A session that has not approved the project servers falls back to `<git root>/models-src`, a stray folder `.gitignore` hides: check the server banner.
 - **Every number the rules below are written in comes out of [`tools/propstat.py`](../tools/propstat.py), and it takes either end of the pipeline.** `python3 tools/propstat.py <prop>.glb` reports tris, split ratio, connected components + largest share, bbox `widest/height`, albedo (whole-atlas AND sampled at tri UV centroids), texels-per-triangle with the `tex` that lands in band, and the MR verdict — each with a pass/REJECT read, and a starting `baseColor` or `lift` when the bake is out of the 46-52 family. `<ref>.png` reports subject value against the p50 69-77 that bakes correctly, frame margin, bbox aspect and the backdrop's real colour. `<ref>.png --lift 70 -o out.png` and `--fit 80 -o out.png` apply the two in-code reference corrections below. Run it on the source before wiring a prop in, and on the built glb after `make models`.
 
 ## Hand-modelling in Blender over MCP
 
+**The rules for the build script and `buildlib` hold for every model of the default route.** The MCP itself does not belong to that route any
+more: the kit runs a Blender of its own in the background (`tools/loop/blender`), and the user's open one is never touched. Use the MCP only
+to look at or change the file they have open, or for one small thing that isn't worth a ref and a worker.
+
 Most of this was ported from the `memento` project, which paid for the numbers; the port, the pipeline below and the workstation entry in `3d-changes.md` are this repo's own. The `blender` MCP is registered at **user scope**, so it is already present here and there is nothing to install per project — `claude mcp list` is the check, and it drives the Blender the user has OPEN (it is a live session, not an offline exporter: what the script builds appears in their viewport).
 
-**THE ROUTE, END TO END** — the workstation (`models-src/facility/computer_build.py`, three glbs at 268/116/44 tris) is the worked example and every step of it is in that file:
+**THE OLD ROUTE, one build over the MCP and no critic** — the workstation (`models-src/facility/computer_build.py`, three glbs at 268/116/44 tris) is the worked example and every step of it is in that file:
 
 1. **The build is a SCRIPT in `models-src/`, never hand-clicking.** Constants at the top copied from the game's own (`FacilityStyle`), one function per part, an explicit per-face UV table, `export_scene.gltf` per object, `save_as_mainfile` last. Run it with `exec(compile(open(p).read(), p, "exec"))` through `execute_blender_code` — so a fix is an edit to a file in the repo, a re-run is one call, and nothing is a lost click. `models-src` is `C:\YandexDisk\PC LIGHTSTAR\Projects\Parasite\Assets\Models-src` on the Windows side (`MODELS_SRC` in `env`): hand Blender that Windows path, it reads and writes the store directly.
 2. **Build with QUADS — `bmesh.ops.create_cube`, never `convex_hull`.** The hull comes back triangulated, and any per-face UV map then lays the whole cell over each half of every face: a diagonal seam across every surface.
@@ -45,7 +90,7 @@ Most of this was ported from the `memento` project, which paid for the numbers; 
 
 - **The MCP is fine and the PORT is where it fails, on this machine with a specific error.** `[WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions` on Start is NOT a firewall and NOT a busy port: **9876 falls inside a Hyper-V reserved TCP range** — `netsh.exe int ipv4 show excludedportrange protocol=tcp` listed `9807-9906` here — so the addon's `bind` is refused. Fixed by moving both ends to **19876** (addon Preferences → Add-ons → MCP → Port, plus `BLENDER_MCP_PORT` / `_DEFAULT_PORT` in `blmcp/tools_helpers/connection.py`). Freeing the reservation instead costs `netsh int ipv4 set dynamicport tcp ...` as admin AND a reboot. **A `/mcp` reconnect may re-use the cached config**, which is why the server-side default was patched too; `netstat.exe -ano | grep <port>` against Blender's PID is the check that the addon is really listening.
 
-- **A fourth route, and the test that picks it is DIMENSION.** TRELLIS for a silhouette, a tiling texture for a surface, emitted quads for axis-aligned slabs ([`3d-geometry.md`](3d-geometry.md)) — and Blender for anything whose brief is a NUMBER: an exact height, a parametric splay, a boolean cut, a part that has to land on a `FacilityStyle` constant. What it does NOT buy is cheapness. A bar stool modelled this way (seat top 700 mm, legs splayed 8.2°) landed at **1,966 tris** against that project's own emitted rebuilds at **22-34**. Blender guarantees the dimensions; the triangle budget still has to be argued separately, and `propstat.py` still judges the glb. **AND THERE IS A FIFTH THING THIS TRIAGE HAS TO COVER AND DID NOT SAY A WORD ABOUT: a 2D CLUTTER ATLAS.** A PACK64 cell ([`3d-textures.md`](3d-textures.md)) is the right route for a small FLAT thing lying on a surface and costs a 64th of one draw call, and it is a lie for a cell whose read is a round or upright silhouette — a mug, a bottle, a potted plant, a webcam on a stalk — because a top-down cut-out has no side. Those go to Blender like anything else whose brief is a shape, at one instanced batch each: `corp/desk-clutter` gave up six such cells for **four** glbs at 120-280 tris (models-src/corp/clutter_build.py), paired so one lathe serves two cells. Judge it per CELL and not per sheet — the other 58 cells of that sheet are correct as decals.
+- **Blender guarantees a NUMBER**: an exact height, a parametric splay, a boolean cut, a part that has to land on a `FacilityStyle` constant. (This used to be the only reason to pick it; the table at the top picks now.) What it does NOT buy is cheapness. A bar stool modelled this way (seat top 700 mm, legs splayed 8.2°) landed at **1,966 tris** against that project's own emitted rebuilds at **22-34**. Blender guarantees the dimensions; the triangle budget still has to be argued separately, and `propstat.py` still judges the glb. **AND THERE IS A FIFTH THING THIS TRIAGE HAS TO COVER AND DID NOT SAY A WORD ABOUT: a 2D CLUTTER ATLAS.** A PACK64 cell ([`3d-textures.md`](3d-textures.md)) is the right route for a small FLAT thing lying on a surface and costs a 64th of one draw call, and it is a lie for a cell whose read is a round or upright silhouette — a mug, a bottle, a potted plant, a webcam on a stalk — because a top-down cut-out has no side. Those go to Blender like anything else whose brief is a shape, at one instanced batch each: `corp/desk-clutter` gave up six such cells for **four** glbs at 120-280 tris (models-src/corp/clutter_build.py), paired so one lathe serves two cells. Judge it per CELL and not per sheet — the other 58 cells of that sheet are correct as decals.
 - **The add-on binds `localhost` on the machine BLENDER runs on, so an MCP server inside WSL can never reach a Blender on Windows.** `mcp_to_blender_server.py`: `DEFAULT_HOST = "localhost"` → `sock.bind((host, port))`. Run the SERVER on the Windows side over interop rather than bridging the socket — `claude mcp add blender -s user -- uv.exe run --project C:/Users/mmm/blender-mcp blender-mcp` (`uv.exe` resolves through the WSL interop PATH). **No `netsh portproxy` and no firewall rule** — both are what you reach for after assuming the server must live in WSL. A `.mcpb` bundle is a zip: unzip it and `manifest.json`'s `server.mcp_config` is the command to register.
 - **Blender's "Allow Online Access" gates the add-on server** — without it, start fails with "Online access must be enabled in the system preferences". Autostart is a pref (`use_autostart`), off by default, so a running Blender is not a listening Blender.
 - **A WSL-side port probe proves nothing here either**, the same trap as the CDP rule in `CLAUDE.md`: `nc -z 127.0.0.1 9876` came back refused and `172.18.208.1:9876` timed out with Blender plainly listening. `tasklist.exe` and `netstat.exe` are the test.

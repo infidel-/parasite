@@ -6,9 +6,8 @@ its numbers and its traps — lives in [`3d-changes.md`](3d-changes.md). Find an
 the heading named in the verdict table below.
 
 Building a thing out of quads rather than generating it: [`3d-geometry.md`](3d-geometry.md) is the
-how-to — the per-face texture split, the 0..1 aspect lock, values, wiring and warm. HAND-MODELLING it
-instead, when the brief is a number: [`3d-models.md`](3d-models.md) § Hand-modelling in Blender over
-MCP, which is a live `blender` MCP against the running Blender and not an offline exporter.
+how-to — the per-face texture split, the 0..1 aspect lock, values, wiring and warm. A prop with a
+shape is modelled in Blender off a ref, with a critic judging: [`3d-models.md`](3d-models.md) § The default route.
 
 **Appending after you try something:** write the entry in `3d-changes.md`, add **one row** here. The
 row is the index; an entry with no row is invisible. Keep entries to ~25 lines — what changed, the

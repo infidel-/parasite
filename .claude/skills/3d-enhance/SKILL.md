@@ -99,7 +99,7 @@ Cost tiers, every number measured and logged in `docs/3d-render.md`:
 | 1 | **rides an existing batch** | a decal on the shared `DecalBatch` group, a placement appended to an existing `InstancedProp`, a mesh merged into a structure's own fading mesh. Still one call |
 | 2 | **one new `InstancedMesh` / merged mesh** | +1 call per material, whatever the instance count. A second material over the same placements (lit/dead, solid/ghost) is +0 idle with a `Models.cull` mask |
 | 3 | **new emitted geometry with a new texture** | +1 call per distinct texture — a wall box costs 3 (walls, worn, roof) |
-| 4 | **new glb prop** | +1 call, but the bill is TRIANGLES: a TRELLIS prop is ~5k tris over a 40px silhouette, so its tris are sub-pixel and cost barely moves with resolution. Whole park in frame = 3.6M tris, 31.4ms GPU before `toLambert` |
+| 4 | **new glb prop** | +1 call. Modelled in Blender by default (`docs/3d-models.md` § The default route): 500-3,000 tris, $9-34 of worker a piece, so propose few and good. Generated, the bill is TRIANGLES: a TRELLIS prop is ~5k tris over a 40px silhouette, so its tris are sub-pixel and cost barely moves with resolution. Whole park in frame = 3.6M tris, 31.4ms GPU before `toLambert` |
 | 5 | **new light source** | never. `NUM_SPOT_LIGHTS`/`NUM_POINT_LIGHTS` are in every lit material's program key — adding one recompiles the world. Claim a pool slot, or make the light additive geometry (a cone, an emissive map) |
 | 6 | **new post pass / AO** | GTAO measured +140 calls, +5.4ms, and flips the frame GPU-bound. Default off |
 
