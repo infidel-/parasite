@@ -72,9 +72,18 @@ class DomText
           push(line, '[ ', el);
           line = line.concat(lines[0]);
           push(line, ' ]', el);
-          return [ align(line, el, w) ];
+          // the space beside it is not the button
+          return [ align(line, el, w, el.parentElement) ];
         }
-      return arrange(el, tag, w);
+      var lines = arrange(el, tag, w);
+      // a name with one line to fit in: cut after the last word that does
+      if (lines.length > 1 &&
+          css.getOwn(el, 'line-clamp') == '1')
+        {
+          lines = [ lines[0].slice(0, w - 1) ];
+          push(lines[0], '…', el);
+        }
+      return lines;
     }
 
 // does the stylesheet draw it as a button? the rows of a list have the hand cursor too, but no frame
@@ -176,9 +185,7 @@ class DomText
       else if (tag == 'SELECT')
         {
           var select: SelectElement = cast el;
-          var op: js.html.OptionElement = cast select.options[select.selectedIndex];
-          // linkedom keeps text and label as plain fields
-          s = '< ' + (op == null ? '' : op.textContent != '' ? op.textContent : op.label ?? op.text ?? '') + ' >';
+          s = '< ' + optionName(cast select.options[select.selectedIndex]) + ' >';
         }
       // the shared toggle is an empty box the stylesheet paints
       else if (el.classList.contains('win-switch'))
@@ -261,8 +268,20 @@ class DomText
     {
       var out: Array<_Line> = [];
       var run: _Line = [];
+      // is a blank line due before the next text?
+      var isGap = false;
+      function gap()
+        {
+          if (isGap &&
+              out.length > 0 &&
+              out[out.length - 1].length > 0)
+            out.push([]);
+          isGap = false;
+        }
       function flush()
         {
+          if (run.length > 0)
+            gap();
           for (l in wrap(run, w))
             out.push(align(l, el, w));
           run = [];
@@ -331,8 +350,14 @@ class DomText
               return;
             }
           flush();
+          // a paragraph set apart from what is around it
+          var isParagraph = (css.getOwn(child, 'margin-block') != '');
+          isGap = isGap || isParagraph;
+          if (lines.length > 0)
+            gap();
           for (l in lines)
             out.push(l);
+          isGap = isGap || isParagraph;
         }
       for (n in el.childNodes)
         add(n, el);
@@ -456,14 +481,14 @@ class DomText
       return out;
     }
 
-// centre or right-align a line as the stylesheet says (not while measuring)
-  function align(line: _Line, el: Element, w: Int): _Line
+// centre or right-align a line as the stylesheet says (not while measuring). padEl: whose the space before it is
+  function align(line: _Line, el: Element, w: Int, ?padEl: Element): _Line
     {
       if (w >= FREE)
         return line;
       var a = (el.tagName == 'CENTER' || el.tagName == 'BUTTON' ? 'center' : css.get(el, 'text-align'));
       var n = (a == 'center' ? (w - line.length) >> 1 : a == 'right' ? w - line.length : 0);
-      return (n > 0 ? pad([], n, el).concat(line) : line);
+      return (n > 0 ? pad([], n, padEl ?? el).concat(line) : line);
     }
 
 // spaces to the end of a line
@@ -478,6 +503,12 @@ class DomText
           el: el,
         });
       return line;
+    }
+
+// a picker's choice as it reads, '' for none: linkedom keeps text and label as plain fields
+  public static function optionName(op: js.html.OptionElement): String
+    {
+      return (op == null ? '' : op.textContent != '' ? op.textContent : op.label ?? op.text ?? '');
     }
 
 // a gauge's share, 0..100: a box with no text holding a *-fill element of some % width. -1 for anything else

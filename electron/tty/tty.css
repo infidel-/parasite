@@ -6,11 +6,16 @@
 #hud-goals .hud-eyebrow, .body-host-name { display: none; }
 /* a folded card */
 .win-card-wrap.collapsed { display: none; }
-/* options for the 3D view, the page's fonts and the window */
-.win-card:nth-of-type(2):has(.options-seg),
+/* options for the sound, the 3D view, the pictures, the page's fonts and the window */
+#window-options .win-card:nth-of-type(1), #window-options .win-card:nth-of-type(2),
+.options-row:has(#option-fullscreen), .options-row:has(#option-aiArtEnabled),
 .options-row:has(#option-font), .options-row:has(#option-fontTitle),
 .options-row:has(#option-lang) + .options-row ~ .options-row:has(.options-slider) { display: none; }
 /* the row counts, which count the hidden ones too */
 #window-options .win-count { display: none; }
+/* a long name is cut in the pedia's list: there is no smaller font for it */
+.pedia-tname { line-clamp: 1; }
+/* a blank line around these */
+.pedia-text p, .pedia-text ul, .pedia-h3 { margin-block: 1em; }
 /* the damage number floating off a stat bar */
 .hud-bar-float { display: none; }

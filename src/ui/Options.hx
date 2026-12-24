@@ -368,6 +368,7 @@ class Options extends UIWindow
     {
       var ctl = addRow(label);
       var sw = Browser.document.createDivElement();
+      sw.id = 'option-' + id;
       sw.className = 'win-switch' + (value ? ' on' : '');
       sw.onclick = function (e) {
         var on = !sw.classList.contains('on');

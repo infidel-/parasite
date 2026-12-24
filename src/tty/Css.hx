@@ -31,6 +31,7 @@ class Css
     'grid-template-columns', 'justify-content', 'text-align', 'text-transform', 'white-space', 'animation',
     'margin-left', 'margin-right', 'margin', 'padding', 'padding-left', 'padding-right', 'gap', 'column-gap',
     'flex', 'flex-grow', 'font-weight', 'grid-column', 'position', 'pointer-events', 'border',
+    'line-clamp', 'margin-block',
   ];
   // the ones a child takes from its parent
   static var INHERITED = [ 'color', 'visibility', 'text-align', 'text-transform', 'white-space', 'cursor', 'font-weight' ];

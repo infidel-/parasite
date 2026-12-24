@@ -21,8 +21,10 @@ logs and manifests in `C:\steamcmd\output\`.
 - Dev-only files in `app/` are cut by `FileExclusion` (the old steamworks.js, the pickpocket example mod's sounds,
   `md-to-steam.js`). A new one gets a new exclusion.
 
-- The Windows runtime also holds `node.exe` (24.15.0, the official build) and `LICENSE.node.txt`: `Parasite.exe` has
-  no console, so the terminal version runs in that one. The dev dir has its own copy.
+- The Windows runtime also holds `node.exe` (24.15.0, the official build with the game's icon) and
+  `LICENSE.node.txt`: `Parasite.exe` has no console, so the terminal version runs in that one. The dev dir has its own
+  copy. After replacing it with a newer build: `rcedit-x64.exe node.exe --set-icon icon256.ico` (both in the dev dir;
+  this drops node's signature, `Parasite.exe` has none either).
 
 ## The terminal version (`--tty`)
 `Parasite.exe --tty` (Linux: `./Parasite --tty`, itch: `./Parasite.sh --tty`) plays `resources/app/tty/` in place of
@@ -32,6 +34,10 @@ started from, or in the first installed one of a list. It waits for the game to 
   Launch Options, a second entry with the same executable as the first, arguments `--tty`, and a description
   ("Play Parasite (terminal, beta)"). One entry per OS; publish the change. Until then a player can type `--tty` into
   Properties → Launch Options.
+- `--tty-font=24` (8 to 72 pixels, 16 is the usual default) starts the terminal version with letters of that height,
+  in the plain Windows console only (`MainElectron.setConsoleFont`, registry key `HKCU\Console\Parasite`). Windows
+  keeps the size for later starts, as it does one set in the window's Properties → Font. Windows Terminal and Linux
+  terminals have their own zoom.
 - The demo leaves `tty/` out: it is built from the full game. After a demo preview build check in
   `depot_build_1982221.log` that no `tty` file went up.
 - Checked 2026-12-24 with the shipped runtimes: Win10 (console host), Win11 (Windows Terminal), Linux in a terminal,

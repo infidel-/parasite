@@ -553,6 +553,7 @@ class MainElectron
       // Parasite.exe has no console to draw in, so windows takes the node.exe beside it, in a console of its own
       else if (Node.process.platform == 'win32')
         {
+          setConsoleFont();
           if (Fs.existsSync('node.exe'))
             commands = [ [ 'cmd.exe', '/c', 'start', '"Parasite"', '/max', '/wait', '.\\node.exe', main ] ];
           else error = 'node.exe is missing from the game folder: the terminal version needs it.';
@@ -594,6 +595,19 @@ class MainElectron
         }
       electron.main.Dialog.showErrorBox('Parasite', error);
       Node.process.exit(1);
+    }
+
+// --tty-font=24: the height of the terminal version's letters, in pixels. the windows console keeps settings per window
+// title and remembers this one; Windows Terminal ignores it, it has a zoom of its own
+  static function setConsoleFont()
+    {
+      var size = Std.parseInt(App.commandLine.getSwitchValue('tty-font'));
+      if (size == null ||
+          size < 8 ||
+          size > 72)
+        return;
+      ChildProcess.spawnSync('reg.exe', [ 'add', 'HKCU\\Console\\Parasite', '/v', 'FontSize',
+        '/t', 'REG_DWORD', '/d', '' + (size << 16), '/f' ], cast { windowsHide: true });
     }
 
 // boot the game: log, steam, mods and the window
@@ -693,7 +707,8 @@ class MainElectron
           HostFiles.userDir = App.getPath('userData');
           HostFiles.appDir = App.getAppPath();
         }
-      if (App.commandLine.hasSwitch('tty'))
+      if (App.commandLine.hasSwitch('tty') ||
+          App.commandLine.hasSwitch('tty-font'))
         runTerminal();
       // force sandbox on all renderers (mod hardening). the scary opt-out
       // --dangerous-disable-mod-sandbox is the only user-facing knob: when set

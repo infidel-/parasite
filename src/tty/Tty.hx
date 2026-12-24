@@ -68,6 +68,13 @@ class Tty
   var scrollY: Int;
   var scrollMax: Int;
   var panelY: Int;
+  // the pedia's list of articles: lines scrolled off it, the column it ends at, the article picked
+  var listY: Int;
+  var listEnd: Int;
+  var topic: Element;
+  // the picker whose choices are open, null for none, and the choice marked
+  var picker: SelectElement;
+  var choice: Int;
   var lastState: _UIState;
 
   // where the map box is
@@ -102,7 +109,7 @@ class Tty
       mouseX = mouseY = -1;
       isLooking = false;
       isHelp = false;
-      scrollY = scrollMax = panelY = 0;
+      scrollY = scrollMax = panelY = listY = listEnd = choice = 0;
       lastState = UISTATE_DEFAULT;
       // process is typed as node's, getColorDepth is newer than the extern
       isTrueColor = (untyped process.stdout.getColorDepth() >= 24);
@@ -125,6 +132,10 @@ class Tty
       // Sounds waits for soundmanager's onready, which never comes; the ends of music tracks still count on its lists
       @:privateAccess game.scene.sounds.init();
       map = new MapView(game);
+      // the first two cards of the options are not for a terminal (tty.css): the next two open in their place
+      var options: ui.Options = cast game.ui.getComponent(UISTATE_OPTIONS);
+      for (i in 0...4)
+        @:privateAccess options.setCollapsed(options.cards[i], i < 2);
       mods.ModLoader.load(game).then(function(_) {
         for (m in mods.ModRegistry.enabled)
           if (m.hasModCss)
@@ -317,6 +328,8 @@ class Tty
           lastState = state;
           // the log opens at its end, the rest at the top
           scrollY = (state == UISTATE_LOG ? 100000 : 0);
+          listY = 0;
+          picker = null;
           focus = null;
           field = null;
           focusIndex = -1;
@@ -503,10 +516,11 @@ class Tty
 // an open window: its box over the dimmed map, the window tabs above, scrolled when it is taller
   function drawWindow(win: ui.UIWindow)
     {
-      var el = @:privateAccess win.window;
+      var el = (isChangelog() ? document.querySelector('.mm-cl') : @:privateAccess win.window);
       // a message waits for its picture, a closing window has nothing under it yet
       if (el.parentElement.style.visibility == 'hidden')
         return;
+      var isPedia = (lastState == UISTATE_PEDIA);
       if (game.isStarted)
         {
           mapW = cols;
@@ -525,18 +539,24 @@ class Tty
           case UISTATE_MESSAGE, UISTATE_YESNO, UISTATE_CHOICE, UISTATE_DIFFICULTY, UISTATE_FINISH: true;
           default: false;
         }
-      var w = Std.int(Math.min(dom.naturalWidth(el), Math.min(cols - 4, (isDialog ? 76 : 130))));
-      var lines = trim(dom.layout(el, w));
-      w = 0;
-      for (l in lines)
-        w = Std.int(Math.max(w, l.length));
       var tabs = part('hud-buttons', cols);
-      var h = Std.int(Math.min(lines.length, rows - 2 - tabs.length));
-      scrollMax = lines.length - h;
-      listTargets(lines);
-      if (focus != null)
-        scrollToFocus(lines, h);
-      scrollY = Std.int(Math.max(0, Math.min(scrollY, scrollMax)));
+      var w = cols - 4;
+      var h = rows - 2 - tabs.length;
+      var lines: Array<_Line>;
+      if (isPedia)
+        lines = layoutPedia(el, w, h);
+      else
+        {
+          lines = trim(dom.layout(el, Std.int(Math.min(dom.naturalWidth(el), Math.min(w, (isDialog ? 76 : 130))))));
+          w = 0;
+          for (l in lines)
+            w = Std.int(Math.max(w, l.length));
+          h = Std.int(Math.min(lines.length, h));
+          scrollMax = lines.length - h;
+          listTargets(lines);
+          scrollY = scrollToFocus(lines, scrollY, h);
+          lines = lines.slice(scrollY, scrollY + h);
+        }
       for (l in lines)
         for (c in l)
           if (c.el != null && focus != null && focus.contains(c.el))
@@ -546,7 +566,7 @@ class Tty
       var y = tabs.length + ((rows - tabs.length - h - 2) >> 1);
       if (tabs.length > 0)
         stamp(tabs, (cols - tabs[0].length) >> 1, 0);
-      drawBox([ for (l in lines.slice(scrollY, scrollY + h)) DomText.pad([], 1, null).concat(l) ], x, y, w + 2, h);
+      drawBox([ for (l in lines) DomText.pad([], 1, null).concat(l) ], x, y, w + 2, h);
       var hint = say(T(' Tab picks, Enter presses '), DIM);
       if (targets.length > 0 &&
           hint.length <= w)
@@ -563,6 +583,89 @@ class Tty
           DomText.put(line, '[' + StringTools.trim(close.textContent) + ']', 0xC9A8EF, -1, false, close);
           stamp([ line ], x + w + 3 - line.length, y);
         }
+      if (picker != null)
+        drawChoices();
+    }
+
+// is the changelog open over the main menu? it hangs beside the menu's window, not in it
+  function isChangelog(): Bool
+    {
+      return (lastState == UISTATE_MAINMENU && document.querySelector('.mm-cl.open') != null);
+    }
+
+// the pedia fills the screen: the list and the article side by side, each scrolled by itself. returns what is in view
+  function layoutPedia(el: Element, w: Int, h: Int): Array<_Line>
+    {
+      var out = dom.layout(el.querySelector('.pedia-titlebar'), w);
+      out.push([]);
+      h -= out.length;
+      var nav = el.querySelector('.pedia-nav');
+      var navW = Std.int(Math.min(dom.naturalWidth(nav), Math.min(36, w * 0.4)));
+      var list = dom.layout(nav, navW);
+      // as wide as reads well
+      var article = dom.layout(el.querySelector('.pedia-content'), Std.int(Math.min(110, w - navW - 3)));
+      listTargets(list.concat(article));
+      listY = scrollToFocus(list, listY, h);
+      // another article starts at its top
+      var active = el.querySelector('.pedia-topic.active');
+      if (active != topic)
+        scrollY = 0;
+      topic = active;
+      scrollMax = Std.int(Math.max(0, article.length - h));
+      scrollY = Std.int(Math.max(0, Math.min(scrollY, scrollMax)));
+      listEnd = navW + 3;
+      for (y in 0...h)
+        {
+          var mark = (y == 0 && listY > 0 ? ' ▲ ' : y == h - 1 && listY + h < list.length ? ' ▼ ' : ' │ ');
+          out.push(DomText.pad((list[listY + y] ?? []).slice(0, navW), navW, null)
+            .concat(say(mark, mark == ' │ ' ? 0x33363F : 0xFFFFFF))
+            .concat(article[scrollY + y] ?? []));
+        }
+      return out;
+    }
+
+// the choices of the open picker
+  function choices(): Array<Element>
+    {
+      return [ for (i in 0...picker.options.length) picker.options[i] ];
+    }
+
+// the choices of the open picker, in a box under it (over it at the bottom of the screen)
+  function drawChoices()
+    {
+      var x = -1;
+      var y = 0;
+      while (y < rows)
+        {
+          x = [ for (c in frame[y]) c.el ].indexOf(picker);
+          if (x >= 0)
+            break;
+          y++;
+        }
+      // scrolled away or gone from the page
+      if (x < 0)
+        {
+          picker = null;
+          return;
+        }
+      var list = choices();
+      var lines = [];
+      var w = 0;
+      for (op in list)
+        {
+          var line = say(' ' + DomText.optionName(cast op) + ' ', 0xE1E1E1);
+          for (c in line)
+            c.el = op;
+          lines.push(line);
+          w = Std.int(Math.max(w, line.length));
+        }
+      for (i in 0...lines.length)
+        for (c in DomText.pad(lines[i], w, list[i]))
+          c.bg = (i == choice ? BG_FOCUS : -1);
+      var h = Std.int(Math.min(lines.length, rows - 2));
+      var from = Std.int(Math.max(0, choice - h + 1));
+      drawBox(lines.slice(from, from + h), Std.int(Math.min(x, cols - w - 2)),
+        (y + h + 2 < rows ? y + 1 : Std.int(Math.max(0, y - h - 2))), w, h);
     }
 
 // drop the blank lines at both ends
@@ -609,6 +712,7 @@ class Tty
         {
           if (e.tagName == 'INPUT' ||
               e.tagName == 'SELECT' ||
+              e.tagName == 'OPTION' ||
               css.getOwn(e, 'cursor').indexOf('pointer') >= 0)
             return e;
           e = e.parentElement;
@@ -653,22 +757,20 @@ class Tty
       focus = targets[focusIndex];
     }
 
-// keep the picked element in view
-  function scrollToFocus(lines: Array<_Line>, h: Int)
+// how far to scroll lines, h of them in view: from where they are, to the picked element once it moved
+  function scrollToFocus(lines: Array<_Line>, from: Int, h: Int): Int
     {
-      if (!isFocusMoved)
-        return;
-      isFocusMoved = false;
-      for (y in 0...lines.length)
-        for (c in lines[y])
-          if (c.el != null && focus.contains(c.el))
-            {
-              if (y < scrollY)
-                scrollY = y;
-              else if (y >= scrollY + h)
-                scrollY = y - h + 1;
-              return;
-            }
+      if (isFocusMoved && focus != null)
+        {
+          isFocusMoved = false;
+          for (y in 0...lines.length)
+            if (Lambda.exists(lines[y], function(c) return c.el != null && focus.contains(c.el)))
+              {
+                from = Std.int(Math.max(y - h + 1, Math.min(from, y)));
+                break;
+              }
+        }
+      return Std.int(Math.max(0, Math.min(from, lines.length - h)));
     }
   var isFocusMoved: Bool = false;
 
@@ -731,13 +833,8 @@ class Tty
       var c = (box != null ? box : clickable(el) ?? el);
       if (c.tagName == 'SELECT')
         {
-          var select: SelectElement = cast c;
-          var n = select.options.length;
-          if (n > 0)
-            select.selectedIndex = (select.selectedIndex + dir + n) % n;
-          send(c, 'input');
-          send(c, 'change');
-          send(c, 'click');
+          picker = cast c;
+          choice = picker.selectedIndex;
           return;
         }
       if (c.tagName == 'INPUT')
@@ -767,6 +864,24 @@ class Tty
       send(el, 'click', true, shift);
     }
 
+// close the open picker on the marked choice
+  function pickChoice()
+    {
+      var select = picker;
+      picker = null;
+      if (choice == select.selectedIndex)
+        return;
+      select.selectedIndex = choice;
+      send(select, 'input');
+      send(select, 'change');
+    }
+
+// mark another choice of the open picker
+  function moveChoice(dir: Int)
+    {
+      choice = Std.int(Math.max(0, Math.min(choice + dir, picker.options.length - 1)));
+    }
+
 // ====================================  MOUSE  ======================================
 
 // a mouse report: the button code, the cell, pressed or released
@@ -776,11 +891,19 @@ class Tty
       mouseY = y;
       if (isDown && b & 96 == 0)
         isHelp = false;
+      if (picker != null)
+        {
+          onChoiceMouse(b, isDown);
+          return;
+        }
       // the wheel
       if (b & 64 != 0)
         {
           var d = (b & 1 == 0 ? -3 : 3);
-          if (game.ui.state != UISTATE_DEFAULT)
+          if (game.ui.state == UISTATE_PEDIA &&
+              x < listEnd)
+            listY += d;
+          else if (game.ui.state != UISTATE_DEFAULT)
             scrollY = Std.int(Math.max(0, Math.min(scrollY + d, scrollMax)));
           else panelY = Std.int(Math.max(0, panelY + d));
           return;
@@ -825,6 +948,25 @@ class Tty
         to++;
       var at = (c != null && c.tagName == 'INPUT' && to > from ? (x - from - 1) / (to - from - 2) : -1.0);
       press(el, b & 4 != 0, (at < 0 ? at : Math.min(at, 1)), (b & 3 == 2 ? -1 : 1));
+    }
+
+// the mouse while a picker is open: over a choice it marks it, a press takes it, a press outside only closes the box
+  function onChoiceMouse(b: Int, isDown: Bool)
+    {
+      if (b & 64 != 0)
+        {
+          moveChoice(b & 1 == 0 ? -1 : 1);
+          return;
+        }
+      var cell = (frame[mouseY] != null ? frame[mouseY][mouseX] : null);
+      var i = (cell != null ? choices().indexOf(cell.el) : -1);
+      if (i >= 0)
+        choice = i;
+      if (!isDown || b & 32 != 0)
+        return;
+      if (i >= 0)
+        pickChoice();
+      else picker = null;
     }
 
 // point the game's own mouse at a map cell: path preview, targeting, base cursor, region tooltip
@@ -1072,14 +1214,30 @@ class Tty
 // keys over an open window; true when used up
   function onWindowKey(k: _Key): Bool
     {
+      if (picker != null)
+        {
+          switch (k.key)
+            {
+              case 'ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight':
+                moveChoice(k.key == 'ArrowUp' || k.key == 'ArrowLeft' ? -1 : 1);
+              case 'Tab':
+                moveChoice(k.shift ? -1 : 1);
+              case 'Enter', ' ':
+                pickChoice();
+              default:
+                picker = null;
+            }
+          return true;
+        }
       switch (k.key)
         {
           case 'Tab':
             moveFocus(k.shift ? -1 : 1);
             return true;
           case 'Enter', ' ':
+            // the menu under the changelog keeps still
             if (focus == null)
-              return false;
+              return isChangelog();
             press(focus);
             return true;
           case 'ArrowLeft', 'ArrowRight':
@@ -1090,7 +1248,7 @@ class Tty
             return true;
           case 'ArrowUp', 'ArrowDown':
             // the menus walk their own items
-            if (lastState == UISTATE_MAINMENU ||
+            if ((lastState == UISTATE_MAINMENU && !isChangelog()) ||
                 lastState == UISTATE_NEWGAME)
               return false;
             scrollY += (k.key == 'ArrowUp' ? -1 : 1);

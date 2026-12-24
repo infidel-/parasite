@@ -103,6 +103,16 @@ const iterate = function* (list) { for (let n = list.h; n != null; n = n.next) y
 const words = (t) => t.replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 checkFrame('MENU');
 
+// the changelog opens over the menu, Enter leaves the menu under it alone and Escape closes it
+const changelog = document.querySelector('.mm-cl-btn');
+tty.press(changelog, false, -1, 1);
+const version = document.querySelector('.mm-cl').textContent.match(/v\d+(\.\d+)+/)[0];
+check(checkFrame('CHANGELOG').includes(version), 'the changelog does not show');
+await key('\r');
+check(ui._state == 'UISTATE_MAINMENU' && text().includes(version), 'Enter reaches the menu under the changelog');
+await key('\x1b');
+await until('Escape to close the changelog', () => ui._state == 'UISTATE_MAINMENU' && !text().includes(version));
+
 // load the save as the Load window does
 ui.closeWindow();
 game.load(1);
@@ -165,19 +175,27 @@ await until('Escape to close it', () => ui._state == 'UISTATE_DEFAULT');
 
 // looking at somebody names them, and a click walks
 if (game.location == 'LOCATION_AREA') {
-  const seen = [...iterate(game.area.getAllAI())].find((a) => a != game.player.host && game.playerArea.sees(a.x, a.y));
+  tty.draw();
+  // somebody whose letter is on the map's part of the frame
+  const cellOf = (a) => tty.frame[a.y - tty.map.top]?.[a.x - tty.map.left];
+  const seen = [...iterate(game.area.getAllAI())].find((a) => a != game.player.host && game.playerArea.sees(a.x, a.y) &&
+    cellOf(a) != null && cellOf(a).el === cellOf(game.playerArea).el && /\p{L}/u.test(cellOf(a).ch));
   if (seen) {
-    tty.draw();
     const [x, y] = [seen.x - tty.map.left + 1, seen.y - tty.map.top + 1];
     stdin.emit('data', `\x1b[<35;${x};${y}M`);
     const name = words(ui.hud.areaTooltip.getTooltipText(seen).replace(/<[^>]+>/g, ' ')).split(' ')[0];
     check(checkFrame('LOOK').includes(name), 'no tooltip on ' + name);
   }
-  // one step, to a free cell beside the player
+  // one step, to a free cell beside the player; a host under full control does not resist it
+  game.player.set_hostControl(100);
   const step = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [game.playerArea.x + dx, game.playerArea.y + dy])
     .find(([x, y]) => game.area.isWalkable(x, y) && game.area.getAI(x, y) == null);
   tty.draw();
-  stdin.emit('data', `\x1b[<0;${step[0] - tty.map.left + 1};${step[1] - tty.map.top + 1}M`);
+  const at = `${step[0] - tty.map.left + 1};${step[1] - tty.map.top + 1}M`;
+  // the mouse gets there before it clicks, which takes the tooltip away
+  stdin.emit('data', '\x1b[<35;' + at);
+  tty.draw();
+  stdin.emit('data', '\x1b[<0;' + at);
   await until('a click to walk', () => game.playerArea.x == step[0] && game.playerArea.y == step[1]);
 }
 
@@ -187,12 +205,67 @@ for (const line of tty.frame) {
   check(!tty.encode(line).includes('\x1b[K'), 'an erase wipes the last column');
 }
 
-// a picker steps through its choices, both ways
+// the options leave out what a terminal has no use for
 ui.set_state('UISTATE_OPTIONS');
+const rows3D = ['musicVolume', 'fullscreen', 'aiArtEnabled', 'vidBloom'].map((id) => document.getElementById('option-' + id)).filter((e) => e);
+check(rows3D.length >= 3, 'the options to hide have other names now');
+tty.draw();
+check(!tty.targets.some((t) => rows3D.includes(t)), 'an option of the 3D game shows');
+
+// a picker opens a list: arrows and Enter pick from it, Escape leaves it, a click picks
 const picker = document.getElementById('option-difficulty');
-for (const [dir, value] of [[1, '1'], [1, '2'], [-1, '1'], [-1, '0'], [-1, '3'], [1, '0']]) {
-  tty.press(picker, false, -1, dir);
-  check(picker.value == value, 'the difficulty picker shows ' + picker.value + ', not ' + value);
+const pick = async (keys, value) => {
+  tty.press(picker, false, -1, 1);
+  tty.draw();
+  for (const k of keys) {
+    await key(k);
+    tty.draw();
+  }
+  await sleep(60);
+  check(tty.picker == null && picker.value == value, 'the difficulty picker shows ' + picker.value + ', not ' + value);
+};
+await pick(['\x1b[B', '\x1b[B', '\r'], '2');
+await pick(['\x1b[A', '\r'], '1');
+await pick(['\x1b[B', '\x1b'], '1');
+check(ui._state == 'UISTATE_OPTIONS', 'Escape closes the window under the picker');
+tty.press(picker, false, -1, 1);
+await click(picker.options[3].label);
+check(picker.value == '3', 'a click on a choice does not pick it');
+await pick(['\x1b[A', '\x1b[A', '\x1b[A', '\x1b[A', '\r'], '0');
+
+// the mark on a button is as wide as the button
+ui.set_state('UISTATE_DEFAULT');
+ui.components.h.UISTATE_YESNO.setParams(params.UISTATE_YESNO);
+ui.set_state('UISTATE_YESNO');
+tty.draw();
+await key('\t');
+tty.draw();
+const marked = tty.frame.flat().filter((c) => c.el != null && tty.focus.contains(c.el)).map((c) => c.ch).join('');
+check(/^\[ .* \]$/.test(marked), 'the mark covers "' + marked + '"');
+await key('n');
+
+// the pedia keeps its size when an article is picked, cuts long names and sets paragraphs apart
+for (const id of ['msgConcentration', 'regionMode', 'hostAttributes'])
+  game.profile.addPediaArticle(id, false);
+ui.set_state('UISTATE_PEDIA');
+const border = (t) => t.split('\n')[0].trimEnd().length;
+const empty = checkFrame('PEDIA');
+check(border(empty) == columns, 'the pedia does not fill the screen');
+const topics = tty.targets.filter((e) => e.classList.contains('pedia-topic'));
+check(topics.length >= 3, 'the pedia lists only ' + topics.length + ' articles');
+check(empty.includes('…'), 'the long name is not cut');
+for (const topic of topics) {
+  tty.press(topic, false, -1, 1);
+  const t = checkFrame('ARTICLE');
+  check(border(t) == columns, 'the pedia changes its size');
+  // a long one is cut at the bottom of a small screen
+  if (tty.scrollMax > 0)
+    continue;
+  const n = document.querySelectorAll('.pedia-text p').length;
+  // the article's column, between its first and last text
+  const lines = tty.frame.slice(3, -1).map((l) => l.slice(tty.listEnd + 2, -2).map((c) => c.ch).join('').trim());
+  const blank = lines.join('\n').trim().split('\n').filter((l) => l == '').length;
+  check(blank >= n - 1 && !/\n\n\n/.test(lines.join('\n').trim()), 'an article of ' + n + ' paragraphs has ' + blank + ' blank lines');
 }
 
 // a save that failed to load from the menu leaves the game screen up with no world: nothing to draw, no fault
