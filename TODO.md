@@ -6,6 +6,9 @@ Known open work, deferred on purpose. Remove an entry when it is done.
 
 - **Workshop mods don't load in it.** Local ones (`mods/`, `dev/`) do; the Workshop list comes from steamworks.js, which
   only the electron main loads (`MainElectron.scanMods`). `src/tty/Host.hx` would need the installed items' folders.
+- **Mods run unsandboxed in it.** The 3D game keeps them in a sandboxed renderer with no node APIs; here `ModLoader`
+  imports them straight into node (`electron/tty/shim.mjs`), so a mod can reach every file the player can. Sandbox them
+  or warn the player before the terminal version is released, and in any case before Workshop mods load in it.
 - **Starting it from Steam on Linux is untested** (`MainElectron.runTerminal`): Steam's runtime container may not see
   the system's terminal programs, and then only the "No terminal program found" message shows.
 
