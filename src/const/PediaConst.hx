@@ -120,7 +120,18 @@ Enter / NumPad5 / LMB on target - confirm selected target<br>
 ESC - clear target<br>
 <br>
 <b>Inspection:</b><br>
-Hover over an NPC or an object - show a tooltip with what you know about it<br>"),
+Hover over an NPC or an object - show a tooltip with what you know about it<br>") +
+            // on its own: the terminal version's keys change without touching the text above
+            T("<br>
+<b>Terminal version:</b><br>
+Add --tty to the launch options of the game to play it in a console window<br>
+? - show the keys and what the letters on the map mean<br>
+Arrows - movement, Home / End / PgUp / PgDn - diagonal movement<br>
+V - look around the map: arrows move the cursor, Enter acts on that spot, ESC leaves<br>
+Tab, Shift + Tab - pick a button in a window, Enter or Space - press it, Left / Right - change an option<br>
+[ and ] - scroll the side panel<br>
+LMB - move, attack or press a button, RMB - look, mouse wheel - scroll<br>
+Ctrl + C - autosave and quit<br>"),
         },
         {
           id: 'lifeParasite',

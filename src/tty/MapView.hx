@@ -1,13 +1,15 @@
-// the map of the terminal version: the area around the player, or the region, as two terminal columns a cell.
+// the map of the terminal version: the area around the player, or the region, one letter a cell.
 // what is shown follows the 3D view: the ground always, an object or an AI only where the player sees it
 // (render.Actors.update), and the region's marks by RegionView's own rules
 
 package tty;
 
 import ai.AI;
+import const.WorldConst;
 import game.AreaGame;
 import game.Game;
 import js.html.Element;
+import l10n.Loc;
 import objects.AreaObject;
 import tty.DomText;
 
@@ -87,15 +89,15 @@ class MapView
 
   // region area type -> glyph and colour
   static var AREAS: Map<String, { ch: String, fg: Int, bg: Int }> = [
-    'AREA_GROUND' => { ch: ' .', fg: 0x4E6B44, bg: 0x0E150C },
-    'AREA_CITY_LOW' => { ch: ' n', fg: 0x7C8698, bg: 0x15171C },
-    'AREA_CITY_MEDIUM' => { ch: 'nn', fg: 0xA5AFC2, bg: 0x1C1F27 },
-    'AREA_CITY_HIGH' => { ch: 'NN', fg: 0xD5DDEB, bg: 0x262A35 },
-    'AREA_MILITARY_BASE' => { ch: 'MB', fg: 0x8FA075, bg: 0x1C2214 },
-    'AREA_FACILITY' => { ch: 'FA', fg: 0xDCBC7C, bg: 0x29220F },
-    'AREA_UNDERGROUND_LAB' => { ch: 'UL', fg: 0xDCBC7C, bg: 0x29220F },
-    'AREA_CORP' => { ch: 'CO', fg: 0x6F98C0, bg: 0x101C28 },
-    'AREA_LIBRARY' => { ch: 'LI', fg: 0xB88A6A, bg: 0x251A12 },
+    'AREA_GROUND' => { ch: '.', fg: 0x4E6B44, bg: 0x0E150C },
+    'AREA_CITY_LOW' => { ch: 'n', fg: 0x7C8698, bg: 0x15171C },
+    'AREA_CITY_MEDIUM' => { ch: 'N', fg: 0xA5AFC2, bg: 0x1C1F27 },
+    'AREA_CITY_HIGH' => { ch: '#', fg: 0xD5DDEB, bg: 0x262A35 },
+    'AREA_MILITARY_BASE' => { ch: 'B', fg: 0x8FA075, bg: 0x1C2214 },
+    'AREA_FACILITY' => { ch: 'F', fg: 0xDCBC7C, bg: 0x29220F },
+    'AREA_UNDERGROUND_LAB' => { ch: 'U', fg: 0xDCBC7C, bg: 0x29220F },
+    'AREA_CORP' => { ch: 'C', fg: 0x6F98C0, bg: 0x101C28 },
+    'AREA_LIBRARY' => { ch: 'L', fg: 0xB88A6A, bg: 0x251A12 },
   ];
 
   public function new(g: Game)
@@ -109,16 +111,15 @@ class MapView
 // draw the map into a box of terminal cells
   public function draw(w: Int, h: Int): Array<_Line>
     {
-      var cols = w >> 1;
       var isArea = (game.location == LOCATION_AREA);
       var px = (isArea ? game.playerArea.x : game.playerRegion.x);
       var py = (isArea ? game.playerArea.y : game.playerRegion.y);
-      left = scroll(px, cols, (isArea ? game.area.width : game.region.width));
+      left = scroll(px, w, (isArea ? game.area.width : game.region.width));
       top = scroll(py, h, (isArea ? game.area.height : game.region.height));
-      var out = [ for (_ in 0...h) DomText.pad([], cols * 2, canvas) ];
+      var out = [ for (_ in 0...h) DomText.pad([], w, canvas) ];
       if (isArea)
-        drawArea(out, cols, h);
-      else drawRegion(out, cols, h);
+        drawArea(out, w, h);
+      else drawRegion(out, w, h);
       return out;
     }
 
@@ -131,38 +132,31 @@ class MapView
       return (v < 0 ? 0 : v > max - size ? max - size : v);
     }
 
-// write a cell's two columns; -1 keeps a colour
-  function set(out: Array<_Line>, x: Int, y: Int, s: String, fg: Int, bg = -1, bold = false)
+// the terminal cell of a map cell, null when it is off the box
+  inline function at(out: Array<_Line>, x: Int, y: Int): _Cell
     {
-      var line = out[y - top];
-      var i = (x - left) * 2;
-      if (line == null ||
-          i < 0 ||
-          i >= line.length)
+      return (out[y - top] != null ? out[y - top][x - left] : null);
+    }
+
+// write a cell; -1 keeps a colour
+  function set(out: Array<_Line>, x: Int, y: Int, ch: String, fg: Int, bg = -1, bold = false)
+    {
+      var c = at(out, x, y);
+      if (c == null)
         return;
-      if (s.length == 1)
-        s += ' ';
-      for (n in 0...2)
-        {
-          var c = line[i + n];
-          c.ch = s.charAt(n);
-          c.fg = fg;
-          if (bg >= 0)
-            c.bg = bg;
-          c.bold = bold;
-        }
+      c.ch = ch;
+      c.fg = fg;
+      if (bg >= 0)
+        c.bg = bg;
+      c.bold = bold;
     }
 
 // paint a cell's ground only
   function tint(out: Array<_Line>, x: Int, y: Int, bg: Int)
     {
-      var line = out[y - top];
-      var i = (x - left) * 2;
-      if (line == null ||
-          i < 0 ||
-          i >= line.length)
-        return;
-      line[i].bg = line[i + 1].bg = bg;
+      var c = at(out, x, y);
+      if (c != null)
+        c.bg = bg;
     }
 
 // can the player see the cell?
@@ -173,12 +167,12 @@ class MapView
     }
 
 // the area: ground, path, objects, AIs, the player, then the marks over them
-  function drawArea(out: Array<_Line>, cols: Int, h: Int)
+  function drawArea(out: Array<_Line>, w: Int, h: Int)
     {
       var area = game.area;
       var cells = area.getCells();
       for (y in top...top + h)
-        for (x in left...left + cols)
+        for (x in left...left + w)
           {
             if (x < 0 ||
                 y < 0 ||
@@ -233,6 +227,13 @@ class MapView
           DomText.put(line, '\u00A0' + StringTools.replace(name, ' ', '\u00A0') + '  ', 0x91949B, -1, false, null);
         }
       add('@', 0xFFFFFF, T('you'));
+      if (game.location == LOCATION_REGION)
+        {
+          for (id => a in AREAS)
+            add(a.ch, a.fg, Loc.tr(WorldConst.getAreaInfo(id).name));
+          add('H', 0xC9A8EF, Loc.tr(WorldConst.getAreaInfo(AREA_HABITAT).name));
+          return DomText.wrap(line, w);
+        }
       add('G', 0xD0D4DC, T('a guard: capitals are armed'));
       add('c', 0xD0D4DC, T('a civilian'));
       add('c', 0xFFE03C, T('wary'));
@@ -261,7 +262,7 @@ class MapView
         return;
       var cells: _Line = [];
       DomText.put(cells, ~/<[^>]+>/g.replace(text, ''), 0x101010, 0xD8D8D8, false, canvas);
-      var at = (x - left) * 2 + 1 - (cells.length >> 1);
+      var at = x - left - (cells.length >> 1);
       at = (at + cells.length > line.length ? line.length - cells.length : at);
       if (at < 0)
         at = 0;
@@ -279,7 +280,7 @@ class MapView
         return { ch: ' ', fg: 0, bg: 0x17191F };
       if (tile == Const.TILE_CROSSWALKV ||
           tile == Const.TILE_CROSSWALKH)
-        return { ch: '::', fg: 0x70747E, bg: 0x17191F };
+        return { ch: ':', fg: 0x70747E, bg: 0x17191F };
       if (tile == Const.TILE_GRASS ||
           tile == Const.TILE_GRASS_UNWALKABLE)
         return { ch: '"', fg: 0x3F6B35, bg: 0x0D150B };
@@ -293,7 +294,7 @@ class MapView
         return { ch: '^', fg: 0x8A8A86, bg: 0x141412 };
       if ((tile >= Const.TILE_WINDOW1 && tile <= Const.TILE_WINDOW_HIGH) ||
           (tile >= Const.TILE_CORP_WINDOW1 && tile <= Const.TILE_CORP_WINDOWV3))
-        return { ch: '||', fg: 0x6FB0D0, bg: 0x1D2C36 };
+        return { ch: '|', fg: 0x6FB0D0, bg: 0x1D2C36 };
       // open ground nobody walks, around a building
       if (tile == Const.TILE_ALLEY_UNWALKABLE ||
           tile == Const.TILE_WALKWAY_UNWALKABLE)
@@ -303,7 +304,7 @@ class MapView
       // blocks the way but not the eye: furniture, a counter, a fence
       if (tileset.canSeeThrough(tile))
         return { ch: '=', fg: 0x8A7A60, bg: 0x16130D };
-      return { ch: '##', fg: 0x5A6070, bg: 0x2A2D37 };
+      return { ch: '#', fg: 0x5A6070, bg: 0x2A2D37 };
     }
 
 // an object's glyph and colour
@@ -370,21 +371,21 @@ class MapView
     }
 
 // the region: known areas by type, unknown ones dark, each with its most pressing mark
-  function drawRegion(out: Array<_Line>, cols: Int, h: Int)
+  function drawRegion(out: Array<_Line>, w: Int, h: Int)
     {
       var view = game.scene.region;
       for (y in top...top + h)
-        for (x in left...left + cols)
+        for (x in left...left + w)
           {
             var a = game.region.getXY(x, y);
             if (a == null)
               continue;
             var isKnown = view.isKnown(a);
-            var t = AREAS.get(a.typeID) ?? { ch: '??', fg: 0xFFFFFF, bg: 0 };
+            var t = AREAS.get(a.typeID) ?? { ch: '?', fg: 0xFFFFFF, bg: 0 };
             if (isKnown)
               set(out, x, y, t.ch, (a.highCrime ? 0xD97A86 : t.fg), t.bg);
             // the 3D version's map darkens an unexplored tile but still tells town from country
-            else set(out, x, y, (a.typeID == AREA_GROUND ? ' .' : ' :'), 0x3A3D46, 0x08090C);
+            else set(out, x, y, (a.typeID == AREA_GROUND ? '.' : ':'), 0x3A3D46, 0x08090C);
             var m = @:privateAccess getMark(view, a, isKnown);
             if (m != null)
               set(out, x, y, m.ch, m.fg, -1, true);
@@ -395,7 +396,7 @@ class MapView
       var path = @:privateAccess view.path;
       if (path != null)
         for (p in path)
-          set(out, p.x, p.y, ' .', 0xC9A8EF, -1, true);
+          set(out, p.x, p.y, '.', 0xC9A8EF, -1, true);
       set(out, game.playerRegion.x, game.playerRegion.y, '@', 0xFFFFFF, 0x5B2F8A, true);
     }
 
@@ -404,22 +405,22 @@ class MapView
   function getMark(view: RegionView, a: AreaGame, isKnown: Bool): { ch: String, fg: Int }
     {
       if (view.getTargetIcon(a) != null)
-        return { ch: 'X!', fg: 0xFF5B45 };
+        return { ch: 'X', fg: 0xFF5B45 };
       if (isKnown)
         {
           if (view.getShipIcon(a) != null)
-            return { ch: '/\\', fg: 0x92B9FF };
+            return { ch: '^', fg: 0x92B9FF };
           if (view.drawAreaCultMission(a) != null)
-            return { ch: 'O!', fg: 0xFD97FF };
+            return { ch: '!', fg: 0xFD97FF };
           var hab = view.drawAreaHabitat(a);
           if (hab != null)
-            return { ch: 'H ', fg: (hab.col == Const.FRAME_HABITAT_AMBUSHED ? 0xFF5B45 : 0xC9A8EF) };
+            return { ch: 'H', fg: (hab.col == Const.FRAME_HABITAT_AMBUSHED ? 0xFF5B45 : 0xC9A8EF) };
         }
       if (view.getNPCIcon(a) != null)
-        return { ch: '? ', fg: 0xF7AF46 };
+        return { ch: '?', fg: 0xF7AF46 };
       var ev = view.getEventIcon(a);
       if (ev != null)
-        return { ch: '* ', fg: (ev.col == Const.FRAME_EVENT_UNKNOWN ? 0xF7AF46 : 0x74E088) };
+        return { ch: '*', fg: (ev.col == Const.FRAME_EVENT_UNKNOWN ? 0xF7AF46 : 0x74E088) };
       return null;
     }
 

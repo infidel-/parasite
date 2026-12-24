@@ -307,7 +307,7 @@ class Tty
           return;
         }
       // a save that failed to load leaves no world until the menu is back
-      if (game.isStarted &&
+      if ((game.isStarted || game.ui.state == UISTATE_DEFAULT) &&
           (game.location == LOCATION_AREA ? game.area == null : game.region == null))
         return;
       var state = game.ui.state;
@@ -380,10 +380,9 @@ class Tty
         stamp(warn, (mapW - warn[0].length) >> 1, 0);
       if (isLooking && look != null)
         {
-          var x = (look.x - map.left) * 2;
-          for (i in x...x + 2)
-            if (frame[look.y - map.top] != null && frame[look.y - map.top][i] != null)
-              frame[look.y - map.top][i].bg = BG_FOCUS;
+          var line = frame[look.y - map.top];
+          if (line != null && line[look.x - map.left] != null)
+            line[look.x - map.left].bg = BG_FOCUS;
           stamp([ say(T(' Look: arrows move, Enter acts, Esc leaves '), 0xFFFFFF) ], 0, mapH - 1, mapW);
         }
       drawTooltip();
@@ -461,7 +460,7 @@ class Tty
       if (el != game.ui.hud.regionTooltip.overlay)
         el.remove();
       if (lines.length > 0)
-        drawTip(lines, (look.x - map.left) * 2, look.y - map.top);
+        drawTip(lines, look.x - map.left, look.y - map.top);
     }
 
 // a small box beside a point, kept on the screen
@@ -470,7 +469,7 @@ class Tty
       var w = 0;
       for (l in lines)
         w = Std.int(Math.max(w, l.length));
-      x = (x + 4 + w + 2 < cols ? x + 4 : x - w - 3);
+      x = (x + 3 + w + 2 < cols ? x + 3 : x - w - 3);
       y = Std.int(Math.max(0, Math.min(y, rows - lines.length - 2)));
       drawBox(lines, Std.int(Math.max(0, x)), y, w, lines.length);
     }
@@ -791,7 +790,7 @@ class Tty
       if (isMap)
         {
           isLooking = false;
-          lookAt(map.left + (x >> 1), map.top + y);
+          lookAt(map.left + x, map.top + y);
           setHover(null);
         }
       else
@@ -1144,7 +1143,7 @@ class Tty
         }
       if (x >= map.left &&
           y >= map.top &&
-          x < map.left + (mapW >> 1) &&
+          x < map.left + mapW &&
           y < map.top + mapH)
         lookAt(x, y);
     }

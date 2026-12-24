@@ -168,7 +168,7 @@ if (game.location == 'LOCATION_AREA') {
   const seen = [...iterate(game.area.getAllAI())].find((a) => a != game.player.host && game.playerArea.sees(a.x, a.y));
   if (seen) {
     tty.draw();
-    const [x, y] = [(seen.x - tty.map.left) * 2 + 1, seen.y - tty.map.top + 1];
+    const [x, y] = [seen.x - tty.map.left + 1, seen.y - tty.map.top + 1];
     stdin.emit('data', `\x1b[<35;${x};${y}M`);
     const name = words(ui.hud.areaTooltip.getTooltipText(seen).replace(/<[^>]+>/g, ' ')).split(' ')[0];
     check(checkFrame('LOOK').includes(name), 'no tooltip on ' + name);
@@ -177,7 +177,7 @@ if (game.location == 'LOCATION_AREA') {
   const step = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [game.playerArea.x + dx, game.playerArea.y + dy])
     .find(([x, y]) => game.area.isWalkable(x, y) && game.area.getAI(x, y) == null);
   tty.draw();
-  stdin.emit('data', `\x1b[<0;${(step[0] - tty.map.left) * 2 + 1};${step[1] - tty.map.top + 1}M`);
+  stdin.emit('data', `\x1b[<0;${step[0] - tty.map.left + 1};${step[1] - tty.map.top + 1}M`);
   await until('a click to walk', () => game.playerArea.x == step[0] && game.playerArea.y == step[1]);
 }
 
@@ -188,6 +188,15 @@ for (const [dir, value] of [[1, '1'], [1, '2'], [-1, '1'], [-1, '0'], [-1, '3'],
   tty.press(picker, false, -1, dir);
   check(picker.value == value, 'the difficulty picker shows ' + picker.value + ', not ' + value);
 }
+
+// a save that failed to load from the menu leaves the game screen up with no world: nothing to draw, no fault
+const [area, region] = [game.area, game.region];
+ui.set_state('UISTATE_DEFAULT');
+game.isStarted = false;
+game.area = game.region = null;
+tty.draw();
+game.isStarted = true;
+[game.area, game.region] = [area, region];
 
 // a fault inside the game goes to the log through UI.onError
 const faults = readLog().split('\n').filter((l) => /^\d\d \w\w\w \d{4}/.test(l));
