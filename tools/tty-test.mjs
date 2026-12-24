@@ -174,6 +174,42 @@ await until('F3 to open the log', () => ui._state == 'UISTATE_LOG');
 await key('\x1b');
 await until('Escape to close it', () => ui._state == 'UISTATE_DEFAULT');
 
+// keypad 5 with NumLock off waits as well
+await key('\x1b[G');
+check(game.turns == turns + 3, 'keypad 5 does not wait a turn');
+
+// the side panel: coordinates alone on a line move into the first one, and no "100 /100"
+tty.draw();
+const panel = () => tty.frame.map((l) => l.map((c) => c.ch).join('').split('│').at(-1).trim());
+if (columns >= 156 && game.location == 'LOCATION_AREA')
+  check(panel()[0].startsWith(game.playerArea.x + ',' + game.playerArea.y + ' '), 'the panel starts with ' + panel()[0]);
+check(!panel().some((l) => /\d \/\d/.test(l)), 'a space before a slash in the panel');
+
+// a digit in the body window uses that item
+if (game.player.state == 'PLR_STATE_HOST') {
+  const { inventory } = game.player.host;
+  let used = null;
+  inventory.action = (a) => { used = a; };
+  ui.set_state('UISTATE_BODY');
+  const first = ui.components.h.UISTATE_BODY.listInventoryActions[0];
+  await key('1');
+  if (first != null)
+    await until('a digit in the body window to use an item', () => used == first);
+  delete inventory.action;
+  ui.set_state('UISTATE_DEFAULT');
+}
+
+// targeting describes the target in the side panel
+if (game.location == 'LOCATION_AREA' && ui.hud.targeting.enter()) {
+  tty.draw();
+  const { ai } = ui.hud.targeting.targetingTarget;
+  if (ai != null) {
+    const name = words(ui.hud.areaTooltip.getTooltipText(ai).replace(/<[^>]+>/g, ' ')).split(' ')[0];
+    check(panel().some((l) => l.includes(name)), 'targeting does not describe ' + name);
+  }
+  ui.hud.targeting.exit();
+}
+
 // looking at somebody names them, and a click walks
 if (game.location == 'LOCATION_AREA') {
   tty.draw();
@@ -244,6 +280,47 @@ tty.draw();
 const marked = tty.frame.flat().filter((c) => c.el != null && tty.focus.contains(c.el)).map((c) => c.ch).join('');
 check(/^\[ .* \]$/.test(marked), 'the mark covers "' + marked + '"');
 await key('n');
+
+// the columns a mark on this element covers, [first, last] for each of its lines
+const marks = (el) => {
+  tty.focus = el;
+  tty.draw();
+  return tty.frame.map((l) => l.flatMap((c, x) => (c.bg == 0x6B46A0 ? [x] : []))).filter((l) => l.length > 0).map((l) => [l[0], l.at(-1)]);
+};
+const isBlock = (m) => m.length > 0 && m.every(([a, b]) => a == m[0][0] && b == m[0][1]);
+const frameWidth = () => Math.max(...tty.frame.map((l) => l.map((c) => c.ch).join('').match(/┌.*┐/)?.[0].length ?? 0));
+
+// the difficulty: the title on top, a choice is marked over its whole width, NOOB apart from EASY
+ui.components.h.UISTATE_DIFFICULTY.setParams('save');
+ui.set_state('UISTATE_DIFFICULTY');
+tty.draw();
+const strips = [...document.querySelectorAll('.difficulty-strip')];
+const noob = document.querySelector('.difficulty-noob');
+check(strips.length >= 3 && noob != null, 'the difficulty choices have other names now');
+for (const strip of strips) {
+  const m = marks(strip);
+  // three of them side by side
+  check(isBlock(m) && m[0][1] - m[0][0] + 1 >= (frameWidth() - 12) / 3, 'a difficulty is marked over ' + JSON.stringify(m) + ' of ' + frameWidth());
+  check(!tty.frame.flat().some((c) => c.bg == 0x6B46A0 && c.el != null && noob.contains(c.el)), 'the mark on a difficulty covers NOOB');
+}
+check(marks(noob).length > 0, 'NOOB cannot be marked');
+const rowOf = (el) => tty.frame.findIndex((l) => l.some((c) => c.el != null && el.contains(c.el)));
+check(rowOf(document.querySelector('.difficulty-title')) < rowOf(strips[0]), 'the difficulty title is not on top');
+
+// the evolution and cult windows fill the screen, and an improvement is marked over its whole width
+for (const name of ['UISTATE_EVOLUTION', 'UISTATE_CULT']) {
+  if (name == 'UISTATE_EVOLUTION' && game.player.state != 'PLR_STATE_HOST')
+    continue;
+  ui.set_state(name);
+  tty.draw();
+  check(frameWidth() == columns, name + ' is ' + frameWidth() + ' wide');
+  check(!/\d \//.test(tty.frame[2].map((c) => c.ch).join('')), name + ': a space before a slash in the header');
+  const card = tty.targets.find((e) => e.classList.contains('evolution-card'));
+  if (card != null) {
+    const m = marks(card);
+    check(isBlock(m) && m[0][1] - m[0][0] + 1 == columns - 4, 'an improvement is marked over ' + JSON.stringify(m));
+  }
+}
 
 // the pedia keeps its size when an article is picked, cuts long names and sets paragraphs apart
 for (const id of ['msgConcentration', 'regionMode', 'hostAttributes'])

@@ -19,3 +19,15 @@
 .pedia-text p, .pedia-text ul, .pedia-h3 { margin-block: 1em; }
 /* the damage number floating off a stat bar */
 .hud-bar-float { display: none; }
+/* 10/12 and 5/t in one piece */
+.hud-bar-v .cur, .statchip { display: inline; }
+.statchip i { margin-left: 0; }
+/* a terminal has no Ctrl and a digit: the digit alone does it */
+.body-ctrl { display: none; }
+.message-close { text-align: center; }
+/* Tty puts it over the choices */
+.difficulty-title { text-align: center; margin-block: 1em; }
+/* dark on the lit switch of the page, which is a dim one here */
+.evolution-tg .seg.on { color: var(--text); }
+/* one improvement below the other, each as wide as the window */
+.evolution-grid { display: block; }

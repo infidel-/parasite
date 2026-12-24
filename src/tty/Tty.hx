@@ -85,6 +85,11 @@ class Tty
   static inline var BG = 0x0C0C0C;
   static inline var BG_FOCUS = 0x6B46A0;
   static inline var BG_HOVER = 0x2C2F3E;
+  // the side panel's blocks
+  static inline var BG_TOP = 0x1F1A2B;
+  static inline var BG_TARGET = 0x261A1E;
+  static inline var BG_ACTIONS = 0x141C26;
+  static inline var BG_GOALS = 0x17201A;
   static inline var FRAME = 0x6A5490;
   static inline var DIM = 0x777B85;
   static inline var MIN_COLS = 80;
@@ -132,6 +137,9 @@ class Tty
       // Sounds waits for soundmanager's onready, which never comes; the ends of music tracks still count on its lists
       @:privateAccess game.scene.sounds.init();
       map = new MapView(game);
+      // the page has the title of the difficulty window under its picture
+      var title = document.querySelector('.difficulty-title');
+      title.parentElement.insertBefore(title, title.parentElement.querySelector('.difficulty-strips'));
       // the video card of the options is not for a terminal, nor the audio one without sound (tty.css)
       var isSilent = js.Browser.document.body.classList.contains('silent');
       var options: ui.Options = cast game.ui.getComponent(UISTATE_OPTIONS);
@@ -447,16 +455,23 @@ class Tty
     {
       var tabs = part('hud-buttons', w);
       var h = rows - tabs.length;
-      var lines = part('hud-topbar', w);
+      var lines = paint(topbar(w), w, BG_TOP);
       if (game.ui.hud.state == HUD_BASE_BUILDING)
         lines = lines.concat(part('hud-forma', w));
       else
         {
-          var actions = part('hud-actions', w);
+          var actions = paint(part('hud-actions', w), w, BG_ACTIONS);
+          // who is aimed at, over the keys of the targeting
+          var target = game.ui.hud.targeting.targetingTarget;
+          if (game.ui.hud.state == HUD_TARGETING &&
+              target != null)
+            actions = paint(tipLines(target.type == TARGET_AI ?
+              game.ui.hud.areaTooltip.getTooltipText(target.ai) :
+              game.ui.hud.areaTooltip.getObjectText(target.obj), w, false), w, BG_TARGET).concat(actions);
           lines = lines.concat(part('hud-info', w));
           if (lines.length + actions.length + 2 > h && panelY == 0)
             lines = lines.slice(0, Std.int(Math.max(0, h - actions.length - 1)));
-          for (block in [ actions, part('hud-goals', w), part('hud-debug-info', w) ])
+          for (block in [ actions, paint(part('hud-goals', w), w, BG_GOALS), part('hud-debug-info', w) ])
             if (block.length > 0)
               {
                 lines.push([]);
@@ -470,32 +485,63 @@ class Tty
       stamp(tabs, x, h);
     }
 
+// the top of the side panel: place, turn and coordinates, on one line when they fit it
+  function topbar(w: Int): Array<_Line>
+    {
+      var lines = part('hud-topbar', w);
+      if (lines.length != 2)
+        return lines;
+      var xy = lines[1].filter(function(c) return c.ch != ' ');
+      for (c in xy)
+        if (!c.el.classList.contains('hud-loc-coords'))
+          return lines;
+      var rest = part('hud-topbar', w - xy.length - 1);
+      return (rest.length == 2 ? [ DomText.pad(xy, xy.length + 1, null).concat(rest[0]) ] : lines);
+    }
+
+// a background behind a block of the side panel, over its whole width
+  static function paint(lines: Array<_Line>, w: Int, bg: Int): Array<_Line>
+    {
+      for (l in lines)
+        for (c in DomText.pad(l, w, null))
+          if (c.bg < 0)
+            c.bg = bg;
+      return lines;
+    }
+
+// the 3D view's tooltip as lines
+  function tipLines(html: String, w: Int, isDebug: Bool): Array<_Line>
+    {
+      var el: Element = cast game.ui.hud.areaTooltip.overlay.cloneNode();
+      el.removeAttribute('style');
+      el.classList.add('visible');
+      el.innerHTML = html;
+      var debug = el.querySelector('.area-tip-debug');
+      if (debug != null && !isDebug)
+        debug.remove();
+      game.ui.hud.container.appendChild(el);
+      var lines = dom.layout(el, w);
+      el.remove();
+      return lines;
+    }
+
 // what is known about the cell looked at, beside it: the 3D view's tooltip, or the region's own
   function drawTooltip()
     {
       if (look == null)
         return;
-      var el: Element = null;
+      var lines = [];
       if (game.location == LOCATION_REGION)
         {
-          if (!game.ui.hud.regionTooltip.visible)
-            return;
-          el = game.ui.hud.regionTooltip.overlay;
+          if (game.ui.hud.regionTooltip.visible)
+            lines = dom.layout(game.ui.hud.regionTooltip.overlay, 38);
         }
       else
         {
           var html = map.getInfo(look.x, look.y);
-          if (html == '')
-            return;
-          el = cast game.ui.hud.areaTooltip.overlay.cloneNode();
-          el.removeAttribute('style');
-          el.classList.add('visible');
-          el.innerHTML = html;
-          game.ui.hud.container.appendChild(el);
+          if (html != '')
+            lines = tipLines(html, 38, true);
         }
-      var lines = dom.layout(el, 38);
-      if (el != game.ui.hud.regionTooltip.overlay)
-        el.remove();
       if (lines.length > 0)
         drawTip(lines, look.x - map.left, look.y - map.top);
     }
@@ -562,6 +608,8 @@ class Tty
           case UISTATE_MESSAGE, UISTATE_YESNO, UISTATE_CHOICE, UISTATE_DIFFICULTY, UISTATE_FINISH: true;
           default: false;
         }
+      // these take the whole screen, as the pedia does
+      var isFull = (lastState == UISTATE_EVOLUTION || lastState == UISTATE_CULT);
       var tabs = part('hud-buttons', cols);
       var w = cols - 4;
       var h = rows - 2 - tabs.length;
@@ -570,20 +618,28 @@ class Tty
         lines = layoutPedia(el, w, h);
       else
         {
-          lines = trim(dom.layout(el, Std.int(Math.min(dom.naturalWidth(el), Math.min(w, (isDialog ? 76 : 130))))));
-          w = 0;
-          for (l in lines)
-            w = Std.int(Math.max(w, l.length));
-          h = Std.int(Math.min(lines.length, h));
-          scrollMax = lines.length - h;
+          lines = trim(dom.layout(el, isFull ? w :
+            Std.int(Math.min(dom.naturalWidth(el), Math.min(w, (isDialog ? 76 : 130))))));
+          if (!isFull)
+            {
+              w = 0;
+              for (l in lines)
+                w = Std.int(Math.max(w, l.length));
+              h = Std.int(Math.min(lines.length, h));
+            }
+          scrollMax = Std.int(Math.max(0, lines.length - h));
           listTargets(lines);
           scrollY = scrollToFocus(lines, scrollY, h);
           lines = lines.slice(scrollY, scrollY + h);
         }
       for (l in lines)
         for (c in l)
-          if (c.el != null && focus != null && focus.contains(c.el))
-            c.bg = BG_FOCUS;
+          if (focus != null && isPartOf(c.el, focus))
+            {
+              c.bg = BG_FOCUS;
+              // halfway to white: dim text would sink into the mark
+              c.fg = 0xFFFFFF - Css.dim(0xFFFFFF - c.fg, 0.5);
+            }
 
       var x = (cols - w - 4) >> 1;
       var y = tabs.length + ((rows - tabs.length - h - 2) >> 1);
@@ -719,7 +775,7 @@ class Tty
       if (on != null && on != focus)
         for (l in frame)
           for (c in l)
-            if (c.el != null && on.contains(c.el))
+            if (isPartOf(c.el, on))
               c.bg = BG_HOVER;
       var tip = hover.closest('[data-tip]');
       if (tip != null)
@@ -750,6 +806,16 @@ class Tty
           e = e.parentElement;
         }
       return null;
+    }
+
+// does this belong to what is picked? a box laid over it to press by itself does not: NOOB in the EASY strip
+  function isPartOf(el: Element, on: Element): Bool
+    {
+      if (el == null ||
+          !on.contains(el))
+        return false;
+      var e = clickable(el);
+      return e == on || !on.contains(e) || css.getOwn(e, 'position') != 'absolute';
     }
 
 // what Tab walks: everything to press in the window, in reading order
@@ -1026,7 +1092,7 @@ class Tty
   // final letter of a CSI or SS3 sequence -> browser key
   static var FINALS = [
     'A' => 'ArrowUp', 'B' => 'ArrowDown', 'C' => 'ArrowRight', 'D' => 'ArrowLeft',
-    'H' => 'Home', 'F' => 'End', 'E' => 'Numpad5', 'Z' => 'BackTab',
+    'H' => 'Home', 'F' => 'End', 'E' => 'Numpad5', 'G' => 'Numpad5', 'Z' => 'BackTab',
     'P' => 'F1', 'Q' => 'F2', 'R' => 'F3', 'S' => 'F4', 'M' => 'Enter',
   ];
   // number of a CSI n ~ sequence -> browser key
@@ -1214,6 +1280,13 @@ class Tty
       look = null;
       if (KEYPAD.exists(k.key))
         k = key(KEYPAD[k.key], KEYPAD[k.key]);
+      // no terminal sends Ctrl and a digit: a digit alone uses the inventory, unless b is pressed before it
+      if (game.ui.state == UISTATE_BODY &&
+          StringTools.startsWith(k.code, 'Digit') &&
+          !k.shift &&
+          !k.alt &&
+          @:privateAccess (cast game.ui.getComponent(UISTATE_BODY) : ui.Body).actionPrefix == null)
+        k.ctrl = true;
       forward(k);
     }
 

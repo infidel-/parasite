@@ -65,15 +65,16 @@ class DomText
       if (isButton(el, tag))
         {
           var lines = arrange(el, tag, FREE);
-          if (lines.length != 1 ||
-              lines[0].length > w - 4)
-            return arrange(el, tag, w);
-          var line: _Line = [];
-          push(line, '[ ', el);
-          line = line.concat(lines[0]);
-          push(line, ' ]', el);
-          // the space beside it is not the button
-          return [ align(line, el, w, el.parentElement) ];
+          if (lines.length == 1 &&
+              lines[0].length <= w - 4)
+            {
+              var line: _Line = [];
+              push(line, '[ ', el);
+              line = line.concat(lines[0]);
+              push(line, ' ]', el);
+              // the space beside it is not the button
+              return [ align(line, el, w, el.parentElement) ];
+            }
         }
       var lines = arrange(el, tag, w);
       // a name with one line to fit in: cut after the last word that does
@@ -83,6 +84,12 @@ class DomText
           lines = [ lines[0].slice(0, w - 1) ];
           push(lines[0], '…', el);
         }
+      // an item to press is as wide as its place, for the mouse and the mark on it
+      if (w < FREE &&
+          css.getOwn(el, 'cursor').indexOf('pointer') >= 0 &&
+          !StringTools.startsWith(displayOf(el, tag), 'inline'))
+        for (l in lines)
+          pad(l, w, el);
       return lines;
     }
 

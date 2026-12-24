@@ -203,7 +203,7 @@ class Body extends UIWindow
 
           buf.add('<div class="body-inv-cell">');
           if (firstIdx > 0)
-            buf.add('<span class="body-key">C-' + firstIdx + '</span>');
+            buf.add('<span class="body-key"><span class="body-ctrl">C-</span>' + firstIdx + '</span>');
           buf.add('<span class="body-inv-thumb' + (isActive ? ' active' : '') + '">' + UISvg.bodyItem() + '</span>');
           buf.add('<span class="body-inv-main">');
           buf.add('<span class="body-inv-item' + (knows ? '' : ' body-inv-unknown') + '">' + name +
