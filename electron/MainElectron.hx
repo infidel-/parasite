@@ -10,6 +10,7 @@ import electron.main.BrowserWindow;
 import electron.main.IpcMain;
 import electron.main.Protocol;
 import electron.Shell;
+import HostFiles.mlog;
 import mods.ModInfo;
 
 class MainElectron
@@ -18,13 +19,6 @@ class MainElectron
   static inline var STEAM_APPID = 1920320;
 
   static var win: BrowserWindow;
-  // resolved once at App.ready; all session log writes target this file
-  static var logPath: String = null;
-  static var sessionEnded: Bool = false;
-  // populated by scanMods() at App.ready; served to renderer via host:mods:list
-  // also indexed by id for mod:// protocol handler resolution
-  static var modsList: Array<ModInfo> = [];
-  static var modsByID: haxe.DynamicAccess<ModInfo> = {};
   // steamworks.js native module ref + init status. null = module load failed
   // (missing dep, ABI mismatch); steamClient = null means init failed (no
   // Steam client running, wrong appid, sandbox refused). sideload path stays
@@ -37,12 +31,6 @@ class MainElectron
   static var isDebug: Bool = false;
 
   // size caps (bytes)
-  static inline var CAP_SETTINGS = 256 * 1024;
-  static inline var CAP_PROFILE  = 1024 * 1024;
-  static inline var CAP_HISTORY  = 256 * 1024;
-  static inline var CAP_SAVE     = 32 * 1024 * 1024;
-  static inline var CAP_META     = 64 * 1024;
-  static inline var CAP_LOGLINE  = 4 * 1024;
   static inline var CAP_IMAGE_B64 = 16 * 1024 * 1024;
   static inline var CAP_DEBUG_TEXT = 16 * 1024 * 1024;
 
@@ -52,37 +40,6 @@ class MainElectron
       var path = App.getPath('userData');
       if (!Fs.existsSync(path))
         Fs.mkdirSync(path);
-    }
-
-// get settings file path
-  static function getSettingsPath(): String
-    {
-      return writablePath('settings.json');
-    }
-
-// resolve writable file path: darwin uses electron userData, else cwd
-  static function writablePath(filename: String): String
-    {
-      if (Node.process.platform != 'darwin')
-        return filename;
-      ensureUserDataPath();
-      return Path.join(App.getPath('userData'), filename);
-    }
-
-// sound asset dir (matches old Sounds.hx conditional)
-  static function soundDir(): String
-    {
-      if (Node.process.platform == 'darwin')
-        return Path.join(App.getAppPath(), 'sound');
-      return 'resources/app/sound/';
-    }
-
-// lang file dir: the generated electron/lang/<code>.json tables, copied into the app by the build
-  static function langDir(): String
-    {
-      if (Node.process.platform == 'darwin')
-        return Path.join(App.getAppPath(), 'lang');
-      return 'resources/app/lang/';
     }
 
 // Steam API language names -> our language codes (only codes with a lang file are ever used)
@@ -109,43 +66,19 @@ class MainElectron
     'koreana' => 'ko',
   ];
 
-// pick the active language and read its lang file: settings.json lang, else the Steam game
-// language, else en. pseudo (debug pseudo-localization) needs no file
-  static function langBoot(): _LocBoot
+// the Steam game language as one of our codes, null without Steam
+  static function steamLang(): String
     {
-      var available = [ 'en' ];
+      if (steamClient == null)
+        return null;
       try {
-        for (f in Fs.readdirSync(langDir()))
-          if (StringTools.endsWith(f, '.json'))
-            available.push(f.substr(0, f.length - 5));
+        return STEAM_LANGS.get(steamClient.apps.currentGameLanguage());
       }
-      catch (e: Dynamic) {}
-      var code: String = null;
-      try {
-        var obj: { lang: String } = Json.parse(Fs.readFileSync(getSettingsPath(), 'utf8'));
-        code = obj.lang;
-      }
-      catch (e: Dynamic) {}
-      if ((code == null || code == '') &&
-          steamClient != null)
+      catch (e: Dynamic)
         {
-          try {
-            code = STEAM_LANGS.get(steamClient.apps.currentGameLanguage());
-          }
-          catch (e: Dynamic)
-            {
-              mlog('[lang] steam language read failed: ' + e);
-            }
+          mlog('[lang] steam language read failed: ' + e);
+          return null;
         }
-      if (code != 'pseudo' &&
-          available.indexOf(code) < 0)
-        code = 'en';
-      return {
-        code: code,
-        available: available,
-        json: ((code == 'en' || code == 'pseudo') ? null :
-          safeReadFile(Path.join(langDir(), code + '.json'))),
-      };
     }
 
 // debug-only write dir under userData/debug
@@ -156,154 +89,6 @@ class MainElectron
       if (!Fs.existsSync(dir))
         Fs.mkdirSync(dir);
       return dir;
-    }
-
-// validate slotID is non-negative integer in [0, 999]
-  static function isValidSlotID(id: Dynamic): Bool
-    {
-      if (!Std.isOfType(id, Int))
-        return false;
-      var n: Int = cast id;
-      return n >= 0 && n <= 999;
-    }
-
-// validate filename basename: [A-Za-z0-9_.-]{1,64}, no leading dot
-  static function isValidBasename(s: Dynamic): Bool
-    {
-      if (!Std.isOfType(s, String))
-        return false;
-      var str: String = cast s;
-      if (str.length < 1 || str.length > 64)
-        return false;
-      if (str.charAt(0) == '.')
-        return false;
-      var re = ~/^[A-Za-z0-9_.\-]+$/;
-      return re.match(str);
-    }
-
-// validate string is under byte cap
-  static function isValidString(s: Dynamic, maxBytes: Int): Bool
-    {
-      if (!Std.isOfType(s, String))
-        return false;
-      var str: String = cast s;
-      return str.length <= maxBytes;
-    }
-
-// compose save file name from slot id
-  static function saveFileName(slotID: Int): String
-    {
-      return 'save' + (slotID < 10 ? '0' : '') + slotID + '.json';
-    }
-
-// compose save meta sidecar file name from slot id
-  static function saveMetaFileName(slotID: Int): String
-    {
-      return 'save' + (slotID < 10 ? '0' : '') + slotID + '.meta.json';
-    }
-
-// safe file read returning null on any failure
-  static function safeReadFile(path: String): String
-    {
-      try {
-        return Fs.readFileSync(path, 'utf8');
-      }
-      catch (e: Dynamic)
-        {
-          return null;
-        }
-    }
-
-// safe exists check
-  static function safeExists(path: String): Bool
-    {
-      try {
-        return Fs.existsSync(path);
-      }
-      catch (e: Dynamic)
-        {
-          return false;
-        }
-    }
-
-// safe write returning true/false
-  static function safeWriteFile(path: String, data: String): Bool
-    {
-      try {
-        Fs.writeFileSync(path, data, 'utf8');
-        return true;
-      }
-      catch (e: Dynamic)
-        {
-          trace('write failed for ' + path + ': ' + e);
-          return false;
-        }
-    }
-
-// safe delete returning true/false; missing file counts as success
-  static function safeDelete(path: String): Bool
-    {
-      try {
-        if (Fs.existsSync(path))
-          Fs.unlinkSync(path);
-        return true;
-      }
-      catch (e: Dynamic)
-        {
-          trace('delete failed for ' + path + ': ' + e);
-          return false;
-        }
-    }
-
-// pre-ready buffer; flushed by initLogSession once logPath is set
-  static var pendingLog: Array<String> = [];
-
-// file-only log; buffers if logPath not yet resolved (pre-ready path)
-  static function mlog(line: String)
-    {
-      if (logPath == null) {
-        pendingLog.push(line);
-        return;
-      }
-      try { Fs.appendFileSync(logPath, line + '\n'); }
-      catch (e: Dynamic) {}
-    }
-
-// validate manifest mod id: lowercase [a-z0-9_-], optional dot segments, 4-80 chars
-  static function isValidModID(s: Dynamic): Bool
-    {
-      if (!Std.isOfType(s, String))
-        return false;
-      var str: String = cast s;
-      if (str.length < 4 || str.length > 80)
-        return false;
-      var re = ~/^[a-z0-9_\-]+(\.[a-z0-9_\-]+)*$/;
-      return re.match(str);
-    }
-
-// validate exportGlobal: single-segment JS identifier, 1-64 chars.
-// loader does window[exportGlobal] so dotted paths / separators are rejected
-  static function isValidExportGlobal(s: Dynamic): Bool
-    {
-      if (!Std.isOfType(s, String))
-        return false;
-      var str: String = cast s;
-      if (str.length < 1 || str.length > 64)
-        return false;
-      var re = ~/^[A-Za-z_$][A-Za-z0-9_$]*$/;
-      return re.match(str);
-    }
-
-// validate semver-ish version: digits + dots, 1-32 chars
-  static function isValidVersionStr(s: Dynamic): Bool
-    {
-      if (!Std.isOfType(s, String))
-        return false;
-      var str: String = cast s;
-      if (str.length < 1 || str.length > 32)
-        return false;
-      var re = ~/^[0-9A-Za-z.\-]+$/;
-      return re.match(str);
     }
 
 // mime lookup for mod:// served files; null on unknown extension
@@ -338,189 +123,13 @@ class MainElectron
       return null;
     }
 
-// every .mp3 under the sound dir as a rel forward-slash path: the shipped flat files plus the
-// per-area folders `make sounds` writes (sound/corp/vent1.mp3 -> 'corp/vent1.mp3')
-  static function listSoundFiles(dir: String, prefix: String): Array<String>
-    {
-      var out: Array<String> = [];
-      var entries: Array<String>;
-      try { entries = Fs.readdirSync(dir); }
-      catch (e: Dynamic) { return out; }
-      for (name in entries)
-        {
-          var rel = (prefix.length == 0) ? name : (prefix + '/' + name);
-          if (StringTools.endsWith(name, '.mp3'))
-            out.push(rel);
-          else if (name.indexOf('.') < 0 &&
-              Fs.statSync(Path.join(dir, name)).isDirectory())
-            out = out.concat(listSoundFiles(Path.join(dir, name), rel));
-        }
-      return out;
-    }
-
-// recursively walk <rootDir>/assets/ and collect rel forward-slash paths
-// for files with mod-allowed extensions (.png, .mp3). returns [] if no assets dir
-  static function walkAssets(rootDir: String): Array<String>
-    {
-      var out: Array<String> = [];
-      var assetsDir = Path.join(rootDir, 'assets');
-      if (!safeExists(assetsDir))
-        return out;
-      function walk(dir: String, prefix: String)
-        {
-          var entries: Array<String>;
-          try { entries = Fs.readdirSync(dir); }
-          catch (e: Dynamic) { return; }
-          for (name in entries)
-            {
-              var full = Path.join(dir, name);
-              var stat: Dynamic;
-              try { stat = Fs.statSync(full); }
-              catch (e: Dynamic) { continue; }
-              var rel = (prefix.length == 0) ? name : (prefix + '/' + name);
-              if (stat.isDirectory())
-                walk(full, rel);
-              else if (stat.isFile())
-                {
-                  var lower = name.toLowerCase();
-                  if (StringTools.endsWith(lower, '.png') ||
-                      StringTools.endsWith(lower, '.jpg') ||
-                      StringTools.endsWith(lower, '.jpeg') ||
-                      StringTools.endsWith(lower, '.mp3'))
-                    out.push(rel);
-                }
-            }
-        }
-      walk(assetsDir, '');
-      return out;
-    }
-
-// parse + validate one mod dir; returns serializable info or null on reject
-// reasons logged to console (caller does not bubble individual reasons)
-  static function loadManifest(rootDir: String, source: String): ModInfo
-    {
-      var manifestPath = Path.join(rootDir, 'manifest.json');
-      if (!safeExists(manifestPath))
-        return null;
-      var raw = safeReadFile(manifestPath);
-      if (raw == null) {
-        mlog('[mods] manifest read failed at ' + manifestPath);
-        return null;
-      }
-      var m: Dynamic = null;
-      try { m = Json.parse(raw); }
-      catch (e: Dynamic) {
-        mlog('[mods] manifest parse failed at ' + manifestPath + ': ' + e);
-        return null;
-      }
-      if (!isValidModID(m.id)) {
-        mlog('[mods] invalid id at ' + manifestPath + ': ' + m.id);
-        return null;
-      }
-      if (!isValidVersionStr(m.version)) {
-        mlog('[mods] invalid version at ' + manifestPath + ': ' + m.version);
-        return null;
-      }
-      if (!Std.isOfType(m.modApiVersion, Int)) {
-        mlog('[mods] missing/invalid modApiVersion at ' + manifestPath);
-        return null;
-      }
-      if (!isValidBasename(m.entry)) {
-        mlog('[mods] invalid entry filename at ' + manifestPath + ': ' + m.entry);
-        return null;
-      }
-      var entryAbs = Path.join(rootDir, cast m.entry);
-      if (!safeExists(entryAbs)) {
-        mlog('[mods] entry file missing: ' + entryAbs);
-        return null;
-      }
-      if (!isValidExportGlobal(m.exportGlobal)) {
-        mlog('[mods] missing/invalid exportGlobal at ' + manifestPath + ': ' + m.exportGlobal);
-        return null;
-      }
-      var info: ModInfo = {
-        id: m.id,
-        name: (m.name != null ? m.name : m.id),
-        author: (m.author != null ? m.author : ''),
-        version: m.version,
-        modApiVersion: m.modApiVersion,
-        entry: m.entry,
-        exportGlobal: m.exportGlobal,
-        rootDir: rootDir,
-        source: source,
-        minGameVersion: m.minGameVersion,
-        dependencies: m.dependencies,
-        loadAfter: m.loadAfter,
-        loadBefore: m.loadBefore,
-        assets: walkAssets(rootDir),
-        hasModCss: safeExists(Path.join(rootDir, 'mod.css')),
-      };
-      return info;
-    }
-
-// scan a base dir (e.g. cwd/mods); each child dir = candidate mod
-  static function scanBaseDir(base: String, source: String, out: Array<ModInfo>, byID: haxe.DynamicAccess<ModInfo>)
-    {
-      // read base dir
-      if (!safeExists(base))
-        return;
-      var entries: Array<String>;
-      try { entries = Fs.readdirSync(base); }
-      catch (e: Dynamic) {
-        mlog('[mods] readdir failed for ' + base + ': ' + e);
-        return;
-      }
-
-      // each entry = candidate mod dir
-      for (name in entries)
-        {
-          var full = Path.join(base, name);
-          var stat: Dynamic;
-          try { stat = Fs.statSync(full); }
-          catch (e: Dynamic) { continue; }
-          if (!stat.isDirectory()) continue;
-
-          // load + validate manifest
-          var info = loadManifest(full, source);
-          if (info == null) continue;
-          if (byID.exists(info.id)) {
-            mlog('[mods] duplicate id ' + info.id + ' at ' + full +
-              ' (already from ' + byID.get(info.id).rootDir + ')');
-            continue;
-          }
-          byID.set(info.id, info);
-          out.push(info);
-        }
-    }
-
 // scan all mod sources and populates modsList + modsByID.
 // sideload first (sideload wins id collisions for dev workflow), workshop after
   static function scanMods()
     {
-      modsList = [];
-      modsByID = {};
-      var exeDir: String;
-      try { exeDir = Path.dirname(App.getPath('exe')); }
-      catch (e: Dynamic) { exeDir = null; }
-
-      var roots: Array<String> = [];
-      if (exeDir != null) roots.push(exeDir);
-
-      mlog('[mods] scan roots: ' + roots.join(', '));
-      for (root in roots) {
-        for (sub in [{ name: 'mods', source: 'sideload-mods' },
-                     { name: 'dev',  source: 'sideload-dev'  }]) {
-          var dir = Path.join(root, sub.name);
-          var exists = safeExists(dir);
-          mlog('[mods]   ' + dir + (exists ? ' (exists)' : ' (skip)'));
-          if (!exists) continue;
-          scanBaseDir(dir, sub.source, modsList, modsByID);
-        }
-      }
-      scanWorkshopMods(modsList, modsByID);
-      mlog('[mods] scan complete: ' + modsList.length + ' mod(s) discovered');
-      for (m in modsList)
-        mlog('[mods]   - ' + m.id + ' v' + m.version + ' (' + m.source + ') @ ' + m.rootDir);
+      HostFiles.scanSideload(Path.dirname(App.getPath('exe')));
+      scanWorkshopMods(HostFiles.modsList, HostFiles.modsByID);
+      HostFiles.logMods();
     }
 
 // best-effort require of steamworks.js native module. failure = log + null.
@@ -660,7 +269,7 @@ class MainElectron
           }
 
           // load + validate manifest from this folder
-          var mod = loadManifest(info.folder, 'workshop');
+          var mod = HostFiles.loadManifest(info.folder, 'workshop');
           if (mod == null) continue;
           mod.workshopID = idStr;
           // id collision: keep workshop entry visible in UI but mark shadowed.
@@ -677,43 +286,6 @@ class MainElectron
           byID.set(mod.id, mod);
           out.push(mod);
         }
-    }
-
-// resolve mod:// request to absolute disk path; null on reject (404/403)
-  static function resolveModRequest(url: String): String
-    {
-      // "mod://<id>/<path>"
-      if (!StringTools.startsWith(url, 'mod://'))
-        return null;
-      var rest = url.substr(6);
-      var slash = rest.indexOf('/');
-      if (slash < 0)
-        return null;
-      var id = rest.substr(0, slash);
-      var subpath = rest.substr(slash + 1);
-      if (subpath.length == 0)
-        return null;
-
-      // strip query/hash
-      var q = subpath.indexOf('?');
-      if (q >= 0) subpath = subpath.substr(0, q);
-      var h = subpath.indexOf('#');
-      if (h >= 0) subpath = subpath.substr(0, h);
-
-      // url-decode
-      try { subpath = js.Syntax.code("decodeURIComponent({0})", subpath); }
-      catch (e: Dynamic) { return null; }
-      if (!modsByID.exists(id))
-        return null;
-      var root: String = modsByID.get(id).rootDir;
-      var resolved: String = Path.resolve(root, subpath);
-      var sep: String = js.Syntax.code("require('path').sep");
-
-      // traversal defense — resolved must live under root
-      if (resolved != root &&
-          !StringTools.startsWith(resolved, root + sep))
-        return null;
-      return resolved;
     }
 
 // register mod:// scheme privileges (must run BEFORE App.ready)
@@ -736,7 +308,7 @@ class MainElectron
     {
       Protocol.handle('mod', function(req: Dynamic): Dynamic {
         // resolve to disk path
-        var abs = resolveModRequest(req.url);
+        var abs = HostFiles.resolveModRequest(req.url);
         if (abs == null)
           return js.Syntax.code("new Response('not found', { status: 404 })");
 
@@ -760,39 +332,6 @@ class MainElectron
       });
     }
 
-// resolve session log path: log-YYYY-MM-DD.txt (UTC), frozen for session
-  static function initLogSession()
-    {
-      var nowIso: String = js.Syntax.code("new Date().toISOString()");
-      var dateStr = nowIso.substr(0, 10); // YYYY-MM-DD
-      logPath = writablePath('log-' + dateStr + '.txt');
-      try {
-        Fs.appendFileSync(logPath,
-          '--- session start ' + nowIso +
-          ' v' + Version.getVersion() +
-          ' ' + Node.process.platform + '\n');
-      }
-      catch (e: Dynamic) { trace('log start failed: ' + e); }
-      // flush pre-ready buffered mlog lines (steamworks load + overlay enable)
-      for (line in pendingLog) {
-        try { Fs.appendFileSync(logPath, line + '\n'); }
-        catch (e: Dynamic) {}
-      }
-      pendingLog = [];
-    }
-
-// write session end marker; idempotent across before-quit + window-all-closed
-  static function endLogSession()
-    {
-      if (sessionEnded || logPath == null) return;
-      sessionEnded = true;
-      var nowIso: String = js.Syntax.code("new Date().toISOString()");
-      try {
-        Fs.appendFileSync(logPath, '--- session end ' + nowIso + '\n');
-      }
-      catch (e: Dynamic) { trace('log end failed: ' + e); }
-    }
-
 // register all host:* IPC handlers
   static function registerHostHandlers()
     {
@@ -808,127 +347,74 @@ class MainElectron
 
       // settings
       IpcMain.on('host:settings:read', function(e) {
-        untyped e.returnValue = safeReadFile(writablePath('settings.json'));
+        untyped e.returnValue = HostFiles.settingsRead();
       });
       IpcMain.on('host:settings:write', function(e: Dynamic, data: Dynamic) {
-        if (!isValidString(data, CAP_SETTINGS)) {
-          e.returnValue = false;
-          return;
-        }
-        e.returnValue = safeWriteFile(writablePath('settings.json'), cast data);
+        e.returnValue = HostFiles.settingsWrite(data);
       });
 
       // active language + its lang file
       IpcMain.on('host:lang', function(e) {
-        untyped e.returnValue = langBoot();
+        untyped e.returnValue = HostFiles.langBoot(steamLang);
       });
 
       // profile
       IpcMain.on('host:profile:read', function(e) {
-        untyped e.returnValue = safeReadFile(writablePath('profile.json'));
+        untyped e.returnValue = HostFiles.profileRead();
       });
       IpcMain.on('host:profile:write', function(e: Dynamic, data: Dynamic) {
-        if (!isValidString(data, CAP_PROFILE)) {
-          e.returnValue = false;
-          return;
-        }
-        e.returnValue = safeWriteFile(writablePath('profile.json'), cast data);
+        e.returnValue = HostFiles.profileWrite(data);
       });
       IpcMain.on('host:profile:exists', function(e) {
-        untyped e.returnValue = safeExists(writablePath('profile.json'));
+        untyped e.returnValue = HostFiles.profileExists();
       });
 
       // save slots
       IpcMain.on('host:save:read', function(e: Dynamic, slotID: Dynamic) {
-        if (!isValidSlotID(slotID)) {
-          e.returnValue = null;
-          return;
-        }
-        e.returnValue = safeReadFile(writablePath(saveFileName(cast slotID)));
+        e.returnValue = HostFiles.saveRead(slotID);
       });
       IpcMain.on('host:save:write', function(e: Dynamic, slotID: Dynamic, data: Dynamic) {
-        if (!isValidSlotID(slotID) || !isValidString(data, CAP_SAVE)) {
-          e.returnValue = false;
-          return;
-        }
-        e.returnValue = safeWriteFile(
-          writablePath(saveFileName(cast slotID)), cast data);
+        e.returnValue = HostFiles.saveWrite(slotID, data);
       });
       IpcMain.on('host:save:exists', function(e: Dynamic, slotID: Dynamic) {
-        if (!isValidSlotID(slotID)) {
-          e.returnValue = false;
-          return;
-        }
-        e.returnValue = safeExists(writablePath(saveFileName(cast slotID)));
+        e.returnValue = HostFiles.saveExists(slotID);
       });
-      // tiny meta sidecar (slot-list preview) read/write
       IpcMain.on('host:save:readMeta', function(e: Dynamic, slotID: Dynamic) {
-        if (!isValidSlotID(slotID)) {
-          e.returnValue = null;
-          return;
-        }
-        e.returnValue = safeReadFile(writablePath(saveMetaFileName(cast slotID)));
+        e.returnValue = HostFiles.saveReadMeta(slotID);
       });
       IpcMain.on('host:save:writeMeta', function(e: Dynamic, slotID: Dynamic, data: Dynamic) {
-        if (!isValidSlotID(slotID) || !isValidString(data, CAP_META)) {
-          e.returnValue = false;
-          return;
-        }
-        e.returnValue = safeWriteFile(
-          writablePath(saveMetaFileName(cast slotID)), cast data);
+        e.returnValue = HostFiles.saveWriteMeta(slotID, data);
       });
-      // delete slot: removes both the save and its meta sidecar
       IpcMain.on('host:save:delete', function(e: Dynamic, slotID: Dynamic) {
-        if (!isValidSlotID(slotID)) {
-          e.returnValue = false;
-          return;
-        }
-        var ok = safeDelete(writablePath(saveFileName(cast slotID)));
-        safeDelete(writablePath(saveMetaFileName(cast slotID)));
-        e.returnValue = ok;
+        e.returnValue = HostFiles.saveDelete(slotID);
       });
 
       // console history
       IpcMain.on('host:console:read', function(e) {
-        untyped e.returnValue = safeReadFile(writablePath('history.json'));
+        untyped e.returnValue = HostFiles.historyRead();
       });
       IpcMain.on('host:console:write', function(e: Dynamic, data: Dynamic) {
-        if (!isValidString(data, CAP_HISTORY)) {
-          e.returnValue = false;
-          return;
-        }
-        e.returnValue = safeWriteFile(writablePath('history.json'), cast data);
+        e.returnValue = HostFiles.historyWrite(data);
       });
       IpcMain.on('host:console:exists', function(e) {
-        untyped e.returnValue = safeExists(writablePath('history.json'));
+        untyped e.returnValue = HostFiles.historyExists();
       });
 
-      // exception log append (target file resolved once at App.ready)
+      // exception log append
       IpcMain.on('host:log:append', function(e: Dynamic, line: Dynamic) {
-        if (!isValidString(line, CAP_LOGLINE) || logPath == null) {
-          e.returnValue = false;
-          return;
-        }
-        try {
-          Fs.appendFileSync(logPath, cast line);
-          e.returnValue = true;
-        }
-        catch (err: Dynamic)
-          {
-            e.returnValue = false;
-          }
+        e.returnValue = HostFiles.logAppend(line);
       });
 
       // mods list: returns cached scan from App.ready. Use host:mods:rescan
       // to refresh from disk (e.g. dev workflow with added/removed folders).
       IpcMain.on('host:mods:list', function(e) {
-        untyped e.returnValue = modsList;
+        untyped e.returnValue = HostFiles.modsList;
       });
 
       // explicit rescan: re-enumerates sideload + workshop, returns fresh list
       IpcMain.on('host:mods:rescan', function(e) {
         scanMods();
-        untyped e.returnValue = modsList;
+        untyped e.returnValue = HostFiles.modsList;
       });
 
       // open sideload mods folder in OS file manager.
@@ -938,7 +424,7 @@ class MainElectron
           {
             var exeDir = Path.dirname(App.getPath('exe'));
             var dir = Path.join(exeDir, 'mods');
-            if (!safeExists(dir))
+            if (!HostFiles.safeExists(dir))
               Fs.mkdirSync(dir);
             Shell.openPath(dir);
             untyped e.returnValue = true;
@@ -985,7 +471,7 @@ class MainElectron
 
       // sound asset listing
       IpcMain.on('host:assets:listSounds', function(e) {
-        untyped e.returnValue = listSoundFiles(soundDir(), '');
+        untyped e.returnValue = HostFiles.listSounds();
       });
 
       // window control
@@ -1019,26 +505,26 @@ class MainElectron
       // when sentinel (.debug) absent, all calls refuse with false
       IpcMain.on('host:debug:roads', function(e: Dynamic, text: Dynamic) {
         if (!isDebug ||
-            !isValidString(text, CAP_DEBUG_TEXT)) {
+            !HostFiles.isValidString(text, CAP_DEBUG_TEXT)) {
           e.returnValue = false;
           return;
         }
-        e.returnValue = safeWriteFile(
+        e.returnValue = HostFiles.safeWriteFile(
           Path.join(debugDir(), 'region_roads.txt'), cast text);
       });
       IpcMain.on('host:debug:buildings', function(e: Dynamic, text: Dynamic) {
         if (!isDebug ||
-            !isValidString(text, CAP_DEBUG_TEXT)) {
+            !HostFiles.isValidString(text, CAP_DEBUG_TEXT)) {
           e.returnValue = false;
           return;
         }
-        e.returnValue = safeWriteFile(
+        e.returnValue = HostFiles.safeWriteFile(
           Path.join(debugDir(), 'region_buildings.txt'), cast text);
       });
       IpcMain.on('host:debug:image', function(e: Dynamic, name: Dynamic, base64: Dynamic) {
         if (!isDebug ||
-            !isValidBasename(name) ||
-            !isValidString(base64, CAP_IMAGE_B64)) {
+            !HostFiles.isValidBasename(name) ||
+            !HostFiles.isValidString(base64, CAP_IMAGE_B64)) {
           e.returnValue = false;
           return;
         }
@@ -1054,8 +540,103 @@ class MainElectron
       });
     }
 
+// boot the game: log, steam, mods and the window
+  static function start()
+    {
+      // resolve runtime debug flag: present iff a .debug sentinel file
+      // sits in cwd (game install dir). cached for entire session
+      try {
+        isDebug = Fs.existsSync(Path.join(Node.process.cwd(), '.debug'));
+      }
+      catch (err: Dynamic) { isDebug = false; }
+
+      HostFiles.initLogSession();
+      writeSteamAppidFile();
+      steamInit();
+      scanMods();
+      registerModProtocolHandler();
+
+      // load config
+      var obj: { fullscreen: String } = null;
+      try {
+        var s = Fs.readFileSync(HostFiles.writablePath('settings.json'), 'utf8');
+        obj = Json.parse(s);
+      }
+      catch (e: Dynamic)
+        {
+          trace(e);
+        }
+      // fullscreen by default; only an explicit saved '0' opens windowed
+      var isFullscreen = true;
+      if (obj != null &&
+          obj.fullscreen != null)
+        isFullscreen = (obj.fullscreen != '0');
+
+      // create main window. fullscreen is a frameless window without a thick frame: on
+      // Windows electron then just sizes it to the display. chromium's own fullscreen
+      // shrinks and re-marks the window with the taskbar on every alt-tab, and the win11
+      // switcher leaks each round as a ghost alt-tab entry. the frame can't change at
+      // runtime, so the fullscreen option applies on the next launch
+//          var isClassic = App.commandLine.hasSwitch('classic');
+      win = new BrowserWindow({
+        icon: __dirname + '/favicon.png',
+        width: 1056,
+        height: 685,
+        minWidth: 600,
+        minHeight: 400,
+        fullscreen: isFullscreen,
+        frame: !isFullscreen,
+        thickFrame: !isFullscreen,
+        webPreferences: {
+          preload: Path.join(__dirname, 'preload.js'),
+          nodeIntegration: false,
+          contextIsolation: true,
+          sandbox: true,
+          webSecurity: true,
+          backgroundThrottling: false,
+        }
+      });
+      // no app menu in any build: removes the default Ctrl+W "close window"
+      // accelerator (Ctrl+W is repurposed as console word-delete). the menu
+      // also carried the dev shortcuts, so rebind them here, debug only
+      win.setMenu(null);
+      untyped win.webContents.on('before-input-event', function(e, input) {
+        if (input.type != 'keyDown')
+          return;
+        var k = ('' + input.key).toLowerCase();
+        if (isDebug &&
+            (k == 'f12' || (input.control && input.shift && k == 'i')))
+          win.webContents.toggleDevTools();
+        else if (isDebug && input.control && k == 'r')
+          win.webContents.reload();
+      });
+
+      // block all in-window navigation
+      win.webContents.on('will-navigate', function(e, url) {
+        untyped e.preventDefault();
+      });
+      // deny window.open / target=_blank
+      untyped win.webContents.setWindowOpenHandler(function(details) {
+        return { action: 'deny' };
+      });
+
+      // push OS focus changes to the renderer (window blur/visibilitychange
+      // don't fire reliably here) so the menu can pause its decorative anims
+      untyped win.on('focus', function() win.webContents.send('host:focus', true));
+      untyped win.on('blur', function() win.webContents.send('host:focus', false));
+
+      win.loadFile('app.html');
+      if (isDebug)
+        win.webContents.openDevTools();
+    }
+
   static function main()
     {
+      if (Node.process.platform == 'darwin')
+        {
+          HostFiles.userDir = App.getPath('userData');
+          HostFiles.appDir = App.getAppPath();
+        }
       // force sandbox on all renderers (mod hardening). the scary opt-out
       // --dangerous-disable-mod-sandbox is the only user-facing knob: when set
       // we add Chromium's builtin --no-sandbox ourselves and skip enableSandbox.
@@ -1072,103 +653,28 @@ class MainElectron
       loadSteamworks();
       enableSteamOverlay();
 
-      App.on(ready, function(e)
-        {
-          // resolve runtime debug flag: present iff a .debug sentinel file
-          // sits in cwd (game install dir). cached for entire session
-          try {
-            isDebug = Fs.existsSync(Path.join(Node.process.cwd(), '.debug'));
-          }
-          catch (err: Dynamic) { isDebug = false; }
-
-          initLogSession();
-          writeSteamAppidFile();
-          steamInit();
-          scanMods();
-          registerModProtocolHandler();
-
-          // load config
-          var obj: { fullscreen: String } = null;
-          try {
-            var s = Fs.readFileSync(getSettingsPath(), 'utf8');
-            obj = Json.parse(s);
-          }
-          catch (e: Dynamic)
+      // the terminal version uses the same saves: not both at once
+      App.on(ready, function(e) {
+        HostFiles.lock(false, function(ok) {
+          if (ok)
             {
-              trace(e);
-            }
-          // fullscreen by default; only an explicit saved '0' opens windowed
-          var isFullscreen = true;
-          if (obj != null &&
-              obj.fullscreen != null)
-            isFullscreen = (obj.fullscreen != '0');
-
-          // create main window. fullscreen is a frameless window without a thick frame: on
-          // Windows electron then just sizes it to the display. chromium's own fullscreen
-          // shrinks and re-marks the window with the taskbar on every alt-tab, and the win11
-          // switcher leaks each round as a ghost alt-tab entry. the frame can't change at
-          // runtime, so the fullscreen option applies on the next launch
-//          var isClassic = App.commandLine.hasSwitch('classic');
-          win = new BrowserWindow({
-            icon: __dirname + '/favicon.png',
-            width: 1056,
-            height: 685,
-            minWidth: 600,
-            minHeight: 400,
-            fullscreen: isFullscreen,
-            frame: !isFullscreen,
-            thickFrame: !isFullscreen,
-            webPreferences: {
-              preload: Path.join(__dirname, 'preload.js'),
-              nodeIntegration: false,
-              contextIsolation: true,
-              sandbox: true,
-              webSecurity: true,
-              backgroundThrottling: false,
-            }
-          });
-          // no app menu in any build: removes the default Ctrl+W "close window"
-          // accelerator (Ctrl+W is repurposed as console word-delete). the menu
-          // also carried the dev shortcuts, so rebind them here, debug only
-          win.setMenu(null);
-          untyped win.webContents.on('before-input-event', function(e, input) {
-            if (input.type != 'keyDown')
+              start();
               return;
-            var k = ('' + input.key).toLowerCase();
-            if (isDebug &&
-                (k == 'f12' || (input.control && input.shift && k == 'i')))
-              win.webContents.toggleDevTools();
-            else if (isDebug && input.control && k == 'r')
-              win.webContents.reload();
-          });
-
-          // block all in-window navigation
-          win.webContents.on('will-navigate', function(e, url) {
-            untyped e.preventDefault();
-          });
-          // deny window.open / target=_blank
-          untyped win.webContents.setWindowOpenHandler(function(details) {
-            return { action: 'deny' };
-          });
-
-          // push OS focus changes to the renderer (window blur/visibilitychange
-          // don't fire reliably here) so the menu can pause its decorative anims
-          untyped win.on('focus', function() win.webContents.send('host:focus', true));
-          untyped win.on('blur', function() win.webContents.send('host:focus', false));
-
-          win.loadFile('app.html');
-          if (isDebug)
-            win.webContents.openDevTools();
+            }
+          electron.main.Dialog.showErrorBox('Parasite',
+            'The terminal version of the game is running. It uses the same saves: close it first.');
+          App.quit();
         });
+      });
 
       App.on(window_all_closed, function(e) {
-          endLogSession();
+          HostFiles.endLogSession();
           if (Node.process.platform != 'darwin')
             App.quit();
       });
 
       untyped App.on('before-quit', function(e) {
-          endLogSession();
+          HostFiles.endLogSession();
       });
 
       App.commandLine.appendSwitch('in-process-gpu');

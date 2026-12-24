@@ -1,0 +1,7 @@
+-lib hxnodejs
+-D electron
+-D headless
+-D js-es=6
+-dce no
+-js ../bin/tty.js
+-main tty.Tty

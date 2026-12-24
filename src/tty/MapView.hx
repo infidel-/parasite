@@ -1,0 +1,417 @@
+// the map of the terminal version: the area around the player, or the region, as two terminal columns a cell.
+// what is shown follows the 3D view: the ground always, an object or an AI only where the player sees it
+// (render.Actors.update), and the region's marks by RegionView's own rules
+
+package tty;
+
+import ai.AI;
+import game.AreaGame;
+import game.Game;
+import js.html.Element;
+import objects.AreaObject;
+import tty.DomText;
+
+class MapView
+{
+  var game: Game;
+  // the cells drawn last: the map cell in the top-left corner, for the mouse
+  public var left: Int;
+  public var top: Int;
+  // the map element a cell answers to: the game's canvas, which takes the mouse in the 3D version too
+  var canvas: Element;
+
+  // object type -> glyph and colour; one not listed (a mod's) is a white ?
+  static var OBJECTS = [
+    'body' => { ch: '%', fg: 0xC05050 },
+    'book' => { ch: '?', fg: 0xE8D8A0 },
+    'burning_barrel' => { ch: '^', fg: 0xFF9030 },
+    'base_organ' => { ch: '&', fg: 0xFD97FF },
+    'rival_base_organ' => { ch: '&', fg: 0xFF5B45 },
+    'habitat' => { ch: '&', fg: 0xC9A8EF },
+    'clone_vat' => { ch: 'O', fg: 0x60E0A0 },
+    'choirOfDiscord' => { ch: '&', fg: 0xFF5B45 },
+    'decoration' => { ch: '', fg: 0 },
+    'decorationExt' => { ch: '', fg: 0 },
+    'document' => { ch: '?', fg: 0xE8D8A0 },
+    'paper' => { ch: '?', fg: 0xE8D8A0 },
+    'pickup' => { ch: '!', fg: 0x8EEE43 },
+    'dumpster' => { ch: '=', fg: 0x60A060 },
+    'elevator' => { ch: '>', fg: 0xFFFFFF },
+    'stairs' => { ch: '>', fg: 0xFFFFFF },
+    'sewer_hatch' => { ch: '>', fg: 0xFFFFFF },
+    'sewer_exit' => { ch: '<', fg: 0xFFFFFF },
+    'habitat_exit' => { ch: '<', fg: 0xFFFFFF },
+    'floor_drain' => { ch: 'o', fg: 0x8090A0 },
+    'vent' => { ch: 'o', fg: 0x8090A0 },
+    'event_object' => { ch: '*', fg: 0xF7AF46 },
+    'summoning_portal' => { ch: '*', fg: 0xFD97FF },
+    'gunCabinet' => { ch: '=', fg: 0xE8C24A },
+    'locker' => { ch: '=', fg: 0x8CA5B9 },
+    'safe' => { ch: '=', fg: 0xE8C24A },
+  ];
+
+  // AI type -> letter: capitals carry weapons as a rule. one not listed shows the first letter of its type
+  static var AIS = [
+    'civilian' => 'c',
+    'bum' => 'b',
+    'prostitute' => 'w',
+    'corpo' => 'e',
+    'scientist' => 's',
+    'librarian' => 'l',
+    'dog' => 'd',
+    'thug' => 'T',
+    'police' => 'P',
+    'security' => 'G',
+    'soldier' => 'S',
+    'officer' => 'O',
+    'agent' => 'A',
+    'blackops' => 'B',
+    'smiler' => 'Y',
+    'firmus' => 'F',
+    'choirOfDiscord' => 'C',
+  ];
+
+  // badge glyph key (AI.getBadges) -> the letter's colour: the first one listed wins
+  static var MARKS = [
+    { key: 'alerted', fg: 0xFF5B45 },
+    { key: 'calling', fg: 0xFF5B45 },
+    { key: 'search', fg: 0xFF9A3C },
+    { key: 'missiontarget', fg: 0xFD97FF },
+    { key: 'npc', fg: 0xF7AF46 },
+    { key: 'cultist', fg: 0xFD97FF },
+    { key: 'cultistx', fg: 0xA0A0A0 },
+    { key: 'alert3', fg: 0xFFB43C },
+    { key: 'alert2', fg: 0xFFE03C },
+    { key: 'alert1', fg: 0xFFF3A0 },
+  ];
+
+  // region area type -> glyph and colour
+  static var AREAS: Map<String, { ch: String, fg: Int, bg: Int }> = [
+    'AREA_GROUND' => { ch: ' .', fg: 0x4E6B44, bg: 0x0E150C },
+    'AREA_CITY_LOW' => { ch: ' n', fg: 0x7C8698, bg: 0x15171C },
+    'AREA_CITY_MEDIUM' => { ch: 'nn', fg: 0xA5AFC2, bg: 0x1C1F27 },
+    'AREA_CITY_HIGH' => { ch: 'NN', fg: 0xD5DDEB, bg: 0x262A35 },
+    'AREA_MILITARY_BASE' => { ch: 'MB', fg: 0x8FA075, bg: 0x1C2214 },
+    'AREA_FACILITY' => { ch: 'FA', fg: 0xDCBC7C, bg: 0x29220F },
+    'AREA_UNDERGROUND_LAB' => { ch: 'UL', fg: 0xDCBC7C, bg: 0x29220F },
+    'AREA_CORP' => { ch: 'CO', fg: 0x6F98C0, bg: 0x101C28 },
+    'AREA_LIBRARY' => { ch: 'LI', fg: 0xB88A6A, bg: 0x251A12 },
+  ];
+
+  public function new(g: Game)
+    {
+      game = g;
+      canvas = cast js.Browser.document.getElementById('canvas');
+      left = 0;
+      top = 0;
+    }
+
+// draw the map into a box of terminal cells
+  public function draw(w: Int, h: Int): Array<_Line>
+    {
+      var cols = w >> 1;
+      var isArea = (game.location == LOCATION_AREA);
+      var px = (isArea ? game.playerArea.x : game.playerRegion.x);
+      var py = (isArea ? game.playerArea.y : game.playerRegion.y);
+      left = scroll(px, cols, (isArea ? game.area.width : game.region.width));
+      top = scroll(py, h, (isArea ? game.area.height : game.region.height));
+      var out = [ for (_ in 0...h) DomText.pad([], cols * 2, canvas) ];
+      if (isArea)
+        drawArea(out, cols, h);
+      else drawRegion(out, cols, h);
+      return out;
+    }
+
+// first cell shown: the player in the middle, held at the map's edges, a map smaller than the box centred
+  static function scroll(at: Int, size: Int, max: Int): Int
+    {
+      if (max <= size)
+        return -((size - max) >> 1);
+      var v = at - (size >> 1);
+      return (v < 0 ? 0 : v > max - size ? max - size : v);
+    }
+
+// write a cell's two columns; -1 keeps a colour
+  function set(out: Array<_Line>, x: Int, y: Int, s: String, fg: Int, bg = -1, bold = false)
+    {
+      var line = out[y - top];
+      var i = (x - left) * 2;
+      if (line == null ||
+          i < 0 ||
+          i >= line.length)
+        return;
+      if (s.length == 1)
+        s += ' ';
+      for (n in 0...2)
+        {
+          var c = line[i + n];
+          c.ch = s.charAt(n);
+          c.fg = fg;
+          if (bg >= 0)
+            c.bg = bg;
+          c.bold = bold;
+        }
+    }
+
+// paint a cell's ground only
+  function tint(out: Array<_Line>, x: Int, y: Int, bg: Int)
+    {
+      var line = out[y - top];
+      var i = (x - left) * 2;
+      if (line == null ||
+          i < 0 ||
+          i >= line.length)
+        return;
+      line[i].bg = line[i + 1].bg = bg;
+    }
+
+// can the player see the cell?
+  inline function sees(x: Int, y: Int): Bool
+    {
+      return (!game.player.vars.losEnabled ||
+        game.playerArea.sees(x, y));
+    }
+
+// the area: ground, path, objects, AIs, the player, then the marks over them
+  function drawArea(out: Array<_Line>, cols: Int, h: Int)
+    {
+      var area = game.area;
+      var cells = area.getCells();
+      for (y in top...top + h)
+        for (x in left...left + cols)
+          {
+            if (x < 0 ||
+                y < 0 ||
+                x >= area.width ||
+                y >= area.height)
+              continue;
+            var t = getTile(area, cells[x][y]);
+            var k = (sees(x, y) ? 1.0 : 0.45);
+            set(out, x, y, t.ch, Css.dim(t.fg, k), (t.bg > 0 ? Css.dim(t.bg, k) : 0));
+          }
+
+      if (game.playerArea.path != null)
+        for (n in game.playerArea.path)
+          set(out, n.x, n.y, '.', 0xC9A8EF, -1, true);
+
+      // the lower of two objects in a cell is the one listed first
+      for (o in area.getObjects())
+        {
+          if (!isObjectShown(o))
+            continue;
+          var g = getObject(o);
+          if (g.ch != '')
+            set(out, o.x, o.y, g.ch, g.fg, -1, true);
+        }
+
+      for (ai in area.getAllAI())
+        if (ai != game.player.host &&
+            sees(ai.x, ai.y))
+          set(out, ai.x, ai.y, getAI(ai), getAIColor(ai), -1, true);
+
+      var isHost = (game.player.state == PLR_STATE_HOST);
+      set(out, game.playerArea.x, game.playerArea.y, '@', (isHost ? 0xFFFFFF : 0x74E088), 0x5B2F8A, true);
+      drawTargets(out);
+      drawForma(out);
+
+      // what they say, over their heads
+      for (ai in area.getAllAI())
+        if (ai.entity != null &&
+            ai.entity.text != null &&
+            sees(ai.x, ai.y))
+          drawSpeech(out, ai.x, ai.y, ai.entity.text);
+    }
+
+// is an object shown? the 3D view's rule
+  public function isObjectShown(o: AreaObject): Bool
+    {
+      return (sees(o.x, o.y) ||
+        (game.player.state != PLR_STATE_HOST && o.sensable()));
+    }
+
+// a line of speech over a cell, cut at the map's edge
+  function drawSpeech(out: Array<_Line>, x: Int, y: Int, text: String)
+    {
+      var line = out[y - top - 1];
+      if (line == null)
+        return;
+      var cells: _Line = [];
+      DomText.put(cells, ~/<[^>]+>/g.replace(text, ''), 0x101010, 0xD8D8D8, false, canvas);
+      var at = (x - left) * 2 + 1 - (cells.length >> 1);
+      at = (at + cells.length > line.length ? line.length - cells.length : at);
+      if (at < 0)
+        at = 0;
+      for (n in 0...cells.length)
+        if (at + n < line.length)
+          line[at + n] = cells[n];
+    }
+
+// the ground of a cell: by what the tile lets through, the way the minimap sorts it, with the outdoors told apart
+  function getTile(area: AreaGame, tile: Int): { ch: String, fg: Int, bg: Int }
+    {
+      var tileset = area.getTileset();
+      if (tile == Const.TILE_ROAD ||
+          tile == Const.TILE_ROAD_UNWALKABLE)
+        return { ch: ' ', fg: 0, bg: 0x17191F };
+      if (tile == Const.TILE_CROSSWALKV ||
+          tile == Const.TILE_CROSSWALKH)
+        return { ch: '::', fg: 0x70747E, bg: 0x17191F };
+      if (tile == Const.TILE_GRASS ||
+          tile == Const.TILE_GRASS_UNWALKABLE)
+        return { ch: '"', fg: 0x3F6B35, bg: 0x0D150B };
+      if (tile == Const.TILE_BUSH)
+        return { ch: '%', fg: 0x4F8A42, bg: 0x0D150B };
+      if ((tile >= Const.TILE_TREE1 && tile < Const.TILE_BUSH) ||
+          tile == Const.TILE_TREE_CLUSTER)
+        return { ch: 'T', fg: 0x5FA04F, bg: 0x0D150B };
+      if (tile == Const.TILE_ROCK ||
+          tile == Const.TILE_ROCK_LARGE)
+        return { ch: '^', fg: 0x8A8A86, bg: 0x141412 };
+      if ((tile >= Const.TILE_WINDOW1 && tile <= Const.TILE_WINDOW_HIGH) ||
+          (tile >= Const.TILE_CORP_WINDOW1 && tile <= Const.TILE_CORP_WINDOWV3))
+        return { ch: '||', fg: 0x6FB0D0, bg: 0x1D2C36 };
+      if (tileset.isWalkable(tile))
+        return { ch: '.', fg: 0x4A4F5C, bg: 0 };
+      // blocks the way but not the eye: furniture, a counter, a fence
+      if (tileset.canSeeThrough(tile))
+        return { ch: '=', fg: 0x8A7A60, bg: 0x16130D };
+      return { ch: '##', fg: 0x5A6070, bg: 0x2A2D37 };
+    }
+
+// an object's glyph and colour
+  function getObject(o: AreaObject): { ch: String, fg: Int }
+    {
+      if (o.type == 'door')
+        {
+          var d: objects.Door = cast o;
+          return {
+            ch: (d.isOpen ? '/' : '+'),
+            fg: (d.isLocked && !d.isOpen ? 0xFF5B45 : 0xD8A050),
+          };
+        }
+      return OBJECTS.get(o.type) ?? { ch: '?', fg: 0xFFFFFF };
+    }
+
+// an AI's letter
+  function getAI(ai: AI): String
+    {
+      return AIS.get(ai.type) ?? ai.type.charAt(0);
+    }
+
+// an AI's colour: its most pressing badge
+  function getAIColor(ai: AI): Int
+    {
+      var badges = ai.getBadges();
+      for (m in MARKS)
+        for (b in badges)
+          if (b.svg == m.key)
+            return m.fg;
+      return 0xD0D4DC;
+    }
+
+// the picked target, and the one being cycled
+  function drawTargets(out: Array<_Line>)
+    {
+      var tg = game.ui.hud.targeting;
+      var isPicking = (game.ui.hud.state == HUD_TARGETING);
+      for (ai in game.area.getAllAI())
+        if (isPicking && tg.isTargetingAI(ai))
+          tint(out, ai.x, ai.y, 0xA03020);
+        else if (tg.isTargetedAI(ai) && sees(ai.x, ai.y))
+          tint(out, ai.x, ai.y, 0x5A1A14);
+      for (o in game.area.getObjects())
+        if (isPicking && tg.isTargetingObject(o))
+          tint(out, o.x, o.y, 0xA03020);
+        else if (tg.isTargetedObject(o) && sees(o.x, o.y))
+          tint(out, o.x, o.y, 0x5A1A14);
+    }
+
+// base building: the cells the picked organ would take, green when it can grow there
+  function drawForma(out: Array<_Line>)
+    {
+      if (game.ui.hud.state != HUD_BASE_BUILDING ||
+          game.cults[0].base == null)
+        return;
+      var forma = game.ui.hud.forma;
+      var bg = (forma.verdict().reason == '' ? 0x1F6A34 : 0x7A2018);
+      var cells = forma.anchorCells();
+      if (cells != null)
+        for (c in cells)
+          tint(out, c.x, c.y, bg);
+      tint(out, game.cults[0].base.cursorX, game.cults[0].base.cursorY, bg);
+    }
+
+// the region: known areas by type, unknown ones dark, each with its most pressing mark
+  function drawRegion(out: Array<_Line>, cols: Int, h: Int)
+    {
+      var view = game.scene.region;
+      for (y in top...top + h)
+        for (x in left...left + cols)
+          {
+            var a = game.region.getXY(x, y);
+            if (a == null)
+              continue;
+            var isKnown = view.isKnown(a);
+            var t = AREAS.get(a.typeID) ?? { ch: '??', fg: 0xFFFFFF, bg: 0 };
+            if (isKnown)
+              set(out, x, y, t.ch, (a.highCrime ? 0xD97A86 : t.fg), t.bg);
+            // the 3D version's map darkens an unexplored tile but still tells town from country
+            else set(out, x, y, (a.typeID == AREA_GROUND ? ' .' : ' :'), 0x3A3D46, 0x08090C);
+            var m = @:privateAccess getMark(view, a, isKnown);
+            if (m != null)
+              set(out, x, y, m.ch, m.fg, -1, true);
+            // the alertness lies under the mark
+            if (isKnown && a.alertness > 0)
+              tint(out, x, y, (a.alertness > 75 ? 0x6A1A12 : a.alertness > 50 ? 0x5A3A10 : 0x3E3A12));
+          }
+      var path = @:privateAccess view.path;
+      if (path != null)
+        for (p in path)
+          set(out, p.x, p.y, ' .', 0xC9A8EF, -1, true);
+      set(out, game.playerRegion.x, game.playerRegion.y, '@', 0xFFFFFF, 0x5B2F8A, true);
+    }
+
+// the top mark on a region tile, null for none: RegionView's own icon rules, in its drawing order
+  @:access(RegionView)
+  function getMark(view: RegionView, a: AreaGame, isKnown: Bool): { ch: String, fg: Int }
+    {
+      if (view.getTargetIcon(a) != null)
+        return { ch: 'X!', fg: 0xFF5B45 };
+      if (isKnown)
+        {
+          if (view.getShipIcon(a) != null)
+            return { ch: '/\\', fg: 0x92B9FF };
+          if (view.drawAreaCultMission(a) != null)
+            return { ch: 'O!', fg: 0xFD97FF };
+          var hab = view.drawAreaHabitat(a);
+          if (hab != null)
+            return { ch: 'H ', fg: (hab.col == Const.FRAME_HABITAT_AMBUSHED ? 0xFF5B45 : 0xC9A8EF) };
+        }
+      if (view.getNPCIcon(a) != null)
+        return { ch: '? ', fg: 0xF7AF46 };
+      var ev = view.getEventIcon(a);
+      if (ev != null)
+        return { ch: '* ', fg: (ev.col == Const.FRAME_EVENT_UNKNOWN ? 0xF7AF46 : 0x74E088) };
+      return null;
+    }
+
+// what is known about a map cell, as the 3D view's hover tooltip says it; '' for nothing. the region's own
+// tooltip is part of the HUD
+  public function getInfo(x: Int, y: Int): String
+    {
+      if (game.location != LOCATION_AREA)
+        return '';
+      var tip = game.ui.hud.areaTooltip;
+      var ai = game.area.getAI(x, y);
+      if (ai != null &&
+          ai != game.player.host &&
+          sees(x, y))
+        return tip.getTooltipText(ai);
+      var buf = new StringBuf();
+      for (o in game.area.getObjectsAt(x, y))
+        if (isObjectShown(o) &&
+            getObject(o).ch != '')
+          buf.add(tip.getObjectText(o));
+      return buf.toString();
+    }
+}

@@ -30,9 +30,16 @@ electron: check-port
     cp ../bin/parasite.js* ../electron/app.html ../electron/app.css ../electron/fonts.css ../electron/preload.js ../electron/three.global.js "$(APP)/" && \
     mkdir -p "$(APP)/lang" ../electron/lang && cp -r ../electron/lang/. "$(APP)/lang/" && \
     cp ../changes.md "$(BUILD)/"
+	$(MAKE) tty
 	$(MAKE) loc-test
 	$(MAKE) test-quick
 	python3 ../tools/loc/extract.py --check
+
+# the terminal version (tty.Tty under node): bin/tty.js and electron/tty into the app
+tty: check-port
+	haxe project_tty.hxml --connect $(PORT) && \
+    mkdir -p "$(APP)/tty" && \
+    cp ../bin/tty.js ../electron/tty/* "$(APP)/tty/"
 
 # loc.Loc self-check (formatter, noun forms, pseudo) under node
 loc-test: check-port

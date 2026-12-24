@@ -30,10 +30,11 @@
 //     relative url rejects, and an unhandled rejection kills node
 import { spawn } from 'node:child_process';
 import { availableParallelism } from 'node:os';
-import { createRequire, register } from 'node:module';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { ENV, APP } from './env.mjs';
+import { modFetch, over, registerMods, stub } from '../electron/tty/shim.mjs';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 
@@ -477,31 +478,6 @@ const listSounds = (dir, prefix) => {
   return out;
 };
 
-// returns itself for any property, call or construction; `then` answers with a function that never
-// calls back, so a promise chained off a stub stays pending instead of throwing
-const stub = new Proxy(function () {}, {
-  get: (t, k) => {
-    if (k === Symbol.toPrimitive) return () => 0;
-    if (k === Symbol.iterator) return function* () {};
-    if (k === 'then') return () => stub;
-    // a stub element has no children, or `while (el.firstChild != null) el.removeChild(...)`
-    // (ActionsHud, GoalsHud) never ends
-    if (k === 'firstChild') return null;
-    return stub;
-  },
-  apply: () => stub,
-  construct: () => stub,
-  set: () => true,
-  has: () => true,
-});
-
-// an object whose own fields are real and whose every other field is the stub
-const over = (o) => new Proxy(o, {
-  get: (t, k) => (k in t ? t[k] : stub),
-  set: (t, k, v) => { t[k] = v; return true; },
-  has: () => true,
-});
-
 // a fixed Math.random while the bundle loads, so any static initializer that rolls rolls the same;
 // each run then reseeds it itself (test.Bot.seed, with gen.Rng's mulberry32)
 let rngState = 1;
@@ -539,23 +515,7 @@ const modInfos = () => {
 };
 const mods = modInfos();
 
-// ModLoader imports each mod's entry from mod://<id>/<file>, which electron's protocol handler serves;
-// a loader hook serves it here. the entry is a plain Haxe script, so as a module it sees no `exports`
-// and @:expose puts its class on window, the contract ModLoader reads
-register('data:text/javascript,' + encodeURIComponent(`
-import { readFileSync } from 'node:fs';
-let roots = {};
-export function initialize(data) { roots = data; }
-export function resolve(spec, ctx, next) {
-  return spec.startsWith('mod://') ? { url: spec, shortCircuit: true } : next(spec, ctx);
-}
-export function load(url, ctx, next) {
-  if (!url.startsWith('mod://'))
-    return next(url, ctx);
-  const [id, ...rest] = url.substr(6).split('/');
-  return { format: 'module', source: readFileSync(roots[id] + '/' + rest.join('/'), 'utf8'), shortCircuit: true };
-}
-`), { data: Object.fromEntries(mods.map((m) => [m.id, m.rootDir])) });
+registerMods(mods);
 
 // in-memory host: save slots, a log sink that counts the alerts UI.onError writes through it
 const saves = new Map();
@@ -627,16 +587,7 @@ globalThis.ResizeObserver = stub;
 globalThis.SoundManager = stub;
 globalThis.localStorage = stub;
 globalThis.host = host;
-// fetch serves a mod's own files (ModLoader.loadLang reads mod://<id>/lang/<code>.json); anything
-// else stays pending, as a blocked remote fetch does
-globalThis.fetch = (url) => {
-  if (!String(url).startsWith('mod://'))
-    return new Promise(() => {});
-  const [id, ...rest] = String(url).substr(6).split('/');
-  const m = mods.find((x) => x.id == id);
-  const file = m ? resolve(m.rootDir, ...rest) : null;
-  return Promise.resolve(file && existsSync(file) ? new Response(readFileSync(file)) : new Response(null, { status: 404 }));
-};
+globalThis.fetch = modFetch(mods);
 globalThis.requestAnimationFrame = () => 0;
 // the game clock (GameScene's setInterval(game.update)) is driven by the tests, not by time
 globalThis.setInterval = () => 0;

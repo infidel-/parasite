@@ -1,0 +1,1189 @@
+// the terminal version: boots the real game on the DOM electron/tty/main.mjs put in place, draws its page as
+// text (tty.DomText) with the map beside it (tty.MapView), and hands keys and the mouse to the game's own handlers
+
+package tty;
+
+import ai.CommandLogic;
+import ai.CommonLogic;
+import ai.DefaultLogic;
+import ai.FollowerLogic;
+import game.Game;
+import js.Browser.document;
+import js.Node.process;
+import js.html.Element;
+import js.html.InputElement;
+import js.html.SelectElement;
+import js.node.Fs;
+import js.node.Path;
+import tty.DomText;
+
+// a decoded key press, with the fields the game reads off a browser KeyboardEvent
+typedef _Key = {
+  key: String,
+  code: String,
+  alt: Bool,
+  ctrl: Bool,
+  shift: Bool,
+}
+
+class Tty
+{
+  public static var inst: Tty;
+
+  public var game: Game;
+  var css: Css;
+  var dom: DomText;
+  var map: MapView;
+  var cols: Int;
+  var rows: Int;
+  // the frame on screen and the one being drawn
+  var shown: Array<String>;
+  var frame: Array<_Line>;
+  var isTrueColor: Bool;
+  // keep drawing until this time: animations and timers settle after an input
+  var busyUntil: Float;
+  var lastDraw: Float;
+  var isClosed: Bool;
+  // input left over from an unfinished escape sequence
+  var pending: String;
+  var escTimer: haxe.Timer;
+
+  // the element picked with Tab in a window, and its place in the list, should the page rebuild it
+  var focus: Element;
+  var focusIndex: Int;
+  var targets: Array<Element>;
+  // the text field being typed into
+  var field: InputElement;
+  // the element under the mouse, and where the mouse is
+  var hover: Element;
+  var mouseX: Int;
+  var mouseY: Int;
+  // the map cell looked at (mouse or keyboard), null for none
+  var look: { x: Int, y: Int };
+  // is it moved with the arrows?
+  var isLooking: Bool;
+  // lines scrolled off the open window and the side panel
+  var scrollY: Int;
+  var scrollMax: Int;
+  var panelY: Int;
+  var lastState: _UIState;
+
+  // where the map box is
+  var mapW: Int;
+  var mapH: Int;
+
+  static inline var BG_FOCUS = 0x6B46A0;
+  static inline var BG_HOVER = 0x2C2F3E;
+  static inline var FRAME = 0x6A5490;
+  static inline var DIM = 0x777B85;
+  static inline var MIN_COLS = 80;
+  static inline var MIN_ROWS = 24;
+
+  public static function main()
+    {
+      var boot: Dynamic = js.Syntax.code("globalThis.ttyBoot"); // set by electron/tty/main.mjs, plain JS
+      if (untyped !process.stdin.isTTY ||
+          !process.stdout.isTTY)
+        {
+          Fs.writeSync(2, 'Parasite: this version needs a terminal window.\n');
+          process.exit(1);
+        }
+      HostFiles.appDir = boot.app;
+      HostFiles.lock(true, function(ok) {
+        if (ok)
+          {
+            new Tty(boot);
+            return;
+          }
+        Fs.writeSync(2, 'Parasite is running already from this folder. It uses the same saves: close it first.\n');
+        process.exit(1);
+      });
+    }
+
+  public function new(boot: Dynamic)
+    {
+      inst = this;
+      shown = [];
+      frame = [];
+      busyUntil = 0;
+      lastDraw = 0;
+      isClosed = false;
+      pending = '';
+      focusIndex = -1;
+      targets = [];
+      mouseX = mouseY = -1;
+      isLooking = false;
+      scrollY = scrollMax = panelY = 0;
+      lastState = UISTATE_DEFAULT;
+      // process is typed as node's, getColorDepth is newer than the extern
+      isTrueColor = (untyped process.stdout.getColorDepth() >= 24);
+
+      installHost(boot);
+      openTerminal();
+      css = new Css(boot.css());
+      for (m in mods.ModRegistry.enabled ?? [])
+        if (m.hasModCss)
+          css.parse(HostFiles.safeReadFile(Path.join(m.rootDir, 'mod.css')) ?? '');
+      dom = new DomText(css);
+
+      // the engine's boot, as in Main.init but with no 3D warmup to wait for
+      Const.isDebug = HostBridge.isDebug;
+      game = new Game();
+      CommonLogic.game = game;
+      DefaultLogic.game = game;
+      FollowerLogic.game = game;
+      CommandLogic.game = game;
+      game.scene.init();
+      map = new MapView(game);
+      mods.ModLoader.load(game).then(function(_) {
+        for (m in mods.ModRegistry.enabled)
+          if (m.hasModCss)
+            css.parse(HostFiles.safeReadFile(Path.join(m.rootDir, 'mod.css')) ?? '');
+        game.ui.state = UISTATE_MAINMENU;
+        touch();
+        js.Node.setInterval(tick, 50);
+        return null;
+      });
+    }
+
+// window.host for the game (HostBridge), straight on the files
+  function installHost(boot: Dynamic)
+    {
+      var isDebug = HostFiles.safeExists('.debug');
+      HostFiles.initLogSession();
+      HostFiles.scanSideload(process.cwd());
+      HostFiles.logMods();
+      boot.loadMods(HostFiles.modsList);
+      var none = function() return false;
+      js.Syntax.code("globalThis.host = {0}", {
+        platform: process.platform,
+        isDebug: isDebug,
+        settings: {
+          read: HostFiles.settingsRead,
+          write: HostFiles.settingsWrite,
+        },
+        profile: {
+          read: HostFiles.profileRead,
+          write: HostFiles.profileWrite,
+          exists: HostFiles.profileExists,
+        },
+        save: {
+          read: HostFiles.saveRead,
+          write: HostFiles.saveWrite,
+          exists: HostFiles.saveExists,
+          readMeta: HostFiles.saveReadMeta,
+          writeMeta: HostFiles.saveWriteMeta,
+          delete: HostFiles.saveDelete,
+        },
+        lang: function() return HostFiles.langBoot(),
+        consoleHistory: {
+          read: HostFiles.historyRead,
+          write: HostFiles.historyWrite,
+          exists: HostFiles.historyExists,
+        },
+        log: {
+          append: HostFiles.logAppend,
+        },
+        assets: {
+          listSounds: HostFiles.listSounds,
+        },
+        mods: {
+          list: function() return HostFiles.modsList,
+          rescan: function()
+            {
+              HostFiles.scanSideload(process.cwd());
+              return HostFiles.modsList;
+            },
+          openFolder: none,
+        },
+        shell: {
+          openExternal: none,
+        },
+        steam: {
+          active: none,
+        },
+        debug: {
+          writeRegionRoads: none,
+          writeRegionBuildings: none,
+          writeImage: none,
+        },
+        quit: function() quit(),
+        reload: function() quit(true),
+        onFocusChange: none,
+      });
+    }
+
+// ==================================  TERMINAL  =====================================
+
+// take the terminal over: its second screen, no cursor, raw keys, mouse with movement
+  function openTerminal()
+    {
+      resize();
+      untyped process.stdin.setRawMode(true);
+      process.stdin.setEncoding('utf8');
+      process.stdin.on('data', onData);
+      process.stdout.on('resize', function() {
+        resize();
+        touch();
+      });
+      write('\x1b[?1049h\x1b[?25l\x1b[?1000h\x1b[?1003h\x1b[?1006h\x1b]0;Parasite\x07\x1b[2J');
+      process.on('exit', closeTerminal);
+      for (s in [ 'SIGTERM', 'SIGHUP', 'SIGINT' ])
+        process.on(s, function() quit());
+    }
+
+// give the terminal back as it was
+  function closeTerminal()
+    {
+      if (isClosed)
+        return;
+      isClosed = true;
+      untyped process.stdin.setRawMode(false);
+      Fs.writeSync(1, '\x1b[?1006l\x1b[?1003l\x1b[?1000l\x1b[0m\x1b[?25h\x1b[?1049l');
+    }
+
+  function write(s: String)
+    {
+      process.stdout.write(s);
+    }
+
+  function resize()
+    {
+      cols = untyped process.stdout.columns;
+      rows = untyped process.stdout.rows;
+      shown = [];
+    }
+
+// leave the game the way closing its window does: Main's exit save, then out (or start over: a language change)
+  function quit(isRestart = false)
+    {
+      game.autosave(true);
+      HostFiles.endLogSession();
+      closeTerminal();
+      if (!isRestart)
+        process.exit(0);
+      HostFiles.unlock(function() {
+        js.node.ChildProcess.spawnSync(process.execPath, process.argv.slice(1), { stdio: 'inherit' });
+        process.exit(0);
+      });
+    }
+
+// something changed: draw now and for a while
+  function touch()
+    {
+      busyUntil = haxe.Timer.stamp() + 1.5;
+      lastDraw = 0;
+    }
+
+// the drawing clock: 20 times a second after an input, twice a second at rest
+  function tick()
+    {
+      var now = haxe.Timer.stamp();
+      if (now > busyUntil &&
+          now - lastDraw < 0.5)
+        return;
+      // the terminal is still reading the last frame
+      if (untyped process.stdout.writableNeedDrain)
+        return;
+      lastDraw = now;
+      draw();
+      flush();
+    }
+
+// send what changed since the last frame
+  function flush()
+    {
+      var buf = new StringBuf();
+      for (y in 0...rows)
+        {
+          var s = encode(frame[y]);
+          if (s == shown[y])
+            continue;
+          shown[y] = s;
+          buf.add('\x1b[' + (y + 1) + ';1H' + s);
+        }
+      var out = buf.toString();
+      // in one piece, where the terminal knows how
+      if (out != '')
+        write('\x1b[?2026h' + out + '\x1b[?2026l');
+    }
+
+// a line of cells as text with colour codes
+  function encode(line: _Line): String
+    {
+      var buf = new StringBuf();
+      var fg = -2;
+      var bg = -2;
+      var bold = false;
+      for (c in line)
+        {
+          if (c.bold != bold)
+            {
+              buf.add(c.bold ? '\x1b[1m' : '\x1b[22m');
+              bold = c.bold;
+            }
+          if (c.fg != fg && c.ch != ' ')
+            {
+              buf.add('\x1b[' + color(c.fg, 38) + 'm');
+              fg = c.fg;
+            }
+          if (c.bg != bg)
+            {
+              buf.add('\x1b[' + (c.bg <= 0 ? '49' : color(c.bg, 48)) + 'm');
+              bg = c.bg;
+            }
+          buf.add(c.ch);
+        }
+      buf.add('\x1b[0m\x1b[K');
+      return buf.toString();
+    }
+
+// a colour's code: true colour, or the nearest of the 256
+  function color(c: Int, base: Int): String
+    {
+      var r = c >> 16;
+      var g = (c >> 8) & 255;
+      var b = c & 255;
+      if (isTrueColor)
+        return base + ';2;' + r + ';' + g + ';' + b;
+      return base + ';5;' + (16 + 36 * Math.round(r / 51) + 6 * Math.round(g / 51) + Math.round(b / 51));
+    }
+
+// ===================================  DRAWING  =====================================
+
+// the frame as plain text, for the tests
+  public function text(): String
+    {
+      return [ for (l in frame) StringTools.rtrim([ for (c in l) c.ch ].join('')) ].join('\n');
+    }
+
+// draw the whole screen into the frame
+  public function draw()
+    {
+      dom.reset();
+      frame = [ for (_ in 0...rows) DomText.pad([], cols, null) ];
+      if (cols < MIN_COLS ||
+          rows < MIN_ROWS)
+        {
+          stamp([ say(T('Make the terminal at least {w}x{h}.', { w: MIN_COLS, h: MIN_ROWS }), 0xFFFFFF) ], 0, 0);
+          return;
+        }
+      var state = game.ui.state;
+      if (state != lastState)
+        {
+          lastState = state;
+          scrollY = 0;
+          focus = null;
+          field = null;
+          focusIndex = -1;
+          isLooking = false;
+          look = null;
+        }
+      targets = [];
+      if (state == UISTATE_DEFAULT)
+        drawHUD();
+      else drawWindow(@:privateAccess game.ui.components[state]);
+      drawHover();
+    }
+
+// a line of the terminal's own text
+  static function say(s: String, fg: Int): _Line
+    {
+      var line: _Line = [];
+      DomText.put(line, s, fg, -1, false, null);
+      return line;
+    }
+
+// put lines on the frame at a place, cut to the screen
+  function stamp(lines: Array<_Line>, x: Int, y: Int, ?maxW: Int)
+    {
+      for (n in 0...lines.length)
+        {
+          var row = frame[y + n];
+          if (row == null)
+            continue;
+          var end = (maxW == null ? cols : x + maxW);
+          for (i in 0...lines[n].length)
+            if (x + i >= 0 && x + i < end && x + i < cols)
+              row[x + i] = lines[n][i];
+        }
+    }
+
+// lay out an element of the page by its id
+  function part(id: String, w: Int): Array<_Line>
+    {
+      var el = document.getElementById(id);
+      return (el == null ? [] : dom.layout(el, w));
+    }
+
+// the game screen: map and log on the left, everything else in a panel on the right
+  function drawHUD()
+    {
+      var isHUD = game.ui.hud.isVisible();
+      var panelW = (isHUD ? Std.int(Math.max(30, Math.min(48, cols * 0.3))) : 0);
+      var logH = (isHUD ? Std.int(Math.max(4, Math.min(9, rows / 5))) : 0);
+      mapW = cols - panelW - (isHUD ? 1 : 0);
+      mapH = rows - logH;
+      stamp(map.draw(mapW, mapH), 0, 0);
+      if (isHUD)
+        {
+          stamp(part('hud-log', mapW - 1).slice(0, logH), 0, mapH);
+          for (y in 0...rows)
+            stamp([ say('│', 0x33363F) ], mapW, y);
+          drawPanel(mapW + 1, panelW);
+        }
+      var warn = part('blinking-text', mapW);
+      if (warn.length > 0)
+        stamp(warn, (mapW - warn[0].length) >> 1, 0);
+      if (isLooking && look != null)
+        {
+          var x = (look.x - map.left) * 2;
+          for (i in x...x + 2)
+            if (frame[look.y - map.top] != null && frame[look.y - map.top][i] != null)
+              frame[look.y - map.top][i].bg = BG_FOCUS;
+          stamp([ say(T(' Look: arrows move, Enter acts, Esc leaves '), 0xFFFFFF) ], 0, mapH - 1, mapW);
+        }
+      drawTooltip();
+      if (game.ui.hud.consoleVisible())
+        drawConsole();
+    }
+
+// the side panel: place and turn, stats, actions, goals, windows
+  function drawPanel(x: Int, w: Int)
+    {
+      var tabs = part('hud-buttons', w);
+      var lines = part('hud-topbar', w);
+      var isForma = (game.ui.hud.state == HUD_BASE_BUILDING);
+      for (id in (isForma ? [ 'hud-forma' ] : [ 'hud-info', 'hud-actions', 'hud-goals', 'hud-debug-info' ]))
+        {
+          var block = part(id, w);
+          if (block.length == 0)
+            continue;
+          if (lines.length > 0)
+            lines.push([]);
+          lines = lines.concat(block);
+        }
+      var h = rows - tabs.length;
+      panelY = Std.int(Math.max(0, Math.min(panelY, lines.length - h)));
+      stamp(lines.slice(panelY, panelY + h), x, 0);
+      if (panelY + h < lines.length)
+        stamp([ say('▼', DIM) ], cols - 1, h - 1);
+      stamp(tabs, x, h);
+    }
+
+// what is known about the cell looked at, beside it: the 3D view's tooltip, or the region's own
+  function drawTooltip()
+    {
+      if (look == null)
+        return;
+      var el: Element = null;
+      if (game.location == LOCATION_REGION)
+        {
+          if (!game.ui.hud.regionTooltip.visible)
+            return;
+          el = game.ui.hud.regionTooltip.overlay;
+        }
+      else
+        {
+          var html = map.getInfo(look.x, look.y);
+          if (html == '')
+            return;
+          el = cast game.ui.hud.areaTooltip.overlay.cloneNode();
+          el.removeAttribute('style');
+          el.innerHTML = html;
+          game.ui.hud.container.appendChild(el);
+        }
+      var lines = dom.layout(el, 38);
+      if (el != game.ui.hud.regionTooltip.overlay)
+        el.remove();
+      if (lines.length > 0)
+        drawTip(lines, (look.x - map.left) * 2, look.y - map.top);
+    }
+
+// a small box beside a point, kept on the screen
+  function drawTip(lines: Array<_Line>, x: Int, y: Int)
+    {
+      var w = 0;
+      for (l in lines)
+        w = Std.int(Math.max(w, l.length));
+      x = (x + 4 + w + 2 < cols ? x + 4 : x - w - 3);
+      y = Std.int(Math.max(0, Math.min(y, rows - lines.length - 2)));
+      drawBox(lines, Std.int(Math.max(0, x)), y, w, lines.length);
+    }
+
+// a framed box of lines; w and h are the inside
+  function drawBox(lines: Array<_Line>, x: Int, y: Int, w: Int, h: Int)
+    {
+      stamp([ say('┌' + StringTools.rpad('', '─', w) + '┐', FRAME) ], x, y);
+      for (n in 0...h)
+        {
+          var l = say('│', FRAME).concat(DomText.pad((lines[n] ?? []).slice(0, w), w, null)).concat(say('│', FRAME));
+          stamp([ l ], x, y + 1 + n);
+        }
+      stamp([ say('└' + StringTools.rpad('', '─', w) + '┘', FRAME) ], x, y + h + 1);
+    }
+
+// the developer console: its line, with the completion hint after the text
+  function drawConsole()
+    {
+      var input: InputElement = cast document.getElementById('hud-console');
+      var hint = document.querySelector('#hud-console-hint .chint-ghost');
+      var isHinted = (document.getElementById('hud-console-hint').style.display != 'none');
+      var line = say('> ' + input.value, 0xFFFFFF);
+      DomText.put(line, '_', 0xC9A8EF, -1, true, null);
+      if (hint != null && isHinted)
+        DomText.put(line, hint.textContent, DIM, -1, false, null);
+      stamp([ DomText.pad(line, mapW, null) ], 0, rows - 1, mapW);
+    }
+
+// an open window: its box over the dimmed map, the window tabs above, scrolled when it is taller
+  function drawWindow(win: ui.UIWindow)
+    {
+      var el = @:privateAccess win.window;
+      // a message waits for its picture, a closing window has nothing under it yet
+      if (el.parentElement.style.visibility == 'hidden')
+        return;
+      if (game.isStarted)
+        {
+          mapW = cols;
+          mapH = rows;
+          stamp(map.draw(cols, rows), 0, 0);
+          for (l in frame)
+            for (c in l)
+              {
+                c.fg = Css.dim(c.fg, 0.35);
+                c.bg = (c.bg > 0 ? Css.dim(c.bg, 0.4) : c.bg);
+                c.el = null;
+              }
+        }
+      var isDialog = switch (lastState)
+        {
+          case UISTATE_MESSAGE, UISTATE_YESNO, UISTATE_CHOICE, UISTATE_DIFFICULTY, UISTATE_FINISH: true;
+          default: false;
+        }
+      var w = Std.int(Math.min(dom.naturalWidth(el), Math.min(cols - 4, (isDialog ? 76 : 130))));
+      var lines = trim(dom.layout(el, w));
+      w = 0;
+      for (l in lines)
+        w = Std.int(Math.max(w, l.length));
+      var tabs = part('hud-buttons', cols);
+      var h = Std.int(Math.min(lines.length, rows - 2 - tabs.length));
+      scrollMax = lines.length - h;
+      listTargets(lines);
+      if (focus != null)
+        scrollToFocus(lines, h);
+      scrollY = Std.int(Math.max(0, Math.min(scrollY, scrollMax)));
+      for (l in lines)
+        for (c in l)
+          if (c.el != null && focus != null && focus.contains(c.el))
+            c.bg = BG_FOCUS;
+
+      var x = (cols - w - 4) >> 1;
+      var y = tabs.length + ((rows - tabs.length - h - 2) >> 1);
+      if (tabs.length > 0)
+        stamp(tabs, (cols - tabs[0].length) >> 1, 0);
+      drawBox([ for (l in lines.slice(scrollY, scrollY + h)) DomText.pad([], 1, null).concat(l) ], x, y, w + 2, h);
+      if (scrollY > 0)
+        stamp([ say('▲', 0xFFFFFF) ], x + w + 3, y + 1);
+      if (scrollY < scrollMax)
+        stamp([ say('▼', 0xFFFFFF) ], x + w + 3, y + h);
+      // the corner X
+      var close = el.querySelector('.win-x');
+      if (close != null)
+        {
+          var line: _Line = [];
+          DomText.put(line, '[' + StringTools.trim(close.textContent) + ']', 0xC9A8EF, -1, false, close);
+          stamp([ line ], x + w + 3 - line.length, y);
+        }
+    }
+
+// drop the blank lines at both ends
+  static function trim(lines: Array<_Line>): Array<_Line>
+    {
+      var isBlank = function(l: _Line)
+        {
+          for (c in l)
+            if (c.ch != ' ')
+              return false;
+          return true;
+        };
+      while (lines.length > 0 && isBlank(lines[0]))
+        lines.shift();
+      while (lines.length > 0 && isBlank(lines[lines.length - 1]))
+        lines.pop();
+      return lines;
+    }
+
+// mark what the mouse is on, and show its hint
+  function drawHover()
+    {
+      if (hover == null ||
+          !hover.isConnected)
+        return;
+      var on = clickable(hover);
+      if (on != null && on != focus)
+        for (l in frame)
+          for (c in l)
+            if (c.el != null && on.contains(c.el))
+              c.bg = BG_HOVER;
+      var tip = hover.closest('[data-tip]');
+      if (tip != null)
+        drawTip(dom.wrapText(tip.getAttribute('data-tip'), 40), mouseX, mouseY);
+    }
+
+// ===================================  PICKING  =====================================
+
+// what a click on this element would press: the nearest box with the hand cursor, else with a click handler
+  function clickable(el: Element): Element
+    {
+      var e = el;
+      while (e != null)
+        {
+          if (e.tagName == 'INPUT' ||
+              e.tagName == 'SELECT' ||
+              css.getOwn(e, 'cursor').indexOf('pointer') >= 0)
+            return e;
+          e = e.parentElement;
+        }
+      e = el;
+      while (e != null && e.id != 'canvas')
+        {
+          // a grid that handles its cells' clicks is not one big button
+          if (e.onclick != null)
+            return (e.textContent.length < 200 ? e : null);
+          e = e.parentElement;
+        }
+      return null;
+    }
+
+// what Tab walks: everything to press in the window, in reading order
+  function listTargets(lines: Array<_Line>)
+    {
+      var seen = new js.lib.Set<Element>();
+      var last: Element = null;
+      for (l in lines)
+        for (c in l)
+          {
+            if (c.el == null || c.el == last)
+              continue;
+            last = c.el;
+            var e = clickable(c.el);
+            if (e != null && !seen.has(e))
+              {
+                seen.add(e);
+                targets.push(e);
+              }
+          }
+      // the page was rebuilt: the same place in the new list
+      if (focusIndex < 0)
+        return;
+      var i = targets.indexOf(focus);
+      focusIndex = (i >= 0 ? i : Std.int(Math.min(focusIndex, targets.length - 1)));
+      focus = targets[focusIndex];
+    }
+
+// keep the picked element in view
+  function scrollToFocus(lines: Array<_Line>, h: Int)
+    {
+      if (!isFocusMoved)
+        return;
+      isFocusMoved = false;
+      for (y in 0...lines.length)
+        for (c in lines[y])
+          if (c.el != null && focus.contains(c.el))
+            {
+              if (y < scrollY)
+                scrollY = y;
+              else if (y >= scrollY + h)
+                scrollY = y - h + 1;
+              return;
+            }
+    }
+  var isFocusMoved: Bool = false;
+
+// move the Tab focus
+  function moveFocus(dir: Int)
+    {
+      if (targets.length == 0)
+        return;
+      focusIndex = (focusIndex < 0 ? (dir > 0 ? 0 : targets.length - 1) :
+        (focusIndex + dir + targets.length) % targets.length);
+      focus = targets[focusIndex];
+      isFocusMoved = true;
+      setHover(focus);
+    }
+
+// send a mouse event to an element, bubbling like the browser's
+  function send(el: Element, type: String, bubbles = true, shift = false)
+    {
+      el.dispatchEvent(new js.html.MouseEvent(type, {
+        bubbles: bubbles,
+        cancelable: true,
+        shiftKey: shift,
+      }));
+    }
+
+// the mouse or the focus is on another element: tell the page, whose windows show details on hover
+  function setHover(el: Element)
+    {
+      if (el == hover)
+        return;
+      var old = hover;
+      hover = el;
+      if (old != null && old.isConnected)
+        {
+          send(old, 'mouseout');
+          var e = old;
+          while (e != null && (el == null || !e.contains(el)))
+            {
+              send(e, 'mouseleave', false);
+              send(e, 'pointerleave', false);
+              e = e.parentElement;
+            }
+        }
+      if (el == null)
+        return;
+      send(el, 'mouseover');
+      var e = el;
+      while (e != null && (old == null || !e.contains(old)))
+        {
+          send(e, 'mouseenter', false);
+          send(e, 'pointerenter', false);
+          e = e.parentElement;
+        }
+    }
+
+// press an element. at: how far along its width, 0..1, for a slider. dir: -1 picks backwards
+  function press(el: Element, shift = false, at = -1.0, dir = 1)
+    {
+      var box = (el.tagName == 'LABEL' ? el.querySelector('input') : null);
+      var c = (box != null ? box : clickable(el) ?? el);
+      if (c.tagName == 'SELECT')
+        {
+          var select: SelectElement = cast c;
+          var n = select.options.length;
+          if (n > 0)
+            select.selectedIndex = (select.selectedIndex + dir + n) % n;
+          send(c, 'input');
+          send(c, 'change');
+          send(c, 'click');
+          return;
+        }
+      if (c.tagName == 'INPUT')
+        {
+          var input: InputElement = cast c;
+          switch (input.type)
+            {
+              case 'checkbox', 'radio':
+                input.checked = (input.type == 'radio' || !input.checked);
+              case 'range':
+                var min = Std.parseFloat(input.min);
+                var max = Std.parseFloat(input.max);
+                var step = Std.parseFloat(input.step);
+                var v = (at >= 0 ? min + (max - min) * at : input.valueAsNumber + dir * step);
+                v = Math.max(min, Math.min(max, min + Math.round((v - min) / step) * step));
+                // no float tails: 0.30000000000000004
+                input.value = '' + Std.parseFloat(js.Syntax.code("{0}.toFixed(4)", v));
+              default:
+                field = input;
+                return;
+            }
+          send(c, 'input');
+          send(c, 'change');
+          return;
+        }
+      send(el, 'mousedown');
+      send(el, 'click', true, shift);
+    }
+
+// ====================================  MOUSE  ======================================
+
+// a mouse report: the button code, the cell, pressed or released
+  function onMouse(b: Int, x: Int, y: Int, isDown: Bool)
+    {
+      mouseX = x;
+      mouseY = y;
+      // the wheel
+      if (b & 64 != 0)
+        {
+          var d = (b & 1 == 0 ? -3 : 3);
+          if (game.ui.state != UISTATE_DEFAULT)
+            scrollY = Std.int(Math.max(0, Math.min(scrollY + d, scrollMax)));
+          else panelY = Std.int(Math.max(0, panelY + d));
+          return;
+        }
+      var cell = (frame[y] != null ? frame[y][x] : null);
+      var el = (cell != null ? cell.el : null);
+      var isMap = (el != null && el.id == 'canvas');
+      if (isMap)
+        {
+          isLooking = false;
+          lookAt(map.left + (x >> 1), map.top + y);
+          setHover(null);
+        }
+      else
+        {
+          if (!isLooking)
+            look = null;
+          setHover(el);
+        }
+      // movement and releases
+      if (b & 32 != 0 ||
+          !isDown ||
+          el == null)
+        return;
+      if (isMap)
+        {
+          // the right button only looks
+          if (b & 3 == 0)
+            clickMap();
+          return;
+        }
+      field = null;
+      focus = null;
+      focusIndex = -1;
+      // where on a slider
+      var c = clickable(el);
+      var from = x;
+      var to = x;
+      while (from > 0 && frame[y][from - 1].el == el)
+        from--;
+      while (to < cols - 1 && frame[y][to + 1].el == el)
+        to++;
+      var at = (c != null && c.tagName == 'INPUT' && to > from ? (x - from - 1) / (to - from - 2) : -1.0);
+      press(el, b & 4 != 0, (at < 0 ? at : Math.min(at, 1)), (b & 3 == 2 ? -1 : 1));
+    }
+
+// point the game's own mouse at a map cell: path preview, targeting, base cursor, region tooltip
+  function lookAt(x: Int, y: Int)
+    {
+      if (look != null &&
+          look.x == x &&
+          look.y == y)
+        return;
+      look = { x: x, y: y };
+      sendMap('mousemove', x, y);
+    }
+
+// click the map cell looked at
+  function clickMap()
+    {
+      sendMap('mousemove', look.x, look.y);
+      sendMap('click', look.x, look.y);
+    }
+
+// a mouse event over a map cell, in the canvas pixels ui.Mouse.getXY reads back
+  function sendMap(type: String, x: Int, y: Int)
+    {
+      var half = Const.TILE_SIZE >> 1;
+      game.ui.canvas.dispatchEvent(new js.html.MouseEvent(type, {
+        clientX: x * Const.TILE_SIZE + half - game.scene.cameraX,
+        clientY: y * Const.TILE_SIZE + half - game.scene.cameraY,
+      }));
+    }
+
+// ===================================  KEYBOARD  ====================================
+
+  // final letter of a CSI or SS3 sequence -> browser key
+  static var FINALS = [
+    'A' => 'ArrowUp', 'B' => 'ArrowDown', 'C' => 'ArrowRight', 'D' => 'ArrowLeft',
+    'H' => 'Home', 'F' => 'End', 'E' => 'Numpad5', 'Z' => 'BackTab',
+    'P' => 'F1', 'Q' => 'F2', 'R' => 'F3', 'S' => 'F4', 'M' => 'Enter',
+  ];
+  // number of a CSI n ~ sequence -> browser key
+  static var TILDES = [
+    1 => 'Home', 2 => 'Insert', 3 => 'Delete', 4 => 'End', 5 => 'PageUp', 6 => 'PageDown', 7 => 'Home', 8 => 'End',
+    11 => 'F1', 12 => 'F2', 13 => 'F3', 14 => 'F4', 15 => 'F5', 17 => 'F6', 18 => 'F7', 19 => 'F8',
+    20 => 'F9', 21 => 'F10', 23 => 'F11', 24 => 'F12',
+  ];
+  // the keypad with NumLock off walks diagonally, as its numbers do in the 3D version
+  static var KEYPAD = [ 'Home' => 'Numpad7', 'PageUp' => 'Numpad9', 'End' => 'Numpad1', 'PageDown' => 'Numpad3' ];
+
+// raw input: split it into mouse reports and keys
+  function onData(data: String)
+    {
+      if (escTimer != null)
+        {
+          escTimer.stop();
+          escTimer = null;
+        }
+      pending += data;
+      while (pending != '')
+        {
+          var n = next(pending);
+          // an escape sequence cut in the middle; a lone Escape is the key once nothing follows it
+          if (n == 0)
+            {
+              escTimer = haxe.Timer.delay(function() {
+                escTimer = null;
+                if (pending == '\x1b')
+                  onKey(key('Escape', 'Escape'));
+                pending = '';
+                touch();
+              }, 30);
+              break;
+            }
+          pending = pending.substr(n);
+        }
+      touch();
+    }
+
+  static function key(k: String, code: String, mod = 0): _Key
+    {
+      return {
+        key: k,
+        code: code,
+        shift: mod & 1 != 0,
+        alt: mod & 2 != 0,
+        ctrl: mod & 4 != 0,
+      };
+    }
+
+// read one key or mouse report off the start of the input and act on it; returns its length, 0 when it is cut short
+  function next(s: String): Int
+    {
+      if (s.charAt(0) != '\x1b')
+        {
+          // a whole character, even outside the first plane
+          var ch: String = js.Syntax.code("String.fromCodePoint({0}.codePointAt(0))", s);
+          onKey(letter(ch, 0));
+          return ch.length;
+        }
+      if (s.length == 1)
+        return 0;
+      var mouse = ~/^\x1b\[<(\d+);(\d+);(\d+)([Mm])/;
+      if (mouse.match(s))
+        {
+          onMouse(Std.parseInt(mouse.matched(1)), Std.parseInt(mouse.matched(2)) - 1,
+            Std.parseInt(mouse.matched(3)) - 1, mouse.matched(4) == 'M');
+          return mouse.matched(0).length;
+        }
+      var csi = ~/^\x1b(\[|O)([\d;<?]*)([A-Za-z~])/;
+      if (csi.match(s))
+        {
+          var args = csi.matched(2).split(';');
+          var mod = (args.length > 1 ? Std.parseInt(args[1]) - 1 : 0);
+          var k = (csi.matched(3) == '~' ? TILDES.get(Std.parseInt(args[0])) : FINALS.get(csi.matched(3)));
+          if (k == 'BackTab')
+            onKey(key('Tab', 'Tab', 1));
+          else if (k != null)
+            onKey(key(k, k, mod));
+          return csi.matched(0).length;
+        }
+      // the start of one of those
+      if (~/^\x1b(\[|O)[\d;<?]*$/.match(s))
+        return 0;
+      // Alt and a letter
+      if (s.charAt(1) != '\x1b')
+        {
+          onKey(letter(s.charAt(1), 2));
+          return 2;
+        }
+      onKey(key('Escape', 'Escape'));
+      return 1;
+    }
+
+// a plain character as a key press; code is the US layout's, as the game's own hotkeys read it
+  static function letter(ch: String, mod: Int): _Key
+    {
+      switch (ch)
+        {
+          case '\r', '\n':
+            return key('Enter', 'Enter', mod);
+          case '\t':
+            return key('Tab', 'Tab', mod);
+          case '\x7f', '\x08':
+            return key('Backspace', 'Backspace', mod);
+          case ' ':
+            return key(' ', 'Space', mod);
+        }
+      var c = StringTools.fastCodeAt(ch, 0);
+      if (c < 27)
+        {
+          ch = String.fromCharCode(c + 96);
+          return key(ch, 'Key' + ch.toUpperCase(), mod | 4);
+        }
+      if (ch >= '0' && ch <= '9')
+        return key(ch, 'Digit' + ch, mod);
+      var digit = ')!@#$%^&*('.indexOf(ch);
+      if (digit >= 0)
+        return key(ch, 'Digit' + digit, mod | 1);
+      if (~/^[a-zA-Z]$/.match(ch))
+        return key(ch, 'Key' + ch.toUpperCase(), mod | (ch == ch.toUpperCase() ? 1 : 0));
+      return key(ch, '', mod);
+    }
+
+// a key press: the terminal's own first (typing, focus, scrolling, looking), the rest is the game's
+  function onKey(k: _Key)
+    {
+      if (k.ctrl && k.key == 'c')
+        {
+          quit();
+          return;
+        }
+      if (game.ui.hud.consoleVisible())
+        {
+          type(cast document.getElementById('hud-console'), k);
+          return;
+        }
+      if (field != null)
+        {
+          if (k.key != 'Escape' && k.key != 'Enter' && k.key != 'Tab')
+            {
+              type(field, k);
+              return;
+            }
+          field = null;
+          if (k.key != 'Tab')
+            return;
+        }
+      if (game.ui.state != UISTATE_DEFAULT)
+        {
+          if (onWindowKey(k))
+            return;
+        }
+      else if (isLooking)
+        {
+          onLookKey(k);
+          return;
+        }
+      else if (k.key == 'v' &&
+          game.ui.hud.state == HUD_DEFAULT)
+        {
+          isLooking = true;
+          lookAt((game.location == LOCATION_AREA ? game.playerArea.x : game.playerRegion.x),
+            (game.location == LOCATION_AREA ? game.playerArea.y : game.playerRegion.y));
+          return;
+        }
+      // the game has the key: a cell looked at with the mouse is old news once the player moves
+      look = null;
+      if (KEYPAD.exists(k.key))
+        k = key(KEYPAD[k.key], KEYPAD[k.key]);
+      forward(k);
+    }
+
+// hand a key to the game: down and up, a terminal reports only the press
+  function forward(k: _Key)
+    {
+      var e = {
+        key: k.key,
+        code: k.code,
+        keyCode: 0,
+        altKey: k.alt,
+        ctrlKey: k.ctrl,
+        shiftKey: k.shift,
+        target: document.body,
+        preventDefault: function() {},
+        stopPropagation: function() {},
+      };
+      document.onkeydown(cast e);
+      document.onkeyup(cast e);
+    }
+
+// keys over an open window; true when used up
+  function onWindowKey(k: _Key): Bool
+    {
+      switch (k.key)
+        {
+          case 'Tab':
+            moveFocus(k.shift ? -1 : 1);
+            return true;
+          case 'Enter', ' ':
+            if (focus == null)
+              return false;
+            press(focus);
+            return true;
+          case 'ArrowLeft', 'ArrowRight':
+            if (focus == null ||
+                (focus.tagName != 'INPUT' && focus.tagName != 'SELECT'))
+              return false;
+            press(focus, false, -1, (k.key == 'ArrowLeft' ? -1 : 1));
+            return true;
+          case 'ArrowUp', 'ArrowDown':
+            // the menus walk their own items
+            if (lastState == UISTATE_MAINMENU ||
+                lastState == UISTATE_NEWGAME)
+              return false;
+            scrollY += (k.key == 'ArrowUp' ? -1 : 1);
+          case 'PageUp':
+            scrollY -= rows - 6;
+          case 'PageDown':
+            scrollY += rows - 6;
+          case 'Home':
+            scrollY = 0;
+          case 'End':
+            scrollY = scrollMax;
+          default:
+            return false;
+        }
+      scrollY = Std.int(Math.max(0, Math.min(scrollY, scrollMax)));
+      return true;
+    }
+
+// keys while looking around the map
+  function onLookKey(k: _Key)
+    {
+      var x = look.x;
+      var y = look.y;
+      switch (k.key)
+        {
+          case 'ArrowLeft': x--;
+          case 'ArrowRight': x++;
+          case 'ArrowUp': y--;
+          case 'ArrowDown': y++;
+          case 'Home':
+            x--;
+            y--;
+          case 'PageUp':
+            x++;
+            y--;
+          case 'End':
+            x--;
+            y++;
+          case 'PageDown':
+            x++;
+            y++;
+          case 'Enter':
+            isLooking = false;
+            clickMap();
+            look = null;
+            return;
+          default:
+            isLooking = false;
+            look = null;
+            return;
+        }
+      if (x >= map.left &&
+          y >= map.top &&
+          x < map.left + (mapW >> 1) &&
+          y < map.top + mapH)
+        lookAt(x, y);
+    }
+
+// type into a text field the way the browser does: its keydown first, then the edit and its input event
+  function type(el: InputElement, k: _Key)
+    {
+      var isStopped = false;
+      var e = {
+        key: k.key,
+        code: k.code,
+        altKey: k.alt,
+        ctrlKey: k.ctrl,
+        shiftKey: k.shift,
+        preventDefault: function() isStopped = true,
+      };
+      // the caret is always at the end
+      el.selectionStart = el.selectionEnd = el.value.length;
+      if (el.onkeydown != null)
+        el.onkeydown(cast e);
+      if (isStopped)
+        return;
+      if (k.key == 'Backspace')
+        el.value = el.value.substr(0, el.value.length - 1);
+      else if (k.code != k.key && !k.ctrl && !k.alt)
+        el.value += k.key;
+      else return;
+      if (el.oninput != null)
+        el.oninput(null);
+    }
+}

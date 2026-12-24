@@ -32348,6 +32348,29 @@
    "field": "name"
   },
   {
+   "s": "Make the terminal at least {w}x{h}.",
+   "kind": "T",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "vars": [
+    "w",
+    "h"
+   ],
+   "where": "Tty.draw",
+   "field": "say"
+  },
+  {
+   "s": " Look: arrows move, Enter acts, Esc leaves ",
+   "kind": "T",
+   "loc": [
+    "src/tty/Tty.hx"
+   ],
+   "vars": [],
+   "where": "Tty.drawHUD",
+   "field": "say"
+  },
+  {
    "s": "specimen &middot; unclassified",
    "kind": "T",
    "loc": [

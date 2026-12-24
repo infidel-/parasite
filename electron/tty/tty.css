@@ -1,0 +1,6 @@
+/* the terminal version's own rules, read after app.css: what the page only shows on hover or as an icon */
+#hud-buttons .hud-nav-label { opacity: 1; padding-right: 1px; }
+.hud-compact-btn, .hud-collapse-btn { display: none; }
+.hud-gear { display: none; }
+/* app.css hides these by other means than display or opacity */
+#hud-goals .hud-eyebrow, .body-host-name { display: none; }
