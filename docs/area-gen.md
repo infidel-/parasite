@@ -1056,8 +1056,8 @@ make gen args="--type corp"           # the corp tower floor
 make gen seeds=200 args="--print"     # dump each layout
 make gen seeds=3000 args="--stats"    # aggregate block/cell means
 make gen seeds=200 args="--digest"    # one hash per compound - see below
-node tools/genrun.mjs --seed 4210 --count 1 --print            # one specific seed
-node tools/genrun.mjs --seed 4210 --count 1 --size 65x50 --print   # at one specific size
+tools/box.sh tools/genrun.mjs --seed 4210 --count 1 --print            # one specific seed
+tools/box.sh tools/genrun.mjs --seed 4210 --count 1 --size 65x50 --print   # at one specific size
 ```
 
 **The live counterpart is the console command `area regen`** (debug build only): it walks the player

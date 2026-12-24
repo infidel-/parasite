@@ -1,6 +1,6 @@
 // headless runner for area generation (bin/genrun.js, built by src/project_gen.hxml)
 //
-// usage: node tools/genrun.mjs [--type facility] [--seed N] [--count N] [--print]
+// usage: tools/box.sh tools/genrun.mjs [--type facility] [--seed N] [--count N] [--print]
 //   or:  make gen
 //
 // WHY THE STUBS BELOW EXIST. The compiled bundle is one file and its CLASS-STATIC INITIALIZERS all

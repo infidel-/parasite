@@ -24,3 +24,9 @@ OBSIDIAN_REPORTS=/mnt/c/YandexDisk/Obsidian/Parasite/reports
 ITCH_DEMO=/mnt/c/YandexDisk/PC LIGHTSTAR/Projects/Parasite/ItchDemo
 # the release kit: the Electron runtimes and root bits the Steam depots and itch zips take beside the game
 RELEASE_KIT=/mnt/c/YandexDisk/PC LIGHTSTAR/Projects/Parasite/_Build_
+# where the headless tests run (tools/box.sh): the test box's ssh name, a folder in its WSL home (a quarter faster than
+# its C:), and how many bots play at once there (it has 24 threads, and other repos' tests run there too).
+# an empty host (`make TEST_HOST=`) runs them on this machine
+TEST_HOST=yuggoth
+TEST_DIR=parasite-tests
+TEST_WORKERS=16

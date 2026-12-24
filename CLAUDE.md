@@ -6,7 +6,7 @@
 - `make main`: `cd electron && make`
 - `make loc-probe` / `make loc` / `make loc-build` (`lang=fr`): translate the string catalog with Claude and build `electron/lang/<lang>.json` — see `docs/localization.md`
 - `make entities`: rebuild `app/img/entities128.png` (the 128 px art of every `Const.HD128` frame, region map marks included) from the original kra/png art and the generated sheets — after any change to those sources
-- `make test`: the headless game tests' full soak (bots play the real game logic under node); `cd src && make` runs their quick cut on every build. `make fixture name= slot=` packs a save as a test fixture — see `tests/README.md`
+- `make test`: the headless game tests' full soak (bots play the real game logic under node); `cd src && make` runs their quick cut on every build. They run on the laptop yuggoth through `tools/box.sh`, NEVER on this machine unless the user says so (`make TEST_HOST=`). `make fixture name= slot=` packs a save as a test fixture — see `tests/README.md`
 
 ## Where the rest of it lives
 

@@ -5,7 +5,7 @@
 **Controller:** session `parasite-2 [a7871d]` (`ListAgents`; there is another `parasite-2`, so send to the `[a7871d]`
 ref). You are the worker: read `docs/worker-loop.md` § Worker first. **You never use CDP** (no `mcp__chrome-devtools__*`,
 no `make reload`) and never touch git (no add, commit, stash, checkout, reset). You edit, build with `cd src && make`,
-run headless batches with `node tools/test.mjs`, log, report, and hold.
+run headless batches with `tools/box.sh tools/test.mjs` (on yuggoth), log, report, and hold.
 
 ## Goal
 The user, verbatim: "we want the bot and it's not just testing, we want balancing data ... i don't want to spend my

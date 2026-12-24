@@ -1,9 +1,9 @@
 // headless runner for the game tests (bin/test.js, built by src/project_test.hxml)
 //
-// usage: node tools/test.mjs [--quick] [--suite all|smoke|fuzz] [--start s1,s2] [--seed N]
+// usage: tools/box.sh tools/test.mjs [--quick] [--suite all|smoke|fuzz] [--start s1,s2] [--seed N]
 //                            [--count N] [--steps N] [--trace] [--report FILE] [--raw FILE]
 //        --suite l2 plays the level 2 balancing bot from tests/saves/l2-*; --report writes its tables
-//        node tools/test.mjs --run <id>        one run, as a failure's replay line prints it
+//        tools/box.sh tools/test.mjs --run <id>        one run, as a failure's replay line prints it
 //   or:  make test [args="..."]   /   cd src && make (runs --quick)
 //
 // TWO ROLES. Without --run this is the PARENT: it asks bin/test.js for the suite's run ids
@@ -336,7 +336,8 @@ if (!args.includes('--run') && !args.includes('--plan')) {
       results[i] = r;
     }
   };
-  await Promise.all(Array.from({ length: Math.min(availableParallelism(), ids.length) }, worker));
+  // the test box has a number of its own (TEST_WORKERS in the dev machine's env, see tools/box.sh)
+  await Promise.all(Array.from({ length: Math.min(+(ENV.WORKERS || availableParallelism()), ids.length) }, worker));
   let failed = 0;
   let known = 0;
   // each run's slowest bot step (`@slow <ms> <where>`): the soak lists the worst five

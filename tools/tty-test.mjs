@@ -1,7 +1,7 @@
 // the terminal version's test (bin/tty.js, src/tty/): boots it on a pretend terminal, loads a fixture save, opens every
 // window and plays by keys and clicks, reading the drawn frames. run by `make test` and `cd src && make`
 //
-// usage: node tools/tty-test.mjs [--size 156x42] [--save <fixture>] [--lang de] [--show UISTATE_CULT,HUD | --show all]
+// usage: tools/box.sh tools/tty-test.mjs [--size 156x42] [--save <fixture>] [--lang de] [--show UISTATE_CULT,HUD | --show all]
 import { EventEmitter } from 'node:events';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync, writeSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';

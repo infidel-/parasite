@@ -5,7 +5,7 @@ include env
 # stop before any command if env lost a key: an empty path would turn "$(X)/" into "/"
 $(foreach k,HAXE_PORT BUILD OBSIDIAN_REPORTS RELEASE_KIT,$(if $($(k)),,$(error env: $(k) is empty)))
 
-.PHONY: game-debug testmod main test l2 fixture report loc loc-probe loc-build mod-sdk steam-docs steam-vdf steam-upload steam-demo-upload itch-zips itch-push soviet soviet-preview sshot reload reload-load git-diff tex adopt model-deps models model-export ai gen sounds entities
+.PHONY: game-debug testmod main test test-bots test-tty l2 fixture report loc loc-probe loc-build mod-sdk steam-docs steam-vdf steam-upload steam-demo-upload itch-zips itch-push soviet soviet-preview sshot reload reload-load git-diff tex adopt model-deps models model-export ai gen sounds entities
 
 game-debug:
 	cd src && $(MAKE) electron
@@ -16,21 +16,27 @@ game-debug:
 # usage: make gen [seeds=3000] [args="--print --stats"]
 gen:
 	cd src && haxe project_gen.hxml
-	node tools/genrun.mjs --count $(or $(seeds),3000) $(args)
+	tools/box.sh tools/genrun.mjs --count $(or $(seeds),3000) $(args)
 
 # headless game tests: the real game logic under node with no renderer, played by bots. The quick
-# cut runs on every `cd src && make`; this is the full soak. See tests/README.md.
+# cut runs on every `cd src && make`; this is the full soak. They run on the test box, yuggoth
+# (tools/box.sh; `make test TEST_HOST=` runs them here). See tests/README.md.
 # usage: make test [args="--suite smoke --seed 7 --count 1"]
 test:
+	$(MAKE) -j --output-sync=target test-bots test-tty
+
+test-bots:
 	cd src && haxe project_test.hxml
-	timeout 3600 node tools/test.mjs $(args)
-	$(MAKE) -C src tty tty-test
+	timeout 3600 tools/box.sh tools/test.mjs $(args)
+
+test-tty:
+	$(MAKE) -C src tty-test
 
 # the l2 balancing bot (cult level 2) from both fixtures, count seeds each, and its report. See tests/README.md.
 # usage: make l2 [count=5] [steps=6000]
 l2:
 	cd src && haxe project_test.hxml
-	timeout 3600 node tools/test.mjs --suite l2 --count $(or $(count),3) --steps $(or $(steps),6000) --report reports/l2-balance.md $(args)
+	timeout 3600 tools/box.sh tools/test.mjs --suite l2 --count $(or $(count),3) --steps $(or $(steps),6000) --report reports/l2-balance.md $(args)
 	$(MAKE) report
 
 # pack a save slot as a test fixture: $(BUILD)/saveNN.json -> tests/saves/<name>-v<VERSION>.json.gz

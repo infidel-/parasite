@@ -30,11 +30,7 @@ electron: check-port
     cp ../bin/parasite.js* ../electron/app.html ../electron/app.css ../electron/fonts.css ../electron/preload.js ../electron/three.global.js "$(APP)/" && \
     mkdir -p "$(APP)/lang" ../electron/lang && cp -r ../electron/lang/. "$(APP)/lang/" && \
     cp ../changes.md "$(BUILD)/"
-	$(MAKE) tty
-	$(MAKE) loc-test
-	$(MAKE) test-quick
-	$(MAKE) tty-test
-	python3 ../tools/loc/extract.py --check
+	$(MAKE) -j --output-sync=target test-quick tty-test loc-test loc-check
 
 # the terminal version (tty.Tty under node): bin/tty.js and electron/tty into the app
 tty: check-port
@@ -42,10 +38,12 @@ tty: check-port
     mkdir -p "$(APP)/tty" && \
     cp ../bin/tty.js ../bin/tty-host.js ../electron/tty/* "$(APP)/tty/"
 
-# the terminal version's test (../tools/tty-test.mjs): every window, keys and clicks, on a big and on the smallest screen
-tty-test:
-	node ../tools/tty-test.mjs & a=$$!; \
-	node ../tools/tty-test.mjs --size 80x24 --lang de --save city-cult2-t44-v0.19.json.gz && wait $$a
+# the terminal version's test (../tools/tty-test.mjs): every window, keys and clicks, on a big and on the smallest screen.
+# on the test box, both at once
+tty-test: tty
+	timeout 300 ../tools/box.sh tools/tty-test.mjs & a=$$!; \
+	timeout 300 ../tools/box.sh tools/tty-test.mjs --size 80x24 --lang de --save city-cult2-t44-v0.19.json.gz; b=$$?; \
+	wait $$a && exit $$b
 
 # loc.Loc self-check (formatter, noun forms, pseudo) under node
 loc-test: check-port
@@ -53,10 +51,14 @@ loc-test: check-port
     node ../bin/loctest.js
 
 # headless game tests (test.Headless under node, see ../tests/README.md): the quick cut on every
-# build; the full soak is `make test` at the root
+# build, on the test box (../tools/box.sh); the full soak is `make test` at the root
 test-quick: check-port
 	haxe project_test.hxml --connect $(PORT) && \
-    timeout 300 node ../tools/test.mjs --quick
+    timeout 300 ../tools/box.sh tools/test.mjs --quick
+
+# texts missing from the string catalog
+loc-check:
+	python3 ../tools/loc/extract.py --check
 
 electron-demo: check-port
 	haxe project_electron.hxml -debug \

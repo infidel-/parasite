@@ -5,12 +5,19 @@ states, broken invariants and saves that do not survive a load.
 
 | run | what it does |
 |---|---|
-| `cd src && make` | builds the game, then runs the **quick cut** (`--quick`, 33 runs, ~10 s) |
-| `make test` | the full soak: every suite, 20 seeds, 1000 steps (580 runs, ~135 s on 6 cores) |
+| `cd src && make` | builds the game, then runs the **quick cut** (`--quick`, 77 runs, 3-8 s) and the terminal version's test |
+| `make test` | the full soak: every suite, 20 seeds, 1000 steps (627 runs, ~30 s) |
 | `make test args="--suite fuzz --start s21 --count 50"` | one suite, chosen start points and seeds |
 | `make test args="--run <id>"` | replay ONE run: the id a failure prints |
 | `make l2 count=N [steps=6000]` | the L2 balancing bot (suite `l2`) from both `l2-*` fixtures, N seeds each, and its tables in `reports/l2-balance.md` (not part of the soak or the quick cut) |
-| `make -C src tty-test` | the terminal version (`src/tty/`): every window, keys and clicks, at 156x42 and at 80x24 in German (~6 s); part of both `make` and `make test` |
+| `make -C src tty-test` | the terminal version (`src/tty/`): every window, keys and clicks, at 156x42 and at 80x24 in German; part of both `make` and `make test` |
+
+**They run on yuggoth, not on this machine** (the user, 2026-12-25): `make` compiles here, then `tools/box.sh` sends the
+bundle and what it reads to the laptop, plays there and brings `tests/out/` and `reports/` back. So `--report` and
+`--raw` files belong in one of those two folders; anything written elsewhere stays on the box. Never call
+`node tools/test.mjs` yourself: `tools/box.sh tools/test.mjs <arguments>` skips the compile. If the box can't be
+reached, nothing is tested and `make` fails: say so and stop. `make TEST_HOST=` runs them here, when the user asks for it.
+The box's side is in [`docs/test-box.md`](../docs/test-box.md).
 
 Arguments are `--suite all|smoke|fuzz|compat|roundtrip|continue|loc|tutorial|timeline|endgame|cult|l2|scenario`, `--start new,s1,save/<file>`
 (a start is `new`, `sandbox`, `mods`, a preset or a fixture, then console commands chained with `+`,
@@ -39,7 +46,7 @@ write the state before step N as a save, and `--trace` to keep the game's own co
   reveal would release. The boot calls `Sounds.init`, which soundmanager's onready would. The proxy
   answers `firstChild` with null, so the HUD's `while (firstChild != null)` loops end.
 - **One run per process.** `--plan` lists a suite's run ids, `--run <id>` plays one, and the parent
-  runner pools a process per id over the cores. Two games in one process do not roll the same: the
+  runner pools a process per id over the cores (`TEST_WORKERS` of `env` on the box). Two games in one process do not roll the same: the
   s1 preset then s11 drew a different timeline than s11 alone. A process is the only clean slate,
   and the only way a run id is a replay.
 - **The bot** (`src/test/Bot.hx`) uses the player's own entry points: `ActionsHud.action(i)`,
@@ -276,7 +283,7 @@ with ids folded (`_list.N`, `_ai[]`), and writes both saves to `tests/out/roundt
 at the end), loads a fixture and reads the drawn frames: every window opens at the right size, Tab reaches its
 buttons, keys, a click on an action, a click that walks, the name shown over somebody, a picker's choices, the sound
 commands (to a pretend sound window), the ambience of every kind of area (needs the installed game's sounds, skipped
-without them; `--show SOUNDS` lists what plays), and no exception in the log. `node tools/tty-test.mjs --size 80x24 --lang ja --save <fixture>` picks the screen, language and
+without them; `--show SOUNDS` lists what plays), and no exception in the log. `tools/box.sh tools/tty-test.mjs --size 80x24 --lang ja --save <fixture>` picks the screen, language and
 save; `--show UISTATE_CULT,HUD` (or `all`) prints the frames as text. A save made with mods uses the dev install's.
 
 ## When something fails
