@@ -27,6 +27,10 @@ namable pattern.
 
 Worked examples of the emitted route: `FacilityTables.hx`, `FacilityEntry.hx`.
 
+- **Is it MORE of a kind already accepted?** Offer the Batch API (`tools/imgbatch.py`, half price,
+  usually back in under an hour, often within 20 minutes); see `docs/3d-textures.md`
+  *Batch*. Never for a first-of-kind or a bake-off.
+
 ## A prop, the default → `docs/3d-models.md` § The default route
 
 **Ask the user which route first, once per set**: this one (recommended), TRELLIS or Meshy, with price and time for the set.
