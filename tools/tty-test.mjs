@@ -367,6 +367,69 @@ for (const topic of topics) {
   check(blank >= n - 1 && !/\n\n\n/.test(lines.join('\n').trim()), 'an article of ' + n + ' paragraphs has ' + blank + ' blank lines');
 }
 
+// somewhere of a kind: the region's own area of it, or a new one
+const ofType = (type) => Object.values(game.region._list.h).find((a) => a.typeID == type) ?? game.region.createArea(type);
+const enter = (area) => {
+  game.setLocation('LOCATION_REGION');
+  game.setLocation('LOCATION_AREA', area);
+};
+
+// the whole map of every kind of area: what blocks the way looks so, windows and fences run along their walls
+const { Const, 'render.facility.FacilityModel': FacilityModel } = globalThis.parasiteHx;
+const { vars } = game.player;
+ui.set_state('UISTATE_DEFAULT');
+// no music without the game's sounds
+game.scene.sounds.onEnterArea = () => {};
+for (const type of ['AREA_GROUND', 'AREA_CITY_LOW', 'AREA_CITY_HIGH', 'AREA_MILITARY_BASE', 'AREA_FACILITY', 'AREA_CORP', 'AREA_LIBRARY']) {
+  try {
+    enter(ofType(type));
+    vars.losEnabled = false;
+    const { area } = game;
+    const map = tty.map.draw(area.width, area.height);
+    vars.losEnabled = true;
+    if (show.includes('MAP') || show.includes(type))
+      print('----- ' + type + '\n' + map.map((l) => l.map((c) => c.ch).join('').trimEnd()).join('\n'));
+    const taken = new Set([...iterate(game.area.getAllAI()), ...Object.values(area._objects.h), game.playerArea].map((o) => o.x + ',' + o.y));
+    const n = { rails: 0, across: 0, down: 0 };
+    const model = (type == 'AREA_FACILITY' ? FacilityModel.fromArea(area) : null);
+    for (let x = 0; x < area.width; x++)
+      for (let y = 0; y < area.height; y++) {
+        const { ch, bg } = map[y][x];
+        const at = type + ' ' + x + ',' + y + ': ';
+        const tile = area.getCellType(x, y);
+        if (taken.has(x + ',' + y))
+          continue;
+        // past a tower's windows there is only air
+        check(area.isWalkable(x, y) || !' .:"'.includes(ch) || (type == 'AREA_CORP' && ch == ' '), at + 'tile ' + tile + ' blocks the way and looks free');
+        for (const [set, count] of [['', 3], ['CORP_', 3], ['CORP_INNER_', 3]]) {
+          const across = tile - Const['TILE_' + set + 'WINDOWH1'];
+          const down = tile - Const['TILE_' + set + 'WINDOWV1'];
+          if (across >= 0 && across < count)
+            check(ch == '-', at + 'a window across is ' + ch, n.across++);
+          if (down >= 0 && down < count)
+            check(ch == '|', at + 'a window down is ' + ch, n.down++);
+        }
+        if (tile == Const.TILE_TREE_CLUSTER || tile == Const.TILE_ROCK_LARGE)
+          check(Math.max(bg >> 16, bg >> 8 & 255, bg & 255) > 0x30, at + 'cover has no solid background');
+        if ('─│┌┐└┘'.includes(ch))
+          n.rails++;
+        // a lawn is railed off from the pavement round it, not from the path through it
+        if (model != null && tile == Const.TILE_GRASS)
+          check([[0, -1], [0, 1], [-1, 0], [1, 0]].some(([dx, dy]) => area.getCellType(x + dx, y + dy) == Const.TILE_WALKWAY &&
+            !FacilityModel.isParkPath(model, x + dx, y + dy)) == '─│┌┐└┘'.includes(ch), at + 'the lawn by the pavement is ' + ch);
+      }
+    if (type == 'AREA_FACILITY')
+      check(n.across + n.down > 0, type + ': only ' + JSON.stringify(n));
+    if (type == 'AREA_MILITARY_BASE')
+      check(n.rails > 50, type + ': only ' + n.rails + ' cells of fence');
+  }
+  catch (e) {
+    vars.losEnabled = true;
+    check(false, type + ': ' + e.stack.split('\n').slice(0, 4).join(' '));
+  }
+}
+delete game.scene.sounds.onEnterArea;
+
 // every kind of area starts its own ambience, which nobody hears on the way to the next one or in the region. the
 // sounds are the installed game's: the repo has none
 const soundDir = resolve(ENV.BUILD, 'resources', 'app', 'sound');
@@ -384,7 +447,6 @@ if (existsSync(soundDir)) {
   const ambience = new globalThis.parasiteHx['tty.Ambience'](game);
   // a fade never quite ends, so not the ones below 1 of 100
   const heard = (least = 1) => Object.entries(sounds.loops.h).filter(([, l]) => l.volume > least).map(([key]) => key);
-  const ofType = (type) => Object.values(game.region._list.h).find((a) => a.typeID == type) ?? game.region.createArea(type);
   // a habitat in the mountains is a cave, a city of an old save has no seed to build its plan from
   const placeOf = {
     cave: () => Object.assign(game.region.createArea('AREA_HABITAT'), { isHabitat: true, parentID: ofType('AREA_GROUND').id }),

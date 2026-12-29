@@ -11,7 +11,16 @@ import game.Game;
 import js.html.Element;
 import l10n.Loc;
 import objects.AreaObject;
+import render.facility.FacilityGround;
+import render.facility.FacilityModel;
 import tty.DomText;
+
+// how a map cell looks: its letter and colours
+typedef _Look = {
+  ch: String,
+  fg: Int,
+  bg: Int,
+}
 
 class MapView
 {
@@ -21,6 +30,16 @@ class MapView
   public var top: Int;
   // the map element a cell answers to: the game's canvas, which takes the mouse in the 3D version too
   var canvas: Element;
+  // the area the railing below was worked out for
+  var railArea: AreaGame;
+  // the lines of a facility park's railing by column and row, null where there is none
+  var rails: Array<Array<String>>;
+
+  // the four sides of a cell, in FacilityGround's order: up, down, left, right
+  static var SIDEX = [ 0, 0, -1, 1 ];
+  static var SIDEY = [ -1, 1, 0, 0 ];
+  static inline var STEEL = 0xA4AEBA;
+  static inline var BOARDS = 0xB08A58;
 
   // object type -> glyph and colour; one not listed (a mod's) is a white ?
   static var OBJECTS = [
@@ -88,7 +107,7 @@ class MapView
   ];
 
   // region area type -> glyph and colour
-  static var AREAS: Map<String, { ch: String, fg: Int, bg: Int }> = [
+  static var AREAS: Map<String, _Look> = [
     'AREA_GROUND' => { ch: '.', fg: 0x4E6B44, bg: 0x0E150C },
     'AREA_CITY_LOW' => { ch: 'n', fg: 0x7C8698, bg: 0x15171C },
     'AREA_CITY_MEDIUM' => { ch: 'N', fg: 0xA5AFC2, bg: 0x1C1F27 },
@@ -170,7 +189,11 @@ class MapView
   function drawArea(out: Array<_Line>, w: Int, h: Int)
     {
       var area = game.area;
-      var cells = area.getCells();
+      if (area != railArea)
+        {
+          railArea = area;
+          rails = getRails(area);
+        }
       for (y in top...top + h)
         for (x in left...left + w)
           {
@@ -179,7 +202,7 @@ class MapView
                 x >= area.width ||
                 y >= area.height)
               continue;
-            var t = getTile(area, cells[x][y]);
+            var t = getTile(area, x, y);
             var k = (sees(x, y) ? 1.0 : 0.45);
             set(out, x, y, t.ch, Css.dim(t.fg, k), Css.dim(t.bg, k));
           }
@@ -281,10 +304,36 @@ class MapView
           line[at + n] = cells[n];
     }
 
-// the ground of a cell: by what the tile lets through, the way the minimap sorts it, with the outdoors told apart
-  function getTile(area: AreaGame, tile: Int): { ch: String, fg: Int, bg: Int }
+// a cell without what lies on it: the park's railing, else the tile, and a comma for ground nobody can walk
+  function getTile(area: AreaGame, x: Int, y: Int): _Look
+    {
+      // a tower's floor is high up: past its windows there is only air
+      if (area.typeID == AREA_CORP &&
+          [ Const.TILE_ROAD_UNWALKABLE, Const.TILE_WALKWAY_UNWALKABLE, Const.TILE_ALLEY_UNWALKABLE ]
+            .indexOf(area.getCellType(x, y)) >= 0)
+        return { ch: ' ', fg: 0, bg: 0x0A1018 };
+      var t = getGround(area, x, y);
+      var isFree = area.isWalkable(x, y);
+      if (!isFree &&
+          ' .:"'.indexOf(t.ch) >= 0)
+        t = { ch: ',', fg: 0x9AA0AE, bg: t.bg };
+      if (rails == null ||
+          rails[x][y] == null)
+        return t;
+      // a tree on the lawn's edge hides the railing's line, not its strip
+      return {
+        ch: (isFree ? rails[x][y] : t.ch),
+        fg: (isFree ? STEEL : t.fg),
+        bg: 0x262C31,
+      };
+    }
+
+// the tile of a cell: by what it lets through, the way the minimap sorts it, with the outdoors told apart.
+// a solid background means it blocks sight
+  function getGround(area: AreaGame, x: Int, y: Int): _Look
     {
       var tileset = area.getTileset();
+      var tile = area.getCells()[x][y];
       if (tile == Const.TILE_ROAD ||
           tile == Const.TILE_ROAD_UNWALKABLE)
         return { ch: ' ', fg: 0, bg: 0x17191F };
@@ -296,25 +345,106 @@ class MapView
         return { ch: '"', fg: 0x3F6B35, bg: 0x0D150B };
       if (tile == Const.TILE_BUSH)
         return { ch: '%', fg: 0x4F8A42, bg: 0x0D150B };
-      if ((tile >= Const.TILE_TREE1 && tile < Const.TILE_BUSH) ||
-          tile == Const.TILE_TREE_CLUSTER)
+      if (tile >= Const.TILE_TREE1 &&
+          tile < Const.TILE_BUSH)
         return { ch: 'T', fg: 0x5FA04F, bg: 0x0D150B };
-      if (tile == Const.TILE_ROCK ||
-          tile == Const.TILE_ROCK_LARGE)
+      if (tile == Const.TILE_TREE_CLUSTER)
+        return { ch: 'T', fg: 0x7CC468, bg: 0x24421D };
+      if (tile == Const.TILE_ROCK)
         return { ch: '^', fg: 0x8A8A86, bg: 0x141412 };
-      if ((tile >= Const.TILE_WINDOW1 && tile <= Const.TILE_WINDOW_HIGH) ||
-          (tile >= Const.TILE_CORP_WINDOW1 && tile <= Const.TILE_CORP_WINDOWV3))
-        return { ch: '|', fg: 0x6FB0D0, bg: 0x1D2C36 };
-      // open ground nobody walks, around a building
+      if (tile == Const.TILE_ROCK_LARGE)
+        return { ch: '^', fg: 0xB4B4AE, bg: 0x3A3A36 };
+      var pane = getPane(area, x, y);
+      if (pane != '')
+        return { ch: pane, fg: 0x6FB0D0, bg: 0x1D2C36 };
+      if (isFence(area, x, y))
+        return {
+          ch: (tile == Const.TILE_MIL_FENCE_TORN ? '.' : getFence(area, x, y)),
+          fg: (tile == Const.TILE_CITY_FENCE_WOOD ? BOARDS : STEEL),
+          bg: (tile == Const.TILE_CITY_FENCE_WOOD ? 0x33271A : 0),
+        };
       if (tile == Const.TILE_ALLEY_UNWALKABLE ||
-          tile == Const.TILE_WALKWAY_UNWALKABLE)
-        return { ch: ',', fg: 0x3A3E48, bg: 0 };
-      if (tileset.isWalkable(tile))
+          tile == Const.TILE_WALKWAY_UNWALKABLE ||
+          tileset.isWalkable(tile))
         return { ch: '.', fg: 0x4A4F5C, bg: 0 };
-      // blocks the way but not the eye: furniture, a counter, a fence
+      // blocks the way but not the eye: furniture, a counter
       if (tileset.canSeeThrough(tile))
         return { ch: '=', fg: 0x8A7A60, bg: 0x16130D };
       return { ch: '#', fg: 0x5A6070, bg: 0x2A2D37 };
+    }
+
+// is the cell masonry: nobody walks it or sees through it?
+  static function isWall(area: AreaGame, x: Int, y: Int): Bool
+    {
+      var tile = area.getCellType(x, y);
+      return (tile >= 0 &&
+        !area.getTileset().isWalkable(tile) &&
+        !area.getTileset().canSeeThrough(tile));
+    }
+
+// a window from above: a line along its wall, '' for any other tile
+  static function getPane(area: AreaGame, x: Int, y: Int): String
+    {
+      var tile = area.getCells()[x][y];
+      // a set of windows: a single pane, three tiles of one across, three of one down
+      for (first in [ Const.TILE_WINDOW1, Const.TILE_CORP_WINDOW1, Const.TILE_CORP_INNER_WINDOW1 ])
+        {
+          var n = tile - first;
+          if (n > 0 && n < 7)
+            return (n < 4 ? '-' : '|');
+          if (n == 0 || tile == Const.TILE_WINDOW_HIGH)
+            return (isWall(area, x, y - 1) && isWall(area, x, y + 1) ? '|' : '-');
+        }
+      return '';
+    }
+
+// is there a fence on the cell?
+  static function isFence(area: AreaGame, x: Int, y: Int): Bool
+    {
+      var tile = area.getCellType(x, y);
+      return (tile == Const.TILE_CITY_FENCE_CHAIN ||
+        tile == Const.TILE_CITY_FENCE_WOOD ||
+        tile == Const.TILE_MIL_FENCE ||
+        tile == Const.TILE_MIL_FENCE_TORN);
+    }
+
+// a fence from above: a line on to the fence beside it, or between the walls a lone panel stands in
+  static function getFence(area: AreaGame, x: Int, y: Int): String
+    {
+      var sides = [ for (n in 0...4) isFence(area, x + SIDEX[n], y + SIDEY[n]) ];
+      if (sides.indexOf(true) < 0)
+        sides = [ for (n in 0...4) isWall(area, x + SIDEX[n], y + SIDEY[n]) ];
+      return getLine(sides[0], sides[1], sides[2], sides[3]);
+    }
+
+// the line that runs to these sides of a cell
+  static function getLine(up: Bool, down: Bool, left: Bool, right: Bool): String
+    {
+      if (up != down &&
+          left != right)
+        return (up ? (left ? '┘' : '└') : (left ? '┐' : '┌'));
+      return ((up || down) && !(left && right) ? '│' : '─');
+    }
+
+// the railing round a facility's park, which is on no tile: the 3D view stands it along the lawn's edges
+  static function getRails(area: AreaGame): Array<Array<String>>
+    {
+      if (area.typeID != AREA_FACILITY)
+        return null;
+      var m = FacilityModel.fromArea(area);
+      return [ for (x in 0...area.width)
+        [ for (y in 0...area.height)
+          {
+            var edges = [ for (n in 0...4)
+              m.surf[y][x] == GRASS && @:privateAccess FacilityGround.rimEdge(m, x, y, n) ];
+            var isAcross = (edges[0] || edges[1]);
+            var isDown = (edges[2] || edges[3]);
+            // a corner turns away from the two edges it has
+            (isAcross && isDown ? getLine(edges[1], edges[0], edges[3], edges[2]) :
+              isAcross ? '─' : isDown ? '│' : null);
+          }
+        ]
+      ];
     }
 
 // an object's glyph and colour
