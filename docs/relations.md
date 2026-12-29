@@ -380,6 +380,7 @@ Leave: X1 `Game.setLocation(LOCATION_REGION)` → `AreaGame.leave`; X2 `Game.res
 | `Team.onLeaveArea` (escape, `destroyHabitat`, ambush → search) | ✓ | ✗ SAFE: teardown (P8, fixed: a load during a habitat ambush burned the habitat of the game it discarded, and at the last habitat could finish the run and delete the autosave) |
 | `AreaManager.onLeaveArea`, `cults[0].onLeaveArea(area)` (missions' `onLeaveArea`, the held book) | ✓ | ✗ SAFE: teardown |
 | mod AREA_LEAVE, autosave, `RegionGame.updateAlertness` | ✓ | ✗ |
+| `AreaGame.seen` cleared: the terminal version's map memory (`tty.MapView.mark` fills it), only ever the current area's; saved by `AreaGameSaver`, null in the 3D version | ✓ | ✓ |
 
 X2 is a teardown: `Game.restartPre` clears `game.isInited` before it leaves, and `AreaGame.leave`
 and `AreaGame.removeAI` run their gameplay listeners only while it is set. Scenario:

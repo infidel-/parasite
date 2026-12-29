@@ -109,6 +109,10 @@ class AreaGame extends _SaveObject
   // render.View's rAF loop), so this is what tells render.world.VisionMask that a sightline changed
   // without the player moving - opening a door is the case that needs it. transient, never saved
   public var visRev: Int = 0;
+  // the terminal version's map memory (tty.MapView.mark): 0 for a cell never seen, 1 for its ground,
+  // 2 for what stands on it too. null until something is seen and again once the player leaves, so
+  // only the current area has one and only its save carries one
+  public var seen: Array<Array<Int>>;
 
 
   public function new(g: Game, r: RegionGame, tv: _AreaType, vx: Int, vy: Int)
@@ -161,6 +165,7 @@ class AreaGame extends _SaveObject
       _pathEngine = null;
       _tileset = null;
       _decalCells = [];
+      seen = null;
       spawnCells = 0;
       viewRect = {
         x1: 0,
@@ -842,6 +847,7 @@ class AreaGame extends _SaveObject
   public function leave()
     {
 //      game.debug('Area.leave()');
+      seen = null;
       // a teardown (Game.restartPre: restart, load) runs no gameplay on the game it discards: no
       // body discovery, no despawn hooks (removeAI), no team, manager or cult listeners
       if (!isHabitat &&

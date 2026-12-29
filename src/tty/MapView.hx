@@ -1,6 +1,7 @@
 // the map of the terminal version: the area around the player, or the region, one letter a cell.
-// what is shown follows the 3D view: the ground always, an object or an AI only where the player sees it
-// (render.Actors.update), and the region's marks by RegionView's own rules
+// an area is black until seen (AreaGame.seen remembers it while the player is there). the rest follows the 3D
+// view: a loose object or an AI only where the player sees it (render.Actors.update), and the region's marks by
+// RegionView's own rules
 
 package tty;
 
@@ -28,16 +29,20 @@ class MapView
   // the cells drawn last: the map cell in the top-left corner, for the mouse
   public var left: Int;
   public var top: Int;
+  // the area's cells in view right now, by AreaGame.seen's numbers, and what they were worked out for
+  var lit: Array<Array<Int>>;
+  var litArea: AreaGame;
+  var litKey: String;
   // the map element a cell answers to: the game's canvas, which takes the mouse in the 3D version too
   var canvas: Element;
-  // the area the railing below was worked out for
-  var railArea: AreaGame;
   // the lines of a facility park's railing by column and row, null where there is none
   var rails: Array<Array<String>>;
 
   // the four sides of a cell, in FacilityGround's order: up, down, left, right
   static var SIDEX = [ 0, 0, -1, 1 ];
   static var SIDEY = [ -1, 1, 0, 0 ];
+  // how bright a cell is: remembered, its ground in view, all in view
+  static var LIGHT = [ 0.45, 0.75, 1.0 ];
   static inline var STEEL = 0xA4AEBA;
   static inline var BOARDS = 0xB08A58;
 
@@ -135,11 +140,62 @@ class MapView
       var py = (isArea ? game.playerArea.y : game.playerRegion.y);
       left = scroll(px, w, (isArea ? game.area.width : game.region.width));
       top = scroll(py, h, (isArea ? game.area.height : game.region.height));
+      mark();
       var out = [ for (_ in 0...h) DomText.pad([], w, canvas) ];
       if (isArea)
         drawArea(out, w, h);
       else drawRegion(out, w, h);
       return out;
+    }
+
+// work out what is in view of the area and remember it. runs after every key too: several steps can fit between
+// two frames
+  public function mark()
+    {
+      if (game.location != LOCATION_AREA)
+        return;
+      var area = game.area;
+      var px = game.playerArea.x;
+      var py = game.playerArea.y;
+      var isLOS = game.player.vars.losEnabled;
+      var key = [ px, py, area.visRev, (isLOS ? 1 : 0), (game.player.state == PLR_STATE_HOST ? 1 : 0) ].join(',');
+      if (area == litArea &&
+          key == litKey &&
+          area.seen != null)
+        return;
+      if (area != litArea ||
+          area.seen == null)
+        rails = getRails(area);
+      litArea = area;
+      litKey = key;
+      lit = [ for (_ in 0...area.width) [ for (_ in 0...area.height) 0 ] ];
+      if (area.seen == null)
+        area.seen = [ for (_ in 0...area.width) [ for (_ in 0...area.height) 0 ] ];
+      function light(x: Int, y: Int, v: Int)
+        {
+          if (lit[x][y] < v)
+            lit[x][y] = v;
+          if (area.seen[x][y] < v)
+            area.seen[x][y] = v;
+        }
+      for (y in 0...area.height)
+        for (x in 0...area.width)
+          {
+            // a free parasite sees the ground as a host does, but people and things only close by
+            if (isLOS &&
+                !area.isVisible(px, py, x, y))
+              continue;
+            var v = (sees(x, y) ? 2 : 1);
+            light(x, y, v);
+            if (!area.canSeeThrough(x, y))
+              continue;
+            // the walls round a cell in view: the sight lines alone leave holes in them
+            for (ny in y - 1...y + 2)
+              for (nx in x - 1...x + 2)
+                if (area.getCellType(nx, ny) >= 0 &&
+                    !area.canSeeThrough(nx, ny))
+                  light(nx, ny, v);
+          }
     }
 
 // first cell shown: the player in the middle, held at the map's edges, a map smaller than the box centred
@@ -189,27 +245,21 @@ class MapView
   function drawArea(out: Array<_Line>, w: Int, h: Int)
     {
       var area = game.area;
-      if (area != railArea)
-        {
-          railArea = area;
-          rails = getRails(area);
-        }
       for (y in top...top + h)
         for (x in left...left + w)
           {
-            if (x < 0 ||
-                y < 0 ||
-                x >= area.width ||
-                y >= area.height)
+            if (area.getCellType(x, y) < 0 ||
+                area.seen[x][y] == 0)
               continue;
             var t = getTile(area, x, y);
-            var k = (sees(x, y) ? 1.0 : 0.45);
+            var k = LIGHT[lit[x][y]];
             set(out, x, y, t.ch, Css.dim(t.fg, k), Css.dim(t.bg, k));
           }
 
       if (game.playerArea.path != null)
         for (n in game.playerArea.path)
-          set(out, n.x, n.y, '.', 0xC9A8EF, -1, true);
+          if (area.seen[n.x][n.y] > 0)
+            set(out, n.x, n.y, '.', 0xC9A8EF, -1, true);
 
       // the lower of two objects in a cell is the one listed first
       for (o in area.getObjects())
@@ -218,7 +268,7 @@ class MapView
             continue;
           var g = getObject(o);
           if (g.ch != '')
-            set(out, o.x, o.y, g.ch, g.fg, -1, true);
+            set(out, o.x, o.y, g.ch, Css.dim(g.fg, (isObjectInView(o) ? 1 : LIGHT[0])), -1, true);
         }
 
       for (ai in area.getAllAI())
@@ -280,8 +330,15 @@ class MapView
       return DomText.wrap(line, w);
     }
 
-// is an object shown? the 3D view's rule
-  public function isObjectShown(o: AreaObject): Bool
+// is an object shown? one that stays where it is (a door, stairs) also when only remembered
+  function isObjectShown(o: AreaObject): Bool
+    {
+      return (isObjectInView(o) ||
+        (o.isStatic && game.area.seen[o.x][o.y] == 2));
+    }
+
+// does the player see or sense an object right now? the 3D view's rule
+  function isObjectInView(o: AreaObject): Bool
     {
       return (sees(o.x, o.y) ||
         (game.player.state != PLR_STATE_HOST && o.sensable()));

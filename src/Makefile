@@ -38,12 +38,13 @@ tty: check-port
     mkdir -p "$(APP)/tty" && \
     cp ../bin/tty.js ../bin/tty-host.js ../electron/tty/* "$(APP)/tty/"
 
-# the terminal version's test (../tools/tty-test.mjs): every window, keys and clicks, on a big and on the smallest screen.
-# on the test box, both at once
+# the terminal version's test (../tools/tty-test.mjs): every window, keys and clicks, on a big and on the smallest screen,
+# and without a host. on the test box, all at once
 tty-test: tty
 	timeout 300 ../tools/box.sh tools/tty-test.mjs & a=$$!; \
+	timeout 300 ../tools/box.sh tools/tty-test.mjs --save city-parasite-t3-v0.24.json.gz & c=$$!; \
 	timeout 300 ../tools/box.sh tools/tty-test.mjs --size 80x24 --lang de --save city-cult2-t44-v0.19.json.gz; b=$$?; \
-	wait $$a && exit $$b
+	wait $$a && wait $$c && exit $$b
 
 # loc.Loc self-check (formatter, noun forms, pseudo) under node
 loc-test: check-port

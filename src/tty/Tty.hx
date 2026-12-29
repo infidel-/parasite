@@ -1310,6 +1310,7 @@ class Tty
       };
       document.onkeydown(cast e);
       document.onkeyup(cast e);
+      map.mark();
     }
 
 // keys over an open window; true when used up

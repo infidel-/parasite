@@ -428,6 +428,73 @@ for (const type of ['AREA_GROUND', 'AREA_CITY_LOW', 'AREA_CITY_HIGH', 'AREA_MILI
     check(false, type + ': ' + e.stack.split('\n').slice(0, 4).join(' '));
   }
 }
+
+// an area is black until seen, stays known in a save, and is forgotten on leaving
+enter(ofType('AREA_FACILITY'));
+while (ui._state != 'UISTATE_DEFAULT') {
+  ui.closeWindow();
+  await sleep(50);
+}
+{
+  const { area, playerArea } = game;
+  const known = () => area.seen.flat().filter((v) => v > 0).length;
+  // the cell of the frame a map cell is drawn in
+  const cellAt = (x, y) => tty.frame[y - tty.map.top]?.[x - tty.map.left];
+  tty.draw();
+  checkFrame('SEEN');
+  // a free parasite senses some things through walls
+  const sensed = new Set(Object.values(area._objects.h).filter((o) => tty.map.isObjectShown(o)).map((o) => o.x + ',' + o.y));
+  check(known() > 10 && known() < area.width * area.height, 'on entering ' + known() + ' cells are known');
+  for (let x = tty.map.left; x < tty.map.left + tty.mapW; x++)
+    for (let y = tty.map.top; y < tty.map.top + tty.mapH; y++)
+      if (area.seen[x]?.[y] === 0 && !sensed.has(x + ',' + y) && !ui.hud.isHidden && cellAt(x, y).el === cellAt(playerArea.x, playerArea.y).el)
+        check(cellAt(x, y).ch == ' ' && cellAt(x, y).bg < 0, x + ',' + y + ' was never seen and shows ' + cellAt(x, y).ch);
+
+  // several steps in one go leave no hole behind them
+  const free = (x, y) => area.isWalkable(x, y) && area.getAI(x, y) == null;
+  const [dx, arrow] = (free(playerArea.x + 1, playerArea.y) ? [1, '\x1b[C'] : [-1, '\x1b[D']);
+  const before = known();
+  const from = [playerArea.x, playerArea.y];
+  let steps = 0;
+  while (steps < 6 && free(from[0] + dx * (steps + 1), from[1]))
+    steps++;
+  await key(arrow.repeat(steps));
+  const [x1, y1] = [playerArea.x, playerArea.y];
+  check(steps > 1 && x1 != from[0], 'the walk to see more did not start');
+  for (let x = from[0]; x != x1 + dx; x += dx)
+    for (let cx = tty.map.left; cx < tty.map.left + tty.mapW; cx++)
+      for (let cy = tty.map.top; cy < tty.map.top + tty.mapH; cy++)
+        if (area.getCellType(cx, cy) >= 0 && area.isVisible(x, y1, cx, cy))
+          check(area.seen[cx][cy] > 0, cx + ',' + cy + ' was in view from ' + x + ',' + y1 + ' and is not known');
+  check(known() >= before, 'walking forgets cells');
+
+  // a door seen once stays, somebody out of sight does not
+  const door = Object.values(area._objects.h).find((o) => o.isStatic && tty.map.getObject(o).ch == '+');
+  if (door != null) {
+    const [ox, oy] = [playerArea.x, playerArea.y];
+    area.seen[door.x][door.y] = 2;
+    const spot = [...iterate(area.getAllAI())].find((a) => a != game.player.host);
+    const map = tty.map.draw(area.width, area.height);
+    check(map[door.y][door.x].ch == '+', 'a door seen once is gone');
+    if (spot != null && !playerArea.sees(spot.x, spot.y) && spot.x + ',' + spot.y != ox + ',' + oy) {
+      area.seen[spot.x][spot.y] = 2;
+      check(tty.map.draw(area.width, area.height)[spot.y][spot.x].ch != tty.map.getAI(spot), 'somebody out of sight shows');
+    }
+  }
+
+  // the save keeps it
+  tty.draw();
+  const was = JSON.stringify(area.seen);
+  game.player.saveDifficulty = 'EASY';
+  game.save(2);
+  check(!readFileSync('save02.json', 'utf8').includes('"seen": ['), 'the map memory is saved unpacked');
+  game.load(2);
+  await sleep(100);
+  check(game.area.id == area.id && game.area != area && JSON.stringify(game.area.seen) == was, 'a load changes what is known of the map');
+
+  game.setLocation('LOCATION_REGION');
+  check(Object.values(game.region._list.h).every((a) => a.seen == null), 'an area left is still known');
+}
 delete game.scene.sounds.onEnterArea;
 
 // every kind of area starts its own ambience, which nobody hears on the way to the next one or in the region. the

@@ -25,10 +25,14 @@ class AreaGameSaver
       var tilesData: Array<Dynamic> = cast area.getTiles();
       if (tilesData == null)
         tilesData = [];
-      return {
+      var ret: Dynamic = {
         _cells: encodeCellsRLE(cellsData, w, h),
         tiles: encodeTileDecorations(tilesData, w, h),
       };
+      // the map memory: only the current area has one
+      if (area.seen != null)
+        ret.seen = encodeCellsRLE(cast area.seen, w, h);
+      return ret;
     }
 
 // decode compact save data into legacy area fields before generic mapping
@@ -55,6 +59,9 @@ class AreaGameSaver
       var cells: Dynamic = src._cells;
       if (Std.isOfType(cells, String))
         src._cells = decodeCellsRLE(cells, w, h);
+
+      if (src.seen != null)
+        src.seen = decodeCellsRLE(src.seen, w, h);
 
       var decodedCells: Dynamic = src._cells;
       var tilesData: Dynamic = src.tiles;
@@ -351,6 +358,7 @@ typedef _AreaSaveData = {
   var isGenerated: Dynamic;
   var _cells: Dynamic;
   var tiles: Dynamic;
+  @:optional var seen: Dynamic;
 }
 
 typedef _TileSaveData = {
