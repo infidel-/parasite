@@ -391,7 +391,8 @@ class MainMenu extends UIWindow
       for (i in 0...decodeEls.length)
         {
           var d = decodeEls[i];
-          d.el.textContent = '';
+          // as long as the text, so the menu has its size from the start
+          d.el.textContent = StringTools.rpad('', '\u00A0', d.text.length);
           Browser.window.setTimeout(function() {
             UIDecode.decodeTo(d.el, d.text);
           }, 90 + i * 70);

@@ -417,6 +417,11 @@ class DomText
                run[run.length - 1].ch == ' ' ||
                run[run.length - 1].ch == '\n'))
             s = s.substr(1);
+          // the space kept after a box doesn't come before a comma
+          if (StringTools.startsWith(s, ',') &&
+              run.length > 0 &&
+              run[run.length - 1].ch == ' ')
+            run.pop();
         }
       if (s == '')
         return;

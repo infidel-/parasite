@@ -15,8 +15,6 @@ import l10n.Loc;
 import map.Highway;
 import map.Terrain;
 import objects.AreaObject;
-import render.facility.FacilityGround;
-import render.facility.FacilityModel;
 import tty.DomText;
 
 // how a map cell looks: its letter and colours
@@ -39,15 +37,13 @@ class MapView
   var litKey: String;
   // the map element a cell answers to: the game's canvas, which takes the mouse in the 3D version too
   var canvas: Element;
-  // the lines of a facility park's railing by column and row, null where there is none
-  var rails: Array<Array<String>>;
   // the area's grass
   var turf: _Look;
   // the region's open country by column and row, and the region it was worked out for
   var land: Array<Array<_Look>>;
   var landRegion: RegionGame;
 
-  // the four sides of a cell, in FacilityGround's order: up, down, left, right
+  // the four sides of a cell: up, down, left, right
   static var SIDEX = [ 0, 0, -1, 1 ];
   static var SIDEY = [ -1, 1, 0, 0 ];
   // how long a line of speech stays: it covers much of a text map, so it doesn't wait for the turns to pass
@@ -201,12 +197,9 @@ class MapView
         return;
       if (area != litArea ||
           area.seen == null)
-        {
-          rails = getRails(area);
-          // a park is kept, the wilds look like their tile of the region
-          turf = (area.typeID == AREA_GROUND || area.typeID == AREA_MILITARY_BASE ?
-            TURF[Terrain.bandAtArea(game.region.mapSeed, area.x, area.y)] : TURF[TERRAIN_FOREST]);
-        }
+        // a park is kept, the wilds look like their tile of the region
+        turf = (area.typeID == AREA_GROUND || area.typeID == AREA_MILITARY_BASE ?
+          TURF[Terrain.bandAtArea(game.region.mapSeed, area.x, area.y)] : TURF[TERRAIN_FOREST]);
       litArea = area;
       litKey = key;
       lit = [ for (_ in 0...area.width) [ for (_ in 0...area.height) 0 ] ];
@@ -375,7 +368,7 @@ class MapView
       add(',', BLOCKED, T('an obstacle'));
       // tr: map legend, after a line: a window in a wall
       add('-', GLASS.fg, T('a window'), GLASS.bg);
-      // tr: map legend, after a line: a fence or a railing
+      // tr: map legend, after a line: a fence
       add('─', STEEL, T('a fence'));
       // tr: map legend, after a letter on a lit background: thick trees, big rocks, walls. Nobody sees through them
       add('T', THICKET.fg, T('lit background: blocks the view'), THICKET.bg);
@@ -421,7 +414,7 @@ class MapView
           line[at + n] = cells[n];
     }
 
-// a cell without what lies on it: the park's railing, else the tile, and a comma for ground nobody can walk
+// a cell without what lies on it: its tile, and a comma for ground nobody can walk
   function getTile(area: AreaGame, x: Int, y: Int): _Look
     {
       // a tower's floor is high up: past its windows there is only air
@@ -435,17 +428,11 @@ class MapView
           ' .:"'.indexOf(t.ch) >= 0)
         t = { ch: ',', fg: BLOCKED, bg: t.bg };
       var blood = getBlood(area, x, y);
-      if (blood != null)
-        t = { ch: t.ch, fg: (isFree ? blood.fg : t.fg), bg: blood.bg };
-      if (rails == null ||
-          rails[x][y] == null)
-        return t;
-      // a tree on the lawn's edge hides the railing's line, not its strip
-      return {
-        ch: (isFree ? rails[x][y] : t.ch),
-        fg: (isFree ? STEEL : t.fg),
-        bg: 0x262C31,
-      };
+      return (blood == null ? t : {
+        ch: t.ch,
+        fg: (isFree ? blood.fg : t.fg),
+        bg: blood.bg,
+      });
     }
 
 // the last blood spilled on a cell, null for none: AreaGame.addSplat's decorations
@@ -558,27 +545,6 @@ class MapView
           left != right)
         return (up ? (left ? '┘' : '└') : (left ? '┐' : '┌'));
       return ((up || down) && !(left && right) ? '│' : '─');
-    }
-
-// the railing round a facility's park, which is on no tile: the 3D view stands it along the lawn's edges
-  static function getRails(area: AreaGame): Array<Array<String>>
-    {
-      if (area.typeID != AREA_FACILITY)
-        return null;
-      var m = FacilityModel.fromArea(area);
-      return [ for (x in 0...area.width)
-        [ for (y in 0...area.height)
-          {
-            var edges = [ for (n in 0...4)
-              m.surf[y][x] == GRASS && @:privateAccess FacilityGround.rimEdge(m, x, y, n) ];
-            var isAcross = (edges[0] || edges[1]);
-            var isDown = (edges[2] || edges[3]);
-            // a corner turns away from the two edges it has
-            (isAcross && isDown ? getLine(edges[1], edges[0], edges[3], edges[2]) :
-              isAcross ? '─' : isDown ? '│' : null);
-          }
-        ]
-      ];
     }
 
 // an object's glyph and colour

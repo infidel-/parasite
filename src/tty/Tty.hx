@@ -642,7 +642,7 @@ class Tty
         }
       var isDialog = switch (lastState)
         {
-          case UISTATE_MESSAGE, UISTATE_YESNO, UISTATE_CHOICE, UISTATE_DIFFICULTY, UISTATE_FINISH: true;
+          case UISTATE_MESSAGE, UISTATE_YESNO, UISTATE_CHOICE, UISTATE_DIFFICULTY, UISTATE_FINISH, UISTATE_NEWGAME: true;
           default: false;
         }
       // these take the whole screen, as the pedia does

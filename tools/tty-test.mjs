@@ -89,6 +89,8 @@ const click = async (what, button = 0) => {
   stdin.emit('data', `\x1b[<${button};${x + 2};${y + 1}M\x1b[<${button};${x + 2};${y + 1}m`);
   await sleep(200);
 };
+// the width of the open window
+const frameWidth = () => Math.max(...tty.frame.map((l) => l.map((c) => c.ch).join('').match(/┌.*┐/)?.[0].length ?? 0));
 // no line may be longer than the screen: it would wrap and shift the rest
 const slow = { ms: 0, name: '' };
 const checkFrame = (name) => {
@@ -107,6 +109,15 @@ const checkFrame = (name) => {
 // a haxe List as an iterable
 const iterate = function* (list) { for (let n = list.h; n != null; n = n.next) yield n.item; };
 const words = (t) => t.replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+// the menu has its full size before its texts have written themselves
+{
+  const box = () => text().split('\n').map((l) => l.match(/[┌│└].*[┐│┘]/)?.[0].length ?? 0).join();
+  const menu = ui.components.h.UISTATE_MAINMENU;
+  menu.openEffects();
+  const first = box();
+  await until('the menu to write itself', () => menu.decodeEls.every((d) => d.el.textContent == d.text));
+  check(box() == first, 'the menu changes its size while it opens');
+}
 checkFrame('MENU');
 
 // the changelog opens over the menu, Enter leaves the menu under it alone and Escape closes it
@@ -162,6 +173,9 @@ for (const name of new Set(names)) {
     tty.draw();
   }
   check(n == 0 || tty.focus != null, name + ': Tab picks nothing');
+  check(!t.split('\n').some((l) => / ,/.test(l)), name + ': a space before a comma');
+  // the list of scenarios with its text beside it reads best small
+  check(name != 'UISTATE_NEWGAME' || frameWidth() <= 80, name + ' is ' + frameWidth() + ' wide');
   await key('\x1b[6~');
   opened++;
   ui.set_state('UISTATE_DEFAULT');
@@ -300,7 +314,6 @@ const marks = (el) => {
   return tty.frame.map((l) => l.flatMap((c, x) => (c.bg == 0x6B46A0 ? [x] : []))).filter((l) => l.length > 0).map((l) => [l[0], l.at(-1)]);
 };
 const isBlock = (m) => m.length > 0 && m.every(([a, b]) => a == m[0][0] && b == m[0][1]);
-const frameWidth = () => Math.max(...tty.frame.map((l) => l.map((c) => c.ch).join('').match(/┌.*┐/)?.[0].length ?? 0));
 
 // the difficulty: the title on top, a choice is marked over its whole width, NOOB apart from EASY
 ui.components.h.UISTATE_DIFFICULTY.setParams('save');
@@ -391,7 +404,7 @@ const enter = (area) => {
 };
 
 // the whole map of every kind of area: what blocks the way looks so, windows and fences run along their walls
-const { Const, 'map.Terrain': Terrain, 'map.Highway': Highway, 'render.facility.FacilityModel': FacilityModel } = globalThis.parasiteHx;
+const { Const, 'map.Terrain': Terrain, 'map.Highway': Highway } = globalThis.parasiteHx;
 const { vars } = game.player;
 ui.set_state('UISTATE_DEFAULT');
 // no music without the game's sounds
@@ -406,8 +419,7 @@ for (const type of ['AREA_GROUND', 'AREA_CITY_LOW', 'AREA_CITY_HIGH', 'AREA_MILI
     if (show.includes('MAP') || show.includes(type))
       print('----- ' + type + '\n' + map.map((l) => l.map((c) => c.ch).join('').trimEnd()).join('\n'));
     const taken = new Set([...iterate(game.area.getAllAI()), ...Object.values(area._objects.h), game.playerArea].map((o) => o.x + ',' + o.y));
-    const n = { rails: 0, across: 0, down: 0 };
-    const model = (type == 'AREA_FACILITY' ? FacilityModel.fromArea(area) : null);
+    const n = { fences: 0, across: 0, down: 0 };
     for (let x = 0; x < area.width; x++)
       for (let y = 0; y < area.height; y++) {
         const { ch, bg } = map[y][x];
@@ -428,16 +440,12 @@ for (const type of ['AREA_GROUND', 'AREA_CITY_LOW', 'AREA_CITY_HIGH', 'AREA_MILI
         if (tile == Const.TILE_TREE_CLUSTER || tile == Const.TILE_ROCK_LARGE)
           check(Math.max(bg >> 16, bg >> 8 & 255, bg & 255) > 0x30, at + 'cover has no solid background');
         if ('─│┌┐└┘'.includes(ch))
-          n.rails++;
-        // a lawn is railed off from the pavement round it, not from the path through it
-        if (model != null && tile == Const.TILE_GRASS)
-          check([[0, -1], [0, 1], [-1, 0], [1, 0]].some(([dx, dy]) => area.getCellType(x + dx, y + dy) == Const.TILE_WALKWAY &&
-            !FacilityModel.isParkPath(model, x + dx, y + dy)) == '─│┌┐└┘'.includes(ch), at + 'the lawn by the pavement is ' + ch);
+          n.fences++;
       }
     if (type == 'AREA_FACILITY')
       check(n.across + n.down > 0, type + ': only ' + JSON.stringify(n));
     if (type == 'AREA_MILITARY_BASE')
-      check(n.rails > 50, type + ': only ' + n.rails + ' cells of fence');
+      check(n.fences > 50, type + ': only ' + n.fences + ' cells of fence');
   }
   catch (e) {
     vars.losEnabled = true;
