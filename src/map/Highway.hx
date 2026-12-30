@@ -67,19 +67,13 @@ class Highway
       };
     }
 
-// the corridor crossing one area, or null where the highway misses it.
-//
-// takes REGION coordinates and adds the halo itself, which is map.Terrain.bandAtArea's contract and
-// deliberately NOT RoadPlanGridOps.hasRoadTypeInRegionTile's — that one takes full-cell coordinates
-// and leaves the halo to its caller, and every call site adds it by hand. Getting that wrong does not
-// throw, it silently answers about the tile two up and two left, which is exactly the ~40% band
-// disagreement Terrain's header records
-  public static function atArea(region:game.RegionGame, x:Int, y:Int):AreaHighway
+// the region's two ROAD1 lines from its saved map seed, with no map image at hand
+  public static function regionLines(region:game.RegionGame):Road1Lines
     {
       var cells = region.getCells();
       var rw = region.width;
       var rh = region.height;
-      var l = lines({
+      return lines({
         rng: new SeededRandom(region.mapSeed),
         planWidth: (rw + Core.HALO_CELLS * 2) * CELLS_PER_TILE,
         planHeight: (rh + Core.HALO_CELLS * 2) * CELLS_PER_TILE,
@@ -94,6 +88,20 @@ class Highway
             return WorldConst.blocksRegionRoad1(cells[cx][cy].typeID);
           },
       });
+    }
+
+// the corridor crossing one area, or null where the highway misses it.
+//
+// takes REGION coordinates and adds the halo itself, which is map.Terrain.bandAtArea's contract and
+// deliberately NOT RoadPlanGridOps.hasRoadTypeInRegionTile's — that one takes full-cell coordinates
+// and leaves the halo to its caller, and every call site adds it by hand. Getting that wrong does not
+// throw, it silently answers about the tile two up and two left, which is exactly the ~40% band
+// disagreement Terrain's header records. a caller that asks for many areas passes the lines in: they
+// are the same for the whole region, and picking them is nearly all of the cost
+  public static function atArea(region:game.RegionGame, x:Int, y:Int, ?l:Road1Lines):AreaHighway
+    {
+      if (l == null)
+        l = regionLines(region);
       // the TRUNK crosses every tile on its line: walkRoad1 starts at plan 0 and runs to the far edge
       var trunkTile = Std.int(l.primaryLine / CELLS_PER_TILE) - Core.HALO_CELLS;
       if (trunkTile == (l.primaryHorizontal ? y : x))

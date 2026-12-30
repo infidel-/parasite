@@ -9,8 +9,11 @@ import ai.AI;
 import const.WorldConst;
 import game.AreaGame;
 import game.Game;
+import game.RegionGame;
 import js.html.Element;
 import l10n.Loc;
+import map.Highway;
+import map.Terrain;
 import objects.AreaObject;
 import render.facility.FacilityGround;
 import render.facility.FacilityModel;
@@ -37,6 +40,11 @@ class MapView
   var canvas: Element;
   // the lines of a facility park's railing by column and row, null where there is none
   var rails: Array<Array<String>>;
+  // the area's grass
+  var turf: _Look;
+  // the region's open country by column and row, and the region it was worked out for
+  var land: Array<Array<_Look>>;
+  var landRegion: RegionGame;
 
   // the four sides of a cell, in FacilityGround's order: up, down, left, right
   static var SIDEX = [ 0, 0, -1, 1 ];
@@ -113,7 +121,6 @@ class MapView
 
   // region area type -> glyph and colour
   static var AREAS: Map<String, _Look> = [
-    'AREA_GROUND' => { ch: '.', fg: 0x4E6B44, bg: 0x0E150C },
     'AREA_CITY_LOW' => { ch: 'n', fg: 0x7C8698, bg: 0x15171C },
     'AREA_CITY_MEDIUM' => { ch: 'N', fg: 0xA5AFC2, bg: 0x1C1F27 },
     'AREA_CITY_HIGH' => { ch: '#', fg: 0xD5DDEB, bg: 0x262A35 },
@@ -123,6 +130,19 @@ class MapView
     'AREA_CORP' => { ch: 'C', fg: 0x6F98C0, bg: 0x101C28 },
     'AREA_LIBRARY' => { ch: 'L', fg: 0xB88A6A, bg: 0x251A12 },
   ];
+
+  // the open country of the region by its terrain, and the grass of the areas there
+  static var WILDS: Map<_TerrainBand, _Look> = [
+    TERRAIN_FOREST => { ch: 'T', fg: 0x4FA046, bg: 0x0B1C0B },
+    TERRAIN_PLAINS => { ch: '.', fg: 0x8C9450, bg: 0x17180C },
+    TERRAIN_MOUNTAIN => { ch: '^', fg: 0xA8A096, bg: 0x25211D },
+  ];
+  static var TURF: Map<_TerrainBand, _Look> = [
+    TERRAIN_FOREST => { ch: '"', fg: 0x3F6B35, bg: 0x0D150B },
+    TERRAIN_PLAINS => { ch: '"', fg: 0x707A3A, bg: 0x15160B },
+    TERRAIN_MOUNTAIN => { ch: '"', fg: 0x7A766C, bg: 0x1B1917 },
+  ];
+  static inline var HIGHWAY = 0xE0C070;
 
   public function new(g: Game)
     {
@@ -165,7 +185,12 @@ class MapView
         return;
       if (area != litArea ||
           area.seen == null)
-        rails = getRails(area);
+        {
+          rails = getRails(area);
+          // a park is kept, the wilds look like their tile of the region
+          turf = (area.typeID == AREA_GROUND || area.typeID == AREA_MILITARY_BASE ?
+            TURF[Terrain.bandAtArea(game.region.mapSeed, area.x, area.y)] : TURF[TERRAIN_FOREST]);
+        }
       litArea = area;
       litKey = key;
       lit = [ for (_ in 0...area.width) [ for (_ in 0...area.height) 0 ] ];
@@ -253,7 +278,8 @@ class MapView
               continue;
             var t = getTile(area, x, y);
             var k = LIGHT[lit[x][y]];
-            set(out, x, y, t.ch, Css.dim(t.fg, k), Css.dim(t.bg, k));
+            // a remembered road still stands out of the black
+            set(out, x, y, t.ch, Css.dim(t.fg, k), Css.dim(t.bg, (k + 1) / 2));
           }
 
       if (game.playerArea.path != null)
@@ -302,6 +328,14 @@ class MapView
       add('@', 0xFFFFFF, T('you'));
       if (game.location == LOCATION_REGION)
         {
+          // tr: map legend, after a letter or a symbol: a kind of country on the region map
+          add('T', WILDS[TERRAIN_FOREST].fg, T('forest'));
+          // tr: map legend, after a letter or a symbol: a kind of country on the region map
+          add('^', WILDS[TERRAIN_MOUNTAIN].fg, T('mountains'));
+          // tr: map legend, after a letter or a symbol: a kind of country on the region map, open grassland
+          add('.', WILDS[TERRAIN_PLAINS].fg, T('plains'));
+          // tr: map legend, after a line: the big road across the region map
+          add('─', HIGHWAY, T('the highway'));
           for (id => a in AREAS)
             add(a.ch, a.fg, Loc.tr(WorldConst.getAreaInfo(id).name));
           add('H', 0xC9A8EF, Loc.tr(WorldConst.getAreaInfo(AREA_HABITAT).name));
@@ -393,22 +427,22 @@ class MapView
       var tile = area.getCells()[x][y];
       if (tile == Const.TILE_ROAD ||
           tile == Const.TILE_ROAD_UNWALKABLE)
-        return { ch: ' ', fg: 0, bg: 0x17191F };
+        return { ch: ' ', fg: 0, bg: 0x262A33 };
       if (tile == Const.TILE_CROSSWALKV ||
           tile == Const.TILE_CROSSWALKH)
-        return { ch: ':', fg: 0x70747E, bg: 0x17191F };
+        return { ch: ':', fg: 0x8A8F9A, bg: 0x262A33 };
       if (tile == Const.TILE_GRASS ||
           tile == Const.TILE_GRASS_UNWALKABLE)
-        return { ch: '"', fg: 0x3F6B35, bg: 0x0D150B };
+        return turf;
       if (tile == Const.TILE_BUSH)
-        return { ch: '%', fg: 0x4F8A42, bg: 0x0D150B };
+        return { ch: '%', fg: 0x4F8A42, bg: turf.bg };
       if (tile >= Const.TILE_TREE1 &&
           tile < Const.TILE_BUSH)
-        return { ch: 'T', fg: 0x5FA04F, bg: 0x0D150B };
+        return { ch: 'T', fg: 0x5FA04F, bg: turf.bg };
       if (tile == Const.TILE_TREE_CLUSTER)
         return { ch: 'T', fg: 0x7CC468, bg: 0x24421D };
       if (tile == Const.TILE_ROCK)
-        return { ch: '^', fg: 0x8A8A86, bg: 0x141412 };
+        return { ch: '^', fg: 0x8A8A86, bg: turf.bg };
       if (tile == Const.TILE_ROCK_LARGE)
         return { ch: '^', fg: 0xB4B4AE, bg: 0x3A3A36 };
       var pane = getPane(area, x, y);
@@ -567,10 +601,30 @@ class MapView
       tint(out, game.cults[0].base.cursorX, game.cults[0].base.cursorY, bg);
     }
 
+// a region's open country: its terrain with the highway over it, both from the map's seed
+  function getLand(region: RegionGame): Array<Array<_Look>>
+    {
+      var roads = Highway.regionLines(region);
+      return [ for (x in 0...region.width)
+        [ for (y in 0...region.height)
+          {
+            var t = WILDS[Terrain.bandAtArea(region.mapSeed, x, y)];
+            var road = Highway.atArea(region, x, y, roads);
+            (road == null ? t : { ch: (road.horizontal ? '─' : '│'), fg: HIGHWAY, bg: t.bg });
+          }
+        ]
+      ];
+    }
+
 // the region: known areas by type, unknown ones dark, each with its most pressing mark
   function drawRegion(out: Array<_Line>, w: Int, h: Int)
     {
       var view = game.scene.region;
+      if (game.region != landRegion)
+        {
+          landRegion = game.region;
+          land = getLand(landRegion);
+        }
       for (y in top...top + h)
         for (x in left...left + w)
           {
@@ -578,11 +632,13 @@ class MapView
             if (a == null)
               continue;
             var isKnown = view.isKnown(a);
-            var t = AREAS.get(a.typeID) ?? { ch: '?', fg: 0xFFFFFF, bg: 0 };
+            var t = (a.typeID == AREA_GROUND ? land[x][y] : AREAS.get(a.typeID) ?? { ch: '?', fg: 0xFFFFFF, bg: 0 });
             if (isKnown)
               set(out, x, y, t.ch, (a.highCrime ? 0xD97A86 : t.fg), t.bg);
-            // the 3D version's map darkens an unexplored tile but still tells town from country
-            else set(out, x, y, (a.typeID == AREA_GROUND ? '.' : ':'), 0x3A3D46, 0x08090C);
+            // the 3D version's map darkens an unexplored tile, but its terrain shows and so does that a town is there
+            else if (a.typeID == AREA_GROUND)
+              set(out, x, y, t.ch, Css.dim(t.fg, 0.55), Css.dim(t.bg, 0.55));
+            else set(out, x, y, ':', 0x4A4E5A, 0x08090C);
             var m = @:privateAccess getMark(view, a, isKnown);
             if (m != null)
               set(out, x, y, m.ch, m.fg, -1, true);
@@ -606,7 +662,7 @@ class MapView
       if (isKnown)
         {
           if (view.getShipIcon(a) != null)
-            return { ch: '^', fg: 0x92B9FF };
+            return { ch: 'S', fg: 0x92B9FF };
           if (view.drawAreaCultMission(a) != null)
             return { ch: '!', fg: 0xFD97FF };
           var hab = view.drawAreaHabitat(a);

@@ -375,7 +375,7 @@ const enter = (area) => {
 };
 
 // the whole map of every kind of area: what blocks the way looks so, windows and fences run along their walls
-const { Const, 'render.facility.FacilityModel': FacilityModel } = globalThis.parasiteHx;
+const { Const, 'map.Terrain': Terrain, 'map.Highway': Highway, 'render.facility.FacilityModel': FacilityModel } = globalThis.parasiteHx;
 const { vars } = game.player;
 ui.set_state('UISTATE_DEFAULT');
 // no music without the game's sounds
@@ -494,6 +494,28 @@ while (ui._state != 'UISTATE_DEFAULT') {
 
   game.setLocation('LOCATION_REGION');
   check(Object.values(game.region._list.h).every((a) => a.seen == null), 'an area left is still known');
+}
+
+// the region: forest, mountains and plains differ, and the highway runs through the country
+{
+  const { region } = game;
+  checkFrame('REGION');
+  const map = tty.map.draw(region.width, region.height);
+  const looks = {};
+  let roads = 0;
+  for (const a of Object.values(region._list.h)) {
+    const isKnown = game.scene.region.isKnown(a);
+    if (a.typeID != 'AREA_GROUND' || tty.map.getMark(game.scene.region, a, isKnown) != null || (a.x == game.playerRegion.x && a.y == game.playerRegion.y))
+      continue;
+    const c = map[a.y][a.x];
+    const road = Highway.atArea(region, a.x, a.y);
+    if (road == null)
+      (looks[isKnown + Terrain.bandAtArea(region.mapSeed, a.x, a.y)] ??= new Set()).add(c.ch + ' ' + c.fg);
+    else check(c.ch == (road.horizontal ? '─' : '│'), 'the highway at ' + a.x + ',' + a.y + ' is ' + c.ch, roads++);
+  }
+  check(roads > 0, 'no highway on the region map');
+  const all = Object.values(looks).map((s) => [...s]);
+  check(all.every((l) => l.length == 1) && new Set(all.flat()).size == all.length, 'the terrain looks like ' + JSON.stringify(all));
 }
 delete game.scene.sounds.onEnterArea;
 
