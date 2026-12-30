@@ -34,6 +34,7 @@ class Tty
   var css: Css;
   var dom: DomText;
   var map: MapView;
+  var fx: Fx;
   var cols: Int;
   var rows: Int;
   // the frame on screen and the one being drawn
@@ -141,7 +142,10 @@ class Tty
       game.scene.init();
       // Sounds waits for soundmanager's onready, which never comes; the ends of music tracks still count on its lists
       @:privateAccess game.scene.sounds.init();
-      map = new MapView(game);
+      // the 3D view never runs here: its effects play on the map
+      fx = new Fx(game);
+      game.scene.view3d = fx;
+      map = new MapView(game, fx);
       // the page has the title of the difficulty window under its picture
       var title = document.querySelector('.difficulty-title');
       title.parentElement.insertBefore(title, title.parentElement.querySelector('.difficulty-strips'));
@@ -253,11 +257,12 @@ class Tty
       lastDraw = 0;
     }
 
-// does something move by itself: a walk along a path, the watcher's message?
+// does something move by itself: an effect, a walk along a path, the watcher's message?
   function isPlaying(): Bool
     {
       return (game.isStarted &&
-        (isWarning() ||
+        (fx.isActive() ||
+          isWarning() ||
           (game.location == LOCATION_AREA ? game.playerArea.path != null : @:privateAccess game.playerRegion.target != null)));
     }
 
@@ -447,7 +452,10 @@ class Tty
           if (warnTS == 0)
             warnTS = haxe.Timer.stamp();
           var warn = part('blinking-text', mapW);
-          if (((haxe.Timer.stamp() - warnTS) * 1000) % (WARN_MS / 3) < WARN_MS / 6)
+          var t = (haxe.Timer.stamp() - warnTS) * 1000;
+          // the page's own timer can come late, which would start a fourth
+          if (t < WARN_MS &&
+              t % (WARN_MS / 3) < WARN_MS / 6)
             stamp(warn, (mapW - warn[0].length) >> 1, (mapH >> 1) + 2);
         }
       if (isLooking && look != null)

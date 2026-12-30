@@ -1,7 +1,7 @@
 // the terminal version's test (bin/tty.js, src/tty/): boots it on a pretend terminal, loads a fixture save, opens every
 // window and plays by keys and clicks, reading the drawn frames. run by `make test` and `cd src && make`
 //
-// usage: tools/box.sh tools/tty-test.mjs [--size 156x42] [--save <fixture>] [--lang de] [--show UISTATE_CULT,HUD | --show all]
+// usage: tools/box.sh tools/tty-test.mjs [--size 156x42] [--save <fixture>] [--lang de] [--show UISTATE_CULT,HUD [--color] | --show all]
 import { EventEmitter } from 'node:events';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync, writeSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -16,6 +16,7 @@ const opt = (name, def) => (args.includes(name) ? args[args.indexOf(name) + 1] :
 const [columns, rows] = opt('--size', '156x42').split('x').map(Number);
 const save = opt('--save', 'habitat-cult-base-t108-v0.21.json.gz');
 const show = opt('--show', '').split(',');
+const isColor = args.includes('--color');
 const lang = opt('--lang', '');
 const print = (s) => writeSync(1, s + '\n');
 
@@ -97,7 +98,9 @@ const checkFrame = (name) => {
   if (ms > slow.ms)
     Object.assign(slow, { ms, name });
   check(tty.frame.length == rows && tty.frame.every((l) => l.length == columns), name + ': the frame is not ' + columns + 'x' + rows);
-  if (show.includes(name) || show.includes('all'))
+  if (isColor && show.includes(name))
+    print('----- ' + name + '\n' + tty.frame.map((l) => tty.encode(l) + '\x1b[0m').join('\n'));
+  else if (show.includes(name) || show.includes('all'))
     print('----- ' + name + '\n' + t.split('\n').map((l) => l.trimEnd()).join('\n').replace(/^\n+|\n+$/g, ''));
   return t;
 };
@@ -369,6 +372,13 @@ for (const topic of topics) {
 
 // somewhere of a kind: the region's own area of it, or a new one
 const ofType = (type) => Object.values(game.region._list.h).find((a) => a.typeID == type) ?? game.region.createArea(type);
+// an event of the game may open its window at any time
+const closeWindows = async () => {
+  while (ui._state != 'UISTATE_DEFAULT') {
+    ui.closeWindow();
+    await sleep(50);
+  }
+};
 const enter = (area) => {
   game.setLocation('LOCATION_REGION');
   game.setLocation('LOCATION_AREA', area);
@@ -431,10 +441,7 @@ for (const type of ['AREA_GROUND', 'AREA_CITY_LOW', 'AREA_CITY_HIGH', 'AREA_MILI
 
 // an area is black until seen, stays known in a save, and is forgotten on leaving
 enter(ofType('AREA_FACILITY'));
-while (ui._state != 'UISTATE_DEFAULT') {
-  ui.closeWindow();
-  await sleep(50);
-}
+await closeWindows();
 {
   const { area, playerArea } = game;
   const known = () => area.seen.flat().filter((v) => v > 0).length;
@@ -493,7 +500,11 @@ while (ui._state != 'UISTATE_DEFAULT') {
   check(game.area.id == area.id && game.area != area && JSON.stringify(game.area.seen) == was, 'a load changes what is known of the map');
 
   // speech goes by the clock, not by the turns
-  const said = [...iterate(game.area.getAllAI())].find((a) => a != game.player.host && a.entity != null);
+  const people = [...iterate(game.area.getAllAI())].filter((a) => a != game.player.host && a.entity != null);
+  // the top row has no line above it
+  const said = people.find((a) => a.y > 0);
+  for (const a of people)
+    a.entity.text = null;
   if (said != null) {
     vars.losEnabled = false;
     const has = () => tty.map.draw(game.area.width, game.area.height).some((l) => l.map((c) => c.ch).join('').includes('Hey!'));
@@ -504,10 +515,74 @@ while (ui._state != 'UISTATE_DEFAULT') {
     vars.losEnabled = true;
   }
 
+  // the effects: each one changes the map, comes to its end and leaves nothing behind, all of them at once here
+  // but for the check that each alone shows
+  const fx = game.scene.view3d;
+  const whole = () => JSON.stringify(tty.map.draw(area2.width, area2.height).map((l) => l.map((c) => [c.ch, c.fg, c.bg, c.bold])));
+  const area2 = game.area;
+  const me = game.playerArea;
+  const spots = [];
+  for (let x = 0; x < area2.width; x++)
+    for (let y = 0; y < area2.height; y++)
+      if (area2.isWalkable(x, y) && area2.getAI(x, y) == null && !area2.hasObjectAt(x, y) && area2.isVisible(me.x, me.y, x, y) &&
+          Math.max(Math.abs(x - me.x), Math.abs(y - me.y)) >= 3)
+        spots.push([x, y]);
+  const [ex, ey] = spots.sort((a, b) => Math.hypot(a[0] - me.x, a[1] - me.y) - Math.hypot(b[0] - me.x, b[1] - me.y))[0];
+  const calm = whole();
+  const effects = {
+    money: () => fx.playMoney(me.x, me.y, 3),
+    panic: () => fx.playGas('panic', me.x, me.y, 4),
+    paralysis: () => fx.playGas('paralysis', me.x, me.y, 4),
+    scream: () => fx.playScream(me.x, me.y),
+    shot: () => fx.playShot(null, me.x, me.y, ex, ey, true, true, 0, 0, '', true),
+    missed: () => fx.playShot(null, me.x, me.y, ex, ey, false, false, 0, 0, '', true),
+    acid: () => fx.playProjectile('acidSpit', me.x, me.y, ex, ey, true, 'acid'),
+    needle: () => fx.playProjectile('needle', me.x, me.y, ex, ey, false, 'red'),
+    hit: () => fx.playMelee(null, me.entity, ex, ey, me.x, me.y, '', '', true, 0, 0),
+    dodge: () => fx.playMelee(null, null, me.x, me.y, ex, ey, '', '', false, 0, 0),
+    damage: () => fx.playDamage(me.entity, 12, true),
+    death: () => fx.playDeathFade(me.entity),
+  };
+  for (const [name, play] of Object.entries(effects)) {
+    fx.cells = [];
+    check(play() !== true, name + ' takes the sound and the blood over');
+    let isShown = false;
+    for (let i = 0; i < 40 && !isShown; i++) {
+      isShown = (whole() != calm);
+      await sleep(10);
+    }
+    check(isShown && fx.isActive(), 'no effect of ' + name);
+  }
+  for (const play of Object.values(effects))
+    play();
+  tty.busyUntil = 0;
+  await sleep(150);
+  check(tty.busyUntil > 0, 'the frame rate drops under an effect');
+  await until('the effects to end', () => !fx.isActive());
+  check(whole() == calm, 'an effect leaves something behind');
+  // a later number replaces the one before: -12 and then -3 is no -32
+  fx.playDamage(me.entity, 12, true);
+  fx.playDamage(me.entity, 3, true);
+  check(fx.cells.map((c) => c.ch).join('') == '-3', 'two hits read ' + fx.cells.map((c) => c.ch).join(''));
+  fx.cells = [];
+  const bgs = new Set(['red', 'black', 'acid', 'slime'].map((type) => {
+    area2.addSplat(type, ex, ey);
+    return tty.map.draw(area2.width, area2.height)[ey][ex].bg;
+  }));
+  check(bgs.size == 4 && !bgs.has(-1) && !bgs.has(0), 'the blood on the ground is ' + [...bgs]);
+  if (show.includes('FX')) {
+    for (const name of ['money', 'panic', 'shot', 'damage'])
+      effects[name]();
+    await sleep(200);
+    checkFrame('FX');
+    fx.cells = [];
+  }
+
   // the watcher's message blinks three times under the player
   const warning = words(document.getElementById('blinking-text').textContent);
   const ups = [];
   let isUp = false;
+  await closeWindows();
   tty.busyUntil = 0;
   ui.hud.showBlinkingText();
   for (let t = Date.now(); Date.now() - t < 2300; await sleep(25)) {
@@ -517,7 +592,7 @@ while (ui._state != 'UISTATE_DEFAULT') {
       ups.push(y);
     isUp = (y >= 0);
   }
-  check(ups.length == 3 && ups.every((y) => y == (tty.mapH >> 1) + 2), 'the watcher message shows on rows ' + ups);
+  check(ups.length == 3 && ups.every((y) => y == (tty.mapH >> 1) + 2), 'the watcher message shows on rows ' + ups + ' under ' + ui._state + ', ' + game.location);
   check(tty.busyUntil > 0, 'the frame rate drops under the watcher message');
 
   game.setLocation('LOCATION_REGION');

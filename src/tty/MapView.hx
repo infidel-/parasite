@@ -29,6 +29,7 @@ typedef _Look = {
 class MapView
 {
   var game: Game;
+  var fx: Fx;
   // the cells drawn last: the map cell in the top-left corner, for the mouse
   public var left: Int;
   public var top: Int;
@@ -53,6 +54,15 @@ class MapView
   static inline var SPEECH_MS = 800;
   // how bright a cell is: remembered, its ground in view, all in view
   static var LIGHT = [ 0.45, 0.75, 1.0 ];
+  // blood on the ground by its type (Const.bloodIcon)
+  static var BLOOD = [
+    'red' => { fg: 0xD84848, bg: 0x5A1212 },
+    'black' => { fg: 0x9070A8, bg: 0x2A1436 },
+    'acid' => { fg: 0xA8E048, bg: 0x34500C },
+    'slime' => { fg: 0x80D0A0, bg: 0x1E4A34 },
+  ];
+  // plain ground: a remembered one is still lighter than the black of a cell never seen
+  static inline var FLOOR = 0x1A1C22;
   static inline var STEEL = 0xA4AEBA;
   static inline var BOARDS = 0xB08A58;
 
@@ -146,9 +156,10 @@ class MapView
   ];
   static inline var HIGHWAY = 0xE0C070;
 
-  public function new(g: Game)
+  public function new(g: Game, f: Fx)
     {
       game = g;
+      fx = f;
       canvas = cast js.Browser.document.getElementById('canvas');
       left = 0;
       top = 0;
@@ -216,11 +227,11 @@ class MapView
             light(x, y, v);
             if (!area.canSeeThrough(x, y))
               continue;
-            // the walls round a cell in view: the sight lines alone leave holes in them
+            // the walls and windows round a cell in view: the sight lines alone leave holes in them
             for (ny in y - 1...y + 2)
               for (nx in x - 1...x + 2)
                 if (area.getCellType(nx, ny) >= 0 &&
-                    !area.canSeeThrough(nx, ny))
+                    !(area.isWalkable(nx, ny) && area.canSeeThrough(nx, ny)))
                   light(nx, ny, v);
           }
     }
@@ -308,6 +319,7 @@ class MapView
       set(out, game.playerArea.x, game.playerArea.y, '@', (isHost ? 0xFFFFFF : 0x74E088), 0x5B2F8A, true);
       drawTargets(out);
       drawForma(out);
+      fx.paint(function(x, y) return at(out, x, y), function(x, y) return (lit[x] != null && lit[x][y] > 0));
 
       // what they say, over their heads
       for (ai in area.getAllAI())
@@ -411,6 +423,9 @@ class MapView
       if (!isFree &&
           ' .:"'.indexOf(t.ch) >= 0)
         t = { ch: ',', fg: 0x9AA0AE, bg: t.bg };
+      var blood = getBlood(area, x, y);
+      if (blood != null)
+        t = { ch: t.ch, fg: (isFree ? blood.fg : t.fg), bg: blood.bg };
       if (rails == null ||
           rails[x][y] == null)
         return t;
@@ -420,6 +435,20 @@ class MapView
         fg: (isFree ? STEEL : t.fg),
         bg: 0x262C31,
       };
+    }
+
+// the last blood spilled on a cell, null for none: AreaGame.addSplat's decorations
+  static function getBlood(area: AreaGame, x: Int, y: Int): { fg: Int, bg: Int }
+    {
+      var tile = area.getTiles()[x][y];
+      if (tile == null)
+        return null;
+      var ret = null;
+      for (d in tile.decoration)
+        if (d.tag == 'SPLAT')
+          ret = BLOOD[ d.icon.row == Const.ROW_SPACESHIP1 ? 'acid' : d.icon.row == Const.ROW_SPACESHIP2 ? 'slime' :
+            d.icon.col >= Const.BLACK_BLOOD_LARGE ? 'black' : 'red' ];
+      return ret;
     }
 
 // the tile of a cell: by what it lets through, the way the minimap sorts it, with the outdoors told apart.
@@ -455,12 +484,12 @@ class MapView
         return {
           ch: (tile == Const.TILE_MIL_FENCE_TORN ? '.' : getFence(area, x, y)),
           fg: (tile == Const.TILE_CITY_FENCE_WOOD ? BOARDS : STEEL),
-          bg: (tile == Const.TILE_CITY_FENCE_WOOD ? 0x33271A : 0),
+          bg: (tile == Const.TILE_CITY_FENCE_WOOD ? 0x33271A : FLOOR),
         };
       if (tile == Const.TILE_ALLEY_UNWALKABLE ||
           tile == Const.TILE_WALKWAY_UNWALKABLE ||
           tileset.isWalkable(tile))
-        return { ch: '.', fg: 0x4A4F5C, bg: 0 };
+        return { ch: '.', fg: 0x5A6070, bg: FLOOR };
       // blocks the way but not the eye: furniture, a counter
       if (tileset.canSeeThrough(tile))
         return { ch: '=', fg: 0x8A7A60, bg: 0x16130D };
@@ -640,7 +669,7 @@ class MapView
               set(out, x, y, t.ch, (a.highCrime ? 0xD97A86 : t.fg), t.bg);
             // the 3D version's map darkens an unexplored tile, but its terrain shows and so does that a town is there
             else if (a.typeID == AREA_GROUND)
-              set(out, x, y, t.ch, Css.dim(t.fg, 0.55), Css.dim(t.bg, 0.55));
+              set(out, x, y, t.ch, Css.dim(t.fg, 0.65), Css.dim(t.bg, 0.65));
             else set(out, x, y, ':', 0x4A4E5A, 0x08090C);
             var m = @:privateAccess getMark(view, a, isKnown);
             if (m != null)
