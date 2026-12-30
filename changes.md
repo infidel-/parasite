@@ -1,6 +1,6 @@
 # Changes
 
-## 1.2.1
+## 1.2.2
 
 ### Changes
 - art: new brambles in the wilderness and potted plants in corporate towers
@@ -11,6 +11,13 @@
 - art: new street lamps
 - art: new trees, bushes and ferns
 - game: [beta] terminal version (launch option `--tty`), played in a console window by keys and mouse
+
+### Fixes
+- render: a prop could be drawn twice, the second copy with its lights flat
+
+## 1.2.1
+
+### Changes
 - ui: [beta] Spanish, Brazilian Portuguese, Russian, Simplified Chinese, Japanese translations
 - ui: font options Noto Sans, Tektur, Handjet, Tiny5, Rubik Glitch
 - ui: translation fixes from an external review
@@ -19,7 +26,6 @@
 - cult: Carnis Board, Vein Ticker and Stakeholder Flesh have their own outcome text
 - cult: trade logs say resources, not power
 - game: job titles fit the worker's sex
-- render: a prop could be drawn twice, the second copy with its lights flat
 - ui: English typos and clearer wording (turret Rotate, hints, labels)
 - ui: title fonts draw Cyrillic and CJK
 - ui: translations agree in gender
