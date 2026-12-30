@@ -242,6 +242,12 @@ if (game.location == 'LOCATION_AREA') {
   await until('a click to walk', () => game.playerArea.x == step[0] && game.playerArea.y == step[1]);
 }
 
+// the help and its legend fit the screen
+await key('?');
+const help = checkFrame('HELP');
+check(help.includes('┌') && help.includes('└') && help.includes('&\u00A0') && tty.isHelp, 'the help does not fit the screen');
+await key('?');
+
 // a line fills the screen and nothing erases its last column after it
 for (const line of tty.frame) {
   check(line.length == columns, 'a line of ' + line.length + ' cells on ' + columns + ' columns');

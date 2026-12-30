@@ -63,6 +63,9 @@ class MapView
   ];
   // plain ground: a remembered one is still lighter than the black of a cell never seen
   static inline var FLOOR = 0x1A1C22;
+  static inline var BLOCKED = 0x9AA0AE;
+  static var GLASS = { fg: 0x6FB0D0, bg: 0x1D2C36 };
+  static var THICKET: _Look = { ch: 'T', fg: 0x7CC468, bg: 0x24421D };
   static inline var STEEL = 0xA4AEBA;
   static inline var BOARDS = 0xB08A58;
 
@@ -334,9 +337,9 @@ class MapView
   public function legend(w: Int): Array<_Line>
     {
       var line: _Line = [];
-      function add(ch: String, fg: Int, name: String)
+      function add(ch: String, fg: Int, name: String, bg = -1)
         {
-          DomText.put(line, ch, fg, -1, true, null);
+          DomText.put(line, ch, fg, bg, true, null);
           // held together by a no-break space
           DomText.put(line, '\u00A0' + StringTools.replace(name, ' ', '\u00A0') + '  ', 0x91949B, -1, false, null);
         }
@@ -368,6 +371,14 @@ class MapView
       add('c', 0xFD97FF, T('a cultist'));
       // tr: map legend, after the symbol +
       add('+', 0xD8A050, T('a door'));
+      // tr: map legend, after a comma: a thing on the ground that nobody can walk over, a wreck or a bench
+      add(',', BLOCKED, T('an obstacle'));
+      // tr: map legend, after a line: a window in a wall
+      add('-', GLASS.fg, T('a window'), GLASS.bg);
+      // tr: map legend, after a line: a fence or a railing
+      add('─', STEEL, T('a fence'));
+      // tr: map legend, after a letter on a lit background: thick trees, big rocks, walls. Nobody sees through them
+      add('T', THICKET.fg, T('lit background: blocks the view'), THICKET.bg);
       // tr: map legend, after the symbol >: an exit from the area, stairs or a hatch
       add('>', 0xFFFFFF, T('a way out'));
       // tr: map legend, after the symbol !: a thing lying on the ground
@@ -422,7 +433,7 @@ class MapView
       var isFree = area.isWalkable(x, y);
       if (!isFree &&
           ' .:"'.indexOf(t.ch) >= 0)
-        t = { ch: ',', fg: 0x9AA0AE, bg: t.bg };
+        t = { ch: ',', fg: BLOCKED, bg: t.bg };
       var blood = getBlood(area, x, y);
       if (blood != null)
         t = { ch: t.ch, fg: (isFree ? blood.fg : t.fg), bg: blood.bg };
@@ -472,14 +483,14 @@ class MapView
           tile < Const.TILE_BUSH)
         return { ch: 'T', fg: 0x5FA04F, bg: turf.bg };
       if (tile == Const.TILE_TREE_CLUSTER)
-        return { ch: 'T', fg: 0x7CC468, bg: 0x24421D };
+        return THICKET;
       if (tile == Const.TILE_ROCK)
         return { ch: '^', fg: 0x8A8A86, bg: turf.bg };
       if (tile == Const.TILE_ROCK_LARGE)
         return { ch: '^', fg: 0xB4B4AE, bg: 0x3A3A36 };
       var pane = getPane(area, x, y);
       if (pane != '')
-        return { ch: pane, fg: 0x6FB0D0, bg: 0x1D2C36 };
+        return { ch: pane, fg: GLASS.fg, bg: GLASS.bg };
       if (isFence(area, x, y))
         return {
           ch: (tile == Const.TILE_MIL_FENCE_TORN ? '.' : getFence(area, x, y)),

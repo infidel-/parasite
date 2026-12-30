@@ -32367,6 +32367,46 @@
    "field": "name"
   },
   {
+   "s": "forest",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add",
+   "note": "map legend, after a letter or a symbol: a kind of country on the region map"
+  },
+  {
+   "s": "mountains",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add",
+   "note": "map legend, after a letter or a symbol: a kind of country on the region map"
+  },
+  {
+   "s": "plains",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add",
+   "note": "map legend, after a letter or a symbol: a kind of country on the region map, open grassland"
+  },
+  {
+   "s": "the highway",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add",
+   "note": "map legend, after a line: the big road across the region map"
+  },
+  {
    "s": "a guard: capitals are armed",
    "kind": "T",
    "loc": [
@@ -32425,6 +32465,46 @@
    "vars": [],
    "where": "MapView.add",
    "note": "map legend, after the symbol +"
+  },
+  {
+   "s": "an obstacle",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add",
+   "note": "map legend, after a comma: a thing on the ground that nobody can walk over, a wreck or a bench"
+  },
+  {
+   "s": "a window",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add",
+   "note": "map legend, after a line: a window in a wall"
+  },
+  {
+   "s": "a fence",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add",
+   "note": "map legend, after a line: a fence or a railing"
+  },
+  {
+   "s": "lit background: blocks the view",
+   "kind": "T",
+   "loc": [
+    "src/tty/MapView.hx"
+   ],
+   "vars": [],
+   "where": "MapView.add",
+   "note": "map legend, after a letter on a lit background: thick trees, big rocks, walls. Nobody sees through them"
   },
   {
    "s": "a way out",

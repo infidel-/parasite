@@ -11,6 +11,9 @@ Known open work, deferred on purpose. Remove an entry when it is done.
   or warn the player before the terminal version is released, and in any case before Workshop mods load in it.
 - **Starting it from Steam on Linux is untested** (`MainElectron.runTerminal`): Steam's runtime container may not see
   the system's terminal programs, and then only the "No terminal program found" message shows.
+- **Some 3D effects have no counterpart in it.** `src/tty/Fx.hx` plays the combat ones, money, gas and the scream. Left
+  out for now (the user, 2026-12-30): the grip struggle, a host resisting or near collapse, the elder sign, organ shots,
+  growth and destruction, the ritual, the portal quake.
 
 ## Localization
 

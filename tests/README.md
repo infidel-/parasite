@@ -10,7 +10,7 @@ states, broken invariants and saves that do not survive a load.
 | `make test args="--suite fuzz --start s21 --count 50"` | one suite, chosen start points and seeds |
 | `make test args="--run <id>"` | replay ONE run: the id a failure prints |
 | `make l2 count=N [steps=6000]` | the L2 balancing bot (suite `l2`) from both `l2-*` fixtures, N seeds each, and its tables in `reports/l2-balance.md` (not part of the soak or the quick cut) |
-| `make -C src tty-test` | the terminal version (`src/tty/`): every window, keys and clicks, at 156x42 and at 80x24 in German; part of both `make` and `make test` |
+| `make -C src tty-test` | the terminal version (`src/tty/`): every window, keys and clicks, at 156x42, the same without a host, and at 80x24 in German; part of both `make` and `make test` |
 
 **They run on yuggoth, not on this machine** (the user, 2026-12-25): `make` compiles here, then `tools/box.sh` sends the
 bundle and what it reads to the laptop, plays there and brings `tests/out/` and `reports/` back. So `--report` and
@@ -283,8 +283,12 @@ with ids folded (`_list.N`, `_ai[]`), and writes both saves to `tests/out/roundt
 at the end), loads a fixture and reads the drawn frames: every window opens at the right size, Tab reaches its
 buttons, keys, a click on an action, a click that walks, the name shown over somebody, a picker's choices, the sound
 commands (to a pretend sound window), the ambience of every kind of area (needs the installed game's sounds, skipped
-without them; `--show SOUNDS` lists what plays), and no exception in the log. `tools/box.sh tools/tty-test.mjs --size 80x24 --lang ja --save <fixture>` picks the screen, language and
-save; `--show UISTATE_CULT,HUD` (or `all`) prints the frames as text. A save made with mods uses the dev install's.
+without them; `--show SOUNDS` lists what plays), and no exception in the log. On the map: what blocks the way looks so
+in every kind of area, windows and fences run along their walls, a cell never seen is blank, the memory of an area
+survives a save and goes on leaving, the region's terrain and highway, speech gone after 800 ms, the watcher message's
+three blinks, and that every effect shows and ends. `tools/box.sh tools/tty-test.mjs --size 80x24 --lang ja --save <fixture>` picks the screen, language and
+save; `--show UISTATE_CULT,HUD` (or `all`) prints the frames as text, `--color` with their colour codes, and `--show MAP` (or an
+area type) the whole map of every kind of area. A save made with mods uses the dev install's.
 
 ## When something fails
 
