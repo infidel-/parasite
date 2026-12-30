@@ -471,6 +471,23 @@ await closeWindows();
       if (area.seen[x]?.[y] === 0 && !sensed.has(x + ',' + y) && !ui.hud.isHidden && cellAt(x, y).el === cellAt(playerArea.x, playerArea.y).el)
         check(cellAt(x, y).ch == ' ' && cellAt(x, y).bg < 0, x + ',' + y + ' was never seen and shows ' + cellAt(x, y).ch);
 
+  // a host sees 20 tiles, and the wall behind them; a free parasite 3 each way, and senses things 10 tiles away
+  const isHost = (game.player.state == 'PLR_STATE_HOST');
+  const isNear = (x, y, cx, cy, wall) => (isHost ? Math.hypot(cx - x, cy - y) <= 20 + 2 * wall : Math.max(Math.abs(cx - x), Math.abs(cy - y)) <= 3);
+  const isLitFar = () => area.seen.some((col, x) => col.some((v, y) => tty.map.lit[x][y] > 0 && !isNear(playerArea.x, playerArea.y, x, y, 1)));
+  check(!isLitFar(), 'ground too far away is in view');
+  const thing = Object.values(area._objects.h).find((o) => o.sensable() && Math.hypot(o.x - playerArea.x, o.y - playerArea.y) > 12);
+  if (thing != null && !isHost) {
+    const [ox, oy, { seen: was }] = [playerArea.x, playerArea.y, area];
+    for (const [d, isSensed] of [[9, true], [11, false]]) {
+      area.seen = was.map((col) => col.map(() => 0));
+      playerArea.x = thing.x + (thing.x > area.width / 2 ? -d : d);
+      playerArea.y = thing.y;
+      check(tty.map.isObjectShown(thing) == isSensed, thing.type + ' ' + d + ' tiles away is ' + (isSensed ? 'not ' : '') + 'sensed');
+    }
+    [playerArea.x, playerArea.y, area.seen] = [ox, oy, was];
+  }
+
   // several steps in one go leave no hole behind them
   const free = (x, y) => area.isWalkable(x, y) && area.getAI(x, y) == null;
   const [dx, arrow] = (free(playerArea.x + 1, playerArea.y) ? [1, '\x1b[C'] : [-1, '\x1b[D']);
@@ -485,7 +502,7 @@ await closeWindows();
   for (let x = from[0]; x != x1 + dx; x += dx)
     for (let cx = tty.map.left; cx < tty.map.left + tty.mapW; cx++)
       for (let cy = tty.map.top; cy < tty.map.top + tty.mapH; cy++)
-        if (area.getCellType(cx, cy) >= 0 && area.isVisible(x, y1, cx, cy))
+        if (area.getCellType(cx, cy) >= 0 && isNear(x, y1, cx, cy, 0) && area.isVisible(x, y1, cx, cy))
           check(area.seen[cx][cy] > 0, cx + ',' + cy + ' was in view from ' + x + ',' + y1 + ' and is not known');
   check(known() >= before, 'walking forgets cells');
 
@@ -493,12 +510,12 @@ await closeWindows();
   const door = Object.values(area._objects.h).find((o) => o.isStatic && tty.map.getObject(o).ch == '+');
   if (door != null) {
     const [ox, oy] = [playerArea.x, playerArea.y];
-    area.seen[door.x][door.y] = 2;
+    area.seen[door.x][door.y] = 1;
     const spot = [...iterate(area.getAllAI())].find((a) => a != game.player.host);
     const map = tty.map.draw(area.width, area.height);
     check(map[door.y][door.x].ch == '+', 'a door seen once is gone');
     if (spot != null && !playerArea.sees(spot.x, spot.y) && spot.x + ',' + spot.y != ox + ',' + oy) {
-      area.seen[spot.x][spot.y] = 2;
+      area.seen[spot.x][spot.y] = 1;
       check(tty.map.draw(area.width, area.height)[spot.y][spot.x].ch != tty.map.getAI(spot), 'somebody out of sight shows');
     }
   }

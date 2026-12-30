@@ -7,6 +7,7 @@
 package test;
 
 import game.Game;
+import game.PlayerArea;
 import game.Team;
 import cult.ordeals.profane.GenericProfaneOrdeal;
 import cult.ordeals.profane.ProfaneConst;
@@ -147,6 +148,10 @@ class Scenarios
     'despawn-target' => {
       start: 's1',
       run: despawnTarget,
+    },
+    'despawn-distance' => {
+      start: 's1',
+      run: despawnDistance,
     },
     'kill-target' => {
       start: 's1+cult_stage_level1',
@@ -2560,6 +2565,44 @@ class Scenarios
       if (t.target != null)
         return [ 'the despawned AI ' + target.id + ' is still the attack target' ];
       return [];
+    }
+
+// a calm AI down a clear street leaves once it is further off than PlayerArea.SIGHT (AI.checkDespawn), a nearer one stays
+  static function despawnDistance(game: Game, bot: Bot): Array<String>
+    {
+      var area = game.area;
+      var me = game.playerArea;
+      var ai = null;
+      for (a in area.getAllAI())
+        if (a != game.player.host &&
+            !a.isGuard &&
+            !a.isPlayerCultist())
+          ai = a;
+      if (ai == null)
+        return [ 's1 has no AI besides the host' ];
+      ai.setState(AI_STATE_IDLE);
+      ai.alertness = 0;
+      // the first clear line across the area
+      var far = PlayerArea.SIGHT + 5;
+      for (y in 0...area.height)
+        for (x in 0...area.width - far)
+          {
+            if (!area.isVisible(x, y, x + far, y))
+              continue;
+            me.x = x;
+            me.y = y;
+            for (d in [ far - 10, far ])
+              {
+                ai.x = x + d;
+                ai.y = y;
+                @:privateAccess ai._turnsInvisible = 1000;
+                ai.checkDespawn();
+                if ((area.getAIByID(ai.id) != null) != (d < far))
+                  return [ 'a calm AI in plain sight ' + d + ' tiles away ' + (d < far ? 'left' : 'stays') ];
+              }
+            return [];
+          }
+      return [ 's1 has no clear line of ' + far + ' tiles' ];
     }
 
 // a Kill target is marked as the area mission's target, never despawns (AI.checkDespawn), and keeps

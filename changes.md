@@ -3,6 +3,7 @@
 ## 1.2.2
 
 ### Changes
+- ai: calm people more than 20 tiles away leave even in plain sight
 - art: new brambles in the wilderness and potted plants in corporate towers
 - art: new cars, lamp posts and tyre stacks in the research compound
 - art: new military vehicles

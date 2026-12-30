@@ -31,7 +31,7 @@ class MapView
   // the cells drawn last: the map cell in the top-left corner, for the mouse
   public var left: Int;
   public var top: Int;
-  // the area's cells in view right now, by AreaGame.seen's numbers, and what they were worked out for
+  // the area's cells in view right now, 1 for each, and what they were worked out for
   var lit: Array<Array<Int>>;
   var litArea: AreaGame;
   var litKey: String;
@@ -48,8 +48,10 @@ class MapView
   static var SIDEY = [ -1, 1, 0, 0 ];
   // how long a line of speech stays: it covers much of a text map, so it doesn't wait for the turns to pass
   static inline var SPEECH_MS = 800;
-  // how bright a cell is: remembered, its ground in view, all in view
-  static var LIGHT = [ 0.45, 0.75, 1.0 ];
+  // how far a free parasite senses hatches, vents and the like through walls
+  static inline var SENSE = 10;
+  // how bright a cell is: remembered, in view
+  static var LIGHT = [ 0.45, 1.0 ];
   // blood on the ground by its type (Const.bloodIcon)
   static var BLOOD = [
     'red' => { fg: 0xD84848, bg: 0x5A1212 },
@@ -205,30 +207,29 @@ class MapView
       lit = [ for (_ in 0...area.width) [ for (_ in 0...area.height) 0 ] ];
       if (area.seen == null)
         area.seen = [ for (_ in 0...area.width) [ for (_ in 0...area.height) 0 ] ];
-      function light(x: Int, y: Int, v: Int)
+      function light(x: Int, y: Int)
         {
-          if (lit[x][y] < v)
-            lit[x][y] = v;
-          if (area.seen[x][y] < v)
-            area.seen[x][y] = v;
+          lit[x][y] = 1;
+          area.seen[x][y] = 1;
         }
+      var isHost = (game.player.state == PLR_STATE_HOST);
       for (y in 0...area.height)
         for (x in 0...area.width)
           {
-            // a free parasite sees the ground as a host does, but people and things only close by
-            if (isLOS &&
-                !area.isVisible(px, py, x, y))
+            // a free parasite feels people through walls (PlayerArea.sees), but not the ground
+            if (!sees(x, y) ||
+                (isLOS && !area.isVisible(px, py, x, y)))
               continue;
-            var v = (sees(x, y) ? 2 : 1);
-            light(x, y, v);
+            light(x, y);
             if (!area.canSeeThrough(x, y))
               continue;
             // the walls and windows round a cell in view: the sight lines alone leave holes in them
             for (ny in y - 1...y + 2)
               for (nx in x - 1...x + 2)
                 if (area.getCellType(nx, ny) >= 0 &&
-                    !(area.isWalkable(nx, ny) && area.canSeeThrough(nx, ny)))
-                  light(nx, ny, v);
+                    !(area.isWalkable(nx, ny) && area.canSeeThrough(nx, ny)) &&
+                    (isHost || sees(nx, ny)))
+                  light(nx, ny);
           }
     }
 
@@ -387,14 +388,17 @@ class MapView
   function isObjectShown(o: AreaObject): Bool
     {
       return (isObjectInView(o) ||
-        (o.isStatic && game.area.seen[o.x][o.y] == 2));
+        (o.isStatic && game.area.seen[o.x][o.y] > 0));
     }
 
-// does the player see or sense an object right now? the 3D view's rule
+// does the player see or sense an object right now? the 3D view's rule, but the senses reach only so far: its camera
+// shows no more than what is near
   function isObjectInView(o: AreaObject): Bool
     {
       return (sees(o.x, o.y) ||
-        (game.player.state != PLR_STATE_HOST && o.sensable()));
+        (game.player.state != PLR_STATE_HOST &&
+         o.sensable() &&
+         game.playerArea.distanceSquared(o.x, o.y) <= SENSE * SENSE));
     }
 
 // a line of speech over a cell, cut at the map's edge

@@ -338,7 +338,7 @@ so no habitat shock fires in one. Scenarios: `ovum-leader`, `ovum-member`, `expi
 
 ### AI despawn (removed alive)
 
-Entry points: D1 `AI.checkDespawn` (idle, unseen 5 turns), D2 `CommandLogic` leave-area command,
+Entry points: D1 `AI.checkDespawn` (idle, for 5 turns behind a wall or over 20 tiles away: `PlayerArea.hasLOS`), D2 `CommandLogic` leave-area command,
 D3 `PoliceAI`/`SecurityAI.onStateChange` (backup goes idle), D4 `AreaGame.leave` (everything not
 PRESERVED, the host too), D5 `Cult.clearCultistsInHabitats`, D6 `Team.destroyHabitat` (drops the
 area, no `removeAI`). All but D6 go through `AreaGame.removeAI`.
@@ -357,7 +357,7 @@ area, no `removeAI`). All but D6 go through `AreaGame.removeAI`.
 `RegionManager.onHostDiscovered` reports an NPC host dead ("had suffered a fatal accident") and
 sets `npc.isDead` (G7, fixed: it used to leave the NPC alive to respawn). `BlackopsAI.onRemove`
 does not call super: SAFE by design, a former blackops host needs no report, since the team it
-belongs to already hunts the player (P12). Scenarios: `despawn-target`, `kill-target`.
+belongs to already hunts the player (P12). Scenarios: `despawn-target`, `despawn-distance`, `kill-target`.
 
 ### Area enter and leave
 

@@ -762,9 +762,8 @@ public function show()
           return;
         }
 
-      // should be invisible to player
-      var isVisible = game.area.isVisible(game.playerArea.x, game.playerArea.y, x, y);
-      if (isVisible)
+      // should be out of a host's sight, whatever the player is in: a free parasite sees too little to go by
+      if (game.playerArea.hasLOS(x, y))
         {
           _turnsInvisible = 0;
           return;

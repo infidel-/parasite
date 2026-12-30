@@ -20,6 +20,9 @@ class PlayerArea extends _SaveObject
   var game: Game; // game state link
   var player: Player; // state link
 
+  // how far a host sees, in tiles
+  public static inline var SIGHT = 20;
+
   public var entity: PlayerEntity; // player ui entity
   public var x: Int; // x,y on grid
   public var y: Int;
@@ -1451,12 +1454,19 @@ class PlayerArea extends _SaveObject
         player.vars.listenRadius * player.vars.listenRadius);
     }
 
+// is this spot near enough for a host's eyes, with nothing in between?
+  public inline function hasLOS(xx: Int, yy: Int): Bool
+    {
+      return (distanceSquared(xx, yy) <= SIGHT * SIGHT &&
+        game.area.isVisible(x, y, xx, yy));
+    }
+
 // does player sees this spot
   public function sees(xx: Int, yy: Int): Bool
     {
       // host vision
       if (player.state == PLR_STATE_HOST)
-        return game.area.isVisible(x, y, xx, yy);
+        return hasLOS(xx, yy);
       else
         {
           // parasite vision
