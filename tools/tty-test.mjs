@@ -492,6 +492,34 @@ while (ui._state != 'UISTATE_DEFAULT') {
   await sleep(100);
   check(game.area.id == area.id && game.area != area && JSON.stringify(game.area.seen) == was, 'a load changes what is known of the map');
 
+  // speech goes by the clock, not by the turns
+  const said = [...iterate(game.area.getAllAI())].find((a) => a != game.player.host && a.entity != null);
+  if (said != null) {
+    vars.losEnabled = false;
+    const has = () => tty.map.draw(game.area.width, game.area.height).some((l) => l.map((c) => c.ch).join('').includes('Hey!'));
+    said.entity.setText({ text: 'Hey!', kind: 'speech' }, 2);
+    check(has(), 'speech does not show');
+    await sleep(850);
+    check(said.entity.text != null && !has(), 'speech stays longer than 800 ms');
+    vars.losEnabled = true;
+  }
+
+  // the watcher's message blinks three times under the player
+  const warning = words(document.getElementById('blinking-text').textContent);
+  const ups = [];
+  let isUp = false;
+  tty.busyUntil = 0;
+  ui.hud.showBlinkingText();
+  for (let t = Date.now(); Date.now() - t < 2300; await sleep(25)) {
+    tty.draw();
+    const y = tty.frame.findIndex((l) => words(l.map((c) => c.ch).join('')).includes(warning));
+    if (y >= 0 && !isUp)
+      ups.push(y);
+    isUp = (y >= 0);
+  }
+  check(ups.length == 3 && ups.every((y) => y == (tty.mapH >> 1) + 2), 'the watcher message shows on rows ' + ups);
+  check(tty.busyUntil > 0, 'the frame rate drops under the watcher message');
+
   game.setLocation('LOCATION_REGION');
   check(Object.values(game.region._list.h).every((a) => a.seen == null), 'an area left is still known');
 }

@@ -20,6 +20,8 @@ class PawnEntity extends Entity
   // bubble identity: bumped on every setText, so the 3D bubble layer can tell a NEW bark from the
   // same one still showing (the string alone cannot — two identical barks in a row are common)
   public var textID: Int;
+  // when it was said, by haxe.Timer.stamp: the terminal version hides it by the clock
+  public var textTS: Float;
   // bubble variant css class: 'shout' | 'bark' | 'say' (classified in AISound.kind)
   public var textKind: String;
 
@@ -33,6 +35,7 @@ class PawnEntity extends Entity
       textFontFormatted = null;
       textFontFamily = null;
       textID = 0;
+      textTS = 0;
       textKind = null;
       setPosition(xx, yy);
     }
@@ -43,6 +46,7 @@ class PawnEntity extends Entity
     {
       textKind = sound.kind;
       textID++;
+      textTS = haxe.Timer.stamp();
       var s = sound.text;
 
       // load font if needed

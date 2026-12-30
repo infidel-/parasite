@@ -76,6 +76,8 @@ class Tty
   var picker: SelectElement;
   var choice: Int;
   var lastState: _UIState;
+  // when the watcher's message came up, 0 while it is down
+  var warnTS: Float;
 
   // where the map box is
   var mapW: Int;
@@ -92,6 +94,8 @@ class Tty
   static inline var BG_GOALS = 0x17201A;
   static inline var FRAME = 0x6A5490;
   static inline var DIM = 0x777B85;
+  // how long ui.HUD.showBlinkingText keeps the watcher's message up
+  static inline var WARN_MS = 2000;
   static inline var MIN_COLS = 80;
   static inline var MIN_ROWS = 24;
 
@@ -107,6 +111,7 @@ class Tty
       frame = [];
       busyUntil = 0;
       lastDraw = 0;
+      warnTS = 0;
       isClosed = false;
       pending = '';
       focusIndex = -1;
@@ -248,10 +253,26 @@ class Tty
       lastDraw = 0;
     }
 
-// the drawing clock: 20 times a second after an input, twice a second at rest
+// does something move by itself: a walk along a path, the watcher's message?
+  function isPlaying(): Bool
+    {
+      return (game.isStarted &&
+        (isWarning() ||
+          (game.location == LOCATION_AREA ? game.playerArea.path != null : @:privateAccess game.playerRegion.target != null)));
+    }
+
+// is the watcher's message up? the page fades it out after WARN_MS
+  function isWarning(): Bool
+    {
+      return (document.getElementById('blinking-text').style.opacity == '1');
+    }
+
+// the drawing clock: 20 times a second after an input or while something moves, twice a second at rest
   function tick()
     {
       var now = haxe.Timer.stamp();
+      if (isPlaying())
+        busyUntil = now + 1.5;
       if (now > busyUntil &&
           now - lastDraw < 0.5)
         return;
@@ -418,9 +439,17 @@ class Tty
             stamp([ say('│', 0x33363F) ], mapW, y);
           drawPanel(mapW + 1, panelW);
         }
-      var warn = part('blinking-text', mapW);
-      if (warn.length > 0)
-        stamp(warn, (mapW - warn[0].length) >> 1, 0);
+      // the watcher's message, under the player in the middle of the map: it blinks three times
+      if (!isWarning())
+        warnTS = 0;
+      else
+        {
+          if (warnTS == 0)
+            warnTS = haxe.Timer.stamp();
+          var warn = part('blinking-text', mapW);
+          if (((haxe.Timer.stamp() - warnTS) * 1000) % (WARN_MS / 3) < WARN_MS / 6)
+            stamp(warn, (mapW - warn[0].length) >> 1, (mapH >> 1) + 2);
+        }
       if (isLooking && look != null)
         {
           var line = frame[look.y - map.top];

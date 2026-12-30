@@ -49,6 +49,8 @@ class MapView
   // the four sides of a cell, in FacilityGround's order: up, down, left, right
   static var SIDEX = [ 0, 0, -1, 1 ];
   static var SIDEY = [ -1, 1, 0, 0 ];
+  // how long a line of speech stays: it covers much of a text map, so it doesn't wait for the turns to pass
+  static inline var SPEECH_MS = 800;
   // how bright a cell is: remembered, its ground in view, all in view
   static var LIGHT = [ 0.45, 0.75, 1.0 ];
   static inline var STEEL = 0xA4AEBA;
@@ -311,6 +313,7 @@ class MapView
       for (ai in area.getAllAI())
         if (ai.entity != null &&
             ai.entity.text != null &&
+            haxe.Timer.stamp() - ai.entity.textTS < SPEECH_MS / 1000 &&
             sees(ai.x, ai.y))
           drawSpeech(out, ai.x, ai.y, ai.entity.text);
     }
