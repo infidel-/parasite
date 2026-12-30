@@ -15,6 +15,7 @@ import l10n.Loc;
 import map.Highway;
 import map.Terrain;
 import objects.AreaObject;
+import render.facility.FacilityModel;
 import tty.DomText;
 
 // how a map cell looks: its letter and colours
@@ -39,6 +40,8 @@ class MapView
   var canvas: Element;
   // the area's grass
   var turf: _Look;
+  // the rows and columns the people outside a corporate tower walk along, none in any other area
+  var lanes: Array<{ at: Int, isRow: Bool }>;
   // the region's open country by column and row, and the region it was worked out for
   var land: Array<Array<_Look>>;
   var landRegion: RegionGame;
@@ -52,6 +55,11 @@ class MapView
   static inline var SENSE = 10;
   // how bright a cell is: remembered, in view
   static var LIGHT = [ 0.45, 1.0 ];
+  // the people outside a tower: how many, and the tiles they walk in a second, half as many again or as few (the 3D
+  // view's speed, render.corp.CorpStyle)
+  static inline var CROWD = 40;
+  static inline var CROWD_SPEED = 0.7;
+  static inline var CROWD_FG = 0x5A5E68;
   // blood on the ground by its type (Const.bloodIcon)
   static var BLOOD = [
     'red' => { fg: 0xD84848, bg: 0x5A1212 },
@@ -65,6 +73,8 @@ class MapView
   static var GLASS = { fg: 0x6FB0D0, bg: 0x1D2C36 };
   static var THICKET: _Look = { ch: 'T', fg: 0x7CC468, bg: 0x24421D };
   static inline var STEEL = 0xA4AEBA;
+  // the player in a host that cannot move, and the host's effects in the side panel
+  public static inline var HELD = 0xE0D24A;
   static inline var BOARDS = 0xB08A58;
 
   // object type -> glyph and colour; one not listed (a mod's) is a white ?
@@ -199,9 +209,12 @@ class MapView
         return;
       if (area != litArea ||
           area.seen == null)
-        // a park is kept, the wilds look like their tile of the region
-        turf = (area.typeID == AREA_GROUND || area.typeID == AREA_MILITARY_BASE ?
-          TURF[Terrain.bandAtArea(game.region.mapSeed, area.x, area.y)] : TURF[TERRAIN_FOREST]);
+        {
+          lanes = getLanes(area);
+          // a park is kept, the wilds look like their tile of the region
+          turf = (area.typeID == AREA_GROUND || area.typeID == AREA_MILITARY_BASE ?
+            TURF[Terrain.bandAtArea(game.region.mapSeed, area.x, area.y)] : TURF[TERRAIN_FOREST]);
+        }
       litArea = area;
       litKey = key;
       lit = [ for (_ in 0...area.width) [ for (_ in 0...area.height) 0 ] ];
@@ -291,6 +304,7 @@ class MapView
             // a remembered road still stands out of the black
             set(out, x, y, t.ch, Css.dim(t.fg, k), Css.dim(t.bg, (k + 1) / 2));
           }
+      drawCrowd(out);
 
       if (game.playerArea.path != null)
         for (n in game.playerArea.path)
@@ -313,7 +327,10 @@ class MapView
           set(out, ai.x, ai.y, getAI(ai), getAIColor(ai), -1, true);
 
       var isHost = (game.player.state == PLR_STATE_HOST);
-      set(out, game.playerArea.x, game.playerArea.y, '@', (isHost ? 0xFFFFFF : 0x74E088), 0x5B2F8A, true);
+      var isHeld = (isHost &&
+        (game.player.host.effects.has(EFFECT_PARALYSIS) ||
+         game.player.host.effects.has(EFFECT_SLEEP)));
+      set(out, game.playerArea.x, game.playerArea.y, '@', (isHeld ? HELD : isHost ? 0xFFFFFF : 0x74E088), 0x5B2F8A, true);
       drawTargets(out);
       drawForma(out);
       fx.paint(function(x, y) return at(out, x, y), function(x, y) return (lit[x] != null && lit[x][y] > 0));
@@ -325,6 +342,49 @@ class MapView
             haxe.Timer.stamp() - ai.entity.textTS < SPEECH_MS / 1000 &&
             sees(ai.x, ai.y))
           drawSpeech(out, ai.x, ai.y, ai.entity.text);
+    }
+
+// is the cell the air outside a corporate tower? its floor is high up
+  static function isAir(area: AreaGame, x: Int, y: Int): Bool
+    {
+      return (area.typeID == AREA_CORP &&
+        [ Const.TILE_ROAD_UNWALKABLE, Const.TILE_WALKWAY_UNWALKABLE, Const.TILE_ALLEY_UNWALKABLE ]
+          .indexOf(area.getCellType(x, y)) >= 0);
+    }
+
+// the rows and columns of the map that pass a tower by, for the people outside
+  static function getLanes(area: AreaGame): Array<{ at: Int, isRow: Bool }>
+    {
+      var ret = [];
+      for (y in 0...area.height)
+        if ([ for (x in 0...area.width) isAir(area, x, y) ].indexOf(false) < 0)
+          ret.push({ at: y, isRow: true });
+      for (x in 0...area.width)
+        if ([ for (y in 0...area.height) isAir(area, x, y) ].indexOf(false) < 0)
+          ret.push({ at: x, isRow: false });
+      return ret;
+    }
+
+// the people in the street outside a tower, seen through its windows: only for show, as render.corp.CorpCrowd's are.
+// where each one is comes from its number and the clock, so nothing is kept and no turn has to pass
+  function drawCrowd(out: Array<_Line>)
+    {
+      if (lanes.length == 0)
+        return;
+      for (i in 0...CROWD)
+        {
+          var h = FacilityModel.mix((i + 1) * 374761393);
+          var lane = lanes[h % lanes.length];
+          var len = (lane.isRow ? game.area.width : game.area.height);
+          var speed = CROWD_SPEED * (0.5 + (h >>> 9) % 1000 / 1000);
+          var at = Std.int(((h >>> 19) % 1000 / 1000 * len + haxe.Timer.stamp() * speed) % len);
+          if ((h >>> 7) & 1 == 1)
+            at = len - 1 - at;
+          var x = (lane.isRow ? at : lane.at);
+          var y = (lane.isRow ? lane.at : at);
+          if (lit[x][y] > 0)
+            set(out, x, y, 'c', CROWD_FG);
+        }
     }
 
 // what the letters mean, for the help
@@ -421,10 +481,7 @@ class MapView
 // a cell without what lies on it: its tile, and a comma for ground nobody can walk
   function getTile(area: AreaGame, x: Int, y: Int): _Look
     {
-      // a tower's floor is high up: past its windows there is only air
-      if (area.typeID == AREA_CORP &&
-          [ Const.TILE_ROAD_UNWALKABLE, Const.TILE_WALKWAY_UNWALKABLE, Const.TILE_ALLEY_UNWALKABLE ]
-            .indexOf(area.getCellType(x, y)) >= 0)
+      if (isAir(area, x, y))
         return { ch: ' ', fg: 0, bg: 0x0A1018 };
       var t = getGround(area, x, y);
       var isFree = area.isWalkable(x, y);

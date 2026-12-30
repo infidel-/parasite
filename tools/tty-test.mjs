@@ -219,6 +219,22 @@ if (game.player.state == 'PLR_STATE_HOST') {
   ui.set_state('UISTATE_DEFAULT');
 }
 
+// a paralyzed host: in the side panel with the turns left, and its @ turns yellow
+if (game.location == 'LOCATION_AREA' && game.player.state == 'PLR_STATE_HOST') {
+  const { 'effects.Paralysis': Paralysis, 'l10n.Loc': Loc } = globalThis.parasiteHx;
+  const { effects } = game.player.host;
+  const me = () => tty.map.draw(game.area.width, game.area.height)[game.playerArea.y][game.playerArea.x].fg;
+  const ill = new Paralysis(game, 5);
+  const line = () => { tty.draw(); return panel().findIndex((l) => l.includes(Loc.tr(ill.name) + ' 5')); };
+  const calm = me();
+  check(line() < 0, 'a sound host is paralyzed');
+  effects.add(ill);
+  check(line() > 0 && me() != calm, 'a paralyzed host does not show: line ' + line() + ', colour ' + me());
+  checkFrame('HELD');
+  effects.decrease(ill.type, 99, game.player.host);
+  check(line() < 0 && me() == calm, 'a host shows paralyzed for good');
+}
+
 // targeting describes the target in the side panel
 if (game.location == 'LOCATION_AREA' && ui.hud.targeting.enter()) {
   tty.draw();
@@ -442,6 +458,19 @@ for (const type of ['AREA_GROUND', 'AREA_CITY_LOW', 'AREA_CITY_HIGH', 'AREA_MILI
         if ('─│┌┐└┘'.includes(ch))
           n.fences++;
       }
+    // the people outside a tower: out there only, on the move without a turn, and seen only where the player sees
+    if (type == 'AREA_CORP') {
+      const outside = new Set(['ROAD', 'WALKWAY', 'ALLEY'].map((t) => Const['TILE_' + t + '_UNWALKABLE']));
+      const crowd = () => tty.map.draw(area.width, area.height).flatMap((l, y) => l.flatMap((c, x) => (c.ch == 'c' && c.fg == 0x5A5E68 ? [[x, y]] : [])));
+      vars.losEnabled = false;
+      const before = crowd();
+      check(before.length > 25 && before.every(([x, y]) => outside.has(area.getCellType(x, y))), before.length + ' people outside, or some inside');
+      await sleep(1000);
+      const moved = crowd().filter(([x, y]) => !before.some((b) => b[0] == x && b[1] == y)).length;
+      check(moved > 10, 'only ' + moved + ' of the people outside have moved in a second');
+      vars.losEnabled = true;
+      check(crowd().every(([x, y]) => tty.map.lit[x][y] > 0), 'somebody outside shows out of sight');
+    }
     if (type == 'AREA_FACILITY')
       check(n.across + n.down > 0, type + ': only ' + JSON.stringify(n));
     if (type == 'AREA_MILITARY_BASE')
@@ -505,6 +534,15 @@ await closeWindows();
         if (area.getCellType(cx, cy) >= 0 && isNear(x, y1, cx, cy, 0) && area.isVisible(x, y1, cx, cy))
           check(area.seen[cx][cy] > 0, cx + ',' + cy + ' was in view from ' + x + ',' + y1 + ' and is not known');
   check(known() >= before, 'walking forgets cells');
+
+  // a key ends a walk started by a click, which waits here: a turn may bring an event, and a window ends it as well
+  await closeWindows();
+  playerArea.actionTS = Infinity;
+  playerArea.setPath(from[0], from[1]);
+  check(playerArea.path?.length > 0, 'no walk to end');
+  await key(arrow);
+  check(playerArea.path == null, 'a key leaves the clicked walk on');
+  await closeWindows();
 
   // a door seen once stays, somebody out of sight does not
   const door = Object.values(area._objects.h).find((o) => o.isStatic && tty.map.getObject(o).ch == '+');
@@ -648,6 +686,41 @@ await closeWindows();
     else check(c.ch == (road.horizontal ? '─' : '│'), 'the highway at ' + a.x + ',' + a.y + ' is ' + c.ch, roads++);
   }
   check(roads > 0, 'no highway on the region map');
+
+  // the path to the tile under the mouse goes with the mouse, and on a key, which also ends a clicked walk
+  const view = game.scene.region;
+  const { playerRegion } = game;
+  await closeWindows();
+  tty.draw();
+  const goal = Object.values(region._list.h).find((a) => Math.hypot(a.x - playerRegion.x, a.y - playerRegion.y) >= 4 &&
+    a.x >= tty.map.left && a.x < tty.map.left + tty.mapW && a.y >= tty.map.top && a.y < tty.map.top + tty.mapH);
+  const mouse = (b, x, y) => stdin.emit('data', `\x1b[<${b};${x + 1};${y + 1}M`);
+  const toGoal = (b) => mouse(b, goal.x - tty.map.left, goal.y - tty.map.top);
+  goal.isKnown = true;
+  toGoal(35);
+  check(view.path?.length > 1, 'no path to the tile under the mouse');
+  mouse(35, columns - 3, 1);
+  check(view.path == null, 'the path stays with the mouse on the side panel');
+  if (tty.map.left < 0) {
+    toGoal(35);
+    mouse(35, 0, 0);
+    check(view.path == null, 'the path stays with the mouse off the region');
+  }
+  const { x: rx } = playerRegion;
+  const arrows = (rx > 0 ? ['\x1b[D', '\x1b[C'] : ['\x1b[C', '\x1b[D']);
+  toGoal(35);
+  await key(arrows[0]);
+  check(playerRegion.x != rx, 'an arrow does not walk the region');
+  check(view.path == null, 'the path stays after a step by key');
+  await closeWindows();
+  tty.draw();
+  toGoal(35);
+  // the first step waits: its turn may bring an event, and a window ends a walk as well
+  playerRegion.pathTS = Infinity;
+  toGoal(0);
+  check(playerRegion.target != null, 'a click does not walk the region: ' + ui._state);
+  await key(arrows[1]);
+  check(playerRegion.target == null && view.path == null, 'a key leaves the clicked walk through the region on');
   const all = Object.values(looks).map((s) => [...s]);
   check(all.every((l) => l.length == 1) && new Set(all.flat()).size == all.length, 'the terrain looks like ' + JSON.stringify(all));
 }

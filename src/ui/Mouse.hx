@@ -52,12 +52,12 @@ class Mouse
       update(wasKb);
     }
 
-// the player moved with the keyboard: hide the hover path preview until the mouse really moves
-// again, instead of re-pathing it from the new cell every step under a still cursor
+// the player moved with the keyboard: a clicked walk ends, and the hover path preview hides until the
+// mouse really moves again, instead of re-pathing from the new cell every step under a still cursor
   public function onKeyboardMove()
     {
       kbMoved = true;
-      game.scene.area.clearPath();
+      game.scene.clearPath();
     }
 
 // is the hover path preview frozen? true while the player walks a clicked path, and on through the
@@ -326,7 +326,7 @@ class Mouse
 
       // in region
       else if (game.location == LOCATION_REGION)
-        updateRegion(force);
+        updateRegion();
 
       sceneState = game.ui.state;
       if (forceNextUpdate > 0)
@@ -488,34 +488,20 @@ class Mouse
     }
 
 // region mode
-  function updateRegion(force: Bool)
+  function updateRegion()
     {
-      // check if tile position changed
       var pos = getXY();
-      if (oldPos.x == pos.x && oldPos.y == pos.y && !force)
-        return;
-
-      var c = CURSOR_BLOCKED;
-
       var area = game.region.getXY(pos.x, pos.y);
-      if (area == null)
-        {
-          setCursor(c);
-          return;
-        }
-      var isKnown = game.scene.region.isKnown(area);
-      if (isKnown)
-        {
-          game.scene.region.updatePath(
-            game.playerRegion.x, game.playerRegion.y,
-            pos.x, pos.y);
-          c = CURSOR_MOVE;
-        }
-      if (c == CURSOR_BLOCKED &&
-          game.playerRegion.target == null)
-        game.scene.clearPath();
+      var canMove = (area != null &&
+        game.scene.region.isKnown(area));
+      // the way to the tile under the cursor, but for a keyboard move (as in area mode), else the one being walked
+      var player = game.playerRegion;
+      var to = (canMove && !kbMoved ? pos : player.target);
+      if (to != null)
+        game.scene.region.updatePath(player.x, player.y, to.x, to.y);
+      else game.scene.region.clearPath();
 
-      setCursor(c);
+      setCursor(canMove ? CURSOR_MOVE : CURSOR_BLOCKED);
     }
 
 

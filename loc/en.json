@@ -32494,7 +32494,7 @@
    ],
    "vars": [],
    "where": "MapView.add",
-   "note": "map legend, after a line: a fence or a railing"
+   "note": "map legend, after a line: a fence"
   },
   {
    "s": "lit background: blocks the view",

@@ -15,6 +15,7 @@ import js.html.InputElement;
 import js.html.SelectElement;
 import js.node.Fs;
 import js.node.Path;
+import l10n.Loc;
 import tty.DomText;
 
 // a decoded key press, with the fields the game reads off a browser KeyboardEvent
@@ -505,7 +506,7 @@ class Tty
             actions = paint(tipLines(target.type == TARGET_AI ?
               game.ui.hud.areaTooltip.getTooltipText(target.ai) :
               game.ui.hud.areaTooltip.getObjectText(target.obj), w, false), w, BG_TARGET).concat(actions);
-          lines = lines.concat(part('hud-info', w));
+          lines = lines.concat(infoLines(w));
           if (lines.length + actions.length + 2 > h && panelY == 0)
             lines = lines.slice(0, Std.int(Math.max(0, h - actions.length - 1)));
           for (block in [ actions, paint(part('hud-goals', w), w, BG_GOALS), part('hud-debug-info', w) ])
@@ -520,6 +521,25 @@ class Tty
       if (panelY + h < lines.length)
         stamp([ say('▼', DIM) ], cols - 1, h - 1);
       stamp(tabs, x, h);
+    }
+
+// the stats, with what ails the host under its name: the 3D version has marks over its head for that
+  function infoLines(w: Int): Array<_Line>
+    {
+      var lines = part('hud-info', w);
+      if (game.player.state != PLR_STATE_HOST)
+        return lines;
+      var ills: _Line = [];
+      for (e in game.player.host.effects)
+        if (!e.isHidden)
+          DomText.put(ills, (ills.length > 0 ? ', ' : '') + Loc.tr(e.name) + (e.isTimer ? ' ' + e.points : ''), MapView.HELD, -1, false, null);
+      if (ills.length == 0)
+        return lines;
+      var name = document.querySelector('.hud-hostname');
+      var n = lines.length;
+      while (n > 0 && !Lambda.exists(lines[n - 1], function(c) return (c.el != null && name.contains(c.el))))
+        n--;
+      return lines.slice(0, n).concat(DomText.wrap(ills, w)).concat(lines.slice(n));
     }
 
 // the top of the side panel: place, turn and coordinates, on one line when they fit it
@@ -1051,7 +1071,7 @@ class Tty
       else
         {
           if (!isLooking)
-            look = null;
+            lookAway();
           setHover(el);
         }
       // movement and releases
@@ -1109,6 +1129,13 @@ class Tty
         return;
       look = { x: x, y: y };
       sendMap('mousemove', x, y);
+    }
+
+// look at no map cell: the game hears of a mouse off its map, or a path to the last cell would stay
+  function lookAway()
+    {
+      look = null;
+      sendMap('mousemove', -1, -1);
     }
 
 // click the map cell looked at
@@ -1436,7 +1463,7 @@ class Tty
             return;
           default:
             isLooking = false;
-            look = null;
+            lookAway();
             return;
         }
       if (x >= map.left &&

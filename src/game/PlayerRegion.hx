@@ -401,14 +401,9 @@ class PlayerRegion extends _SaveObject
         dy = -1;
       pathTS = haxe.Timer.stamp();
       var ret = moveAction(dx, dy);
-      if (!ret)
-        {
-          target = null;
-          return true;
-        }
-
-      // finish
-      if (target != null && target.x == x && target.y == y)
+      // blocked or finished
+      if (!ret ||
+          (target != null && target.x == x && target.y == y))
         target = null;
 
       // force update mouse and path

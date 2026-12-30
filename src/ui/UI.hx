@@ -756,15 +756,14 @@ class UI
           !render.SoundDebug.active())
         return false;
 
-      // area mode
-      if (game.location == LOCATION_AREA)
-        {
-          // hide the hover path preview until the mouse moves again
-          game.scene.mouse.onKeyboardMove();
-          game.playerArea.moveAction(dx, dy);
-        }
+      // ends a clicked walk, hides the hover path preview until the mouse moves again
+      game.scene.mouse.onKeyboardMove();
 
       // area mode
+      if (game.location == LOCATION_AREA)
+        game.playerArea.moveAction(dx, dy);
+
+      // region mode
       else if (game.location == LOCATION_REGION)
         game.playerRegion.moveAction(dx, dy);
 

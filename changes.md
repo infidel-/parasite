@@ -15,6 +15,8 @@
 
 ### Fixes
 - render: a prop could be drawn twice, the second copy with its lights flat
+- ui: a movement key ends a clicked walk
+- ui: the region path hides off the map and on key moves
 
 ## 1.2.1
 

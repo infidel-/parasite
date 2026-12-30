@@ -285,10 +285,12 @@ buttons, keys, a click on an action, a click that walks, the name shown over som
 commands (to a pretend sound window), the ambience of every kind of area (needs the installed game's sounds, skipped
 without them; `--show SOUNDS` lists what plays), and no exception in the log. On the map: what blocks the way looks so
 in every kind of area, windows and fences run along their walls, a cell never seen is blank, the memory of an area
-survives a save and goes on leaving, the region's terrain and highway, speech gone after 800 ms, the watcher message's
-three blinks, and that every effect shows and ends. `tools/box.sh tools/tty-test.mjs --size 80x24 --lang ja --save <fixture>` picks the screen, language and
-save; `--show UISTATE_CULT,HUD` (or `all`) prints the frames as text, `--color` with their colour codes, and `--show MAP` (or an
-area type) the whole map of every kind of area. A save made with mods uses the dev install's.
+survives a save and goes on leaving, how far a host and a free parasite see, a paralyzed host, the people outside a
+tower, the region's terrain and highway, its path going with the mouse, a key ending a clicked walk, speech gone after
+800 ms, the watcher message's three blinks, and that every effect shows and ends. `tools/box.sh tools/tty-test.mjs
+--size 80x24 --lang ja --save <fixture>` picks the screen, language and save; `--show UISTATE_CULT,HUD` (or `all`)
+prints the frames as text, `--color` with their colour codes, and `--show MAP` (or an area type) the whole map of
+every kind of area. A save made with mods uses the dev install's.
 
 ## When something fails
 
